@@ -61,6 +61,12 @@ async function signInAdmin() {
   await page.waitForURL(/\/admin/, { timeout: 20000 });
   return { context, page };
 }
+const snap = async (page, name, full = true) => {
+  if (!process.env.SHOTS) return;
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${process.env.SHOTS}/${name}.png`, fullPage: full });
+};
 const text = async (page) => (await page.locator("body").innerText()).replace(/\s+/g, " ");
 
 try {
@@ -71,6 +77,7 @@ try {
   // Onboarding
   const visitor = await (await browser.newContext()).newPage();
   await visitor.goto(`${BASE}/partner/apply`, { waitUntil: "load" });
+  await snap(visitor, "ob-1-landing");
   check("a visitor sees the public application page", (await text(visitor)).includes("Create an account and apply"));
   await a.page.goto(`${BASE}/partner`, { waitUntil: "load" });
   check("a stranger is sent to apply, not the portal", a.page.url().includes("/partner/apply"));
@@ -78,6 +85,7 @@ try {
   check("the marketplace is closed to an unapproved account", !(await text(a.page)).includes("Place order"));
 
   await a.page.goto(`${BASE}/partner/onboarding`, { waitUntil: "load" });
+  await snap(a.page, "ob-2-empty-form");
   await a.page.getByLabel("Contact name").fill("Probe Alpha");
   await a.page.getByLabel("GSTIN").fill("27AAPFU0939F1ZV");
   await a.page.getByLabel("PAN", { exact: false }).first().fill("AAPFU0939F");
@@ -96,6 +104,7 @@ try {
   await a.page.getByLabel(/I confirm the details and documents are true/).check();
   await a.page.getByRole("button", { name: "Submit application" }).click();
   await a.page.getByText(/Before you submit, please add/).waitFor({ timeout: 10000 });
+  await snap(a.page, "ob-3-submit-refused");
   check("submitting without the required documents is refused", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "DRAFT");
 
   for (const kind of ["GST_CERTIFICATE", "PAN"]) {
@@ -104,6 +113,8 @@ try {
     await a.page.getByRole("button", { name: "Upload", exact: true }).click();
     await a.page.waitForTimeout(2000);
   }
+  await a.page.reload({ waitUntil: "load" });
+  await snap(a.page, "ob-4-documents");
   check("both required documents upload", sql(`select count(*) from "ResellerKycDocument" where "accountId"='${accountId}'`) === "2");
   await a.page.reload({ waitUntil: "load" });
   await a.page.getByLabel(/I confirm the details and documents are true/).check();
@@ -112,10 +123,12 @@ try {
   check("a complete application can be submitted", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPLIED");
   check("the applicant is emailed a confirmation", mailed("We have received your reseller application"));
   await a.page.goto(`${BASE}/partner`, { waitUntil: "load" });
+  await snap(a.page, "ob-5-submitted");
   check("a pending applicant sees the review notice", (await text(a.page)).includes("under review"));
 
   // Staff send it back, the applicant fixes and resubmits
   await admin.page.goto(`${BASE}/admin/resellers/${accountId}`, { waitUntil: "load" });
+  await snap(admin.page, "ob-6-staff-review");
   await admin.page.getByLabel(/What should they add or correct/).fill("Please add a cancelled cheque.");
   await admin.page.getByRole("button", { name: "Ask for more information" }).click();
   await admin.page.waitForTimeout(2500);
@@ -123,6 +136,7 @@ try {
   check("and the applicant is emailed", mailed("We need a little more for your reseller application"));
   await a.page.goto(`${BASE}/partner`, { waitUntil: "load" });
   check("the applicant lands back on the application with the request", a.page.url().includes("/partner/onboarding") && (await text(a.page)).includes("Please add a cancelled cheque"));
+  await snap(a.page, "ob-7-info-requested");
   await a.page.getByLabel(/I confirm the details and documents are true/).check();
   await a.page.getByRole("button", { name: "Submit again" }).click();
   await a.page.waitForTimeout(2500);
@@ -138,6 +152,7 @@ try {
   await admin.page.getByLabel(/Credit limit/).fill("100000");
   await admin.page.getByRole("button", { name: "Approve" }).click();
   await admin.page.getByText("Saved.").first().waitFor({ timeout: 10000 });
+  await snap(admin.page, "ob-8-approved");
   check("staff can approve with a tier and a credit limit", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPROVED");
   check("and the reseller is emailed the decision", mailed("You are approved to resell"));
 
@@ -316,6 +331,7 @@ try {
   const cEmail = `rs_charlie${stamp}@example.test`;
   sql(`insert into "ResellerInvite" (id, "tokenHash", email, "companyName", "tierId", "creditLimitMinor", "expiresAt", "createdByUserId", "createdAt") values ('rsi${stamp}', '${createHmac("sha256", SECRET).update(token).digest("hex")}', '${cEmail}', 'Charlie Resellers ${stamp}', 'rst${stamp}', 5000000, now() + interval '7 days', 'rsa${stamp}', now())`);
   const c = await register("charlie", `Charlie Resellers ${stamp}`, `/partner/join/${token}`);
+  await snap(c.page, "ob-9-invite");
   check("registering from an invitation returns to it", c.page.url().includes("/partner/join/"));
   await c.page.getByRole("button", { name: "Accept and start the application" }).click();
   await c.page.waitForURL("**/partner/onboarding", { timeout: 15000 });
@@ -324,6 +340,7 @@ try {
   await reuse.goto(`${BASE}/partner/join/${token}`, { waitUntil: "load" });
   check("an invitation cannot be used twice", (await text(reuse)).includes("not valid"));
   await admin.page.goto(`${BASE}/admin/resellers`, { waitUntil: "load" });
+  await snap(admin.page, "ob-10-staff-invite");
   await admin.page.getByLabel("Their email").fill(`rs_dana${stamp}@example.test`);
   await admin.page.getByRole("button", { name: "Send invitation" }).click();
   await admin.page.waitForTimeout(2500);
