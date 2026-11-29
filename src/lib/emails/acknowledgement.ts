@@ -54,10 +54,11 @@ export async function buildAcknowledgement(request: AcknowledgementRequest): Pro
       legalName: config.entityName,
       tagline: config.tagline,
       url,
-      logoUrl: `${url}/logo.png`,
+      logoUrl: `${url}/email-logo-light.png`,
       address: config.formattedAddress,
     },
-    contact: { email: config.email.sales ?? config.email.support, phone: config.phone.sales ?? config.phone.support },
+    // No phone number: the owner asked for it to be left out. Visitors reply to the email.
+    contact: { email: config.email.sales ?? config.email.support, phone: null },
     // A designation alone ("Solutions Partner") means nothing without the brand it belongs to.
     credentials: [...certifications.map((c) => c.standard), ...partners.map((p) => (p.label.toLowerCase().includes(p.name.toLowerCase()) ? p.label : `${p.name} ${p.label}`))],
   };

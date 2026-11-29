@@ -28,6 +28,7 @@ export type AckInput = {
   trackUrl?: string | null;
   /** The answer promise, in hours. */
   replyWithinHours?: number;
+  /** `logoUrl` is the white-on-transparent logo, which sits on the navy header and stays legible when a mail app darkens the message. */
   company: { name: string; legalName: string; tagline: string; url: string; logoUrl: string | null; address: string | null };
   contact: { email: string | null; phone: string | null };
   /** Standards and partner statuses the business holds, as printed on the site. */
@@ -113,8 +114,8 @@ export function renderAcknowledgementHtml(input: AckInput): string {
   const SANS = "'Segoe UI',Helvetica,Arial,sans-serif";
 
   const logo = input.company.logoUrl
-    ? `<img src="${esc(input.company.logoUrl)}" width="150" alt="${esc(input.company.name)}" style="display:block;border:0;outline:none;height:auto;max-width:150px">`
-    : `<span style="font-family:${SERIF};font-size:22px;font-weight:700;color:${NAVY}">${esc(input.company.name)}</span>`;
+    ? `<img src="${esc(input.company.logoUrl)}" width="176" alt="${esc(input.company.name)}" style="display:block;border:0;outline:none;height:auto;width:176px;max-width:176px;color:#ffffff;font-size:22px;font-weight:700">`
+    : `<span style="font-family:${SERIF};font-size:24px;font-weight:700;color:#ffffff">${esc(input.company.name)}</span>`;
 
   const label = (text: string, color = MUTED) => `<div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:${color};font-weight:700">${esc(text)}</div>`;
 
@@ -200,14 +201,14 @@ export function renderAcknowledgementHtml(input: AckInput): string {
 
   <tr><td style="height:5px;line-height:5px;font-size:0;background:${ACCENT}">&nbsp;</td></tr>
 
-  <tr><td class="px" style="padding:22px 36px">
+  <tr><td class="px" style="padding:24px 36px;background:${NAVY}" bgcolor="${NAVY}">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
       <td valign="middle">${logo}</td>
-      <td valign="middle" align="right">${label("Confirmation of receipt")}</td>
+      <td valign="middle" align="right">${label("Confirmation of receipt", "#a9b9d6")}</td>
     </tr></table>
   </td></tr>
 
-  <tr><td class="px" style="padding:20px 36px 34px;border-top:1px solid ${RULE}">
+  <tr><td class="px" style="padding:30px 36px 34px">
     <table role="presentation" cellpadding="0" cellspacing="0"><tr>
       <td style="width:34px;height:34px;border-radius:17px;background:${NAVY};color:#ffffff;font-size:17px;font-weight:700;text-align:center;line-height:34px">&#10003;</td>
       <td style="padding-left:12px">${label(copy.label, ACCENT)}</td>
