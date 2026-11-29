@@ -153,7 +153,7 @@ let reference;
   await page.waitForTimeout(1500);
 
   const body = await page.locator("main").innerText();
-  check("it says the team will be in touch", /our team will contact you shortly/i.test(body), body.slice(0, 120));
+  check("it says the team will be in touch within 24 hours", /our team will contact you within 24 hours/i.test(body), body.slice(0, 120));
   check("it shows the sales address, linked", (await page.locator('a[href^="mailto:sales@"]').count()) >= 1);
   check("it links back to home", (await page.getByRole("link", { name: "Back to home" }).count()) === 1);
   reference = body.match(/ENQ-\d{4}-[A-Z0-9]{6}/)?.[0];

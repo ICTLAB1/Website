@@ -6,12 +6,13 @@ import { sendMail } from "@/lib/mail";
 import { currentCertifications } from "@/lib/queries/certifications";
 import { getSiteConfig } from "@/lib/site-config";
 import { logger } from "@/lib/logger";
+import { REPLY_WITHIN_HOURS } from "@/lib/reply-time";
 import { acknowledgementSubject, renderAcknowledgementHtml, renderAcknowledgementText, type AckInput, type AckKind } from "@/lib/emails/acknowledgement-template";
 
 /**
  * Sends the automatic reply for an enquiry, a requirement or a message.
  *
- * The promise in it, a reply within 24 hours, is set here and nowhere else.
+ * The promise in it, a reply within 24 hours, comes from `lib/reply-time`, which the confirmation pages share.
  * Everything the email says about the company is read from the settings and the
  * records that already drive the public site, so it cannot drift from it: the
  * certifications are those not yet expired, the partner designations are those
@@ -19,7 +20,7 @@ import { acknowledgementSubject, renderAcknowledgementHtml, renderAcknowledgemen
  * rather than guessed.
  */
 
-export const ACK_REPLY_WITHIN_HOURS = 24;
+export const ACK_REPLY_WITHIN_HOURS = REPLY_WITHIN_HOURS;
 
 export type AcknowledgementRequest = {
   kind: AckKind;

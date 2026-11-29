@@ -1,3 +1,4 @@
+import { REPLY_WITHIN_LABEL } from "@/lib/reply-time";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -50,8 +51,8 @@ export default async function EnquirySubmittedPage({ searchParams }: PageProps) 
         ) : null}
 
         <p className="mt-6 text-[15px] leading-relaxed text-ink-600">
-          Thank you. Our team is reviewing your requirement and will come back with a written,
-          itemised quotation. We have sent a confirmation to the email address you gave us
+          Thank you. Our team is reviewing your requirement and will contact you within {REPLY_WITHIN_LABEL},
+          then follow with a written, itemised quotation. We have sent a confirmation to the email address you gave us
           {reference ? " with this reference" : ""}.
         </p>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { REPLY_WITHIN_LABEL } from "@/lib/reply-time";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -102,8 +103,8 @@ export function ContactForm({ defaultTopic = "GENERAL" }: { defaultTopic?: strin
     return (
       <FormSuccess>
         <strong className="font-semibold">Message received.</strong> Your reference is{" "}
-        <span className="font-mono">{reference}</span>. We will respond to the email address you
-        gave us — please quote the reference in any follow-up.
+        <span className="font-mono">{reference}</span>. We will contact you within {REPLY_WITHIN_LABEL} at the email
+        address you gave us. Please quote the reference in any follow-up.
       </FormSuccess>
     );
   }
