@@ -217,6 +217,26 @@ try {
   await a.page.goto(`${BASE}/partner/reports`, { waitUntil: "load" });
   check("the sales report lists the customer", (await text(a.page)).includes("Contoso Probe"));
 
+  // Optional screenshots for review: SHOTS=/some/dir
+  if (process.env.SHOTS) {
+    const shot = async (page, path, name) => { await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(`${BASE}${path}`, { waitUntil: "networkidle" }); await page.screenshot({ path: `${process.env.SHOTS}/${name}.png`, fullPage: false }); };
+    await shot(a.page, "/partner", "partner-dashboard");
+    await shot(a.page, "/partner/marketplace", "partner-marketplace");
+    await shot(a.page, "/partner/customers", "partner-customers");
+    await shot(a.page, `/partner/orders/${ref}`, "partner-order");
+    await shot(a.page, "/partner/statement", "partner-statement");
+    await shot(admin.page, "/admin/resellers", "admin-resellers");
+    await shot(admin.page, `/admin/resellers/${accountId}`, "admin-reseller");
+    await shot(admin.page, `/admin/reseller-orders?status=all`, "admin-orders");
+    await shot(admin.page, `/admin/reseller-orders/${ref}`, "admin-order");
+    await shot(a.page, "/partner/renewals", "partner-renewals");
+    await shot(a.page, "/partner/invoices", "partner-invoices");
+    await shot(a.page, `/partner/invoices/${encodeURIComponent(invoiceNo)}`, "partner-invoice");
+    await shot(a.page, "/partner/reports", "partner-reports");
+    await shot(a.page, "/partner/account", "partner-account");
+    await shot(admin.page, "/admin/reseller-orders/import", "admin-import");
+  }
+
   // A viewer cannot spend the company's credit
   sql(`update "User" set "companyRole"='VIEWER' where email='${a.email}'`);
   await a.page.goto(`${BASE}/partner/marketplace`, { waitUntil: "load" });
@@ -234,20 +254,6 @@ try {
   await a.page.getByRole("button", { name: "Archive customer" }).click();
   await a.page.waitForTimeout(2500);
   check("a finished customer can be archived", sql(`select "deletedAt" is not null from "ResellerCustomer" where "resellerId"='${accountId}'`) === "t");
-
-  // Optional screenshots for review: SHOTS=/some/dir
-  if (process.env.SHOTS) {
-    const shot = async (page, path, name) => { await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(`${BASE}${path}`, { waitUntil: "networkidle" }); await page.screenshot({ path: `${process.env.SHOTS}/${name}.png`, fullPage: false }); };
-    await shot(a.page, "/partner", "partner-dashboard");
-    await shot(a.page, "/partner/marketplace", "partner-marketplace");
-    await shot(a.page, "/partner/customers", "partner-customers");
-    await shot(a.page, `/partner/orders/${ref}`, "partner-order");
-    await shot(a.page, "/partner/statement", "partner-statement");
-    await shot(admin.page, "/admin/resellers", "admin-resellers");
-    await shot(admin.page, `/admin/resellers/${accountId}`, "admin-reseller");
-    await shot(admin.page, `/admin/reseller-orders?status=all`, "admin-orders");
-    await shot(admin.page, `/admin/reseller-orders/${ref}`, "admin-order");
-  }
 
   // A customer-role account cannot reach admin
   await a.page.goto(`${BASE}/admin/resellers`, { waitUntil: "load" });
