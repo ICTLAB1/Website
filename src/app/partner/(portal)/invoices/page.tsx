@@ -15,7 +15,7 @@ export default async function PartnerInvoices() {
     where: { reseller: { companyId: user.companyId ?? "none" } },
     orderBy: { invoiceDate: "desc" },
     take: 300,
-    select: { id: true, number: true, invoiceDate: true, amountMinor: true, note: true, documentRef: true, order: { select: { reference: true, customer: { select: { name: true } } } } },
+    select: { id: true, number: true, invoiceDate: true, amountMinor: true, note: true, documentRef: true, order: { select: { reference: true, currency: true, customer: { select: { name: true } } } } },
   });
   if (invoices.length === 0) return <EmptyState title="No invoices yet" description="TechZoid uploads each invoice against its order. You will be emailed when one is added." />;
   return (
@@ -29,7 +29,7 @@ export default async function PartnerInvoices() {
               <td className="px-4 py-3 text-ink-600">{formatDate(i.invoiceDate)}</td>
               <td className="px-4 py-3"><Link href={`/partner/orders/${i.order.reference}`} className="text-accent-700">{i.order.reference}</Link></td>
               <td className="px-4 py-3">{i.order.customer.name}</td>
-              <td className="px-4 py-3 text-right tabular-nums">{formatMoney(i.amountMinor)}</td>
+              <td className="px-4 py-3 text-right tabular-nums">{formatMoney(i.amountMinor, i.order.currency)}</td>
               <td className="px-4 py-3 text-right"><a href={`/documents/${i.documentRef}`} className="font-medium text-accent-700">Download</a></td>
             </tr>
           ))}

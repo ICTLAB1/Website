@@ -83,7 +83,7 @@ export async function notifyResellerOrderPlaced(input: {
     details: [
       ["Reseller", input.company],
       ["Customer", input.customer],
-      ["Total including GST", formatMoney(input.totalMinor, input.currency)],
+      [input.currency === "INR" ? "Total including GST" : "Total", formatMoney(input.totalMinor, input.currency)],
     ],
     action: { label: "Open the order", url: `${appUrl()}/admin/reseller-orders/${input.reference}` },
   });
@@ -94,7 +94,7 @@ export async function notifyResellerOrderPlaced(input: {
     details: [
       ["Order", input.reference],
       ["Customer", input.customer],
-      ["Total including GST", formatMoney(input.totalMinor, input.currency)],
+      [input.currency === "INR" ? "Total including GST" : "Total", formatMoney(input.totalMinor, input.currency)],
     ],
     action: { label: "Track this order", url: `${appUrl()}/partner/orders/${input.reference}` },
   });
@@ -160,12 +160,12 @@ export async function notifyResellerInvite(input: { to: string; companyName?: st
   });
 }
 
-export async function notifyResellerPayment(input: { to: string; contactName: string; amountMinor: number; reference?: string | null; kind: "PAYMENT" | "ADJUSTMENT"; note: string }) {
+export async function notifyResellerPayment(input: { to: string; contactName: string; currency: string; amountMinor: number; reference?: string | null; kind: "PAYMENT" | "ADJUSTMENT"; note: string }) {
   await toReseller(input.to, input.kind === "PAYMENT" ? "Payment received" : "Your account statement was adjusted", {
     heading: input.kind === "PAYMENT" ? "We have recorded your payment" : "An adjustment was made to your statement",
     greetingName: input.contactName,
     paragraphs: [input.note],
-    details: [["Amount", formatMoney(Math.abs(input.amountMinor))], ...(input.reference ? ([["Reference", input.reference]] as Array<[string, string]>) : [])],
+    details: [["Amount", formatMoney(Math.abs(input.amountMinor), input.currency)], ...(input.reference ? ([["Reference", input.reference]] as Array<[string, string]>) : [])],
     action: { label: "View your statement", url: `${appUrl()}/partner/statement` },
   });
 }

@@ -13,9 +13,11 @@ import { prisma } from "@/lib/db";
 import { notifyResellerApplied, notifyResellerOrderPlaced } from "@/lib/emails/reseller";
 import { notifyInternal } from "@/lib/mail";
 import { emailOrderUpdate } from "@/lib/reseller/notify";
+import { COUNTRIES, countryName, KYC_LABEL_ALL, suggestedCurrency, suggestedTaxMode } from "@/lib/reseller/countries";
+import { isValidGstin, normaliseGstin } from "@/lib/gstin";
 import { claimInvite, attachKyc, removeKyc, saveDraft, submitApplication } from "@/lib/reseller/onboarding";
 import { cancelByReseller, ownCustomer, placeOrder, requestChange, resellerForCompany } from "@/lib/reseller/service";
-import { addressSchema, agreementSchema, applicationSchema, customerSchema, messageSchema, onboardingDraftSchema, placeOrderSchema, submitSchema } from "@/lib/reseller/validation";
+import { addressSchema, agreementSchema, identityErrors, applicationSchema, customerSchema, messageSchema, onboardingDraftSchema, placeOrderSchema, submitSchema } from "@/lib/reseller/validation";
 import type { ResellerKycKind } from "@prisma/client";
 
 /**
@@ -47,6 +49,21 @@ async function approvedReseller(user: { id: string; companyId: string | null; co
   return { account, userId: user.id };
 }
 
+export async function startOnboarding(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const user = await requireUser("/partner/onboarding");
+  if (!user.companyId) return fail("Add your company to your account first.");
+  const country = String(formData.get("country") ?? "");
+  if (!COUNTRIES.some((c) => c.code === country)) return fail("Choose your country.");
+  const existing = await prisma.resellerAccount.findUnique({ where: { companyId: user.companyId }, select: { id: true, status: true, inviteId: true, decidedAt: true } });
+  if (existing && !["DRAFT", "INFO_REQUESTED"].includes(existing.status)) return fail("This application can no longer be edited.");
+  const defaults = existing?.inviteId || existing?.decidedAt ? {} : { billingCurrency: suggestedCurrency(country), taxMode: suggestedTaxMode(country) };
+  if (existing) await prisma.resellerAccount.update({ where: { id: existing.id }, data: { country, ...defaults } });
+  else await prisma.resellerAccount.create({ data: { companyId: user.companyId, applicantUserId: user.id, status: "DRAFT", country, contactName: user.name ?? "", contactEmail: user.email, ...defaults } });
+  await prisma.company.update({ where: { id: user.companyId }, data: { country: countryName(country) } });
+  revalidatePath("/partner/onboarding");
+  return { status: "success", message: "Saved." };
+}
+
 export async function saveOnboarding(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
   const user = await requireUser("/partner/onboarding");
   if (!user.companyId) return fail("Add your company to your account first.");
@@ -54,11 +71,12 @@ export async function saveOnboarding(_previous: AdminActionState, formData: Form
   const raw = Object.fromEntries(formData);
   const parsed = onboardingDraftSchema.safeParse(raw);
   const address = addressSchema.safeParse(raw);
-  if (!parsed.success || !address.success) {
-    const errors = { ...(parsed.success ? {} : flatten(parsed.error)), ...(address.success ? {} : flatten(address.error)) };
+  const identity = parsed.success ? identityErrors(parsed.data.country, parsed.data.taxId, parsed.data.pan) : {};
+  if (!parsed.success || !address.success || Object.keys(identity).length > 0) {
+    const errors = { ...(parsed.success ? {} : flatten(parsed.error)), ...(address.success ? {} : flatten(address.error)), ...identity };
     return fail("Please check the highlighted fields.", errors);
   }
-  const result = await saveDraft({ user: { id: user.id, companyId: user.companyId }, ...parsed.data, address: address.data });
+  const result = await saveDraft({ user: { id: user.id, companyId: user.companyId }, form: parsed.data, address: address.data });
   if (!result.ok) return fail(result.error);
   revalidatePath("/partner/onboarding");
   return { status: "success", message: "Saved. You can leave and come back; your application stays as a draft until you submit." };
@@ -71,7 +89,7 @@ export async function uploadKycDocument(_previous: AdminActionState, formData: F
   const account = await prisma.resellerAccount.findUnique({ where: { companyId: user.companyId }, select: { id: true } });
   if (!account) return fail("Save your business details first, then upload documents.");
   const kind = String(formData.get("kind") ?? "");
-  if (!["GST_CERTIFICATE", "PAN", "INCORPORATION", "CANCELLED_CHEQUE", "MICROSOFT_PARTNER", "OTHER"].includes(kind)) return fail("Choose what this document is.");
+  if (!Object.keys(KYC_LABEL_ALL).includes(kind)) return fail("Choose what this document is.");
   const file = formData.get("document");
   if (!(file instanceof File)) return fail("Choose a file.");
   const result = await attachKyc({ accountId: account.id, companyId: user.companyId, userId: user.id, kind: kind as ResellerKycKind, file });
@@ -124,6 +142,8 @@ export async function addResellerCustomer(_previous: AdminActionState, formData:
   const parsed = customerSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return fail("Please check the highlighted fields.", flatten(parsed.error));
 
+  if (parsed.data.country === "IN" && parsed.data.gstin && !isValidGstin(normaliseGstin(parsed.data.gstin))) return fail("Enter a valid 15-character GSTIN, or leave it blank.", { gstin: ["Not a valid GSTIN."] });
+
   const duplicate = await prisma.resellerCustomer.findFirst({ where: { resellerId: ctx.account.id, tenantDomain: parsed.data.tenantDomain, deletedAt: null }, select: { id: true } });
   if (duplicate) return fail("You already have a customer with that domain.", { tenantDomain: ["Already on your account."] });
 
@@ -132,6 +152,7 @@ export async function addResellerCustomer(_previous: AdminActionState, formData:
       resellerId: ctx.account.id,
       name: parsed.data.name,
       tenantDomain: parsed.data.tenantDomain,
+      country: parsed.data.country,
       gstin: parsed.data.gstin ? parsed.data.gstin.toUpperCase() : null,
       contactName: parsed.data.contactName || null,
       contactEmail: parsed.data.contactEmail || null,
@@ -246,7 +267,8 @@ export async function updateResellerCustomer(_previous: AdminActionState, formDa
   if (!customer) return fail("That customer was not found on your account.");
   // The domain is what the Microsoft agreement and every order are tied to; changing it would void the recorded acceptance.
   if (parsed.data.tenantDomain !== customer.tenantDomain) return fail("A customer's tenant domain cannot be changed. Archive this customer and add a new one.", { tenantDomain: ["Cannot be changed."] });
-  await prisma.resellerCustomer.update({ where: { id: customer.id }, data: { name: parsed.data.name, gstin: parsed.data.gstin ? parsed.data.gstin.toUpperCase() : null, contactName: parsed.data.contactName || null, contactEmail: parsed.data.contactEmail || null, notes: parsed.data.notes || null } });
+  if (parsed.data.country === "IN" && parsed.data.gstin && !isValidGstin(normaliseGstin(parsed.data.gstin))) return fail("Enter a valid 15-character GSTIN, or leave it blank.", { gstin: ["Not a valid GSTIN."] });
+  await prisma.resellerCustomer.update({ where: { id: customer.id }, data: { name: parsed.data.name, country: parsed.data.country, gstin: parsed.data.gstin ? parsed.data.gstin.toUpperCase() : null, contactName: parsed.data.contactName || null, contactEmail: parsed.data.contactEmail || null, notes: parsed.data.notes || null } });
   await recordAudit({ actorId: user.id, action: "reseller.customer.updated", entityType: "ResellerCustomer", entityId: customer.id });
   revalidatePath("/partner/customers");
   return { status: "success", message: "Saved." };

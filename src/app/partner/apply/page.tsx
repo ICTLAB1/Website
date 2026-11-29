@@ -8,8 +8,8 @@ export const dynamic = "force-dynamic";
 
 const STEPS: Array<[string, string]> = [
   ["Create an account", "Use your business email and your company name."],
-  ["Tell us about your business", "GSTIN, PAN, address, and what you sell. It saves as a draft as you go."],
-  ["Upload documents", "A GST certificate and PAN card. A cancelled cheque and Microsoft partner certificate help but are optional."],
+  ["Tell us about your business", "Company registration, tax details, addresses, contacts, trade references and what you sell. It saves as a draft as you go."],
+  ["Upload documents", "What we need depends on your country: in India a GST certificate and PAN card; elsewhere your company registration or trade licence and your signatory's ID (plus your tax registration certificate if you have a tax number). Other documents are optional."],
   ["We review and decide", "We may ask for more information. On approval you get your pricing tier and credit limit."],
   ["Add customers and order", "Place Microsoft subscription orders, follow each one, download invoices and manage renewals."],
 ];
@@ -21,7 +21,7 @@ export default async function ApplyPage() {
       <div className="mx-auto max-w-3xl">
         <h1 className="text-3xl font-bold text-graphite-900">Resell Microsoft with TechZoid</h1>
         <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-700">
-          For IT companies and system integrators who sell Microsoft cloud subscriptions to their own customers. Manage your customers, order subscriptions, track each order and keep your invoices and renewals in one place.
+          For IT companies and system integrators in India and abroad who sell Microsoft cloud subscriptions to their own customers. Manage your customers, order subscriptions, track each order and keep your invoices and renewals in one place.
         </p>
         <ol className="mt-8 space-y-4">
           {STEPS.map(([title, body], index) => (

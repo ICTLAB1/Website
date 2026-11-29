@@ -46,11 +46,11 @@ export default async function PartnerLayout({ children }: { children: React.Reac
         <dl className="flex gap-6 text-right text-[13px]">
           <div>
             <dt className="text-ink-500">Credit available</dt>
-            <dd className="text-[18px] font-semibold tabular-nums text-graphite-900">{formatMoney(credit.availableMinor)}</dd>
+            <dd className="text-[18px] font-semibold tabular-nums text-graphite-900">{formatMoney(credit.availableMinor, account.billingCurrency)}</dd>
           </div>
           <div>
             <dt className="text-ink-500">Outstanding</dt>
-            <dd className="text-[18px] font-semibold tabular-nums text-graphite-900">{formatMoney(credit.usedMinor)}</dd>
+            <dd className="text-[18px] font-semibold tabular-nums text-graphite-900">{formatMoney(credit.usedMinor, account.billingCurrency)}</dd>
           </div>
         </dl>
       </header>

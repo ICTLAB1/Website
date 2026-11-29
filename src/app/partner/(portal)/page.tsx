@@ -29,7 +29,7 @@ export default async function PartnerDashboard() {
       where: { reseller: { companyId: user.companyId ?? "none" } },
       orderBy: { placedAt: "desc" },
       take: 6,
-      select: { reference: true, status: true, totalMinor: true, placedAt: true, customer: { select: { name: true } } },
+      select: { reference: true, status: true, currency: true, totalMinor: true, placedAt: true, customer: { select: { name: true } } },
     }),
   ]);
 
@@ -57,7 +57,7 @@ export default async function PartnerDashboard() {
               <li key={order.reference} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-[14px]">
                 <Link href={`/partner/orders/${order.reference}`} className="font-medium text-graphite-900 hover:text-accent-700">{order.reference}</Link>
                 <span className="text-ink-600">{order.customer.name}</span>
-                <span className="tabular-nums">{formatMoney(order.totalMinor)}</span>
+                <span className="tabular-nums">{formatMoney(order.totalMinor, order.currency)}</span>
                 <span className="text-ink-500">{formatDate(order.placedAt)}</span>
                 <StatusBadge status={ORDER_STATUS_LABEL[order.status]} />
               </li>

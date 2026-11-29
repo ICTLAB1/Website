@@ -36,6 +36,12 @@ const adminEmail = `rs_admin${stamp}@example.test`;
 sql(`insert into "User" (id, email, "passwordHash", name, role, "emailVerified", "createdAt", "updatedAt") values ('rsa${stamp}', '${adminEmail}', '${HASH}', 'Probe Admin', 'ADMIN', now(), now(), now())`);
 sql(`insert into "ResellerTier" (id, name, "discountBps", "displayOrder", "createdAt", "updatedAt") values ('rst${stamp}', 'Verify 10%', 1000, 99, now(), now())`);
 
+// A dirham rate for the international scenario, set early so the settings cache has refreshed by then, and put back afterwards.
+const hadSettings = sql(`select count(*) from "SiteSettings" where id='singleton'`) === "1";
+const prevAed = hadSettings ? sql(`select coalesce("aedRatePaise"::text, '') from "SiteSettings" where id='singleton'`) : "";
+if (!hadSettings) sql(`insert into "SiteSettings" (id, "updatedAt") values ('singleton', now())`);
+sql(`update "SiteSettings" set "aedRatePaise" = 2260 where id='singleton'`);
+
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
 
 async function register(name, company, next = "") {
@@ -67,6 +73,13 @@ const snap = async (page, name, full = true) => {
   await page.waitForTimeout(400);
   await page.screenshot({ path: `${process.env.SHOTS}/${name}.png`, fullPage: full });
 };
+const setField = async (page, name, value) => {
+  const el = page.locator(`[name="${name}"]`).first();
+  const tag = await el.evaluate((n) => n.tagName);
+  if (tag === "SELECT") await el.selectOption(value);
+  else await el.fill(String(value));
+};
+const COMMON = { entityType: "Private limited company", registrationNumber: "REG-12345", yearsInBusiness: "6", addressLine1: "1 Test Road", city: "Mumbai", postcode: "400001", contactName: "Probe Alpha", financeContactName: "Fin Probe", financeContactEmail: "finance@example.test", signatoryName: "Sig Probe", signatoryTitle: "Director", businessNote: "We sell Microsoft 365 to SMEs.", ref1Name: "Ref One", ref1Email: "ref1@example.test", requestedPaymentTerms: "Net 30" };
 const text = async (page) => (await page.locator("body").innerText()).replace(/\s+/g, " ");
 
 try {
@@ -85,23 +98,21 @@ try {
   check("the marketplace is closed to an unapproved account", !(await text(a.page)).includes("Place order"));
 
   await a.page.goto(`${BASE}/partner/onboarding`, { waitUntil: "load" });
+  await snap(a.page, "ob-2-country");
+  await a.page.locator('select[name="country"]').selectOption("IN");
+  await a.page.getByRole("button", { name: "Continue" }).click();
+  await a.page.getByText("1. Your business").waitFor({ timeout: 10000 });
   await snap(a.page, "ob-2-empty-form");
-  await a.page.getByLabel("Contact name").fill("Probe Alpha");
-  await a.page.getByLabel("GSTIN").fill("27AAPFU0939F1ZV");
-  await a.page.getByLabel("PAN", { exact: false }).first().fill("AAPFU0939F");
-  await a.page.getByLabel("Registered address").fill("1 Test Road");
-  await a.page.getByLabel("City").fill("Mumbai");
-  await a.page.getByLabel("State", { exact: false }).first().fill("Maharashtra");
-  await a.page.getByLabel("PIN code").fill("400001");
-  await a.page.getByLabel("Years in business").fill("6");
-  await a.page.getByLabel(/Your customers and what you sell/).fill("We sell Microsoft 365 to SMEs in Mumbai.");
-  await a.page.getByRole("button", { name: "Save", exact: true }).click();
+  for (const [k, v] of Object.entries({ ...COMMON, taxId: "27AAPFU0939F1ZV", pan: "AAPFU0939F", state: "Maharashtra" })) await setField(a.page, k, v);
+  await a.page.getByRole("button", { name: "Save your details" }).click();
   await a.page.getByText(/Saved\. You can leave/).waitFor({ timeout: 10000 });
+  await a.page.waitForTimeout(1000);
+  check("the form shows what was just saved", (await a.page.locator('select[name="entityType"]').inputValue()) === "Private limited company");
   const accountId = sql(`select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name='Alpha Resellers ${stamp}'`);
   check("the application is saved as a draft", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "DRAFT");
-  check("registration details are written to the company record", sql(`select gstin||'|'||pan from "Company" where name='Alpha Resellers ${stamp}'`) === "27AAPFU0939F1ZV|AAPFU0939F");
+  check("registration details are written to the company record", sql(`select gstin||'|'||pan from "Company" where name='Alpha Resellers ${stamp}'`) === "27AAPFU0939F1ZV|AAPFU0939F" && sql(`select country||'|'||"billingCurrency"||'|'||"taxMode" from "ResellerAccount" where id='${accountId}'`) === "IN|INR|INDIAN_GST");
 
-  await a.page.getByLabel(/I confirm the details and documents are true/).check();
+  await a.page.locator('input[name="declaration"], input[name="compliance"], input[name="dataConsent"]').evaluateAll((els) => els.forEach((e) => e.click()));
   await a.page.getByRole("button", { name: "Submit application" }).click();
   await a.page.getByText(/Before you submit, please add/).waitFor({ timeout: 10000 });
   await snap(a.page, "ob-3-submit-refused");
@@ -117,7 +128,7 @@ try {
   await snap(a.page, "ob-4-documents");
   check("both required documents upload", sql(`select count(*) from "ResellerKycDocument" where "accountId"='${accountId}'`) === "2");
   await a.page.reload({ waitUntil: "load" });
-  await a.page.getByLabel(/I confirm the details and documents are true/).check();
+  await a.page.locator('input[name="declaration"], input[name="compliance"], input[name="dataConsent"]').evaluateAll((els) => els.forEach((e) => e.click()));
   await a.page.getByRole("button", { name: "Submit application" }).click();
   await a.page.getByRole("heading", { name: "Your application" }).waitFor({ timeout: 10000 });
   check("a complete application can be submitted", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPLIED");
@@ -137,7 +148,7 @@ try {
   await a.page.goto(`${BASE}/partner`, { waitUntil: "load" });
   check("the applicant lands back on the application with the request", a.page.url().includes("/partner/onboarding") && (await text(a.page)).includes("Please add a cancelled cheque"));
   await snap(a.page, "ob-7-info-requested");
-  await a.page.getByLabel(/I confirm the details and documents are true/).check();
+  await a.page.locator('input[name="declaration"], input[name="compliance"], input[name="dataConsent"]').evaluateAll((els) => els.forEach((e) => e.click()));
   await a.page.getByRole("button", { name: "Submit again" }).click();
   await a.page.waitForTimeout(2500);
   check("and can resubmit", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPLIED");
@@ -226,7 +237,7 @@ try {
   await admin.page.goto(`${BASE}/admin/reseller-orders/${ref}`, { waitUntil: "load" });
   await admin.page.getByLabel("Invoice number").fill(invoiceNo);
   await admin.page.getByLabel("Invoice date").fill("2026-11-29");
-  await admin.page.getByLabel(/Total including GST/).fill("4333.00");
+  await admin.page.getByLabel(/Invoice total/).fill("4333.00");
   await admin.page.locator('input[name="document"]').setInputFiles(PDF);
   await admin.page.getByRole("button", { name: "Upload invoice" }).click();
   await admin.page.waitForTimeout(3000);
@@ -346,6 +357,67 @@ try {
   await admin.page.waitForTimeout(2500);
   check("staff can invite a reseller by email", sql(`select count(*) from "ResellerInvite" where email='rs_dana${stamp}@example.test'`) === "1" && mailed("You are invited to resell Microsoft through TechZoid"));
 
+  // An international reseller: UAE, billed in dirhams, no Indian GST
+  const dn = await register("dana", `Dana Resellers ${stamp}`);
+  await dn.page.goto(`${BASE}/partner/onboarding`, { waitUntil: "load" });
+  await dn.page.locator('select[name="country"]').selectOption("AE");
+  await dn.page.getByRole("button", { name: "Continue" }).click();
+  await dn.page.getByText("1. Your business").waitFor({ timeout: 10000 });
+  check("a UAE applicant is not asked for a PAN", (await dn.page.locator('[name="pan"]').count()) === 0);
+  check("and sees the local labels", (await text(dn.page)).includes("Tax Registration Number (TRN)") && (await text(dn.page)).includes("Trade licence number"));
+  for (const [k, v] of Object.entries({ ...COMMON, contactName: "Probe Dana", city: "Dubai", postcode: "00000", taxId: "100123456700003", requestedCredit: "50000" })) await setField(dn.page, k, v);
+  await dn.page.getByRole("button", { name: "Save your details" }).click();
+  await dn.page.getByText(/Saved\. You can leave/).waitFor({ timeout: 10000 });
+  const dAcc = sql(`select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name='Dana Resellers ${stamp}'`);
+  check("a UAE application starts in dirhams with no Indian GST", sql(`select country||'|'||"billingCurrency"||'|'||"taxMode" from "ResellerAccount" where id='${dAcc}'`) === "AE|AED|ZERO_RATED");
+  await snap(dn.page, "ob-11-international");
+  await dn.page.locator('input[name="declaration"], input[name="compliance"], input[name="dataConsent"]').evaluateAll((els) => els.forEach((e) => e.click()));
+  await dn.page.getByRole("button", { name: "Submit application" }).click();
+  await dn.page.getByText(/Before you submit, please add/).waitFor({ timeout: 10000 });
+  check("its required documents are the local ones", (await text(dn.page)).includes("Certificate of incorporation") && !(await text(dn.page)).includes("GST registration certificate upload"));
+  for (const kind of ["INCORPORATION", "SIGNATORY_ID", "TAX_REGISTRATION"]) {
+    await dn.page.locator('select[name="kind"]').selectOption(kind);
+    await dn.page.locator('input[name="document"]').setInputFiles(PDF);
+    await dn.page.getByRole("button", { name: "Upload", exact: true }).click();
+    await dn.page.waitForTimeout(2000);
+  }
+  await dn.page.reload({ waitUntil: "load" });
+  await dn.page.locator('input[name="declaration"], input[name="compliance"], input[name="dataConsent"]').evaluateAll((els) => els.forEach((e) => e.click()));
+  await dn.page.getByRole("button", { name: "Submit application" }).click();
+  await dn.page.waitForTimeout(2500);
+  check("and it can then be submitted", sql(`select status from "ResellerAccount" where id='${dAcc}'`) === "APPLIED");
+  await admin.page.goto(`${BASE}/admin/resellers/${dAcc}`, { waitUntil: "load" });
+  await snap(admin.page, "ob-12-international-review");
+  await admin.page.getByLabel("Pricing tier").selectOption("rst" + stamp);
+  await admin.page.getByLabel(/Credit limit/).fill("50000");
+  await admin.page.getByRole("button", { name: "Approve" }).click();
+  await admin.page.getByText("Saved.").first().waitFor({ timeout: 10000 });
+  check("staff approve it in dirhams", sql(`select status||'|'||"billingCurrency" from "ResellerAccount" where id='${dAcc}'`) === "APPROVED|AED");
+  check("USD is not offered while it has no rate", sql(`select count(*) from "SiteSettings" where "usdRatePaise" is not null`) !== "0" || !(await admin.page.locator('select[name="billingCurrency"] option[value="USD"]').count()));
+  await dn.page.goto(`${BASE}/partner/customers`, { waitUntil: "load" });
+  await dn.page.getByLabel("Business name").fill("Gulf Customer");
+  await dn.page.getByLabel("Microsoft tenant domain").fill(`gulf${stamp}.onmicrosoft.com`);
+  await dn.page.locator('aside select[name="country"]').selectOption("AE");
+  await dn.page.getByRole("button", { name: "Add customer" }).click();
+  await dn.page.getByText("Customer added").waitFor({ timeout: 10000 });
+  await dn.page.goto(`${BASE}/partner/customers`, { waitUntil: "load" });
+  await dn.page.getByLabel("Accepted by").fill("Gulf Signatory");
+  await dn.page.getByLabel(/has accepted the Microsoft Customer Agreement/).check();
+  await dn.page.getByRole("button", { name: "Record acceptance" }).click();
+  await dn.page.getByText("Agreement recorded").first().waitFor({ timeout: 10000 });
+  await dn.page.goto(`${BASE}/partner/marketplace`, { waitUntil: "load" });
+  check("the marketplace is priced in dirhams with no GST wording", (await text(dn.page)).includes("AED") && (await text(dn.page)).includes("no Indian GST"));
+  await dn.page.getByLabel("Order for").selectOption({ index: 1 });
+  await dn.page.locator(`input[name="seats_${variantId}"]`).fill("2");
+  await dn.page.getByRole("button", { name: "Place order" }).click();
+  await dn.page.getByText(/Order RSO-[A-Z0-9-]+ placed/).waitFor({ timeout: 15000 });
+  const expectedAed = Math.round(Math.round((Number(listPrice) * 100) / 2260) * 0.9);
+  const o = sql(`select o.currency||'|'||o."taxMinor"||'|'||o."fxRatePaise"||'|'||l."unitMinor" from "ResellerOrder" o join "ResellerOrderLine" l on l."orderId"=o.id where o."resellerId"='${dAcc}'`);
+  check("the order is in dirhams, untaxed, converted at the rate of the day", o === `AED|0|2260|${expectedAed}`, `${o} vs AED|0|2260|${expectedAed}`);
+  check("and the ledger is in dirhams", Number(sql(`select sum("amountMinor") from "ResellerLedgerEntry" where "resellerId"='${dAcc}'`)) === expectedAed * 2);
+  await dn.page.goto(`${BASE}/partner/orders`, { waitUntil: "load" });
+  check("the reseller sees dirhams on their orders", (await text(dn.page)).includes("AED"));
+
   // Optional screenshots for review: SHOTS=/some/dir
   if (process.env.SHOTS) {
     const shot = async (page, path, name) => { await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(`${BASE}${path}`, { waitUntil: "networkidle" }); await page.screenshot({ path: `${process.env.SHOTS}/${name}.png`, fullPage: false }); };
@@ -391,6 +463,7 @@ try {
   check("a reseller cannot open the admin screens", !(await text(a.page)).includes("Pricing tiers"));
 } finally {
   await browser.close();
+  try { sql(prevAed ? `update "SiteSettings" set "aedRatePaise" = ${prevAed} where id='singleton'` : hadSettings ? `update "SiteSettings" set "aedRatePaise" = null where id='singleton'` : `delete from "SiteSettings" where id='singleton'`); } catch (error) { console.log("cleanup rate:", String(error.message).split("\n")[0]); }
   for (const statement of [
     `delete from "ResellerOrderMessage" where "orderId" in (select o.id from "ResellerOrder" o join "ResellerAccount" r on r.id=o."resellerId" join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
     `delete from "ResellerKycDocument" where "accountId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,

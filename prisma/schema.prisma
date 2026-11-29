@@ -3333,6 +3333,40 @@ model ResellerAccount {
 
   /// Onboarding details, beyond what the company record already holds
   /// (legal name, GSTIN, PAN and address live on `Company`).
+  /// ISO 3166 alpha-2 country of the reseller, e.g. "IN", "AE", "GB".
+  country            String   @default("IN")
+  /// What this reseller is billed in. INR, or a currency with an administrator-set rate.
+  billingCurrency    String   @default("INR")
+  /// Indian GST is charged on rupee supplies only; a supply billed abroad is an export.
+  taxMode            ResellerTaxMode @default(INDIAN_GST)
+  /// Private limited, LLP, LLC, FZ-LLC, sole proprietorship and so on.
+  entityType         String?
+  /// Company or trade-licence number (CIN in India).
+  registrationNumber String?
+  incorporatedOn     DateTime?
+  /// What the tax ID is called in the reseller's country (GSTIN, TRN, VAT number...) and its value.
+  taxIdType          String?
+  taxId              String?
+  /// Free-text billing address when it differs from the registered one.
+  billingAddress     String?
+  financeContactName   String?
+  financeContactEmail  String?
+  technicalContactName  String?
+  technicalContactEmail String?
+  signatoryName      String?
+  signatoryTitle     String?
+  annualTurnoverBand String?
+  customerSegments   String?
+  regionsServed      String?
+  otherBrands       String?
+  currentMicrosoftSeats Int?
+  hearAboutUs        String?
+  /// What the applicant asked for, in `billingCurrency` minor units. Staff decide the real limit.
+  requestedCreditMinor Int?
+  requestedPaymentTerms String?
+  /// [{ name, company, email, phone }] — trade references.
+  references         Json?
+  complianceAcceptedAt DateTime?
   tradeName          String?
   website            String?
   /// Microsoft Partner Network ID, if the applicant has one.
@@ -3375,6 +3409,9 @@ model ResellerCustomer {
   name                String
   /// The customer's tenant or primary domain, e.g. contoso.onmicrosoft.com.
   tenantDomain        String
+  /// ISO alpha-2 country of the customer.
+  country             String          @default("IN")
+  /// The customer's tax ID: a GSTIN for an Indian customer, a VAT or other tax number elsewhere.
   gstin               String?
   contactName         String?
   contactEmail        String?
@@ -3421,6 +3458,8 @@ model ResellerOrder {
   channel         FulfilmentChannel @default(MANUAL)
   /// The distributor's or Partner Center's own order number.
   channelOrderRef String?
+  /// paise per one unit of `currency` at the moment of ordering; null for INR.
+  fxRatePaise     Int?
   /// The reseller's own purchase order or customer reference, shown on staff screens and exports.
   customerRef     String?
 
@@ -3581,6 +3620,17 @@ enum ResellerKycKind {
   CANCELLED_CHEQUE
   MICROSOFT_PARTNER
   OTHER
+  TAX_REGISTRATION
+  ADDRESS_PROOF
+  SIGNATORY_ID
+  BANK_LETTER
+}
+
+enum ResellerTaxMode {
+  /// Rupee supply: GST at the catalogue rate on each line.
+  INDIAN_GST
+  /// Billed in a foreign currency: an export, no Indian GST. The reseller accounts for any local tax.
+  ZERO_RATED
 }
 
 /// A know-your-customer document an applicant uploaded. The file is an ordinary
@@ -3608,6 +3658,7 @@ model ResellerInvite {
   tierId          String?
   creditLimitMinor Int      @default(0)
   note            String?
+  billingCurrency String    @default("INR")
   expiresAt       DateTime
   usedAt          DateTime?
   createdByUserId String

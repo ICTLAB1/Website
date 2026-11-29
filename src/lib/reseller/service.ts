@@ -6,6 +6,8 @@ import { publicVariantWhere } from "@/lib/catalogue/audience";
 import { prisma } from "@/lib/db";
 import { publicReference } from "@/lib/auth/tokens";
 import { effectivePriceMinor } from "@/lib/money";
+import { convertMinor, ratePaise, isQuoteCurrency, type QuoteCurrency } from "@/lib/quote-currency";
+import { getSiteConfig } from "@/lib/site-config";
 import { priceLine, summarise, withinCredit, creditAvailable, type PricedLine } from "@/lib/reseller/pricing";
 import { ORDER_STATUS_LABEL, resellerMayCancel, staffMayMove } from "@/lib/reseller/status";
 
@@ -25,6 +27,17 @@ import { ORDER_STATUS_LABEL, resellerMayCancel, staffMayMove } from "@/lib/resel
 
 /** Variant types a reseller can buy through this portal. Goods and perpetual licences are quoted separately. */
 export const ORDERABLE_LICENCE_TYPES: LicenceType[] = ["CSP", "SUBSCRIPTION_ANNUAL", "SUBSCRIPTION_MONTHLY"];
+
+/** The rates an administrator has set. A currency with none is not offered. */
+export async function currentRates() {
+  return (await getSiteConfig()).rates;
+}
+
+/** A catalogue (rupee) price restated in a reseller's billing currency, or null when that currency has no rate. */
+export function inBillingCurrency(inrMinor: number, currency: string, rates: Awaited<ReturnType<typeof currentRates>>): number | null {
+  if (!isQuoteCurrency(currency)) return null;
+  return convertMinor(inrMinor, "INR", currency, rates);
+}
 
 export type OrderFailure = { ok: false; error: string; fieldErrors?: Record<string, string[]> };
 
@@ -87,6 +100,7 @@ export async function decideApplication(input: {
   decision: "APPROVE" | "REJECT" | "SUSPEND" | "REINSTATE" | "REQUEST_INFO";
   tierId?: string | null;
   creditLimitMinor?: number;
+  billingCurrency?: string;
   decisionNote?: string | null;
   kycNotes?: string | null;
   decidedByUserId: string;
@@ -113,9 +127,20 @@ export async function decideApplication(input: {
   if (input.decision === "SUSPEND" && account.status !== "APPROVED") return { ok: false, error: "Only an approved reseller can be suspended." };
   if (input.decision === "REINSTATE" && account.status !== "SUSPENDED") return { ok: false, error: "Only a suspended reseller can be reinstated." };
 
+  // Currency: INR always; another only while an administrator has set a rate for it, and never changed once money has moved.
+  let currencyData: { billingCurrency: string; taxMode: "INDIAN_GST" | "ZERO_RATED" } | null = null;
+  if (input.billingCurrency && input.billingCurrency !== account.billingCurrency) {
+    if (!isQuoteCurrency(input.billingCurrency) || !ratePaise(input.billingCurrency, await currentRates())) return { ok: false, error: `No exchange rate is set for ${input.billingCurrency}. Set one under Admin, Settings first.` };
+    const moved = (await prisma.resellerLedgerEntry.count({ where: { resellerId: account.id } })) + (await prisma.resellerOrder.count({ where: { resellerId: account.id } }));
+    if (moved > 0) return { ok: false, error: "The billing currency cannot change once this reseller has orders or a statement." };
+    // The site's rule: rupees carry GST; anything else is an export.
+    currencyData = { billingCurrency: input.billingCurrency, taxMode: input.billingCurrency === "INR" ? "INDIAN_GST" : "ZERO_RATED" };
+  }
+
   await prisma.resellerAccount.update({
     where: { id: account.id },
     data: {
+      ...(currencyData ?? {}),
       status,
       ...(input.tierId ? { tierId: input.tierId } : {}),
       ...(input.creditLimitMinor !== undefined ? { creditLimitMinor: input.creditLimitMinor } : {}),
@@ -150,7 +175,7 @@ export type PlacedOrder = { ok: true; reference: string; totalMinor: number; cus
  * that only one of them fits.
  */
 export async function placeOrder(input: {
-  account: Pick<ResellerAccount, "id" | "status" | "creditLimitMinor" | "tierId">;
+  account: Pick<ResellerAccount, "id" | "status" | "creditLimitMinor" | "tierId" | "billingCurrency" | "taxMode">;
   placedByUserId: string;
   customerId: string;
   lines: Array<{ variantId: string; seats: number }>;
@@ -184,15 +209,23 @@ export async function placeOrder(input: {
   const tier = input.account.tierId ? await prisma.resellerTier.findUnique({ where: { id: input.account.tierId }, select: { discountBps: true } }) : null;
   const discountBps = tier?.discountBps ?? 0;
 
+  const currency = input.account.billingCurrency;
+  const rates = await currentRates();
+  const fxRate = isQuoteCurrency(currency) ? ratePaise(currency as QuoteCurrency, rates) : null;
+  if (!fxRate) return { ok: false, error: `Pricing in ${currency} is not available right now. Please contact TechZoid.` };
+
   const priced: Array<{ variant: (typeof variants)[number]; line: PricedLine }> = [];
   for (const variant of variants) {
+    const listUnit = inBillingCurrency(effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor), currency, rates);
+    if (listUnit == null) return { ok: false, error: `Pricing in ${currency} is not available right now. Please contact TechZoid.` };
     priced.push({
       variant,
       line: priceLine({
-        listUnitMinor: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor),
+        listUnitMinor: listUnit,
         seats: merged.get(variant.id)!,
         discountBps,
-        gstRatePercent: variant.gstRatePercent,
+        // Indian GST applies to rupee supplies only; a supply billed abroad is an export.
+        gstRatePercent: input.account.taxMode === "ZERO_RATED" ? 0 : variant.gstRatePercent,
       }),
     });
   }
@@ -214,6 +247,8 @@ export async function placeOrder(input: {
           reference,
           resellerId: input.account.id,
           customerId: customer.id,
+          currency,
+          fxRatePaise: currency === "INR" ? null : fxRate,
           tierDiscountBps: discountBps,
           subtotalMinor: totals.subtotalMinor,
           taxMinor: totals.taxMinor,
@@ -242,7 +277,7 @@ export async function placeOrder(input: {
       await tx.resellerLedgerEntry.create({
         data: { resellerId: input.account.id, kind: "ORDER", amountMinor: totals.totalMinor, reference: order.reference, orderId: order.id, note: `Order ${order.reference}` },
       });
-      return { ok: true as const, reference: order.reference, totalMinor: totals.totalMinor, customerName: customer.name, currency: "INR" };
+      return { ok: true as const, reference: order.reference, totalMinor: totals.totalMinor, customerName: customer.name, currency };
     });
   } catch (error) {
     if (error instanceof Failure) return { ok: false, error: error.message };

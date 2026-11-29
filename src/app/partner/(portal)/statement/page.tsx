@@ -9,6 +9,7 @@ export const metadata = { title: "Statement" };
 
 export default async function PartnerStatement() {
   const user = await requireUser("/partner/statement");
+  const currency = (await prisma.resellerAccount.findUnique({ where: { companyId: user.companyId ?? "none" }, select: { billingCurrency: true } }))?.billingCurrency ?? "INR";
   const entries = await prisma.resellerLedgerEntry.findMany({
     where: { reseller: { companyId: user.companyId ?? "none" } },
     orderBy: { createdAt: "asc" },
@@ -33,8 +34,8 @@ export default async function PartnerStatement() {
               <td className="px-4 py-3 text-ink-600">{formatDate(row.createdAt)}</td>
               <td className="px-4 py-3">{row.note || row.kind}</td>
               <td className="px-4 py-3 text-ink-600">{row.reference ?? "—"}</td>
-              <td className="px-4 py-3 text-right tabular-nums">{formatMoney(row.amountMinor)}</td>
-              <td className="px-4 py-3 text-right tabular-nums">{formatMoney(row.balance)}</td>
+              <td className="px-4 py-3 text-right tabular-nums">{formatMoney(row.amountMinor, currency)}</td>
+              <td className="px-4 py-3 text-right tabular-nums">{formatMoney(row.balance, currency)}</td>
             </tr>
           ))}
         </tbody>

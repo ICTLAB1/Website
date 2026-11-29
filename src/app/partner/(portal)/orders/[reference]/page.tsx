@@ -52,16 +52,16 @@ export default async function PartnerOrder({ params }: { params: Promise<{ refer
               <tr key={line.id}>
                 <td className="px-4 py-3"><p className="font-medium">{line.productName}</p><p className="text-[12px] text-ink-500">{line.variantName}</p></td>
                 <td className="px-4 py-3 text-right tabular-nums">{line.seats}</td>
-                <td className="px-4 py-3 text-right tabular-nums">{formatMoney(line.unitMinor)}</td>
-                <td className="px-4 py-3 text-right tabular-nums">{formatMoney(line.lineMinor)}</td>
+                <td className="px-4 py-3 text-right tabular-nums">{formatMoney(line.unitMinor, order.currency)}</td>
+                <td className="px-4 py-3 text-right tabular-nums">{formatMoney(line.lineMinor, order.currency)}</td>
                 <td className="px-4 py-3 text-[13px] text-ink-600">{line.subscriptionRef ?? "Pending"}{line.renewsAt ? <span className="block text-ink-500">Renews {formatDate(line.renewsAt)}</span> : null}</td>
               </tr>
             ))}
           </tbody>
           <tfoot className="border-t border-line text-[14px] tabular-nums">
-            <tr><td colSpan={3} className="px-4 py-2 text-right text-ink-600">Subtotal</td><td className="px-4 py-2 text-right">{formatMoney(order.subtotalMinor)}</td><td /></tr>
-            <tr><td colSpan={3} className="px-4 py-2 text-right text-ink-600">GST</td><td className="px-4 py-2 text-right">{formatMoney(order.taxMinor)}</td><td /></tr>
-            <tr><td colSpan={3} className="px-4 py-2 text-right font-semibold">Total</td><td className="px-4 py-2 text-right font-semibold">{formatMoney(order.totalMinor)}</td><td /></tr>
+            <tr><td colSpan={3} className="px-4 py-2 text-right text-ink-600">Subtotal</td><td className="px-4 py-2 text-right">{formatMoney(order.subtotalMinor, order.currency)}</td><td /></tr>
+            <tr><td colSpan={3} className="px-4 py-2 text-right text-ink-600">{order.currency === "INR" ? "GST" : "Tax"}</td><td className="px-4 py-2 text-right">{order.taxMinor === 0 && order.currency !== "INR" ? "None (export)" : formatMoney(order.taxMinor, order.currency)}</td><td /></tr>
+            <tr><td colSpan={3} className="px-4 py-2 text-right font-semibold">Total</td><td className="px-4 py-2 text-right font-semibold">{formatMoney(order.totalMinor, order.currency)}</td><td /></tr>
           </tfoot>
         </table>
       </div>
@@ -73,7 +73,7 @@ export default async function PartnerOrder({ params }: { params: Promise<{ refer
           <ul className="mt-2 divide-y divide-line rounded-(--radius-lg) border border-line bg-white text-[14px]">
             {order.invoices.map((i) => (
               <li key={i.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-                <span className="font-medium">{i.number}</span><span className="text-ink-600">{formatDate(i.invoiceDate)}</span><span className="tabular-nums">{formatMoney(i.amountMinor)}</span>
+                <span className="font-medium">{i.number}</span><span className="text-ink-600">{formatDate(i.invoiceDate)}</span><span className="tabular-nums">{formatMoney(i.amountMinor, order.currency)}</span>
                 <a href={`/documents/${i.documentRef}`} className="font-medium text-accent-700">Download</a>
               </li>
             ))}

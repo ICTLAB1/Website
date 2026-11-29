@@ -16,7 +16,7 @@ export default async function PartnerOrders() {
     where: { reseller: { companyId: user.companyId ?? "none" } },
     orderBy: { placedAt: "desc" },
     take: 200,
-    select: { reference: true, status: true, totalMinor: true, placedAt: true, customer: { select: { name: true } }, _count: { select: { lines: true } } },
+    select: { reference: true, status: true, currency: true, totalMinor: true, placedAt: true, customer: { select: { name: true } }, _count: { select: { lines: true } } },
   });
   const csv = <p className="mb-3 text-right text-[13px]"><Link prefetch={false} href="/partner/orders/export" className="font-medium text-accent-700">Download as CSV</Link></p>;
   if (orders.length === 0) return <EmptyState title="No orders yet" description="Orders you place from the marketplace appear here, with their progress." />;
@@ -34,7 +34,7 @@ export default async function PartnerOrders() {
               <td className="px-4 py-3"><Link href={`/partner/orders/${order.reference}`} className="font-medium text-graphite-900 hover:text-accent-700">{order.reference}</Link></td>
               <td className="px-4 py-3">{order.customer.name}</td>
               <td className="px-4 py-3 text-ink-600">{formatDate(order.placedAt)}</td>
-              <td className="px-4 py-3 text-right tabular-nums">{formatMoney(order.totalMinor)}</td>
+              <td className="px-4 py-3 text-right tabular-nums">{formatMoney(order.totalMinor, order.currency)}</td>
               <td className="px-4 py-3"><StatusBadge status={ORDER_STATUS_LABEL[order.status]} /></td>
             </tr>
           ))}

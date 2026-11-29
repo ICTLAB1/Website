@@ -133,3 +133,19 @@ If either distributor later offers an API, the single place to add it is `src/li
 **Email on every update.** The reseller contact and the person who placed the order are emailed, from one place (`src/lib/reseller/notify.ts`), for: order placed, every status change (submitted, provisioned, needs attention, cancelled), an invoice added or withdrawn, a staff message, subscription details corrected, a change request received, answered or declined, an order withdrawn, a payment or ledger adjustment, and each onboarding step (received, more information needed, approved, rejected, suspended, reinstated, invitation). Channel, distributor order number and cost are staff-only and never emailed.
 
 **Also added:** the reseller's own PO/reference on each order, "order the same again", CSV downloads of orders and statement, and a dashboard with renewals due in 30 days, open requests and a needs-attention banner.
+
+## International resellers and fuller onboarding (fourth pass)
+
+**Country first.** Onboarding opens by asking where the business is registered. That one answer sets the labels (GSTIN in India; TRN in the UAE; VAT number in the UK and EU; EIN, ABN and so on elsewhere), the documents required, and the starting billing currency. India: GST certificate and PAN. Elsewhere: company registration or trade licence and the signatory's ID, plus a tax registration certificate if a tax number is given. India's GSTIN and PAN are checked for shape; other tax numbers are only checked for plausibility.
+
+**More detail collected.** Entity type, trading name, registration number, date of incorporation, years in business, employees, turnover band, website; registered and billing addresses; main, finance and technical contacts and an authorised signatory (name and title); customer segments, regions served, other brands resold, Microsoft partner ID, current and expected seats, how they heard of us; one or two trade references; the credit and payment terms they would like; and three declarations (terms, sanctions and anti-bribery, data use). Staff see all of it on the review page. A draft can be saved part-way; submitting checks what is missing and says so in plain words.
+
+**Currency and tax follow the site's existing rules** (lib/currency.ts, lib/quote-currency.ts):
+- A reseller is billed in INR, or in USD or AED, and only if an administrator has set a rate for it under Admin, Settings. No rate means the currency is not offered. EUR, GBP and others are not offered because the site has no rate fields for them; adding one is a settings and schema change.
+- INR means Indian GST at the catalogue rate on each line. Any other currency is an export of services: no Indian GST, and the reseller accounts for any local tax. The tax mode is derived from the currency, never set separately.
+- Prices are converted from the rupee catalogue at the administrator's rate when the order is placed; the rate is stored on the order, so a later change of rate never alters an order already placed. Tier discounts apply after conversion.
+- Credit limit, statement, ledger, invoices, reports, CSVs and emails are all in the reseller's billing currency. The currency cannot be changed once the reseller has orders or a statement.
+- Staff enter their cost per seat in rupees (what is paid to the distributor), and margin is shown in rupees, with the sale converted at that order's stored rate.
+- Customers carry their own country and tax ID.
+
+**Business points to settle.** The catalogue is the Indian price list; Microsoft's regional price lists differ, so a dollar or dirham price converted from rupees may not match what a customer in that country would pay elsewhere. A reseller outside India also needs Microsoft to permit that sale and region. Both are decisions for you, not for this panel.

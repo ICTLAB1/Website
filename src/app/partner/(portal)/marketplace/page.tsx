@@ -6,7 +6,7 @@ import { requireUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { applyTierDiscount } from "@/lib/reseller/pricing";
-import { marketplaceProducts, resellerForCompany } from "@/lib/reseller/service";
+import { currentRates, inBillingCurrency, marketplaceProducts, resellerForCompany } from "@/lib/reseller/service";
 
 export const metadata = { title: "Marketplace" };
 
@@ -16,6 +16,9 @@ export default async function PartnerMarketplace({ searchParams }: { searchParam
   const account = await resellerForCompany(user.companyId);
   if (!account) return null;
   const discountBps = account.tier?.discountBps ?? 0;
+  const currency = account.billingCurrency;
+  const rates = await currentRates();
+  const unitIn = (inr: number) => inBillingCurrency(inr, currency, rates);
   const [products, customers] = await Promise.all([
     marketplaceProducts(),
     prisma.resellerCustomer.findMany({ where: { resellerId: account.id, deletedAt: null, agreementAcceptedAt: { not: null } }, orderBy: { name: "asc" }, select: { id: true, name: true, tenantDomain: true } }),
@@ -39,7 +42,7 @@ export default async function PartnerMarketplace({ searchParams }: { searchParam
         <div className="space-y-4"><Field label="Your PO or reference" name="customerRef" hint="Shown on your orders and exports."><Input name="customerRef" maxLength={60} /></Field><Field label="Order note" name="note"><Textarea name="note" rows={2} maxLength={1000} /></Field></div>
       </div>
       <p className="mb-3 text-[13px] text-ink-500">
-        Prices are per seat, excluding GST{discountBps ? `, after your ${account.tier?.name} tier discount` : ""}. Enter seats against the plans you want.
+        Prices are per seat in {currency}{account.taxMode === "ZERO_RATED" ? ", with no Indian GST (supplies billed abroad are exports; you account for any local tax)" : ", excluding GST"}{discountBps ? `, after your ${account.tier?.name} tier discount` : ""}. Enter seats against the plans you want.
       </p>
       <div className="space-y-5">
         {products.map((product) => (
@@ -53,12 +56,16 @@ export default async function PartnerMarketplace({ searchParams }: { searchParam
                     <p className="text-[12px] text-ink-500">{variant.sku}</p>
                   </div>
                   <div className="text-right tabular-nums">
-                    {discountBps ? <p className="text-[12px] text-ink-400 line-through">{formatMoney(variant.listUnitMinor)}</p> : null}
-                    <p className="font-semibold">{formatMoney(applyTierDiscount(variant.listUnitMinor, discountBps))}</p>
+                    {unitIn(variant.listUnitMinor) == null ? <p className="text-[13px] text-ink-500">Not available in {currency}</p> : (
+                      <>
+                        {discountBps ? <p className="text-[12px] text-ink-400 line-through">{formatMoney(unitIn(variant.listUnitMinor)!, currency)}</p> : null}
+                        <p className="font-semibold">{formatMoney(applyTierDiscount(unitIn(variant.listUnitMinor)!, discountBps), currency)}</p>
+                      </>
+                    )}
                   </div>
                   <label className="flex items-center gap-2 text-[13px] text-ink-600">
                     Seats
-                    <Input name={`seats_${variant.id}`} type="number" min={0} max={10000} step={1} inputMode="numeric" disabled={!canOrder} defaultValue={prefill.get(variant.id) ?? ""} className="w-24" />
+                    <Input name={`seats_${variant.id}`} type="number" min={0} max={10000} step={1} inputMode="numeric" disabled={!canOrder || unitIn(variant.listUnitMinor) == null} defaultValue={prefill.get(variant.id) ?? ""} className="w-24" />
                   </label>
                 </li>
               ))}

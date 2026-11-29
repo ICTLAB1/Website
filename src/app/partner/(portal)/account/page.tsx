@@ -9,6 +9,7 @@ import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { creditSummary, resellerForCompany } from "@/lib/reseller/service";
 import { formatDate } from "@/lib/utils";
+import { countryName } from "@/lib/reseller/countries";
 
 export const metadata = { title: "Account" };
 
@@ -27,8 +28,10 @@ export default async function PartnerAccount() {
         <dl className="grid grid-cols-[10rem_1fr] gap-y-1.5 text-[14px]">
           <dt className="text-ink-500">Status</dt><dd>{account.status}</dd>
           <dt className="text-ink-500">Pricing tier</dt><dd>{account.tier ? `${account.tier.name} (${account.tier.discountBps / 100}% off catalogue)` : "—"}</dd>
-          <dt className="text-ink-500">Credit limit</dt><dd className="tabular-nums">{formatMoney(credit.limitMinor)}</dd>
-          <dt className="text-ink-500">Outstanding</dt><dd className="tabular-nums">{formatMoney(credit.usedMinor)}</dd>
+          <dt className="text-ink-500">Country</dt><dd>{countryName(account.country)}</dd>
+          <dt className="text-ink-500">Billing currency</dt><dd>{account.billingCurrency}{account.taxMode === "ZERO_RATED" ? " · no Indian GST (export)" : " · GST applies"}</dd>
+          <dt className="text-ink-500">Credit limit</dt><dd className="tabular-nums">{formatMoney(credit.limitMinor, account.billingCurrency)}</dd>
+          <dt className="text-ink-500">Outstanding</dt><dd className="tabular-nums">{formatMoney(credit.usedMinor, account.billingCurrency)}</dd>
           <dt className="text-ink-500">Approved</dt><dd>{account.decidedAt ? formatDate(account.decidedAt) : "—"}</dd>
         </dl>
         {mayEdit ? (

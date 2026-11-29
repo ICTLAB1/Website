@@ -12,7 +12,9 @@ import { can } from "@/lib/auth/capabilities";
 import { requireCapability } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
-import { creditSummary } from "@/lib/reseller/service";
+import { creditSummary, currentRates } from "@/lib/reseller/service";
+import { quotableCurrencies } from "@/lib/quote-currency";
+import { countryName, isIndia, registrationLabel, taxIdLabel } from "@/lib/reseller/countries";
 import { ORDER_STATUS_LABEL } from "@/lib/reseller/status";
 import { formatDate, formatDateTime } from "@/lib/utils";
 
@@ -37,6 +39,9 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
   const meta = new Map(docMeta.map((d) => [d.reference, d]));
   const [tiers, credit] = await Promise.all([prisma.resellerTier.findMany({ orderBy: { displayOrder: "asc" } }), creditSummary(account)]);
   const mayDecide = can(staff, "resellers.approve");
+  const currencies = quotableCurrencies(await currentRates());
+  const refs = Array.isArray(account.references) ? (account.references as Array<{ name?: string; company?: string; email?: string; phone?: string }>) : [];
+  const row = (label: string, value: React.ReactNode) => (<><dt className="text-ink-500">{label}</dt><dd>{value || "—"}</dd></>);
 
   return (
     <div className="space-y-8">
@@ -52,18 +57,42 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
 
       <section className="max-w-3xl rounded-(--radius-lg) border border-line bg-white p-5">
         <h2 className="text-[17px] font-semibold text-graphite-900">Application details</h2>
-        <dl className="mt-3 grid grid-cols-[11rem_1fr] gap-y-1.5 text-[14px]">
-          <dt className="text-ink-500">Trading name</dt><dd>{account.tradeName ?? "—"}</dd>
-          <dt className="text-ink-500">GSTIN</dt><dd className="font-mono">{account.company.gstin ?? "—"}</dd>
-          <dt className="text-ink-500">PAN</dt><dd className="font-mono">{account.company.pan ?? "—"}</dd>
-          <dt className="text-ink-500">Address</dt><dd>{[account.company.addressLine1, account.company.city, account.company.state, account.company.postcode].filter(Boolean).join(", ") || "—"}</dd>
-          <dt className="text-ink-500">Website</dt><dd>{account.website ?? "—"}</dd>
-          <dt className="text-ink-500">Microsoft partner ID</dt><dd>{account.mpnId ?? "—"}</dd>
-          <dt className="text-ink-500">Years in business</dt><dd>{account.yearsInBusiness ?? "—"}</dd>
-          <dt className="text-ink-500">Expected seats / month</dt><dd>{account.expectedMonthlySeats ?? "—"}</dd>
-          <dt className="text-ink-500">Submitted</dt><dd>{account.submittedAt ? formatDateTime(account.submittedAt) : "Not submitted"}</dd>
-          <dt className="text-ink-500">Terms accepted</dt><dd>{account.agreementAcceptedAt ? `${account.agreementVersion}, ${formatDate(account.agreementAcceptedAt)}` : "—"}</dd>
+        <dl className="mt-3 grid grid-cols-[13rem_1fr] gap-y-1.5 text-[14px]">
+          {row("Country", countryName(account.country))}
+          {row("Entity type", account.entityType)}
+          {row("Trading name", account.tradeName)}
+          {row(registrationLabel(account.country), account.registrationNumber)}
+          {row("Incorporated", account.incorporatedOn ? formatDate(account.incorporatedOn) : null)}
+          {row(taxIdLabel(account.country), account.taxId && <span className="font-mono">{account.taxId}</span>)}
+          {isIndia(account.country) ? row("PAN", account.company.pan && <span className="font-mono">{account.company.pan}</span>) : null}
+          {row("Registered address", [account.company.addressLine1, account.company.addressLine2, account.company.city, account.company.state, account.company.postcode, account.company.country].filter(Boolean).join(", "))}
+          {row("Billing address", account.billingAddress)}
+          {row("Website", account.website)}
+          {row("Years in business", account.yearsInBusiness)}
+          {row("Employees", account.company.employeeCount)}
+          {row("Annual turnover", account.annualTurnoverBand)}
+          {row("Main contact", `${account.contactName} · ${account.contactEmail}${account.contactPhone ? ` · ${account.contactPhone}` : ""}`)}
+          {row("Finance contact", account.financeContactName || account.financeContactEmail ? `${account.financeContactName ?? ""} ${account.financeContactEmail ?? ""}` : null)}
+          {row("Technical contact", account.technicalContactName || account.technicalContactEmail ? `${account.technicalContactName ?? ""} ${account.technicalContactEmail ?? ""}` : null)}
+          {row("Authorised signatory", account.signatoryName ? `${account.signatoryName}, ${account.signatoryTitle ?? ""}` : null)}
+          {row("Customers and segments", account.customerSegments)}
+          {row("Regions served", account.regionsServed)}
+          {row("Other brands sold", account.otherBrands)}
+          {row("Microsoft partner ID", account.mpnId)}
+          {row("Current Microsoft seats", account.currentMicrosoftSeats)}
+          {row("Expected seats / month", account.expectedMonthlySeats)}
+          {row("Heard about us", account.hearAboutUs)}
+          {row("Credit requested", account.requestedCreditMinor != null ? formatMoney(account.requestedCreditMinor, account.billingCurrency) : null)}
+          {row("Payment terms requested", account.requestedPaymentTerms)}
+          {row("Submitted", account.submittedAt ? formatDateTime(account.submittedAt) : "Not submitted")}
+          {row("Terms accepted", account.agreementAcceptedAt ? `${account.agreementVersion}, ${formatDate(account.agreementAcceptedAt)}` : null)}
+          {row("Sanctions and data declarations", account.complianceAcceptedAt ? formatDate(account.complianceAcceptedAt) : null)}
         </dl>
+        <h3 className="mt-5 text-[15px] font-semibold">Trade references</h3>
+        <ul className="mt-2 text-[14px]">
+          {refs.map((r, i) => <li key={i}>{[r.name, r.company, r.email, r.phone].filter(Boolean).join(" · ")}</li>)}
+          {refs.length === 0 ? <li className="text-ink-500">None.</li> : null}
+        </ul>
         <h3 className="mt-5 text-[15px] font-semibold">Documents</h3>
         <ul className="mt-2 divide-y divide-line text-[14px]">
           {account.kycDocuments.map((k) => {
@@ -83,9 +112,9 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
       </section>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card label="Credit limit" value={formatMoney(credit.limitMinor)} />
-        <Card label="Owed" value={formatMoney(credit.usedMinor)} />
-        <Card label="Available" value={formatMoney(credit.availableMinor)} />
+        <Card label="Credit limit" value={formatMoney(credit.limitMinor, account.billingCurrency)} />
+        <Card label="Owed" value={formatMoney(credit.usedMinor, account.billingCurrency)} />
+        <Card label="Available" value={formatMoney(credit.availableMinor, account.billingCurrency)} />
       </div>
 
       {mayDecide && account.status !== "DRAFT" ? (
@@ -100,7 +129,10 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
                     {tiers.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.discountBps / 100}% off)</option>)}
                   </Select>
                 </Field>
-                <Field label="Credit limit (₹)" name="creditLimitRupees" hint="The most this reseller can owe TechZoid at one time."><Input name="creditLimitRupees" type="number" min={0} step="1" defaultValue={account.creditLimitMinor / 100} /></Field>
+                <Field label="Billing currency" name="billingCurrency" hint={account.billingCurrency === "INR" ? "Rupees: Indian GST applies. Another currency: an export, no GST. Fixed once orders exist. Only currencies with a rate set in Settings appear." : "A foreign currency means an export: no Indian GST. Fixed once orders exist."}>
+                  <Select name="billingCurrency" defaultValue={account.billingCurrency}>{currencies.map((c) => <option key={c} value={c}>{c}</option>)}</Select>
+                </Field>
+                <Field label={`Credit limit (in the currency above)`} name="creditLimitRupees" hint="The most this reseller can owe TechZoid at one time."><Input name="creditLimitRupees" type="number" min={0} step="1" defaultValue={account.creditLimitMinor / 100} /></Field>
                 <Field label="KYC notes" name="kycNotes" hint="Internal only: what you checked (GST, PAN, partner agreement)."><Textarea name="kycNotes" rows={3} defaultValue={account.kycNotes ?? ""} /></Field>
                 <Field label="Note to the reseller" name="decisionNote"><Textarea name="decisionNote" rows={2} /></Field>
               </AdminForm>
@@ -144,7 +176,7 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
           {account.orders.map((o) => (
             <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
               <Link href={`/admin/reseller-orders/${o.reference}`} className="font-medium hover:text-accent-700">{o.reference}</Link>
-              <span>{o.customer.name}</span><span className="tabular-nums">{formatMoney(o.totalMinor)}</span>
+              <span>{o.customer.name}</span><span className="tabular-nums">{formatMoney(o.totalMinor, o.currency)}</span>
               <StatusBadge status={ORDER_STATUS_LABEL[o.status]} />
             </li>
           ))}
@@ -157,7 +189,7 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
         <ul className="mt-2 divide-y divide-line rounded-(--radius-lg) border border-line bg-white text-[14px]">
           {account.ledger.map((e) => (
             <li key={e.id} className="flex flex-wrap justify-between gap-3 px-4 py-2.5">
-              <span className="text-ink-500">{formatDateTime(e.createdAt)}</span><span>{e.note || e.kind}{e.reference ? ` · ${e.reference}` : ""}</span><span className="tabular-nums">{formatMoney(e.amountMinor)}</span>
+              <span className="text-ink-500">{formatDateTime(e.createdAt)}</span><span>{e.note || e.kind}{e.reference ? ` · ${e.reference}` : ""}</span><span className="tabular-nums">{formatMoney(e.amountMinor, account.billingCurrency)}</span>
             </li>
           ))}
           {account.ledger.length === 0 ? <li className="px-4 py-3 text-ink-500">No entries yet.</li> : null}

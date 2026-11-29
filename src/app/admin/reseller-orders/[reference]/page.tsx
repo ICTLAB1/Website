@@ -32,7 +32,7 @@ export default async function AdminResellerOrder({ params }: { params: Promise<{
         <p className="text-meta"><Link href="/admin/reseller-orders" className="text-accent-700">Reseller orders</Link></p>
         <h1 className="mt-1 flex flex-wrap items-center gap-3 text-2xl">Order {order.reference} <StatusBadge status={ORDER_STATUS_LABEL[order.status]} /></h1>
         <p className="mt-1 text-[14px] text-ink-600">
-          <Link href={`/admin/resellers/${order.reseller.id}`} className="text-accent-700">{order.reseller.company.name}</Link> · placed {formatDateTime(order.placedAt)} · {formatMoney(order.totalMinor)} incl. GST
+          <Link href={`/admin/resellers/${order.reseller.id}`} className="text-accent-700">{order.reseller.company.name}</Link> · placed {formatDateTime(order.placedAt)} · {formatMoney(order.totalMinor, order.currency)}{order.currency === "INR" ? " incl. GST" : " (no Indian GST, export)"}
         </p>
       </header>
 
@@ -49,7 +49,7 @@ export default async function AdminResellerOrder({ params }: { params: Promise<{
           {order.lines.map((l) => (
             <li key={l.id} className="flex flex-wrap justify-between gap-3 py-2">
               <span><span className="font-medium">{l.productName}</span> · {l.variantName} <span className="text-ink-500">({l.sku})</span></span>
-              <span className="tabular-nums">{l.seats} seats × {formatMoney(l.unitMinor)} = {formatMoney(l.lineMinor)}</span>
+              <span className="tabular-nums">{l.seats} seats × {formatMoney(l.unitMinor, order.currency)} = {formatMoney(l.lineMinor, order.currency)}</span>
             </li>
           ))}
         </ul>
@@ -65,11 +65,11 @@ export default async function AdminResellerOrder({ params }: { params: Promise<{
               <Field label="Channel order number" name="channelOrderRef"><Input name="channelOrderRef" defaultValue={order.channelOrderRef ?? ""} maxLength={80} /></Field>
             </div>
             {order.lines.map((l) => (
-              <Field key={l.id} label={`Cost per seat (₹): ${l.variantName}`} name={`cost_${l.id}`} hint={`Sold at ${formatMoney(l.unitMinor)} per seat`}><Input name={`cost_${l.id}`} type="number" step="0.01" min={0} defaultValue={l.costUnitMinor != null ? l.costUnitMinor / 100 : ""} /></Field>
+              <Field key={l.id} label={`Cost per seat (₹): ${l.variantName}`} name={`cost_${l.id}`} hint={`Sold at ${formatMoney(l.unitMinor, order.currency)} per seat. Enter what you pay in rupees.`}><Input name={`cost_${l.id}`} type="number" step="0.01" min={0} defaultValue={l.costUnitMinor != null ? l.costUnitMinor / 100 : ""} /></Field>
             ))}
           </AdminForm>
           {order.lines.every((l) => l.costUnitMinor != null) ? (
-            <p className="text-[14px]">Margin: <strong className="tabular-nums">{formatMoney(order.lines.reduce((sum, l) => sum + (l.unitMinor - l.costUnitMinor!) * l.seats, 0))}</strong> excluding GST</p>
+            <p className="text-[14px]">Margin: <strong className="tabular-nums">{formatMoney(Math.round(order.lines.reduce((sum, l) => sum + ((l.unitMinor * (order.fxRatePaise ?? 100)) / 100 - l.costUnitMinor!) * l.seats, 0)))}</strong> in rupees, excluding GST{order.fxRatePaise ? ` (sale converted at the rate of the day it was ordered)` : ""}</p>
           ) : null}
         </section>
       ) : null}
@@ -80,7 +80,7 @@ export default async function AdminResellerOrder({ params }: { params: Promise<{
         <ul className="divide-y divide-line rounded-(--radius-lg) border border-line bg-white text-[14px]">
           {order.invoices.map((i) => (
             <li key={i.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-              <span className="font-medium">{i.number}</span><span className="text-ink-600">{formatDate(i.invoiceDate)}</span><span className="tabular-nums">{formatMoney(i.amountMinor)}</span>
+              <span className="font-medium">{i.number}</span><span className="text-ink-600">{formatDate(i.invoiceDate)}</span><span className="tabular-nums">{formatMoney(i.amountMinor, order.currency)}</span>
               <a href={`/documents/${i.documentRef}`} className="text-accent-700">Open</a>
               {can(staff, "resellers.approve") ? <AdminForm action={removeResellerInvoice} submitLabel="Remove" pendingLabel="Removing…" variant="outline" compact hidden={{ id: i.id }} /> : null}
             </li>
@@ -93,7 +93,7 @@ export default async function AdminResellerOrder({ params }: { params: Promise<{
               <div className="grid gap-3 sm:grid-cols-2">
                 <Field label="Invoice number" name="number" required><Input name="number" required maxLength={40} /></Field>
                 <Field label="Invoice date" name="invoiceDate" required><Input name="invoiceDate" type="date" required /></Field>
-                <Field label="Total including GST (₹)" name="amountRupees" required><Input name="amountRupees" type="number" step="0.01" min={0} required /></Field>
+                <Field label={`Invoice total (${order.currency})`} name="amountRupees" required><Input name="amountRupees" type="number" step="0.01" min={0} required /></Field>
                 <Field label="File" name="document" required><Input name="document" type="file" required accept=".pdf,.png,.jpg,.jpeg" /></Field>
               </div>
               <Field label="Note" name="note"><Input name="note" maxLength={300} /></Field>

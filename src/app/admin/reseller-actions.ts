@@ -7,6 +7,7 @@ import type { AdminActionState } from "@/lib/admin/types";
 import { recordAudit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
 import { appUrl } from "@/lib/env";
+import { formatMoney } from "@/lib/money";
 import { notifyResellerDecision, notifyResellerInfoRequested, notifyResellerInvite, notifyResellerPayment } from "@/lib/emails/reseller";
 import { storeDocument, MAX_DOCUMENT_BYTES } from "@/lib/documents";
 import { emailOrderUpdate } from "@/lib/reseller/notify";
@@ -41,6 +42,7 @@ export async function decideReseller(_previous: AdminActionState, formData: Form
     accountId,
     decision: parsed.data.decision,
     tierId: parsed.data.tierId || null,
+    billingCurrency: parsed.data.billingCurrency,
     creditLimitMinor: parsed.data.creditLimitRupees !== undefined ? Math.round(parsed.data.creditLimitRupees * 100) : undefined,
     decisionNote: parsed.data.decisionNote || null,
     kycNotes: parsed.data.kycNotes ?? undefined,
@@ -75,8 +77,8 @@ export async function addLedgerEntry(_previous: AdminActionState, formData: Form
 
   const entry = await recordLedgerEntry({ resellerId, kind: parsed.data.kind, amountRupees: parsed.data.amountRupees, reference: parsed.data.reference, note: parsed.data.note, createdByUserId: staff.id });
   await recordAudit({ actorId: staff.id, action: "reseller.ledger", entityType: "ResellerLedgerEntry", entityId: entry.id, metadata: { kind: parsed.data.kind, amountMinor: entry.amountMinor } });
-  const owner = await prisma.resellerAccount.findUnique({ where: { id: resellerId }, select: { contactEmail: true, contactName: true } });
-  if (owner) await notifyResellerPayment({ to: owner.contactEmail, contactName: owner.contactName, amountMinor: entry.amountMinor, reference: parsed.data.reference, kind: parsed.data.kind, note: parsed.data.note });
+  const owner = await prisma.resellerAccount.findUnique({ where: { id: resellerId }, select: { contactEmail: true, contactName: true, billingCurrency: true } });
+  if (owner) await notifyResellerPayment({ to: owner.contactEmail, contactName: owner.contactName, currency: owner.billingCurrency, amountMinor: entry.amountMinor, reference: parsed.data.reference, kind: parsed.data.kind, note: parsed.data.note });
   revalidatePath(`/admin/resellers/${resellerId}`);
   return { status: "success", message: "Ledger entry recorded and the reseller emailed." };
 }
@@ -230,7 +232,7 @@ export async function uploadResellerInvoice(_previous: AdminActionState, formDat
   const file = formData.get("document");
   if (!(file instanceof File) || file.size === 0) return fail("Choose the invoice file.", { document: ["Choose a file."] });
   if (file.size > MAX_DOCUMENT_BYTES) return fail("That file is larger than 10 MB.", { document: ["Too large"] });
-  const order = await prisma.resellerOrder.findUnique({ where: { reference: parsed.data.reference }, select: { id: true, resellerId: true, status: true, reseller: { select: { companyId: true } } } });
+  const order = await prisma.resellerOrder.findUnique({ where: { reference: parsed.data.reference }, select: { id: true, resellerId: true, status: true, currency: true, reseller: { select: { companyId: true } } } });
   if (!order) return fail("That order was not found.");
   if (await prisma.resellerInvoice.findUnique({ where: { number: parsed.data.number }, select: { id: true } })) return fail("An invoice with that number is already on record.", { number: ["Already used."] });
 
@@ -242,7 +244,7 @@ export async function uploadResellerInvoice(_previous: AdminActionState, formDat
     select: { id: true },
   });
   await recordAudit({ actorId: staff.id, action: "reseller.invoice.uploaded", entityType: "ResellerInvoice", entityId: invoice.id, metadata: { number: parsed.data.number } });
-  await emailOrderUpdate(parsed.data.reference, `Invoice ${parsed.data.number} is available`, "Your invoice has been added to this order. Sign in to the partner portal to download it.", [["Invoice", parsed.data.number], ["Amount", `₹${parsed.data.amountRupees.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`]]);
+  await emailOrderUpdate(parsed.data.reference, `Invoice ${parsed.data.number} is available`, "Your invoice has been added to this order. Sign in to the partner portal to download it.", [["Invoice", parsed.data.number], ["Amount", formatMoney(Math.round(parsed.data.amountRupees * 100), order.currency)]]);
   revalidatePath(`/admin/reseller-orders/${parsed.data.reference}`);
   revalidatePath("/partner/invoices");
   return { status: "success", message: "Invoice uploaded. The reseller can see it now and has been emailed." };
@@ -309,7 +311,7 @@ export async function inviteReseller(_previous: AdminActionState, formData: Form
   if (isFailure(staff)) return staff;
   const parsed = inviteSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return fail("Please check the highlighted fields.", flatten(parsed.error));
-  const invite = await createInvite({ email: parsed.data.email, companyName: parsed.data.companyName || null, tierId: parsed.data.tierId || null, creditLimitMinor: Math.round((parsed.data.creditLimitRupees ?? 0) * 100), note: parsed.data.note || null, createdByUserId: staff.id });
+  const invite = await createInvite({ email: parsed.data.email, companyName: parsed.data.companyName || null, tierId: parsed.data.tierId || null, creditLimitMinor: Math.round((parsed.data.creditLimitRupees ?? 0) * 100), billingCurrency: parsed.data.billingCurrency, note: parsed.data.note || null, createdByUserId: staff.id });
   await recordAudit({ actorId: staff.id, action: "reseller.invited", entityType: "ResellerInvite", entityId: invite.id });
   await notifyResellerInvite({ to: parsed.data.email, companyName: parsed.data.companyName || null, note: parsed.data.note || null, url: `${appUrl()}/partner/join/${invite.token}`, days: INVITE_DAYS });
   revalidatePath("/admin/resellers");

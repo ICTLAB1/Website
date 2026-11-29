@@ -28,7 +28,7 @@ export default async function AdminResellerOrders({ searchParams }: { searchPara
     where: active.statuses ? { status: { in: active.statuses } } : {},
     orderBy: { placedAt: "asc" },
     take: 200,
-    select: { reference: true, status: true, totalMinor: true, placedAt: true, customer: { select: { name: true, tenantDomain: true } }, reseller: { select: { company: { select: { name: true } } } } },
+    select: { reference: true, status: true, currency: true, totalMinor: true, placedAt: true, customer: { select: { name: true, tenantDomain: true } }, reseller: { select: { company: { select: { name: true } } } } },
   });
   return (
     <div className="space-y-6">
@@ -60,7 +60,7 @@ export default async function AdminResellerOrders({ searchParams }: { searchPara
                   <td className="px-4 py-3">{o.reseller.company.name}</td>
                   <td className="px-4 py-3 text-ink-600">{o.customer.tenantDomain}</td>
                   <td className="px-4 py-3 text-ink-600">{formatDateTime(o.placedAt)}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{formatMoney(o.totalMinor)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{formatMoney(o.totalMinor, o.currency)}</td>
                   <td className="px-4 py-3"><StatusBadge status={ORDER_STATUS_LABEL[o.status]} /></td>
                 </tr>
               ))}

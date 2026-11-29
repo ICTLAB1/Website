@@ -10,7 +10,9 @@ import { can } from "@/lib/auth/capabilities";
 import { requireCapability } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
-import { creditUsedMinor } from "@/lib/reseller/service";
+import { creditUsedMinor, currentRates } from "@/lib/reseller/service";
+import { quotableCurrencies } from "@/lib/quote-currency";
+import { countryName } from "@/lib/reseller/countries";
 import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Resellers" };
@@ -23,6 +25,7 @@ export default async function AdminResellers() {
     prisma.resellerAccount.findMany({ orderBy: [{ status: "asc" }, { createdAt: "desc" }], include: { company: { select: { name: true } }, tier: true } }),
     prisma.resellerTier.findMany({ orderBy: { displayOrder: "asc" } }),
   ]);
+  const currencies = quotableCurrencies(await currentRates());
   const used = new Map(await Promise.all(accounts.map(async (a) => [a.id, await creditUsedMinor(a.id)] as const)));
 
   return (
@@ -36,18 +39,19 @@ export default async function AdminResellers() {
         <EmptyState title="No applications yet" description="They appear here when a company applies at /partner/apply." />
       ) : (
         <div className="scroll-x rounded-(--radius-lg) border border-line bg-white">
-          <table className="w-full min-w-[720px] text-left text-[14px]">
+          <table className="w-full min-w-[820px] text-left text-[14px]">
             <thead className="border-b border-line text-[12px] uppercase tracking-wide text-ink-500">
-              <tr><th className="px-4 py-3">Company</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Tier</th><th className="px-4 py-3 text-right">Credit limit</th><th className="px-4 py-3 text-right">Owed</th><th className="px-4 py-3">Applied</th></tr>
+              <tr><th className="px-4 py-3">Company</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Country</th><th className="px-4 py-3">Tier</th><th className="px-4 py-3 text-right">Credit limit</th><th className="px-4 py-3 text-right">Owed</th><th className="px-4 py-3">Applied</th></tr>
             </thead>
             <tbody className="divide-y divide-line">
               {accounts.map((a) => (
                 <tr key={a.id}>
                   <td className="px-4 py-3"><Link href={`/admin/resellers/${a.id}`} className="font-medium text-graphite-900 hover:text-accent-700">{a.company.name}</Link></td>
                   <td className="px-4 py-3"><Badge tone={TONE[a.status]}>{a.status}</Badge></td>
+                  <td className="px-4 py-3">{countryName(a.country)} <span className="text-ink-500">· {a.billingCurrency}</span></td>
                   <td className="px-4 py-3">{a.tier?.name ?? "—"}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{formatMoney(a.creditLimitMinor)}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{formatMoney(used.get(a.id) ?? 0)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{formatMoney(a.creditLimitMinor, a.billingCurrency)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{formatMoney(used.get(a.id) ?? 0, a.billingCurrency)}</td>
                   <td className="px-4 py-3 text-ink-600">{formatDate(a.createdAt)}</td>
                 </tr>
               ))}
@@ -66,7 +70,8 @@ export default async function AdminResellers() {
                 <Field label="Their email" name="email" required><Input name="email" type="email" required /></Field>
                 <Field label="Company name" name="companyName"><Input name="companyName" /></Field>
                 <Field label="Starting tier" name="tierId"><Select name="tierId" defaultValue="">{[<option key="" value="">Decide later</option>, ...tiers.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.discountBps / 100}% off)</option>)]}</Select></Field>
-                <Field label="Starting credit limit (₹)" name="creditLimitRupees"><Input name="creditLimitRupees" type="number" min={0} /></Field>
+                <Field label="Billing currency" name="billingCurrency"><Select name="billingCurrency" defaultValue="INR">{currencies.map((c) => <option key={c} value={c}>{c}</option>)}</Select></Field>
+                <Field label="Starting credit limit (in that currency)" name="creditLimitRupees"><Input name="creditLimitRupees" type="number" min={0} /></Field>
               </div>
               <Field label="Personal note" name="note"><Input name="note" maxLength={600} /></Field>
             </AdminForm>
