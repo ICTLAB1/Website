@@ -146,6 +146,43 @@ try {
   await a.page.goto(`${BASE}/partner/orders/${ref}`, { waitUntil: "load" });
   check("the reseller sees the subscription ID", (await text(a.page)).includes("sub-probe-123"));
 
+  // Invoice, raised when provisioned
+  const invoiceNo = sql(`select number from "ResellerInvoice" i join "ResellerOrder" o on o.id=i."orderId" where o.reference='${ref}'`);
+  check("provisioning issues a numbered invoice", /^TZR\/\d{4}-\d{2}\/\d{5}$/.test(invoiceNo), invoiceNo);
+  const invTotals = sql(`select i."totalMinor"=o."totalMinor" and i."taxMinor"=o."taxMinor" from "ResellerInvoice" i join "ResellerOrder" o on o.id=i."orderId" where o.reference='${ref}'`);
+  check("the invoice matches what the reseller was charged", invTotals === "t");
+  await a.page.goto(`${BASE}/partner/invoices`, { waitUntil: "load" });
+  check("the reseller lists the invoice", (await text(a.page)).includes(invoiceNo));
+  const invPage = await a.page.goto(`${BASE}/partner/invoices/${encodeURIComponent(invoiceNo)}`, { waitUntil: "load" });
+  check("and can open it", invPage?.status() === 200 && (await text(a.page)).includes("Tax invoice"));
+  const bInv = await b.page.goto(`${BASE}/partner/invoices/${encodeURIComponent(invoiceNo)}`, { waitUntil: "load" });
+  check("another reseller cannot open it", bInv?.status() === 404 || !(await text(b.page)).includes("Tax invoice"));
+
+  // Change request: reduce seats
+  await a.page.goto(`${BASE}/partner/orders/${ref}`, { waitUntil: "load" });
+  await a.page.getByLabel(/Seats to keep/).fill("1");
+  await a.page.getByRole("button", { name: "Send request" }).click();
+  await a.page.waitForTimeout(2000);
+  check("a reseller can request a seat reduction", sql(`select count(*) from "ResellerChangeRequest" c join "ResellerOrder" o on o.id=c."orderId" where o.reference='${ref}' and c.status='OPEN' and c.seats=1`) === "1");
+  await admin.page.goto(`${BASE}/admin/reseller-orders/changes`, { waitUntil: "load" });
+  await admin.page.getByLabel(/What the reseller will read/).first().fill("Reduced in Partner Center");
+  await admin.page.getByRole("button", { name: "Answer" }).first().click();
+  await admin.page.waitForTimeout(2000);
+  check("staff can answer it", sql(`select c.status from "ResellerChangeRequest" c join "ResellerOrder" o on o.id=c."orderId" where o.reference='${ref}'`) === "DONE");
+
+  // Channel and margin
+  await admin.page.goto(`${BASE}/admin/reseller-orders/${ref}`, { waitUntil: "load" });
+  await admin.page.locator('select[name="channel"]').selectOption("INGRAM");
+  await admin.page.getByLabel("Channel order number").fill("ING-TEST-1");
+  await admin.page.getByLabel(/Cost per seat/).first().fill("1");
+  await admin.page.getByRole("button", { name: "Save", exact: true }).first().click();
+  await admin.page.waitForTimeout(2000);
+  check("staff can record the channel, its order number and cost", sql(`select channel||'|'||"channelOrderRef" from "ResellerOrder" where reference='${ref}'`) === "INGRAM|ING-TEST-1" && sql(`select "costUnitMinor" from "ResellerOrderLine" l join "ResellerOrder" o on o.id=l."orderId" where o.reference='${ref}'`) === "100");
+  const exp = await admin.context.request.get(`${BASE}/admin/reseller-orders/export?channel=INGRAM`);
+  check("the to-do sheet downloads as CSV", exp.status() === 200 && (exp.headers()["content-type"] ?? "").includes("text/csv") && (await exp.text()).startsWith("Order,"));
+  const expDenied = await a.context.request.get(`${BASE}/admin/reseller-orders/export`, { maxRedirects: 0 });
+  check("a reseller cannot download it", expDenied.status() !== 200);
+
   // Withdraw a fresh order and see the money come back
   sql(`update "ResellerAccount" set "creditLimitMinor"=100000000 where id='${accountId}'`);
   await a.page.goto(`${BASE}/partner/marketplace`, { waitUntil: "load" });
@@ -160,6 +197,43 @@ try {
   await a.page.getByText("Order withdrawn").waitFor({ timeout: 10000 });
   const after = Number(sql(`select sum("amountMinor") from "ResellerLedgerEntry" where "resellerId"='${accountId}'`));
   check("withdrawing an order reverses its charge", after < before && sql(`select status from "ResellerOrder" where reference='${ref2}'`) === "CANCELLED");
+
+  // Import a distributor sheet
+  await a.page.goto(`${BASE}/partner/marketplace`, { waitUntil: "load" });
+  await a.page.getByLabel("Order for").selectOption({ index: 1 });
+  await a.page.locator(`input[name="seats_${variantId}"]`).fill("1");
+  await a.page.getByRole("button", { name: "Place order" }).click();
+  await a.page.getByText(/Order RSO-[A-Z0-9-]+ placed/).waitFor({ timeout: 15000 });
+  const ref3 = sql(`select reference from "ResellerOrder" where "resellerId"='${accountId}' and status='PLACED'`);
+  await admin.page.goto(`${BASE}/admin/reseller-orders/import`, { waitUntil: "load" });
+  await admin.page.getByLabel(/Pasted sheet/).fill(`Order,Status,Distributor order,Subscription,Renews\n${ref3},Provisioned,SVX-77,sub-import-1,2027-11-29\nRSO-NOPE,Submitted,X,,`);
+  await admin.page.getByRole("button", { name: "Apply results" }).click();
+  await admin.page.getByText(/1 order updated/).waitFor({ timeout: 10000 }).catch(async (e) => { console.log("IMPORT:", (await admin.page.locator("main").innerText()).slice(-600)); throw e; });
+  check("a pasted distributor sheet updates the order and reports the bad row", sql(`select status||'|'||"channelOrderRef" from "ResellerOrder" where reference='${ref3}'`) === "PROVISIONED|SVX-77" && (await text(admin.page)).includes("RSO-NOPE"));
+  const seq = sql(`select count(distinct number) from "ResellerInvoice" where "resellerId"='${accountId}'`);
+  check("each provisioned order has its own invoice number", seq === "2", seq);
+  await a.page.goto(`${BASE}/partner/renewals`, { waitUntil: "load" });
+  check("the renewal date shows on the renewals page", (await text(a.page)).includes("Contoso Probe"));
+  await a.page.goto(`${BASE}/partner/reports`, { waitUntil: "load" });
+  check("the sales report lists the customer", (await text(a.page)).includes("Contoso Probe"));
+
+  // A viewer cannot spend the company's credit
+  sql(`update "User" set "companyRole"='VIEWER' where email='${a.email}'`);
+  await a.page.goto(`${BASE}/partner/marketplace`, { waitUntil: "load" });
+  await a.page.getByLabel("Order for").selectOption({ index: 1 });
+  await a.page.locator(`input[name="seats_${variantId}"]`).fill("1");
+  const before3 = sql(`select count(*) from "ResellerOrder" where "resellerId"='${accountId}'`);
+  await a.page.getByRole("button", { name: "Place order" }).click();
+  await a.page.waitForTimeout(2500);
+  check("a view-only colleague cannot place an order", sql(`select count(*) from "ResellerOrder" where "resellerId"='${accountId}'`) === before3);
+  sql(`update "User" set "companyRole"='ADMIN' where email='${a.email}'`);
+
+  // Archive the customer
+  await a.page.goto(`${BASE}/partner/customers`, { waitUntil: "load" });
+  await a.page.getByText("Edit or archive").first().click();
+  await a.page.getByRole("button", { name: "Archive customer" }).click();
+  await a.page.waitForTimeout(2500);
+  check("a finished customer can be archived", sql(`select "deletedAt" is not null from "ResellerCustomer" where "resellerId"='${accountId}'`) === "t");
 
   // Optional screenshots for review: SHOTS=/some/dir
   if (process.env.SHOTS) {
@@ -181,6 +255,8 @@ try {
 } finally {
   await browser.close();
   for (const statement of [
+    `delete from "ResellerChangeRequest" where "resellerId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
+    `delete from "ResellerInvoice" where "resellerId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
     `delete from "ResellerLedgerEntry" where "resellerId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
     `delete from "ResellerOrder" where "resellerId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
     `delete from "ResellerCustomer" where "resellerId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,

@@ -10,7 +10,11 @@ const LINKS = [
   { href: "/partner/marketplace", label: "Marketplace" },
   { href: "/partner/customers", label: "Customers" },
   { href: "/partner/orders", label: "Orders" },
+  { href: "/partner/renewals", label: "Renewals" },
+  { href: "/partner/invoices", label: "Invoices" },
   { href: "/partner/statement", label: "Statement" },
+  { href: "/partner/reports", label: "Reports" },
+  { href: "/partner/account", label: "Account" },
 ];
 
 export function PartnerNav() {

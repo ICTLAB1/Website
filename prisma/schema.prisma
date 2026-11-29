@@ -3336,6 +3336,8 @@ model ResellerAccount {
   decidedByUserId String?
 
   customers ResellerCustomer[]
+  changes   ResellerChangeRequest[]
+  invoices  ResellerInvoice[]
   orders    ResellerOrder[]
   ledger    ResellerLedgerEntry[]
 
@@ -3395,13 +3397,21 @@ model ResellerOrder {
   /// Staff only.
   internalNote   String?
 
+  /// Where staff buy this order from: Microsoft directly, or a distributor's
+  /// portal. Staff only; the reseller never sees it.
+  channel         FulfilmentChannel @default(MANUAL)
+  /// The distributor's or Partner Center's own order number.
+  channelOrderRef String?
+
   placedAt      DateTime  @default(now())
   submittedAt   DateTime?
   provisionedAt DateTime?
   cancelledAt   DateTime?
 
-  lines  ResellerOrderLine[]
-  events ResellerOrderEvent[]
+  lines    ResellerOrderLine[]
+  events   ResellerOrderEvent[]
+  invoice  ResellerInvoice?
+  changes  ResellerChangeRequest[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -3429,6 +3439,11 @@ model ResellerOrderLine {
   /// Filled in by staff when the order is provisioned.
   subscriptionRef String?
   renewsAt        DateTime?
+  /// What TechZoid pays the channel per seat, entered by staff. Staff only;
+  /// it is what makes the margin on a reseller order visible.
+  costUnitMinor   Int?
+
+  changes ResellerChangeRequest[]
 
   @@index([orderId])
 }
@@ -3464,4 +3479,78 @@ model ResellerLedgerEntry {
   createdAt       DateTime           @default(now())
 
   @@index([resellerId, createdAt])
+}
+
+/// Where an order is bought from. The panel does not talk to any of these: staff
+/// place the order in the channel's own portal and record its number here.
+enum FulfilmentChannel {
+  MANUAL
+  PARTNER_CENTER
+  INGRAM
+  SAVEX
+}
+
+enum ResellerChangeKind {
+  REDUCE_SEATS
+  CANCEL
+  RENEW
+  OTHER
+}
+
+enum ResellerChangeStatus {
+  OPEN
+  DONE
+  REJECTED
+}
+
+/// A reseller's request to change a subscription that is already provisioned.
+/// Adding seats is a new order; everything else goes through staff, because
+/// Microsoft's own rules decide what can be reduced or cancelled and when.
+model ResellerChangeRequest {
+  id          String               @id @default(cuid())
+  resellerId  String
+  reseller    ResellerAccount      @relation(fields: [resellerId], references: [id], onDelete: Restrict)
+  orderId     String
+  order       ResellerOrder        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  lineId      String
+  line        ResellerOrderLine    @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  kind        ResellerChangeKind
+  seats       Int?
+  note        String?
+  status      ResellerChangeStatus @default(OPEN)
+  resolution  String?
+  requestedByUserId String
+  resolvedByUserId  String?
+  resolvedAt  DateTime?
+  createdAt   DateTime             @default(now())
+
+  @@index([resellerId, createdAt])
+  @@index([status, createdAt])
+}
+
+/// One tax invoice from TechZoid to the reseller, raised when an order is
+/// provisioned. The figures are copied from the order so a later change to the
+/// catalogue or a tier never alters a document already issued.
+model ResellerInvoice {
+  id             String          @id @default(cuid())
+  number         String          @unique
+  orderId        String          @unique
+  order          ResellerOrder   @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  resellerId     String
+  reseller       ResellerAccount @relation(fields: [resellerId], references: [id], onDelete: Restrict)
+  issuedAt       DateTime        @default(now())
+  subtotalMinor  Int
+  taxMinor       Int
+  totalMinor     Int
+  /// The reseller's GSTIN and the supplier's, as they were on the day.
+  buyerGstin     String?
+  supplierGstin  String?
+
+  @@index([resellerId, issuedAt])
+}
+
+/// Next invoice number per financial year, incremented atomically.
+model ResellerInvoiceCounter {
+  financialYear String @id
+  last          Int    @default(0)
 }

@@ -2,7 +2,7 @@ import { AdminForm } from "@/components/admin/admin-form";
 import { Field, Input, Textarea, Checkbox } from "@/components/ui/form";
 import { EmptyState } from "@/components/ui/states";
 import { StatusBadge } from "@/components/ui/badge";
-import { addResellerCustomer, recordCustomerAgreement } from "@/app/partner/actions";
+import { addResellerCustomer, archiveResellerCustomer, recordCustomerAgreement, updateResellerCustomer } from "@/app/partner/actions";
 import { requireUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
 import { formatDate } from "@/lib/utils";
@@ -47,6 +47,19 @@ export default async function PartnerCustomers() {
                     </AdminForm>
                   </div>
                 )}
+                <details className="mt-4 border-t border-line pt-3">
+                  <summary className="cursor-pointer text-[13px] font-medium text-accent-700">Edit or archive</summary>
+                  <div className="mt-3 space-y-4">
+                    <AdminForm action={updateResellerCustomer} submitLabel="Save changes" pendingLabel="Saving…" variant="outline" compact hidden={{ customerId: customer.id, tenantDomain: customer.tenantDomain }}>
+                      <Field label="Business name" name="name" required><Input name="name" required defaultValue={customer.name} maxLength={160} /></Field>
+                      <Field label="GSTIN" name="gstin"><Input name="gstin" defaultValue={customer.gstin ?? ""} maxLength={15} /></Field>
+                      <Field label="Contact name" name="contactName"><Input name="contactName" defaultValue={customer.contactName ?? ""} maxLength={120} /></Field>
+                      <Field label="Contact email" name="contactEmail"><Input name="contactEmail" type="email" defaultValue={customer.contactEmail ?? ""} maxLength={200} /></Field>
+                      <Field label="Notes" name="notes"><Textarea name="notes" rows={2} defaultValue={customer.notes ?? ""} maxLength={1000} /></Field>
+                    </AdminForm>
+                    <AdminForm action={archiveResellerCustomer} submitLabel="Archive customer" pendingLabel="Archiving…" variant="danger" compact hidden={{ customerId: customer.id }} />
+                  </div>
+                </details>
               </li>
             ))}
           </ul>

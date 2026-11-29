@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 
 import { AdminForm } from "@/components/admin/admin-form";
 import { StatusBadge } from "@/components/ui/badge";
-import { cancelResellerOrder } from "@/app/partner/actions";
+import Link from "next/link";
+import { Field, Input, Select } from "@/components/ui/form";
+import { cancelResellerOrder, requestSubscriptionChange } from "@/app/partner/actions";
 import { requireUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
@@ -16,7 +18,7 @@ export default async function PartnerOrder({ params }: { params: Promise<{ refer
   const { reference } = await params;
   const order = await prisma.resellerOrder.findFirst({
     where: { reference, reseller: { companyId: user.companyId ?? "none" } },
-    include: { customer: true, lines: true, events: { orderBy: { createdAt: "desc" } } },
+    include: { customer: true, invoice: { select: { number: true } }, changes: { orderBy: { createdAt: "desc" } }, lines: true, events: { orderBy: { createdAt: "desc" } } },
   });
   if (!order) notFound();
   const at = stepIndex(order.status);
@@ -62,6 +64,39 @@ export default async function PartnerOrder({ params }: { params: Promise<{ refer
           </tfoot>
         </table>
       </div>
+
+      {order.invoice ? (
+        <p className="text-[14px]">Invoice <Link href={`/partner/invoices/${encodeURIComponent(order.invoice.number)}`} className="font-medium text-accent-700">{order.invoice.number}</Link></p>
+      ) : null}
+
+      {order.status === "PROVISIONED" ? (
+        <section className="space-y-4">
+          <h3 className="text-[15px] font-semibold text-graphite-900">Change a subscription</h3>
+          <p className="text-[13px] text-ink-600">To add seats, place a new order from the marketplace. Reductions and cancellations follow Microsoft&rsquo;s rules on timing, so we confirm each one.</p>
+          {order.lines.map((line) => {
+            const open = order.changes.find((c) => c.lineId === line.id && c.status === "OPEN");
+            return (
+              <div key={line.id} className="rounded-(--radius-lg) border border-line bg-white p-4">
+                <p className="text-[14px] font-medium">{line.productName} · {line.variantName} <span className="text-ink-500">({line.seats} seats)</span></p>
+                {open ? <p className="mt-2 text-[13px] text-ink-600">Request open: {open.kind.toLowerCase().replace("_", " ")}{open.seats ? ` to ${open.seats} seats` : ""}. We will reply here.</p> : (
+                  <div className="mt-3">
+                    <AdminForm action={requestSubscriptionChange} submitLabel="Send request" pendingLabel="Sending…" variant="outline" compact hidden={{ lineId: line.id }}>
+                      <div className="grid gap-3 sm:grid-cols-3">
+                        <Field label="Request" name="kind" required><Select name="kind" defaultValue="REDUCE_SEATS"><option value="REDUCE_SEATS">Reduce seats</option><option value="CANCEL">Cancel subscription</option><option value="RENEW">Renew</option><option value="OTHER">Something else</option></Select></Field>
+                        <Field label="Seats to keep" name="seats" hint="Reduce seats only"><Input name="seats" type="number" min={1} max={line.seats - 1} /></Field>
+                        <Field label="Note" name="note"><Input name="note" maxLength={1000} /></Field>
+                      </div>
+                    </AdminForm>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+          {order.changes.filter((c) => c.status !== "OPEN").map((c) => (
+            <p key={c.id} className="text-[13px] text-ink-600">{formatDate(c.resolvedAt)} · {c.kind.toLowerCase().replace("_", " ")} {c.status === "DONE" ? "completed" : "declined"}: {c.resolution}</p>
+          ))}
+        </section>
+      ) : null}
 
       <section>
         <h3 className="text-[15px] font-semibold text-graphite-900">History</h3>

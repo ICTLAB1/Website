@@ -8,6 +8,8 @@ import { publicReference } from "@/lib/auth/tokens";
 import { effectivePriceMinor } from "@/lib/money";
 import { priceLine, summarise, withinCredit, creditAvailable, type PricedLine } from "@/lib/reseller/pricing";
 import { ORDER_STATUS_LABEL, resellerMayCancel, staffMayMove } from "@/lib/reseller/status";
+import { financialYear, invoiceNumber, invoiceTax } from "@/lib/reseller/invoice-math";
+import { getSiteConfig } from "@/lib/site-config";
 
 /**
  * The reseller portal's operations.
@@ -298,6 +300,8 @@ export type StaffMove = {
   actorUserId: string;
   /** For PROVISIONED: the Microsoft subscription reference and renewal date per line. */
   lines?: Array<{ lineId: string; subscriptionRef: string; renewsAt?: Date | null }>;
+  /** Optional, any move: where the order was bought and under what number. */
+  channelOrderRef?: string | null;
 };
 
 export async function moveOrder(input: StaffMove): Promise<{ ok: true; resellerId: string; statusLabel: string } | OrderFailure> {
@@ -316,6 +320,8 @@ export async function moveOrder(input: StaffMove): Promise<{ ok: true; resellerI
   }
 
   const now = new Date();
+  const supplierGstin = input.to === "PROVISIONED" ? ((await getSiteConfig()).gstin ?? null) : null;
+  const buyerGstin = input.to === "PROVISIONED" ? ((await prisma.resellerAccount.findUnique({ where: { id: order.resellerId }, select: { company: { select: { gstin: true } } } }))?.company.gstin ?? null) : null;
   await prisma.$transaction(async (tx) => {
     await tx.resellerOrder.update({
       where: { id: order.id },
@@ -325,6 +331,7 @@ export async function moveOrder(input: StaffMove): Promise<{ ok: true; resellerI
         ...(input.to === "PROVISIONED" ? { provisionedAt: now } : {}),
         ...(input.to === "CANCELLED" ? { cancelledAt: now } : {}),
         ...(input.internalNote !== undefined ? { internalNote: input.internalNote || null } : {}),
+        ...(input.channelOrderRef !== undefined ? { channelOrderRef: input.channelOrderRef || null } : {}),
       },
     });
     if (input.to === "PROVISIONED") {
@@ -339,6 +346,7 @@ export async function moveOrder(input: StaffMove): Promise<{ ok: true; resellerI
       data: { orderId: order.id, status: input.to, message: input.message?.trim() || ORDER_STATUS_LABEL[input.to], actorUserId: input.actorUserId, actorKind: "staff" },
     });
     if (input.to === "CANCELLED") await reverseCharge(tx, order, input.actorUserId, `Order ${order.reference} cancelled by TechZoid`);
+    if (input.to === "PROVISIONED") await issueInvoice(tx, order, supplierGstin, buyerGstin, now);
   });
   return { ok: true, resellerId: order.resellerId, statusLabel: ORDER_STATUS_LABEL[input.to] };
 }
@@ -359,4 +367,116 @@ export async function recordLedgerEntry(input: {
   return prisma.resellerLedgerEntry.create({
     data: { resellerId: input.resellerId, kind: input.kind, amountMinor: signed, reference: input.reference || null, note: input.note, createdByUserId: input.createdByUserId },
   });
+}
+
+
+/* ───────────────────────── invoices ───────────────────────── */
+
+/** Raised once, when an order is provisioned. Numbers come from an atomic per-year counter, so they never repeat or skip. */
+async function issueInvoice(
+  tx: Prisma.TransactionClient,
+  order: { id: string; resellerId: string; lines: Array<{ lineMinor: number; gstRatePercent: number }>; subtotalMinor: number },
+  supplierGstin: string | null,
+  buyerGstin: string | null,
+  now: Date,
+) {
+  if (await tx.resellerInvoice.findUnique({ where: { orderId: order.id }, select: { id: true } })) return;
+  const fy = financialYear(now);
+  const counter = await tx.resellerInvoiceCounter.upsert({ where: { financialYear: fy }, create: { financialYear: fy, last: 1 }, update: { last: { increment: 1 } }, select: { last: true } });
+  const tax = invoiceTax(order.lines, supplierGstin, buyerGstin);
+  await tx.resellerInvoice.create({
+    data: {
+      number: invoiceNumber(fy, counter.last),
+      orderId: order.id,
+      resellerId: order.resellerId,
+      issuedAt: now,
+      subtotalMinor: order.subtotalMinor,
+      taxMinor: tax.taxMinor,
+      totalMinor: order.subtotalMinor + tax.taxMinor,
+      buyerGstin,
+      supplierGstin,
+    },
+  });
+}
+
+/* ───────────────────────── channels ───────────────────────── */
+
+export async function updateChannel(input: {
+  reference: string;
+  channel: "MANUAL" | "PARTNER_CENTER" | "INGRAM" | "SAVEX";
+  channelOrderRef?: string | null;
+  /** Cost per seat in rupees, by line id. Blank means unknown. */
+  costs?: Record<string, number | null>;
+  actorUserId: string;
+}): Promise<{ ok: true } | OrderFailure> {
+  const order = await prisma.resellerOrder.findUnique({ where: { reference: input.reference }, include: { lines: { select: { id: true } } } });
+  if (!order) return { ok: false, error: "That order was not found." };
+  const valid = new Set(order.lines.map((l) => l.id));
+  await prisma.$transaction(async (tx) => {
+    await tx.resellerOrder.update({ where: { id: order.id }, data: { channel: input.channel, channelOrderRef: input.channelOrderRef || null } });
+    for (const [lineId, rupees] of Object.entries(input.costs ?? {})) {
+      if (!valid.has(lineId)) continue;
+      await tx.resellerOrderLine.update({ where: { id: lineId }, data: { costUnitMinor: rupees == null ? null : Math.round(rupees * 100) } });
+    }
+  });
+  return { ok: true };
+}
+
+/* ───────────────────────── change requests ───────────────────────── */
+
+export async function requestChange(input: {
+  resellerId: string;
+  userId: string;
+  lineId: string;
+  kind: "REDUCE_SEATS" | "CANCEL" | "RENEW" | "OTHER";
+  seats?: number | null;
+  note?: string | null;
+}): Promise<{ ok: true; orderReference: string } | OrderFailure> {
+  const line = await prisma.resellerOrderLine.findFirst({ where: { id: input.lineId, order: { resellerId: input.resellerId, status: "PROVISIONED" } }, include: { order: { select: { id: true, reference: true } } } });
+  if (!line) return { ok: false, error: "That subscription was not found, or is not provisioned yet." };
+  if (input.kind === "REDUCE_SEATS" && (!input.seats || input.seats < 1 || input.seats >= line.seats)) {
+    return { ok: false, error: `Enter the number of seats you want to end up with, between 1 and ${line.seats - 1}.` };
+  }
+  const open = await prisma.resellerChangeRequest.count({ where: { lineId: line.id, status: "OPEN" } });
+  if (open > 0) return { ok: false, error: "There is already an open request for this subscription. We will reply to it first." };
+  await prisma.resellerChangeRequest.create({
+    data: { resellerId: input.resellerId, orderId: line.order.id, lineId: line.id, kind: input.kind, seats: input.kind === "REDUCE_SEATS" ? input.seats : null, note: input.note || null, requestedByUserId: input.userId },
+  });
+  return { ok: true, orderReference: line.order.reference };
+}
+
+export async function resolveChange(input: { id: string; outcome: "DONE" | "REJECTED"; resolution: string; actorUserId: string }): Promise<{ ok: true; resellerId: string; orderReference: string } | OrderFailure> {
+  const request = await prisma.resellerChangeRequest.findUnique({ where: { id: input.id }, include: { order: { select: { reference: true } } } });
+  if (!request) return { ok: false, error: "That request no longer exists." };
+  if (request.status !== "OPEN") return { ok: false, error: "That request has already been answered." };
+  await prisma.resellerChangeRequest.update({ where: { id: request.id }, data: { status: input.outcome, resolution: input.resolution, resolvedAt: new Date(), resolvedByUserId: input.actorUserId } });
+  await prisma.resellerOrderEvent.create({ data: { orderId: request.orderId, message: `Change request (${request.kind.toLowerCase().replace("_", " ")}) ${input.outcome === "DONE" ? "completed" : "declined"}: ${input.resolution}`, actorUserId: input.actorUserId, actorKind: "staff" } });
+  return { ok: true, resellerId: request.resellerId, orderReference: request.order.reference };
+}
+
+/* ───────────────────────── reports ───────────────────────── */
+
+/** Reseller's own sales by month (last 12) and by customer, excluding cancelled orders. */
+export async function salesReport(resellerId: string) {
+  const since = new Date();
+  since.setMonth(since.getMonth() - 11, 1);
+  since.setHours(0, 0, 0, 0);
+  const orders = await prisma.resellerOrder.findMany({
+    where: { resellerId, status: { not: "CANCELLED" }, placedAt: { gte: since } },
+    select: { placedAt: true, subtotalMinor: true, customer: { select: { id: true, name: true } } },
+  });
+  const byMonth = new Map<string, number>();
+  const byCustomer = new Map<string, { name: string; totalMinor: number; orders: number }>();
+  for (const order of orders) {
+    const key = `${order.placedAt.getFullYear()}-${String(order.placedAt.getMonth() + 1).padStart(2, "0")}`;
+    byMonth.set(key, (byMonth.get(key) ?? 0) + order.subtotalMinor);
+    const entry = byCustomer.get(order.customer.id) ?? { name: order.customer.name, totalMinor: 0, orders: 0 };
+    entry.totalMinor += order.subtotalMinor;
+    entry.orders += 1;
+    byCustomer.set(order.customer.id, entry);
+  }
+  return {
+    months: [...byMonth.entries()].sort().map(([month, totalMinor]) => ({ month, totalMinor })),
+    customers: [...byCustomer.values()].sort((a, b) => b.totalMinor - a.totalMinor),
+  };
 }

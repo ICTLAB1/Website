@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import { AdminForm } from "@/components/admin/admin-form";
-import { Field, Input, Textarea } from "@/components/ui/form";
+import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { StatusBadge } from "@/components/ui/badge";
-import { moveResellerOrder } from "@/app/admin/reseller-actions";
+import { moveResellerOrder, setOrderChannel } from "@/app/admin/reseller-actions";
 import { can } from "@/lib/auth/capabilities";
 import { requireCapability } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
@@ -20,7 +20,7 @@ export default async function AdminResellerOrder({ params }: { params: Promise<{
   const { reference } = await params;
   const order = await prisma.resellerOrder.findUnique({
     where: { reference },
-    include: { customer: true, lines: true, events: { orderBy: { createdAt: "desc" } }, reseller: { select: { id: true, contactName: true, contactEmail: true, company: { select: { name: true } } } } },
+    include: { customer: true, invoice: { select: { number: true, totalMinor: true } }, changes: { where: { status: "OPEN" } }, lines: true, events: { orderBy: { createdAt: "desc" } }, reseller: { select: { id: true, contactName: true, contactEmail: true, company: { select: { name: true } } } } },
   });
   if (!order) notFound();
   const next = STAFF_TRANSITIONS[order.status];
@@ -53,6 +53,28 @@ export default async function AdminResellerOrder({ params }: { params: Promise<{
           ))}
         </ul>
       </section>
+
+      {mayMove ? (
+        <section className="max-w-2xl space-y-3">
+          <h2 className="text-[17px] font-semibold text-graphite-900">Where it is bought</h2>
+          <p className="text-[13px] text-ink-600">Staff only. Record the channel, its order number and what you pay per seat, so margin is visible. Nothing here is sent to the channel: place the order in its own portal.</p>
+          <AdminForm action={setOrderChannel} submitLabel="Save" pendingLabel="Saving…" variant="outline" compact hidden={{ reference: order.reference }}>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Field label="Channel" name="channel" required><Select name="channel" defaultValue={order.channel}><option value="MANUAL">Not decided</option><option value="PARTNER_CENTER">Microsoft Partner Center (direct)</option><option value="INGRAM">Ingram Micro portal</option><option value="SAVEX">Savex portal</option></Select></Field>
+              <Field label="Channel order number" name="channelOrderRef"><Input name="channelOrderRef" defaultValue={order.channelOrderRef ?? ""} maxLength={80} /></Field>
+            </div>
+            {order.lines.map((l) => (
+              <Field key={l.id} label={`Cost per seat (₹): ${l.variantName}`} name={`cost_${l.id}`} hint={`Sold at ${formatMoney(l.unitMinor)} per seat`}><Input name={`cost_${l.id}`} type="number" step="0.01" min={0} defaultValue={l.costUnitMinor != null ? l.costUnitMinor / 100 : ""} /></Field>
+            ))}
+          </AdminForm>
+          {order.lines.every((l) => l.costUnitMinor != null) ? (
+            <p className="text-[14px]">Margin: <strong className="tabular-nums">{formatMoney(order.lines.reduce((sum, l) => sum + (l.unitMinor - l.costUnitMinor!) * l.seats, 0))}</strong> excluding GST</p>
+          ) : null}
+        </section>
+      ) : null}
+
+      {order.invoice ? <p className="text-[14px]">Invoice issued: <span className="font-medium">{order.invoice.number}</span> · {formatMoney(order.invoice.totalMinor)}</p> : null}
+      {order.changes.length > 0 ? <p className="rounded-(--radius-md) bg-warning-50 px-4 py-3 text-[14px] text-warning-800">This order has {order.changes.length} open change request{order.changes.length === 1 ? "" : "s"}. <Link href="/admin/reseller-orders/changes" className="font-medium underline">Answer them</Link>.</p> : null}
 
       {mayMove && next.length > 0 ? (
         <section className="max-w-2xl space-y-4">

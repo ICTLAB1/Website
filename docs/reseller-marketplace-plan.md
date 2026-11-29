@@ -99,6 +99,25 @@ Dark-launched: nothing in the public navigation links to it. Reachable at `/part
 
 **Capabilities.** `resellers.read` (see everything), `resellers.write` (move orders), `resellers.approve` (decide, tier, credit, ledger, tiers). Director: read+approve. Sales manager and Operations: read+write. Accounts: all three. Admin: all.
 
-**Not built yet (later phases).** Partner Center API ordering, automatic subscription sync, reseller-facing invoices and GST documents, seat changes and renewals from the portal, online payment of the balance, sub-users inside a reseller. A starting tier called Standard (0%) is created by a content migration; set real tiers in Admin, Resellers.
+**Not built yet (later phases).** Partner Center, Ingram Micro and Savex API connections (see below), automatic subscription sync, online payment of the balance, scheduled renewal-reminder emails. A starting tier called Standard (0%) is created by a content migration; set real tiers in Admin, Resellers.
 
 **Verification.** `BASE=http://localhost:3101 node scripts/verify/reseller.mjs` drives the whole flow against a local server (18 checks).
+
+## Complete panel (second pass)
+
+Added on top of Phase 1:
+
+- **Invoices.** Provisioning an order raises one tax invoice to the reseller, numbered `TZR/<financial year>/<5 digits>` from an atomic per-year counter (no gaps, no repeats). CGST+SGST or IGST is chosen by comparing TechZoid's and the reseller's GSTIN state codes, and is not guessed when either is missing. Printable at `/partner/invoices/<number>` (browser print, Save as PDF). SAC 997331 and the wording should be confirmed by your accountant before the first real invoice.
+- **Renewals** (`/partner/renewals`): provisioned subscriptions by renewal date with 30-day and overdue badges.
+- **Change requests:** a reseller asks to reduce seats, cancel or renew a provisioned line; staff answer under Reseller orders, Change requests, and the reseller is emailed. Adding seats is a new order.
+- **Customers:** edit and archive (blocked while orders are in progress; the tenant domain cannot change).
+- **Reports** (`/partner/reports`), **Account** (terms, contact, team). Ordering, changes and customer edits need the company's `orders.act` right (company admin, procurement, finance); viewers and IT can look but not spend credit.
+- **Margin:** staff record cost per seat on each order and see margin excluding GST. Never shown to the reseller.
+
+### Ingram Micro and Savex
+
+Neither is connected by API (confirmed: both are web portals only), so there is no live link and none is faked. Instead each order carries a **fulfilment channel** (Partner Center, Ingram Micro, Savex or undecided) and the channel's own order number. Staff work between the panel and the distributor's portal using:
+- a **to-do sheet** (CSV) of orders still to place, per channel (`/admin/reseller-orders/export?channel=INGRAM`);
+- an **import** page that takes a pasted sheet of results (distributor order number, status, subscription ID, renewal date), applies each order independently, reports every row that could not be applied, and emails the reseller on each change. A result that arrives already Provisioned passes through Submitted first.
+
+If either distributor later offers an API, the single place to add it is `src/lib/reseller/service.ts` (`moveOrder` / `updateChannel`); the data model already holds the channel, channel order number and cost.

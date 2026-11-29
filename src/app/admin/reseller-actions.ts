@@ -7,7 +7,8 @@ import type { AdminActionState } from "@/lib/admin/types";
 import { recordAudit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
 import { notifyResellerDecision, notifyResellerOrderStatus } from "@/lib/emails/reseller";
-import { decideApplication, moveOrder, recordLedgerEntry } from "@/lib/reseller/service";
+import { parseImport } from "@/lib/reseller/csv";
+import { decideApplication, moveOrder, recordLedgerEntry, resolveChange, updateChannel } from "@/lib/reseller/service";
 import { decisionSchema, ledgerSchema, tierSchema } from "@/lib/reseller/validation";
 
 /**
@@ -125,4 +126,90 @@ export async function moveResellerOrder(_previous: AdminActionState, formData: F
   revalidatePath("/admin/reseller-orders");
   revalidatePath(`/admin/reseller-orders/${reference}`);
   return { status: "success", message: `Order is now ${result.statusLabel.toLowerCase()}.` };
+}
+
+export async function setOrderChannel(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.write" });
+  if (isFailure(staff)) return staff;
+  const reference = String(formData.get("reference") ?? "");
+  const channel = String(formData.get("channel") ?? "");
+  if (!["MANUAL", "PARTNER_CENTER", "INGRAM", "SAVEX"].includes(channel)) return fail("Choose where this order is bought.");
+  const costs: Record<string, number | null> = {};
+  for (const [key, value] of formData.entries()) {
+    if (!key.startsWith("cost_") || typeof value !== "string") continue;
+    if (value.trim() === "") { costs[key.slice(5)] = null; continue; }
+    const rupees = Number(value);
+    if (!Number.isFinite(rupees) || rupees < 0) return fail("Costs must be zero or more.");
+    costs[key.slice(5)] = rupees;
+  }
+  const result = await updateChannel({ reference, channel: channel as "MANUAL" | "PARTNER_CENTER" | "INGRAM" | "SAVEX", channelOrderRef: String(formData.get("channelOrderRef") ?? "").trim() || null, costs, actorUserId: staff.id });
+  if (!result.ok) return fail(result.error);
+  await recordAudit({ actorId: staff.id, action: "reseller.order.channel", entityType: "ResellerOrder", entityId: reference, metadata: { channel } });
+  revalidatePath(`/admin/reseller-orders/${reference}`);
+  return { status: "success", message: "Saved." };
+}
+
+export async function answerResellerChange(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.write" });
+  if (isFailure(staff)) return staff;
+  const outcome = String(formData.get("outcome") ?? "");
+  const resolution = String(formData.get("resolution") ?? "").trim();
+  if (outcome !== "DONE" && outcome !== "REJECTED") return fail("Choose an outcome.");
+  if (resolution.length < 3) return fail("Say what was done, or why not: the reseller will read it.");
+  const result = await resolveChange({ id: String(formData.get("id") ?? ""), outcome, resolution, actorUserId: staff.id });
+  if (!result.ok) return fail(result.error);
+  await recordAudit({ actorId: staff.id, action: `reseller.change.${outcome.toLowerCase()}`, entityType: "ResellerChangeRequest", entityId: String(formData.get("id") ?? "") });
+  const reseller = await prisma.resellerAccount.findUnique({ where: { id: result.resellerId }, select: { contactEmail: true, contactName: true } });
+  if (reseller) await notifyResellerOrderStatus({ reference: result.orderReference, statusLabel: outcome === "DONE" ? "Change completed" : "Change declined", contactEmail: reseller.contactEmail, contactName: reseller.contactName, message: resolution });
+  revalidatePath("/admin/reseller-orders/changes");
+  return { status: "success", message: "Answered. The reseller has been emailed." };
+}
+
+/**
+ * Applies a pasted sheet of results from a distributor's portal: distributor
+ * order numbers, status moves and subscription IDs, one row per order or line.
+ * Each order is applied on its own, and every row's outcome is reported, so one
+ * bad row never blocks the rest and nothing is skipped silently.
+ */
+export async function importResellerSheet(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.write" });
+  if (isFailure(staff)) return staff;
+  const { rows, errors } = parseImport(String(formData.get("sheet") ?? ""));
+  if (rows.length === 0) return fail(errors[0] ?? "Nothing to import.");
+
+  const byOrder = new Map<string, typeof rows>();
+  for (const row of rows) byOrder.set(row.reference, [...(byOrder.get(row.reference) ?? []), row]);
+
+  const report: string[] = [...errors];
+  let applied = 0;
+  for (const [reference, group] of byOrder) {
+    const order = await prisma.resellerOrder.findUnique({ where: { reference }, include: { lines: true } });
+    if (!order) { report.push(`${reference}: no such order.`); continue; }
+    const status = group.map((r) => r.status).find(Boolean) ?? null;
+    const channelOrderRef = group.map((r) => r.channelOrderRef).find(Boolean) ?? undefined;
+    const message = group.map((r) => r.message).find(Boolean) ?? null;
+    if (!status) {
+      if (channelOrderRef !== undefined) { await prisma.resellerOrder.update({ where: { id: order.id }, data: { channelOrderRef } }); applied += 1; }
+      continue;
+    }
+    const lines = order.lines.map((line) => {
+      const hit = group.find((r) => r.sku === line.sku) ?? (order.lines.length === 1 ? group[0] : undefined);
+      const date = hit?.renewsAt ? new Date(`${hit.renewsAt}T00:00:00.000Z`) : null;
+      return { lineId: line.id, subscriptionRef: hit?.subscriptionRef ?? line.subscriptionRef ?? "", renewsAt: date && !Number.isNaN(date.getTime()) ? date : line.renewsAt };
+    });
+    // A distributor result often arrives already provisioned; an order that was never marked submitted passes through that step first.
+    if (status === "PROVISIONED" && order.status === "PLACED") {
+      const step = await moveOrder({ reference, to: "SUBMITTED", message: "Submitted to the distributor.", actorUserId: staff.id, channelOrderRef });
+      if (!step.ok) { report.push(`${reference}: ${step.error}`); continue; }
+    }
+    const result = await moveOrder({ reference, to: status, message, actorUserId: staff.id, lines, channelOrderRef });
+    if (result.ok) {
+      applied += 1;
+      await recordAudit({ actorId: staff.id, action: `reseller.order.${status.toLowerCase()}`, entityType: "ResellerOrder", entityId: reference, metadata: { via: "sheet" } });
+      const owner = await prisma.resellerAccount.findUnique({ where: { id: result.resellerId }, select: { contactEmail: true, contactName: true } });
+      if (owner) await notifyResellerOrderStatus({ reference, statusLabel: result.statusLabel, contactEmail: owner.contactEmail, contactName: owner.contactName, message });
+    } else report.push(`${reference}: ${result.error}`);
+  }
+  revalidatePath("/admin/reseller-orders");
+  return { status: report.length > 0 && applied === 0 ? "error" : "success", message: `${applied} order${applied === 1 ? "" : "s"} updated.${report.length ? ` Not applied: ${report.join(" ")}` : ""}` };
 }

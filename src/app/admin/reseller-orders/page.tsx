@@ -36,6 +36,14 @@ export default async function AdminResellerOrders({ searchParams }: { searchPara
         <h1 className="text-2xl">Reseller orders</h1>
         <p className="mt-2 text-[14px] text-ink-600">Place each order in Partner Center, then move it along here so the reseller can see progress. Oldest first.</p>
       </header>
+      <p className="flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
+        <Link href="/admin/reseller-orders/changes" className="font-medium text-accent-700">Change requests</Link>
+        <Link href="/admin/reseller-orders/import" className="font-medium text-accent-700">Import distributor results</Link>
+        <span className="text-ink-600">Download to-do sheet:</span>
+        <Link prefetch={false} href="/admin/reseller-orders/export?channel=INGRAM" className="text-accent-700">Ingram</Link>
+        <Link prefetch={false} href="/admin/reseller-orders/export?channel=SAVEX" className="text-accent-700">Savex</Link>
+        <Link prefetch={false} href="/admin/reseller-orders/export" className="text-accent-700">All</Link>
+      </p>
       <nav aria-label="Filter orders" className="scroll-x"><ul className="flex min-w-max gap-1">
         {FILTERS.map((f) => (
           <li key={f.key}><Link href={`/admin/reseller-orders?status=${f.key}`} aria-current={f.key === active.key ? "page" : undefined} className={f.key === active.key ? "block rounded-(--radius-md) bg-graphite-900 px-3 py-2 text-meta font-medium text-white" : "block rounded-(--radius-md) px-3 py-2 text-meta text-ink-600 hover:bg-surface-muted"}>{f.label}</Link></li>
