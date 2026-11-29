@@ -3,8 +3,8 @@ import "server-only";
 import { prisma } from "@/lib/db";
 import { publicReference } from "@/lib/auth/tokens";
 import { attributionLines } from "@/lib/attribution";
-import { escapeHtml, notifyInternal, sendMail } from "@/lib/mail";
-import { getSiteConfig } from "@/lib/site-config";
+import { notifyInternal } from "@/lib/mail";
+import { sendAcknowledgement } from "@/lib/emails/acknowledgement";
 import { logger } from "@/lib/logger";
 import type { Requirement, RequirementLine } from "@/lib/rfq";
 import type { Prisma } from "@prisma/client";
@@ -141,7 +141,6 @@ async function notify(
   requirement: Requirement,
   contact: RequirementContact,
 ): Promise<void> {
-  const config = await getSiteConfig();
   const lines = requirement.lines.map((line) => `  • ${describeLine(line)}`).join("\n");
   const review = requirement.lines.filter((line) => line.needsReview).length;
 
@@ -176,33 +175,16 @@ async function notify(
       .join("\n"),
   });
 
-  await sendMail({
+  await sendAcknowledgement({
+    kind: "requirement",
     to: contact.contactEmail,
-    subject: `We have received your requirement (${reference})`,
-    text: [
-      `Hello ${contact.contactName},`,
-      "",
-      `Thank you — your reference is ${reference}.`,
-      "",
-      "You asked us about:",
-      lines,
-      "",
-      "We will come back to you with options and a written quotation. Nothing is ordered and nothing is charged at this stage.",
-      "",
-      config.tradingName,
-      config.email.sales ?? "",
-    ]
-      .filter(Boolean)
-      .join("\n"),
-    html: [
-      `<p>Hello ${escapeHtml(contact.contactName)},</p>`,
-      `<p>Thank you — your reference is <strong>${escapeHtml(reference)}</strong>.</p>`,
-      "<p>You asked us about:</p>",
-      "<ul>",
-      ...requirement.lines.map((line) => `<li>${escapeHtml(describeLine(line))}</li>`),
-      "</ul>",
-      "<p>We will come back to you with options and a written quotation. Nothing is ordered and nothing is charged at this stage.</p>",
-      `<p>${escapeHtml(config.tradingName)}</p>`,
-    ].join(""),
+    name: contact.contactName,
+    reference,
+    lines: requirement.lines.map((line) => ({ name: describeLine(line).replace(/^\d+\s×\s/, ""), quantity: line.quantity })),
+    details: [
+      ["Organisation", contact.companyName],
+      ["Required by", requirement.requiredBy ?? null],
+      ["Deliver to", requirement.deliveryLocation ?? null],
+    ],
   });
 }
