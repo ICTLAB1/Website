@@ -9,8 +9,19 @@ import { formatMoney } from "@/lib/money";
 import { ORDER_STATUS_LABEL } from "@/lib/reseller/status";
 import { formatDate } from "@/lib/utils";
 
+async function renewalsDue(companyId: string) {
+  const until = new Date(Date.now() + 30 * 86_400_000);
+  return prisma.resellerOrderLine.count({ where: { order: { reseller: { companyId }, status: "PROVISIONED" }, renewsAt: { not: null, lte: until } } });
+}
+
 export default async function PartnerDashboard() {
   const user = await requireUser("/partner");
+  const companyId = user.companyId ?? "none";
+  const [due, openRequests, attention] = await Promise.all([
+    renewalsDue(companyId),
+    prisma.resellerChangeRequest.count({ where: { reseller: { companyId }, status: "OPEN" } }),
+    prisma.resellerOrder.count({ where: { reseller: { companyId }, status: "NEEDS_ATTENTION" } }),
+  ]);
   const [customers, open, recent] = await Promise.all([
     prisma.resellerCustomer.count({ where: { reseller: { companyId: user.companyId ?? "none" }, deletedAt: null } }),
     prisma.resellerOrder.count({ where: { reseller: { companyId: user.companyId ?? "none" }, status: { in: ["PLACED", "SUBMITTED", "NEEDS_ATTENTION"] } } }),
@@ -24,9 +35,14 @@ export default async function PartnerDashboard() {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-4 sm:grid-cols-3">
+      {attention > 0 ? (
+        <p role="status" className="rounded-(--radius-md) border border-warning-200 bg-warning-50 px-4 py-3 text-[14px] text-warning-800">{attention} order{attention === 1 ? " needs" : "s need"} your attention. <Link href="/partner/orders" className="font-medium underline">Open orders</Link></p>
+      ) : null}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Customers" value={String(customers)} href="/partner/customers" />
         <Stat label="Orders in progress" value={String(open)} href="/partner/orders" />
+        <Stat label="Renewals in 30 days" value={String(due)} href="/partner/renewals" />
+        <Stat label="Open requests" value={String(openRequests)} href="/partner/orders" />
         <div className="flex items-center justify-center rounded-(--radius-lg) border border-line bg-white p-5">
           <ButtonLink href="/partner/marketplace">Browse the marketplace</ButtonLink>
         </div>

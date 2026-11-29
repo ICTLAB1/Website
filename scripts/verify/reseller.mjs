@@ -1,5 +1,7 @@
 import { chromium } from "playwright";
 import { execFileSync } from "node:child_process";
+import { createHmac } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
 
 /**
  * The reseller portal, end to end.
@@ -14,6 +16,12 @@ import { execFileSync } from "node:child_process";
 
 const BASE = process.env.BASE ?? "http://localhost:3101";
 const PGURL = process.env.PGURL ?? "postgresql://postgres:pw123@127.0.0.1:5432/tzcamp";
+const LOG = process.env.LOG ?? "/tmp/start.log";
+const SECRET = process.env.AUTH_SECRET ?? "";
+const PDF = `/tmp/reseller-verify-${process.pid}.pdf`;
+writeFileSync(PDF, "%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n");
+const mails = () => readFileSync(LOG, "utf8");
+const mailed = (subject) => mails().includes(subject);
 const results = [];
 const check = (name, ok, detail = "") => {
   results.push(Boolean(ok));
@@ -30,17 +38,17 @@ sql(`insert into "ResellerTier" (id, name, "discountBps", "displayOrder", "creat
 
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
 
-async function register(name, company) {
+async function register(name, company, next = "") {
   const context = await browser.newContext();
   const page = await context.newPage();
   const email = `rs_${name}${stamp}@example.test`;
-  await page.goto(`${BASE}/register`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/register${next ? `?next=${encodeURIComponent(next)}` : ""}`, { waitUntil: "networkidle" });
   await page.getByLabel("Full name").fill(`Probe ${name}`);
   await page.getByLabel("Company name").fill(company);
   await page.getByLabel("Business email").fill(email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Create account" }).click();
-  await page.waitForURL("**/account", { timeout: 20000 }).catch(async (e) => { console.log("REGISTER:", page.url(), (await page.locator("main").innerText()).slice(0, 300)); throw e; });
+  await page.waitForURL(next ? `**${next}` : "**/account", { timeout: 20000 }).catch(async (e) => { console.log("REGISTER:", page.url(), (await page.locator("main").innerText()).slice(0, 300)); throw e; });
   return { context, page, email };
 }
 async function signInAdmin() {
@@ -60,30 +68,78 @@ try {
   const b = await register("bravo", `Bravo Resellers ${stamp}`);
   const admin = await signInAdmin();
 
-  // Before applying
+  // Onboarding
+  const visitor = await (await browser.newContext()).newPage();
+  await visitor.goto(`${BASE}/partner/apply`, { waitUntil: "load" });
+  check("a visitor sees the public application page", (await text(visitor)).includes("Create an account and apply"));
   await a.page.goto(`${BASE}/partner`, { waitUntil: "load" });
-  check("a stranger is offered the application, not the portal", (await text(a.page)).includes("Become a reseller"));
+  check("a stranger is sent to apply, not the portal", a.page.url().includes("/partner/apply"));
   await a.page.goto(`${BASE}/partner/marketplace`, { waitUntil: "load" });
   check("the marketplace is closed to an unapproved account", !(await text(a.page)).includes("Place order"));
 
-  // Apply
-  await a.page.goto(`${BASE}/partner/apply`, { waitUntil: "load" });
-  await a.page.getByLabel("Your name").fill("Probe Alpha");
-  await a.page.getByLabel(/I confirm the details/).check();
+  await a.page.goto(`${BASE}/partner/onboarding`, { waitUntil: "load" });
+  await a.page.getByLabel("Contact name").fill("Probe Alpha");
+  await a.page.getByLabel("GSTIN").fill("27AAPFU0939F1ZV");
+  await a.page.getByLabel("PAN", { exact: false }).first().fill("AAPFU0939F");
+  await a.page.getByLabel("Registered address").fill("1 Test Road");
+  await a.page.getByLabel("City").fill("Mumbai");
+  await a.page.getByLabel("State", { exact: false }).first().fill("Maharashtra");
+  await a.page.getByLabel("PIN code").fill("400001");
+  await a.page.getByLabel("Years in business").fill("6");
+  await a.page.getByLabel(/Your customers and what you sell/).fill("We sell Microsoft 365 to SMEs in Mumbai.");
+  await a.page.getByRole("button", { name: "Save", exact: true }).click();
+  await a.page.getByText(/Saved\. You can leave/).waitFor({ timeout: 10000 });
+  const accountId = sql(`select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name='Alpha Resellers ${stamp}'`);
+  check("the application is saved as a draft", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "DRAFT");
+  check("registration details are written to the company record", sql(`select gstin||'|'||pan from "Company" where name='Alpha Resellers ${stamp}'`) === "27AAPFU0939F1ZV|AAPFU0939F");
+
+  await a.page.getByLabel(/I confirm the details and documents are true/).check();
   await a.page.getByRole("button", { name: "Submit application" }).click();
-  await a.page.getByRole("heading", { name: /under review/ }).waitFor({ timeout: 10000 });
-  check("an application is accepted", true);
+  await a.page.getByText(/Before you submit, please add/).waitFor({ timeout: 10000 });
+  check("submitting without the required documents is refused", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "DRAFT");
+
+  for (const kind of ["GST_CERTIFICATE", "PAN"]) {
+    await a.page.locator('select[name="kind"]').selectOption(kind);
+    await a.page.locator('input[name="document"]').setInputFiles(PDF);
+    await a.page.getByRole("button", { name: "Upload", exact: true }).click();
+    await a.page.waitForTimeout(2000);
+  }
+  check("both required documents upload", sql(`select count(*) from "ResellerKycDocument" where "accountId"='${accountId}'`) === "2");
+  await a.page.reload({ waitUntil: "load" });
+  await a.page.getByLabel(/I confirm the details and documents are true/).check();
+  await a.page.getByRole("button", { name: "Submit application" }).click();
+  await a.page.getByRole("heading", { name: "Your application" }).waitFor({ timeout: 10000 });
+  check("a complete application can be submitted", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPLIED");
+  check("the applicant is emailed a confirmation", mailed("We have received your reseller application"));
   await a.page.goto(`${BASE}/partner`, { waitUntil: "load" });
   check("a pending applicant sees the review notice", (await text(a.page)).includes("under review"));
 
-  // Approve
-  const accountId = sql(`select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name='Alpha Resellers ${stamp}'`);
+  // Staff send it back, the applicant fixes and resubmits
+  await admin.page.goto(`${BASE}/admin/resellers/${accountId}`, { waitUntil: "load" });
+  await admin.page.getByLabel(/What should they add or correct/).fill("Please add a cancelled cheque.");
+  await admin.page.getByRole("button", { name: "Ask for more information" }).click();
+  await admin.page.waitForTimeout(2500);
+  check("staff can ask for more information", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "INFO_REQUESTED");
+  check("and the applicant is emailed", mailed("We need a little more for your reseller application"));
+  await a.page.goto(`${BASE}/partner`, { waitUntil: "load" });
+  check("the applicant lands back on the application with the request", a.page.url().includes("/partner/onboarding") && (await text(a.page)).includes("Please add a cancelled cheque"));
+  await a.page.getByLabel(/I confirm the details and documents are true/).check();
+  await a.page.getByRole("button", { name: "Submit again" }).click();
+  await a.page.waitForTimeout(2500);
+  check("and can resubmit", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPLIED");
+
+  // Approve (and mark a document checked first)
+  await admin.page.goto(`${BASE}/admin/resellers/${accountId}`, { waitUntil: "load" });
+  await admin.page.getByRole("button", { name: "Mark as checked" }).first().click();
+  await admin.page.waitForTimeout(2000);
+  check("staff can mark a KYC document as checked", sql(`select count(*) from "Document" where "verifiedAt" is not null and reference in (select "documentRef" from "ResellerKycDocument" where "accountId"='${accountId}')`) === "1");
   await admin.page.goto(`${BASE}/admin/resellers/${accountId}`, { waitUntil: "load" });
   await admin.page.getByLabel("Pricing tier").selectOption("rst" + stamp);
   await admin.page.getByLabel(/Credit limit/).fill("100000");
   await admin.page.getByRole("button", { name: "Approve" }).click();
   await admin.page.getByText("Saved.").first().waitFor({ timeout: 10000 });
   check("staff can approve with a tier and a credit limit", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPROVED");
+  check("and the reseller is emailed the decision", mailed("You are approved to resell"));
 
   // Customer + agreement
   await a.page.goto(`${BASE}/partner/customers`, { waitUntil: "load" });
@@ -105,6 +161,7 @@ try {
   await a.page.goto(`${BASE}/partner/marketplace`, { waitUntil: "load" });
   await a.page.getByLabel("Order for").selectOption({ index: 1 });
   await a.page.locator(`input[name="seats_${variantId}"]`).fill("2");
+  await a.page.getByLabel("Your PO or reference").fill("PO-VERIFY-1");
   await a.page.getByRole("button", { name: "Place order" }).click();
   await a.page.getByText(/Order RSO-[A-Z0-9-]+ placed/).waitFor({ timeout: 15000 });
   const line = sql(`select "unitMinor"||'|'||"seats" from "ResellerOrderLine" l join "ResellerOrder" o on o.id=l."orderId" where o."resellerId"='${accountId}' limit 1`);
@@ -112,6 +169,7 @@ try {
   check("the order is priced at the tier discount, not list", line === `${expectedUnit}|2`, `${line} vs ${expectedUnit}`);
   const owed = Number(sql(`select coalesce(sum("amountMinor"),0) from "ResellerLedgerEntry" where "resellerId"='${accountId}'`));
   const total = Number(sql(`select "totalMinor" from "ResellerOrder" where "resellerId"='${accountId}' limit 1`));
+  check("the reseller's own reference is kept on the order", sql(`select "customerRef" from "ResellerOrder" where "resellerId"='${accountId}'`) === "PO-VERIFY-1");
   check("placing the order charges the ledger by its total", owed === total && total > 0, `${owed} vs ${total}`);
 
   // Over the credit limit
@@ -135,6 +193,7 @@ try {
   await admin.page.getByRole("button", { name: "Mark submitted to Microsoft" }).click();
   await admin.page.waitForTimeout(2000);
   check("staff can mark an order submitted", sql(`select status from "ResellerOrder" where reference='${ref}'`) === "SUBMITTED");
+  check("and the reseller is emailed that update", mailed(`Order ${ref}: Your order is now: Submitted to Microsoft`));
   await admin.page.goto(`${BASE}/admin/reseller-orders/${ref}`, { waitUntil: "load" });
   await admin.page.getByRole("button", { name: "Mark provisioned" }).click();
   await admin.page.waitForTimeout(1500);
@@ -146,24 +205,61 @@ try {
   await a.page.goto(`${BASE}/partner/orders/${ref}`, { waitUntil: "load" });
   check("the reseller sees the subscription ID", (await text(a.page)).includes("sub-probe-123"));
 
-  // Invoice, raised when provisioned
-  const invoiceNo = sql(`select number from "ResellerInvoice" i join "ResellerOrder" o on o.id=i."orderId" where o.reference='${ref}'`);
-  check("provisioning issues a numbered invoice", /^TZR\/\d{4}-\d{2}\/\d{5}$/.test(invoiceNo), invoiceNo);
-  const invTotals = sql(`select i."totalMinor"=o."totalMinor" and i."taxMinor"=o."taxMinor" from "ResellerInvoice" i join "ResellerOrder" o on o.id=i."orderId" where o.reference='${ref}'`);
-  check("the invoice matches what the reseller was charged", invTotals === "t");
+  // Invoices are uploaded by hand, never generated
+  check("provisioning does not generate an invoice", sql(`select count(*) from "ResellerInvoice" i join "ResellerOrder" o on o.id=i."orderId" where o.reference='${ref}'`) === "0");
+  const invoiceNo = `INV-${stamp}`;
+  await admin.page.goto(`${BASE}/admin/reseller-orders/${ref}`, { waitUntil: "load" });
+  await admin.page.getByLabel("Invoice number").fill(invoiceNo);
+  await admin.page.getByLabel("Invoice date").fill("2026-11-29");
+  await admin.page.getByLabel(/Total including GST/).fill("4333.00");
+  await admin.page.locator('input[name="document"]').setInputFiles(PDF);
+  await admin.page.getByRole("button", { name: "Upload invoice" }).click();
+  await admin.page.waitForTimeout(3000);
+  const docRef = sql(`select "documentRef" from "ResellerInvoice" where number='${invoiceNo}'`);
+  check("staff can upload an invoice against an order", docRef.startsWith("DOC-"), docRef);
+  check("and the reseller is emailed that it is available", mailed(`Order ${ref}: Invoice ${invoiceNo} is available`));
   await a.page.goto(`${BASE}/partner/invoices`, { waitUntil: "load" });
-  check("the reseller lists the invoice", (await text(a.page)).includes(invoiceNo));
-  const invPage = await a.page.goto(`${BASE}/partner/invoices/${encodeURIComponent(invoiceNo)}`, { waitUntil: "load" });
-  check("and can open it", invPage?.status() === 200 && (await text(a.page)).includes("Tax invoice"));
-  const bInv = await b.page.goto(`${BASE}/partner/invoices/${encodeURIComponent(invoiceNo)}`, { waitUntil: "load" });
-  check("another reseller cannot open it", bInv?.status() === 404 || !(await text(b.page)).includes("Tax invoice"));
+  check("the reseller sees it under Invoices", (await text(a.page)).includes(invoiceNo));
+  const dl = await a.context.request.get(`${BASE}/documents/${docRef}`);
+  check("and can download the file", dl.status() === 200 && (dl.headers()["content-type"] ?? "").includes("pdf"));
+  const dlOther = await b.context.request.get(`${BASE}/documents/${docRef}`);
+  check("another reseller cannot download it", dlOther.status() === 404);
+  const dupe = await admin.page.evaluate(() => 0); void dupe;
+
+  // Conversation on the order, both ways, each emailed
+  await a.page.goto(`${BASE}/partner/orders/${ref}`, { waitUntil: "load" });
+  await a.page.getByLabel("Message").fill("Can you confirm the renewal date?");
+  await a.page.getByRole("button", { name: "Send message" }).click();
+  await a.page.waitForTimeout(2500);
+  check("a reseller can message about an order and gets a confirmation email", sql(`select count(*) from "ResellerOrderMessage" where "authorKind"='reseller'`) === "1" && mailed(`Order ${ref}: We received your message`));
+  await admin.page.goto(`${BASE}/admin/reseller-orders/${ref}`, { waitUntil: "load" });
+  await admin.page.locator('textarea[name="body"]').fill("Renewal is 29 Nov 2027.");
+  await admin.page.getByRole("button", { name: "Send and email" }).click();
+  await admin.page.waitForTimeout(2500);
+  check("staff reply is stored and emailed", sql(`select count(*) from "ResellerOrderMessage" where "authorKind"='staff'`) === "1" && mailed(`Order ${ref}: A message from TechZoid about your order`));
+
+  // Correcting subscription details emails the reseller
+  await admin.page.goto(`${BASE}/admin/reseller-orders/${ref}`, { waitUntil: "load" });
+  await admin.page.getByLabel(/Renews on/).last().fill("2027-11-29");
+  await admin.page.getByRole("button", { name: "Save and email the reseller" }).click();
+  await admin.page.waitForTimeout(2500);
+  check("correcting subscription details is emailed", mailed(`Order ${ref}: Subscription details updated`));
+
+  // Exports and reorder
+  const csv = await a.context.request.get(`${BASE}/partner/orders/export`);
+  const csvText = await csv.text();
+  check("a reseller can download their orders as CSV", csv.status() === 200 && csvText.includes(ref) && csvText.includes("PO-VERIFY-1"));
+  const csvB = await (await b.context.request.get(`${BASE}/partner/orders/export`)).text();
+  check("and it holds only their own", !csvB.includes(ref));
+  await a.page.goto(`${BASE}/partner/marketplace?reorder=${ref}`, { waitUntil: "load" });
+  check("order-the-same-again prefills the seats", (await a.page.locator(`input[name="seats_${variantId}"]`).inputValue()) === "2");
 
   // Change request: reduce seats
   await a.page.goto(`${BASE}/partner/orders/${ref}`, { waitUntil: "load" });
   await a.page.getByLabel(/Seats to keep/).fill("1");
   await a.page.getByRole("button", { name: "Send request" }).click();
   await a.page.waitForTimeout(2000);
-  check("a reseller can request a seat reduction", sql(`select count(*) from "ResellerChangeRequest" c join "ResellerOrder" o on o.id=c."orderId" where o.reference='${ref}' and c.status='OPEN' and c.seats=1`) === "1");
+  check("a reseller can request a seat reduction and gets a confirmation", mailed(`Order ${ref}: We received your change request`) && sql(`select count(*) from "ResellerChangeRequest" c join "ResellerOrder" o on o.id=c."orderId" where o.reference='${ref}' and c.status='OPEN' and c.seats=1`) === "1");
   await admin.page.goto(`${BASE}/admin/reseller-orders/changes`, { waitUntil: "load" });
   await admin.page.getByLabel(/What the reseller will read/).first().fill("Reduced in Partner Center");
   await admin.page.getByRole("button", { name: "Answer" }).first().click();
@@ -210,12 +306,28 @@ try {
   await admin.page.getByRole("button", { name: "Apply results" }).click();
   await admin.page.getByText(/1 order updated/).waitFor({ timeout: 10000 }).catch(async (e) => { console.log("IMPORT:", (await admin.page.locator("main").innerText()).slice(-600)); throw e; });
   check("a pasted distributor sheet updates the order and reports the bad row", sql(`select status||'|'||"channelOrderRef" from "ResellerOrder" where reference='${ref3}'`) === "PROVISIONED|SVX-77" && (await text(admin.page)).includes("RSO-NOPE"));
-  const seq = sql(`select count(distinct number) from "ResellerInvoice" where "resellerId"='${accountId}'`);
-  check("each provisioned order has its own invoice number", seq === "2", seq);
   await a.page.goto(`${BASE}/partner/renewals`, { waitUntil: "load" });
   check("the renewal date shows on the renewals page", (await text(a.page)).includes("Contoso Probe"));
   await a.page.goto(`${BASE}/partner/reports`, { waitUntil: "load" });
   check("the sales report lists the customer", (await text(a.page)).includes("Contoso Probe"));
+
+  // Invitations
+  const token = `verifytoken${stamp}`;
+  const cEmail = `rs_charlie${stamp}@example.test`;
+  sql(`insert into "ResellerInvite" (id, "tokenHash", email, "companyName", "tierId", "creditLimitMinor", "expiresAt", "createdByUserId", "createdAt") values ('rsi${stamp}', '${createHmac("sha256", SECRET).update(token).digest("hex")}', '${cEmail}', 'Charlie Resellers ${stamp}', 'rst${stamp}', 5000000, now() + interval '7 days', 'rsa${stamp}', now())`);
+  const c = await register("charlie", `Charlie Resellers ${stamp}`, `/partner/join/${token}`);
+  check("registering from an invitation returns to it", c.page.url().includes("/partner/join/"));
+  await c.page.getByRole("button", { name: "Accept and start the application" }).click();
+  await c.page.waitForURL("**/partner/onboarding", { timeout: 15000 });
+  check("accepting it opens a draft with the tier and credit staff chose", sql(`select r.status||'|'||r."tierId"||'|'||r."creditLimitMinor" from "ResellerAccount" r join "Company" c2 on c2.id=r."companyId" where c2.name='Charlie Resellers ${stamp}'`) === `DRAFT|rst${stamp}|5000000`);
+  const reuse = await (await browser.newContext()).newPage();
+  await reuse.goto(`${BASE}/partner/join/${token}`, { waitUntil: "load" });
+  check("an invitation cannot be used twice", (await text(reuse)).includes("not valid"));
+  await admin.page.goto(`${BASE}/admin/resellers`, { waitUntil: "load" });
+  await admin.page.getByLabel("Their email").fill(`rs_dana${stamp}@example.test`);
+  await admin.page.getByRole("button", { name: "Send invitation" }).click();
+  await admin.page.waitForTimeout(2500);
+  check("staff can invite a reseller by email", sql(`select count(*) from "ResellerInvite" where email='rs_dana${stamp}@example.test'`) === "1" && mailed("You are invited to resell Microsoft through TechZoid"));
 
   // Optional screenshots for review: SHOTS=/some/dir
   if (process.env.SHOTS) {
@@ -231,7 +343,9 @@ try {
     await shot(admin.page, `/admin/reseller-orders/${ref}`, "admin-order");
     await shot(a.page, "/partner/renewals", "partner-renewals");
     await shot(a.page, "/partner/invoices", "partner-invoices");
-    await shot(a.page, `/partner/invoices/${encodeURIComponent(invoiceNo)}`, "partner-invoice");
+    await shot(admin.page, `/admin/reseller-orders/${ref}`, "admin-order-full");
+    await shot(a.page, "/partner/onboarding", "partner-onboarding");
+    await shot(a.page, `/partner/orders/${ref}`, "partner-order-full");
     await shot(a.page, "/partner/reports", "partner-reports");
     await shot(a.page, "/partner/account", "partner-account");
     await shot(admin.page, "/admin/reseller-orders/import", "admin-import");
@@ -261,12 +375,16 @@ try {
 } finally {
   await browser.close();
   for (const statement of [
+    `delete from "ResellerOrderMessage" where "orderId" in (select o.id from "ResellerOrder" o join "ResellerAccount" r on r.id=o."resellerId" join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
+    `delete from "ResellerKycDocument" where "accountId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
+    `delete from "ResellerInvite" where email like 'rs_%${stamp}@example.test'`,
     `delete from "ResellerChangeRequest" where "resellerId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
     `delete from "ResellerInvoice" where "resellerId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
     `delete from "ResellerLedgerEntry" where "resellerId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
     `delete from "ResellerOrder" where "resellerId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
     `delete from "ResellerCustomer" where "resellerId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
     `delete from "ResellerAccount" where "companyId" in (select id from "Company" where name like '%Resellers ${stamp}')`,
+    `delete from "Document" where "companyId" in (select id from "Company" where name like '%Resellers ${stamp}')`,
     `delete from "ResellerTier" where id='rst${stamp}'`,
     `delete from "User" where email like 'rs_%${stamp}@example.test'`,
     `delete from "Company" where name like '%Resellers ${stamp}'`,

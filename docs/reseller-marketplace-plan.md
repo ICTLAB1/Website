@@ -107,7 +107,7 @@ Dark-launched: nothing in the public navigation links to it. Reachable at `/part
 
 Added on top of Phase 1:
 
-- **Invoices.** Provisioning an order raises one tax invoice to the reseller, numbered `TZR/<financial year>/<5 digits>` from an atomic per-year counter (no gaps, no repeats). CGST+SGST or IGST is chosen by comparing TechZoid's and the reseller's GSTIN state codes, and is not guessed when either is missing. Printable at `/partner/invoices/<number>` (browser print, Save as PDF). SAC 997331 and the wording should be confirmed by your accountant before the first real invoice.
+- **Invoices (uploaded by hand, never generated).** Raise the invoice in your accounting software, then on the order page enter its number, date and total including GST and attach the PDF (Reseller orders, open the order, Invoices). The reseller sees it under Invoices and on the order, can download it, and is emailed. The file is a private document owned by the reseller's company; no other reseller can open it. Staff can remove a wrong invoice (the file is kept on record) and upload a corrected one. Uploading and removing needs `resellers.approve`.
 - **Renewals** (`/partner/renewals`): provisioned subscriptions by renewal date with 30-day and overdue badges.
 - **Change requests:** a reseller asks to reduce seats, cancel or renew a provisioned line; staff answer under Reseller orders, Change requests, and the reseller is emailed. Adding seats is a new order.
 - **Customers:** edit and archive (blocked while orders are in progress; the tenant domain cannot change).
@@ -121,3 +121,15 @@ Neither is connected by API (confirmed: both are web portals only), so there is 
 - an **import** page that takes a pasted sheet of results (distributor order number, status, subscription ID, renewal date), applies each order independently, reports every row that could not be applied, and emails the reseller on each change. A result that arrives already Provisioned passes through Submitted first.
 
 If either distributor later offers an API, the single place to add it is `src/lib/reseller/service.ts` (`moveOrder` / `updateChannel`); the data model already holds the channel, channel order number and cost.
+
+## Onboarding, messages and email (third pass)
+
+**Onboarding.** `/partner/apply` is a public page explaining the steps. A visitor creates an account (the register page now returns them to where they were heading) and completes `/partner/onboarding`: business details (GSTIN, PAN, address, years in business, partner ID, expected volume, a note), document uploads (GST certificate and PAN card required; cancelled cheque, incorporation and Microsoft partner certificate optional), and acceptance of the reseller terms. It saves as a **draft** as they go and cannot be submitted until the required items are present. Registration facts are written to the company record, not copied. Staff review everything on the reseller page, mark each document as checked, and can **ask for more information** (emailed; the applicant edits and resubmits), approve with a tier and credit limit, or reject. Applicants with a draft or an information request are always sent back to onboarding rather than the portal.
+
+**Invitations.** Admin, Resellers, Invite a reseller emails a personal link (valid 14 days, single use, bound to the invited email address). They register or sign in, accept, and arrive with a draft carrying the tier and credit limit staff chose. Approval is still a person's decision.
+
+**Order conversation.** Resellers and staff can message each other on any order; each message is emailed to the other side (staff are notified internally).
+
+**Email on every update.** The reseller contact and the person who placed the order are emailed, from one place (`src/lib/reseller/notify.ts`), for: order placed, every status change (submitted, provisioned, needs attention, cancelled), an invoice added or withdrawn, a staff message, subscription details corrected, a change request received, answered or declined, an order withdrawn, a payment or ledger adjustment, and each onboarding step (received, more information needed, approved, rejected, suspended, reinstated, invitation). Channel, distributor order number and cost are staff-only and never emailed.
+
+**Also added:** the reseller's own PO/reference on each order, "order the same again", CSV downloads of orders and statement, and a dashboard with renewals due in 30 days, open requests and a needs-attention banner.

@@ -8,8 +8,6 @@ import { publicReference } from "@/lib/auth/tokens";
 import { effectivePriceMinor } from "@/lib/money";
 import { priceLine, summarise, withinCredit, creditAvailable, type PricedLine } from "@/lib/reseller/pricing";
 import { ORDER_STATUS_LABEL, resellerMayCancel, staffMayMove } from "@/lib/reseller/status";
-import { financialYear, invoiceNumber, invoiceTax } from "@/lib/reseller/invoice-math";
-import { getSiteConfig } from "@/lib/site-config";
 
 /**
  * The reseller portal's operations.
@@ -84,35 +82,9 @@ export async function marketplaceProducts() {
 
 /* ───────────────────────── applying and deciding ───────────────────────── */
 
-export async function createApplication(input: {
-  companyId: string;
-  applicantUserId: string;
-  contactName: string;
-  contactEmail: string;
-  contactPhone?: string;
-  businessNote?: string;
-}): Promise<{ ok: true; id: string } | OrderFailure> {
-  const existing = await prisma.resellerAccount.findUnique({ where: { companyId: input.companyId }, select: { id: true } });
-  if (existing) return { ok: false, error: "Your company has already applied." };
-  const created = await prisma.resellerAccount.create({
-    data: {
-      companyId: input.companyId,
-      applicantUserId: input.applicantUserId,
-      contactName: input.contactName,
-      contactEmail: input.contactEmail,
-      contactPhone: input.contactPhone || null,
-      businessNote: input.businessNote || null,
-      agreementVersion: "application-declaration-2026-11",
-      agreementAcceptedAt: new Date(),
-    },
-    select: { id: true },
-  });
-  return { ok: true, id: created.id };
-}
-
 export async function decideApplication(input: {
   accountId: string;
-  decision: "APPROVE" | "REJECT" | "SUSPEND" | "REINSTATE";
+  decision: "APPROVE" | "REJECT" | "SUSPEND" | "REINSTATE" | "REQUEST_INFO";
   tierId?: string | null;
   creditLimitMinor?: number;
   decisionNote?: string | null;
@@ -121,8 +93,15 @@ export async function decideApplication(input: {
 }): Promise<{ ok: true; status: ResellerAccount["status"] } | OrderFailure> {
   const account = await prisma.resellerAccount.findUnique({ where: { id: input.accountId } });
   if (!account) return { ok: false, error: "That reseller no longer exists." };
-  const target = { APPROVE: "APPROVED", REJECT: "REJECTED", SUSPEND: "SUSPENDED", REINSTATE: "APPROVED" } as const;
+  const target = { APPROVE: "APPROVED", REJECT: "REJECTED", SUSPEND: "SUSPENDED", REINSTATE: "APPROVED", REQUEST_INFO: "INFO_REQUESTED" } as const;
   const status = target[input.decision];
+
+  if (account.status === "DRAFT") return { ok: false, error: "This application has not been submitted yet, so there is nothing to decide." };
+  if (input.decision === "REQUEST_INFO" && !input.decisionNote?.trim()) return { ok: false, error: "Say what the applicant needs to add or correct." };
+  if ((input.decision === "REQUEST_INFO" || input.decision === "REJECT") && !["APPLIED", "INFO_REQUESTED", "REJECTED"].includes(account.status)) {
+    return { ok: false, error: "Only an application still under review can be sent back or rejected." };
+  }
+  if (input.decision === "APPROVE" && !["APPLIED", "INFO_REQUESTED", "REJECTED", "APPROVED"].includes(account.status)) return { ok: false, error: "Only an application under review can be approved." };
 
   // Approving needs a tier: a reseller with no tier would be charged list price by accident.
   if (input.decision === "APPROVE" || input.decision === "REINSTATE") {
@@ -141,6 +120,7 @@ export async function decideApplication(input: {
       ...(input.tierId ? { tierId: input.tierId } : {}),
       ...(input.creditLimitMinor !== undefined ? { creditLimitMinor: input.creditLimitMinor } : {}),
       decisionNote: input.decisionNote || null,
+      ...(input.decision === "REQUEST_INFO" ? { infoRequest: input.decisionNote } : {}),
       ...(input.kycNotes !== undefined ? { kycNotes: input.kycNotes || null } : {}),
       decidedAt: new Date(),
       decidedByUserId: input.decidedByUserId,
@@ -175,6 +155,7 @@ export async function placeOrder(input: {
   customerId: string;
   lines: Array<{ variantId: string; seats: number }>;
   note?: string | null;
+  customerRef?: string | null;
 }): Promise<PlacedOrder | OrderFailure> {
   if (input.account.status !== "APPROVED") return { ok: false, error: "Your reseller account is not active, so orders cannot be placed." };
 
@@ -239,6 +220,7 @@ export async function placeOrder(input: {
           totalMinor: totals.totalMinor,
           placedByUserId: input.placedByUserId,
           note: input.note || null,
+          customerRef: input.customerRef || null,
           lines: {
             create: priced.map(({ variant, line }) => ({
               productId: variant.product.id,
@@ -320,8 +302,6 @@ export async function moveOrder(input: StaffMove): Promise<{ ok: true; resellerI
   }
 
   const now = new Date();
-  const supplierGstin = input.to === "PROVISIONED" ? ((await getSiteConfig()).gstin ?? null) : null;
-  const buyerGstin = input.to === "PROVISIONED" ? ((await prisma.resellerAccount.findUnique({ where: { id: order.resellerId }, select: { company: { select: { gstin: true } } } }))?.company.gstin ?? null) : null;
   await prisma.$transaction(async (tx) => {
     await tx.resellerOrder.update({
       where: { id: order.id },
@@ -346,7 +326,6 @@ export async function moveOrder(input: StaffMove): Promise<{ ok: true; resellerI
       data: { orderId: order.id, status: input.to, message: input.message?.trim() || ORDER_STATUS_LABEL[input.to], actorUserId: input.actorUserId, actorKind: "staff" },
     });
     if (input.to === "CANCELLED") await reverseCharge(tx, order, input.actorUserId, `Order ${order.reference} cancelled by TechZoid`);
-    if (input.to === "PROVISIONED") await issueInvoice(tx, order, supplierGstin, buyerGstin, now);
   });
   return { ok: true, resellerId: order.resellerId, statusLabel: ORDER_STATUS_LABEL[input.to] };
 }
@@ -369,35 +348,6 @@ export async function recordLedgerEntry(input: {
   });
 }
 
-
-/* ───────────────────────── invoices ───────────────────────── */
-
-/** Raised once, when an order is provisioned. Numbers come from an atomic per-year counter, so they never repeat or skip. */
-async function issueInvoice(
-  tx: Prisma.TransactionClient,
-  order: { id: string; resellerId: string; lines: Array<{ lineMinor: number; gstRatePercent: number }>; subtotalMinor: number },
-  supplierGstin: string | null,
-  buyerGstin: string | null,
-  now: Date,
-) {
-  if (await tx.resellerInvoice.findUnique({ where: { orderId: order.id }, select: { id: true } })) return;
-  const fy = financialYear(now);
-  const counter = await tx.resellerInvoiceCounter.upsert({ where: { financialYear: fy }, create: { financialYear: fy, last: 1 }, update: { last: { increment: 1 } }, select: { last: true } });
-  const tax = invoiceTax(order.lines, supplierGstin, buyerGstin);
-  await tx.resellerInvoice.create({
-    data: {
-      number: invoiceNumber(fy, counter.last),
-      orderId: order.id,
-      resellerId: order.resellerId,
-      issuedAt: now,
-      subtotalMinor: order.subtotalMinor,
-      taxMinor: tax.taxMinor,
-      totalMinor: order.subtotalMinor + tax.taxMinor,
-      buyerGstin,
-      supplierGstin,
-    },
-  });
-}
 
 /* ───────────────────────── channels ───────────────────────── */
 

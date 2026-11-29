@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
 import { PartnerNav } from "@/components/layout/partner-nav";
-import { ButtonLink } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/guards";
 import { formatMoney } from "@/lib/money";
 import { creditSummary, resellerForCompany } from "@/lib/reseller/service";
@@ -22,13 +22,9 @@ export default async function PartnerLayout({ children }: { children: React.Reac
   const user = await requireUser("/partner");
   const account = await resellerForCompany(user.companyId);
 
-  if (!account) {
-    return (
-      <Notice title="Become a reseller" body="Apply to resell Microsoft cloud subscriptions through TechZoid. You will manage your own customers and place orders here.">
-        <ButtonLink href="/partner/apply">Apply now</ButtonLink>
-      </Notice>
-    );
-  }
+  // Not applied yet, or still filling the application in: onboarding is the place for both.
+  if (!account) redirect("/partner/apply");
+  if (account.status === "DRAFT" || account.status === "INFO_REQUESTED") redirect("/partner/onboarding");
   if (account.status === "APPLIED") {
     return <Notice title="Your application is under review" body="We will email you as soon as it has been decided. There is nothing more you need to do." />;
   }

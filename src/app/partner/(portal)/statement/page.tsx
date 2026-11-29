@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { EmptyState } from "@/components/ui/states";
 import { requireUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
@@ -19,6 +20,8 @@ export default async function PartnerStatement() {
     balance: entries.slice(0, index + 1).reduce((sum, e) => sum + e.amountMinor, 0),
   }));
   return (
+    <>
+    <p className="mb-3 text-right text-[13px]"><Link prefetch={false} href="/partner/statement/export" className="font-medium text-accent-700">Download as CSV</Link></p>
     <div className="scroll-x rounded-(--radius-lg) border border-line bg-white">
       <table className="w-full min-w-[640px] text-left text-[14px]">
         <thead className="border-b border-line text-[12px] uppercase tracking-wide text-ink-500">
@@ -37,5 +40,6 @@ export default async function PartnerStatement() {
         </tbody>
       </table>
     </div>
+    </>
   );
 }

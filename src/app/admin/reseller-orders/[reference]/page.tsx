@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { AdminForm } from "@/components/admin/admin-form";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { StatusBadge } from "@/components/ui/badge";
-import { moveResellerOrder, setOrderChannel } from "@/app/admin/reseller-actions";
+import { editSubscriptionDetails, moveResellerOrder, removeResellerInvoice, sendStaffOrderMessage, setOrderChannel, uploadResellerInvoice } from "@/app/admin/reseller-actions";
 import { can } from "@/lib/auth/capabilities";
 import { requireCapability } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
@@ -20,7 +20,7 @@ export default async function AdminResellerOrder({ params }: { params: Promise<{
   const { reference } = await params;
   const order = await prisma.resellerOrder.findUnique({
     where: { reference },
-    include: { customer: true, invoice: { select: { number: true, totalMinor: true } }, changes: { where: { status: "OPEN" } }, lines: true, events: { orderBy: { createdAt: "desc" } }, reseller: { select: { id: true, contactName: true, contactEmail: true, company: { select: { name: true } } } } },
+    include: { customer: true, invoices: { orderBy: { invoiceDate: "desc" } }, messages: { orderBy: { createdAt: "asc" } }, changes: { where: { status: "OPEN" } }, lines: true, events: { orderBy: { createdAt: "desc" } }, reseller: { select: { id: true, contactName: true, contactEmail: true, company: { select: { name: true } } } } },
   });
   if (!order) notFound();
   const next = STAFF_TRANSITIONS[order.status];
@@ -42,6 +42,7 @@ export default async function AdminResellerOrder({ params }: { params: Promise<{
           <dt className="text-ink-500">Customer</dt><dd>{order.customer.name}</dd>
           <dt className="text-ink-500">Tenant domain</dt><dd className="font-mono">{order.customer.tenantDomain}</dd>
           <dt className="text-ink-500">Agreement accepted</dt><dd>{order.customer.agreementAcceptedAt ? `${order.customer.agreementAcceptedBy}, ${formatDate(order.customer.agreementAcceptedAt)}` : "Not recorded"}</dd>
+          {order.customerRef ? (<><dt className="text-ink-500">Reseller reference</dt><dd>{order.customerRef}</dd></>) : null}
           {order.note ? (<><dt className="text-ink-500">Reseller note</dt><dd className="whitespace-pre-line">{order.note}</dd></>) : null}
         </dl>
         <ul className="mt-4 divide-y divide-line text-[14px]">
@@ -73,7 +74,66 @@ export default async function AdminResellerOrder({ params }: { params: Promise<{
         </section>
       ) : null}
 
-      {order.invoice ? <p className="text-[14px]">Invoice issued: <span className="font-medium">{order.invoice.number}</span> · {formatMoney(order.invoice.totalMinor)}</p> : null}
+      <section className="max-w-2xl space-y-3">
+        <h2 className="text-[17px] font-semibold text-graphite-900">Invoices</h2>
+        <p className="text-[13px] text-ink-600">Invoices are raised in your accounting software and uploaded here by hand; nothing is generated. The reseller sees each one against this order and is emailed when it is added.</p>
+        <ul className="divide-y divide-line rounded-(--radius-lg) border border-line bg-white text-[14px]">
+          {order.invoices.map((i) => (
+            <li key={i.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+              <span className="font-medium">{i.number}</span><span className="text-ink-600">{formatDate(i.invoiceDate)}</span><span className="tabular-nums">{formatMoney(i.amountMinor)}</span>
+              <a href={`/documents/${i.documentRef}`} className="text-accent-700">Open</a>
+              {can(staff, "resellers.approve") ? <AdminForm action={removeResellerInvoice} submitLabel="Remove" pendingLabel="Removing…" variant="outline" compact hidden={{ id: i.id }} /> : null}
+            </li>
+          ))}
+          {order.invoices.length === 0 ? <li className="px-4 py-2.5 text-ink-500">None yet.</li> : null}
+        </ul>
+        {can(staff, "resellers.approve") ? (
+          <div className="rounded-(--radius-lg) border border-dashed border-line-strong p-4">
+            <AdminForm action={uploadResellerInvoice} submitLabel="Upload invoice" pendingLabel="Uploading…" compact hidden={{ reference: order.reference }}>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label="Invoice number" name="number" required><Input name="number" required maxLength={40} /></Field>
+                <Field label="Invoice date" name="invoiceDate" required><Input name="invoiceDate" type="date" required /></Field>
+                <Field label="Total including GST (₹)" name="amountRupees" required><Input name="amountRupees" type="number" step="0.01" min={0} required /></Field>
+                <Field label="File" name="document" required><Input name="document" type="file" required accept=".pdf,.png,.jpg,.jpeg" /></Field>
+              </div>
+              <Field label="Note" name="note"><Input name="note" maxLength={300} /></Field>
+            </AdminForm>
+          </div>
+        ) : null}
+      </section>
+
+      {order.status === "PROVISIONED" && mayMove ? (
+        <section className="max-w-2xl space-y-3">
+          <h2 className="text-[17px] font-semibold text-graphite-900">Correct subscription details</h2>
+          <AdminForm action={editSubscriptionDetails} submitLabel="Save and email the reseller" pendingLabel="Saving…" variant="outline" compact hidden={{ reference: order.reference }}>
+            {order.lines.map((l) => (
+              <div key={l.id} className="grid gap-3 sm:grid-cols-2">
+                <Field label={`${l.variantName}: subscription ID`} name={`sub_${l.id}`} required><Input name={`sub_${l.id}`} required defaultValue={l.subscriptionRef ?? ""} /></Field>
+                <Field label="Renews on" name={`renews_${l.id}`}><Input name={`renews_${l.id}`} type="date" defaultValue={dateInputValue(l.renewsAt)} /></Field>
+              </div>
+            ))}
+          </AdminForm>
+        </section>
+      ) : null}
+
+      <section className="max-w-2xl space-y-3">
+        <h2 className="text-[17px] font-semibold text-graphite-900">Conversation with the reseller</h2>
+        <ul className="space-y-2">
+          {order.messages.map((m) => (
+            <li key={m.id} className={m.authorKind === "staff" ? "rounded-(--radius-md) bg-surface-muted px-4 py-3 text-[14px]" : "rounded-(--radius-md) border border-line bg-white px-4 py-3 text-[14px]"}>
+              <p className="text-[12px] text-ink-500">{m.authorKind === "staff" ? "TechZoid" : "Reseller"} · {formatDateTime(m.createdAt)}</p>
+              <p className="mt-1 whitespace-pre-line">{m.body}</p>
+            </li>
+          ))}
+          {order.messages.length === 0 ? <li className="text-[14px] text-ink-500">No messages.</li> : null}
+        </ul>
+        {mayMove ? (
+          <AdminForm action={sendStaffOrderMessage} submitLabel="Send and email" pendingLabel="Sending…" variant="outline" compact hidden={{ reference: order.reference }}>
+            <Field label="Message" name="body" required><Textarea name="body" rows={3} required maxLength={2000} /></Field>
+          </AdminForm>
+        ) : null}
+      </section>
+
       {order.changes.length > 0 ? <p className="rounded-(--radius-md) bg-warning-50 px-4 py-3 text-[14px] text-warning-800">This order has {order.changes.length} open change request{order.changes.length === 1 ? "" : "s"}. <Link href="/admin/reseller-orders/changes" className="font-medium underline">Answer them</Link>.</p> : null}
 
       {mayMove && next.length > 0 ? (

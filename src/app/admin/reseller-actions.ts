@@ -6,10 +6,14 @@ import { guard, isFailure } from "@/lib/admin/guard";
 import type { AdminActionState } from "@/lib/admin/types";
 import { recordAudit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
-import { notifyResellerDecision, notifyResellerOrderStatus } from "@/lib/emails/reseller";
+import { appUrl } from "@/lib/env";
+import { notifyResellerDecision, notifyResellerInfoRequested, notifyResellerInvite, notifyResellerPayment } from "@/lib/emails/reseller";
+import { storeDocument, MAX_DOCUMENT_BYTES } from "@/lib/documents";
+import { emailOrderUpdate } from "@/lib/reseller/notify";
+import { createInvite, INVITE_DAYS } from "@/lib/reseller/onboarding";
 import { parseImport } from "@/lib/reseller/csv";
 import { decideApplication, moveOrder, recordLedgerEntry, resolveChange, updateChannel } from "@/lib/reseller/service";
-import { decisionSchema, ledgerSchema, tierSchema } from "@/lib/reseller/validation";
+import { decisionSchema, inviteSchema, invoiceSchema, ledgerSchema, messageSchema, tierSchema } from "@/lib/reseller/validation";
 
 /**
  * Reseller administration. Reading is `resellers.read`; day-to-day order work is
@@ -47,8 +51,12 @@ export async function decideReseller(_previous: AdminActionState, formData: Form
   await recordAudit({ actorId: staff.id, action: `reseller.${parsed.data.decision.toLowerCase()}`, entityType: "ResellerAccount", entityId: accountId, metadata: { status: result.status } });
   const account = await prisma.resellerAccount.findUnique({ where: { id: accountId }, select: { contactEmail: true, contactName: true, company: { select: { name: true } } } });
   if (account) {
-    const label = { APPROVE: "APPROVED", REJECT: "REJECTED", SUSPEND: "SUSPENDED", REINSTATE: "REINSTATED" } as const;
-    await notifyResellerDecision({ to: account.contactEmail, contactName: account.contactName, company: account.company.name, decision: label[parsed.data.decision], note: parsed.data.decisionNote || null });
+    if (parsed.data.decision === "REQUEST_INFO") {
+      await notifyResellerInfoRequested({ to: account.contactEmail, contactName: account.contactName, company: account.company.name, message: parsed.data.decisionNote ?? "" });
+    } else {
+      const label = { APPROVE: "APPROVED", REJECT: "REJECTED", SUSPEND: "SUSPENDED", REINSTATE: "REINSTATED" } as const;
+      await notifyResellerDecision({ to: account.contactEmail, contactName: account.contactName, company: account.company.name, decision: label[parsed.data.decision], note: parsed.data.decisionNote || null });
+    }
   }
   revalidatePath("/admin/resellers");
   revalidatePath(`/admin/resellers/${accountId}`);
@@ -67,8 +75,10 @@ export async function addLedgerEntry(_previous: AdminActionState, formData: Form
 
   const entry = await recordLedgerEntry({ resellerId, kind: parsed.data.kind, amountRupees: parsed.data.amountRupees, reference: parsed.data.reference, note: parsed.data.note, createdByUserId: staff.id });
   await recordAudit({ actorId: staff.id, action: "reseller.ledger", entityType: "ResellerLedgerEntry", entityId: entry.id, metadata: { kind: parsed.data.kind, amountMinor: entry.amountMinor } });
+  const owner = await prisma.resellerAccount.findUnique({ where: { id: resellerId }, select: { contactEmail: true, contactName: true } });
+  if (owner) await notifyResellerPayment({ to: owner.contactEmail, contactName: owner.contactName, amountMinor: entry.amountMinor, reference: parsed.data.reference, kind: parsed.data.kind, note: parsed.data.note });
   revalidatePath(`/admin/resellers/${resellerId}`);
-  return { status: "success", message: "Ledger entry recorded." };
+  return { status: "success", message: "Ledger entry recorded and the reseller emailed." };
 }
 
 export async function saveResellerTier(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
@@ -119,10 +129,7 @@ export async function moveResellerOrder(_previous: AdminActionState, formData: F
   if (!result.ok) return fail(result.error);
 
   await recordAudit({ actorId: staff.id, action: `reseller.order.${to.toLowerCase()}`, entityType: "ResellerOrder", entityId: reference });
-  const order = await prisma.resellerOrder.findUnique({ where: { reference }, select: { reseller: { select: { contactEmail: true, contactName: true } } } });
-  if (order) {
-    await notifyResellerOrderStatus({ reference, statusLabel: result.statusLabel, contactEmail: order.reseller.contactEmail, contactName: order.reseller.contactName, message: String(formData.get("message") ?? "") || null });
-  }
+  await emailOrderUpdate(reference, `Your order is now: ${result.statusLabel}`, String(formData.get("message") ?? "") || null);
   revalidatePath("/admin/reseller-orders");
   revalidatePath(`/admin/reseller-orders/${reference}`);
   return { status: "success", message: `Order is now ${result.statusLabel.toLowerCase()}.` };
@@ -145,6 +152,7 @@ export async function setOrderChannel(_previous: AdminActionState, formData: For
   const result = await updateChannel({ reference, channel: channel as "MANUAL" | "PARTNER_CENTER" | "INGRAM" | "SAVEX", channelOrderRef: String(formData.get("channelOrderRef") ?? "").trim() || null, costs, actorUserId: staff.id });
   if (!result.ok) return fail(result.error);
   await recordAudit({ actorId: staff.id, action: "reseller.order.channel", entityType: "ResellerOrder", entityId: reference, metadata: { channel } });
+  // Channel, channel order number and cost are staff-only and never emailed.
   revalidatePath(`/admin/reseller-orders/${reference}`);
   return { status: "success", message: "Saved." };
 }
@@ -159,8 +167,7 @@ export async function answerResellerChange(_previous: AdminActionState, formData
   const result = await resolveChange({ id: String(formData.get("id") ?? ""), outcome, resolution, actorUserId: staff.id });
   if (!result.ok) return fail(result.error);
   await recordAudit({ actorId: staff.id, action: `reseller.change.${outcome.toLowerCase()}`, entityType: "ResellerChangeRequest", entityId: String(formData.get("id") ?? "") });
-  const reseller = await prisma.resellerAccount.findUnique({ where: { id: result.resellerId }, select: { contactEmail: true, contactName: true } });
-  if (reseller) await notifyResellerOrderStatus({ reference: result.orderReference, statusLabel: outcome === "DONE" ? "Change completed" : "Change declined", contactEmail: reseller.contactEmail, contactName: reseller.contactName, message: resolution });
+  await emailOrderUpdate(result.orderReference, outcome === "DONE" ? "Your change request is complete" : "Your change request was declined", resolution);
   revalidatePath("/admin/reseller-orders/changes");
   return { status: "success", message: "Answered. The reseller has been emailed." };
 }
@@ -206,10 +213,119 @@ export async function importResellerSheet(_previous: AdminActionState, formData:
     if (result.ok) {
       applied += 1;
       await recordAudit({ actorId: staff.id, action: `reseller.order.${status.toLowerCase()}`, entityType: "ResellerOrder", entityId: reference, metadata: { via: "sheet" } });
-      const owner = await prisma.resellerAccount.findUnique({ where: { id: result.resellerId }, select: { contactEmail: true, contactName: true } });
-      if (owner) await notifyResellerOrderStatus({ reference, statusLabel: result.statusLabel, contactEmail: owner.contactEmail, contactName: owner.contactName, message });
+      await emailOrderUpdate(reference, `Your order is now: ${result.statusLabel}`, message);
     } else report.push(`${reference}: ${result.error}`);
   }
   revalidatePath("/admin/reseller-orders");
   return { status: report.length > 0 && applied === 0 ? "error" : "success", message: `${applied} order${applied === 1 ? "" : "s"} updated.${report.length ? ` Not applied: ${report.join(" ")}` : ""}` };
+}
+
+
+/** Hand-uploaded invoice. Nothing is generated: staff attach the PDF raised in their accounting software. */
+export async function uploadResellerInvoice(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.approve" });
+  if (isFailure(staff)) return staff;
+  const parsed = invoiceSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return fail("Please check the highlighted fields.", flatten(parsed.error));
+  const file = formData.get("document");
+  if (!(file instanceof File) || file.size === 0) return fail("Choose the invoice file.", { document: ["Choose a file."] });
+  if (file.size > MAX_DOCUMENT_BYTES) return fail("That file is larger than 10 MB.", { document: ["Too large"] });
+  const order = await prisma.resellerOrder.findUnique({ where: { reference: parsed.data.reference }, select: { id: true, resellerId: true, status: true, reseller: { select: { companyId: true } } } });
+  if (!order) return fail("That order was not found.");
+  if (await prisma.resellerInvoice.findUnique({ where: { number: parsed.data.number }, select: { id: true } })) return fail("An invoice with that number is already on record.", { number: ["Already used."] });
+
+  const stored = await storeDocument({ buffer: Buffer.from(await file.arrayBuffer()), filename: file.name, kind: "INVOICE", companyId: order.reseller.companyId, userId: staff.id, note: `Invoice ${parsed.data.number}` });
+  if (!stored.ok) return fail(stored.reason === "unsupported" ? "We could not read that file. Send a PDF, an image or an Office document." : "That file could not be stored. Please try again.", { document: ["Not accepted"] });
+
+  const invoice = await prisma.resellerInvoice.create({
+    data: { number: parsed.data.number, orderId: order.id, resellerId: order.resellerId, invoiceDate: new Date(`${parsed.data.invoiceDate}T00:00:00.000Z`), amountMinor: Math.round(parsed.data.amountRupees * 100), note: parsed.data.note || null, documentRef: stored.document.reference, uploadedByUserId: staff.id },
+    select: { id: true },
+  });
+  await recordAudit({ actorId: staff.id, action: "reseller.invoice.uploaded", entityType: "ResellerInvoice", entityId: invoice.id, metadata: { number: parsed.data.number } });
+  await emailOrderUpdate(parsed.data.reference, `Invoice ${parsed.data.number} is available`, "Your invoice has been added to this order. Sign in to the partner portal to download it.", [["Invoice", parsed.data.number], ["Amount", `₹${parsed.data.amountRupees.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`]]);
+  revalidatePath(`/admin/reseller-orders/${parsed.data.reference}`);
+  revalidatePath("/partner/invoices");
+  return { status: "success", message: "Invoice uploaded. The reseller can see it now and has been emailed." };
+}
+
+export async function removeResellerInvoice(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.approve" });
+  if (isFailure(staff)) return staff;
+  const invoice = await prisma.resellerInvoice.findUnique({ where: { id: String(formData.get("id") ?? "") }, include: { order: { select: { reference: true } } } });
+  if (!invoice) return fail("That invoice no longer exists.");
+  await prisma.$transaction([
+    prisma.resellerInvoice.delete({ where: { id: invoice.id } }),
+    prisma.document.updateMany({ where: { reference: invoice.documentRef }, data: { deletedAt: new Date() } }),
+  ]);
+  await recordAudit({ actorId: staff.id, action: "reseller.invoice.removed", entityType: "ResellerInvoice", entityId: invoice.id, metadata: { number: invoice.number } });
+  await emailOrderUpdate(invoice.order.reference, `Invoice ${invoice.number} was withdrawn`, "This invoice was removed, usually so a corrected one can be uploaded. You will be emailed when it is replaced.");
+  revalidatePath(`/admin/reseller-orders/${invoice.order.reference}`);
+  revalidatePath("/partner/invoices");
+  return { status: "success", message: "Invoice removed. The file is kept on record." };
+}
+
+export async function sendStaffOrderMessage(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.write" });
+  if (isFailure(staff)) return staff;
+  const parsed = messageSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Write a message.");
+  const order = await prisma.resellerOrder.findUnique({ where: { reference: parsed.data.reference }, select: { id: true } });
+  if (!order) return fail("That order was not found.");
+  await prisma.resellerOrderMessage.create({ data: { orderId: order.id, authorKind: "staff", authorUserId: staff.id, body: parsed.data.body } });
+  await emailOrderUpdate(parsed.data.reference, "A message from TechZoid about your order", parsed.data.body);
+  revalidatePath(`/admin/reseller-orders/${parsed.data.reference}`);
+  return { status: "success", message: "Sent and emailed." };
+}
+
+/** Correct a subscription ID or renewal date after provisioning. The reseller is told, since it is on their order. */
+export async function editSubscriptionDetails(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.write" });
+  if (isFailure(staff)) return staff;
+  const reference = String(formData.get("reference") ?? "");
+  const order = await prisma.resellerOrder.findUnique({ where: { reference }, include: { lines: true } });
+  if (!order || order.status !== "PROVISIONED") return fail("Only a provisioned order's subscription details can be edited.");
+  const changed: string[] = [];
+  for (const line of order.lines) {
+    const sub = String(formData.get(`sub_${line.id}`) ?? "").trim();
+    const renews = String(formData.get(`renews_${line.id}`) ?? "").trim();
+    if (!sub) return fail("Every line needs a subscription ID.");
+    const date = renews ? new Date(`${renews}T00:00:00.000Z`) : null;
+    if (date && Number.isNaN(date.getTime())) return fail("Enter renewal dates as valid dates.");
+    const same = sub === line.subscriptionRef && (date?.getTime() ?? null) === (line.renewsAt?.getTime() ?? null);
+    if (same) continue;
+    await prisma.resellerOrderLine.update({ where: { id: line.id }, data: { subscriptionRef: sub, renewsAt: date } });
+    changed.push(`${line.variantName}: subscription ${sub}${date ? `, renews ${renews}` : ""}`);
+  }
+  if (changed.length === 0) return fail("Nothing changed.");
+  await prisma.resellerOrderEvent.create({ data: { orderId: order.id, message: `Subscription details updated: ${changed.join("; ")}`, actorUserId: staff.id, actorKind: "staff" } });
+  await recordAudit({ actorId: staff.id, action: "reseller.order.subscription_edited", entityType: "ResellerOrder", entityId: reference });
+  await emailOrderUpdate(reference, "Subscription details updated", changed.join("\n"));
+  revalidatePath(`/admin/reseller-orders/${reference}`);
+  return { status: "success", message: "Updated and the reseller emailed." };
+}
+
+export async function inviteReseller(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.approve" });
+  if (isFailure(staff)) return staff;
+  const parsed = inviteSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return fail("Please check the highlighted fields.", flatten(parsed.error));
+  const invite = await createInvite({ email: parsed.data.email, companyName: parsed.data.companyName || null, tierId: parsed.data.tierId || null, creditLimitMinor: Math.round((parsed.data.creditLimitRupees ?? 0) * 100), note: parsed.data.note || null, createdByUserId: staff.id });
+  await recordAudit({ actorId: staff.id, action: "reseller.invited", entityType: "ResellerInvite", entityId: invite.id });
+  await notifyResellerInvite({ to: parsed.data.email, companyName: parsed.data.companyName || null, note: parsed.data.note || null, url: `${appUrl()}/partner/join/${invite.token}`, days: INVITE_DAYS });
+  revalidatePath("/admin/resellers");
+  return { status: "success", message: `Invitation emailed to ${parsed.data.email}. It is valid for ${INVITE_DAYS} days.` };
+}
+
+/** Mark an applicant's KYC document as checked (or not). */
+export async function verifyKycDocument(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.approve" });
+  if (isFailure(staff)) return staff;
+  const ref = String(formData.get("documentRef") ?? "");
+  const row = await prisma.resellerKycDocument.findUnique({ where: { documentRef: ref }, select: { accountId: true } });
+  if (!row) return fail("That document was not found.");
+  const verified = String(formData.get("verified") ?? "") === "yes";
+  await prisma.document.updateMany({ where: { reference: ref }, data: { verifiedAt: verified ? new Date() : null } });
+  await recordAudit({ actorId: staff.id, action: verified ? "reseller.kyc.verified" : "reseller.kyc.unverified", entityType: "ResellerAccount", entityId: row.accountId, metadata: { documentRef: ref } });
+  revalidatePath(`/admin/resellers/${row.accountId}`);
+  return { status: "success", message: verified ? "Marked as checked." : "Marked as not checked." };
 }

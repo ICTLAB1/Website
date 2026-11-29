@@ -115,3 +115,62 @@ export async function notifyResellerOrderStatus(input: {
     action: { label: "Open the order", url: `${appUrl()}/partner/orders/${input.reference}` },
   });
 }
+
+/** One update on one order, to everyone who should know: the reseller's contact and whoever placed it. */
+export async function notifyResellerOrderUpdate(input: {
+  reference: string;
+  headline: string;
+  message?: string | null;
+  details?: Array<[string, string]>;
+  recipients: Array<{ email: string; name: string }>;
+}) {
+  const seen = new Set<string>();
+  for (const person of input.recipients) {
+    const key = person.email.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    await toReseller(person.email, `Order ${input.reference}: ${input.headline}`, {
+      heading: input.headline,
+      greetingName: person.name,
+      paragraphs: [input.message || "Open the order in the partner portal for the details."],
+      details: [["Order", input.reference], ...(input.details ?? [])],
+      action: { label: "Open the order", url: `${appUrl()}/partner/orders/${input.reference}` },
+    });
+  }
+}
+
+export async function notifyResellerInfoRequested(input: { to: string; contactName: string; company: string; message: string }) {
+  await toReseller(input.to, "We need a little more for your reseller application", {
+    heading: "More information needed",
+    greetingName: input.contactName,
+    paragraphs: ["Thank you for applying. Before we can decide, please add or correct the following, then submit again.", input.message],
+    details: [["Company", input.company]],
+    action: { label: "Update your application", url: `${appUrl()}/partner/onboarding` },
+  });
+}
+
+export async function notifyResellerInvite(input: { to: string; companyName?: string | null; note?: string | null; url: string; days: number }) {
+  await toReseller(input.to, "You are invited to resell Microsoft through TechZoid", {
+    heading: "You are invited to become a TechZoid reseller",
+    paragraphs: [
+      `${input.companyName ? `${input.companyName} has` : "You have"} been invited to resell Microsoft cloud subscriptions through TechZoid. Create an account or sign in, then complete a short application. Your invitation is valid for ${input.days} days.`,
+      ...(input.note ? [input.note] : []),
+    ],
+    action: { label: "Start your application", url: input.url },
+  });
+}
+
+export async function notifyResellerPayment(input: { to: string; contactName: string; amountMinor: number; reference?: string | null; kind: "PAYMENT" | "ADJUSTMENT"; note: string }) {
+  await toReseller(input.to, input.kind === "PAYMENT" ? "Payment received" : "Your account statement was adjusted", {
+    heading: input.kind === "PAYMENT" ? "We have recorded your payment" : "An adjustment was made to your statement",
+    greetingName: input.contactName,
+    paragraphs: [input.note],
+    details: [["Amount", formatMoney(Math.abs(input.amountMinor))], ...(input.reference ? ([["Reference", input.reference]] as Array<[string, string]>) : [])],
+    action: { label: "View your statement", url: `${appUrl()}/partner/statement` },
+  });
+}
+
+/** A reseller's message or request that staff need to see. */
+export async function notifyTeamOfResellerNote(input: { subject: string; heading: string; paragraphs: string[]; url: string; details?: Array<[string, string]> }) {
+  await toTeam(input.subject, { heading: input.heading, paragraphs: input.paragraphs, details: input.details, action: { label: "Open it", url: input.url } });
+}

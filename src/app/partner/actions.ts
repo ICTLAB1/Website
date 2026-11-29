@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import type { AdminActionState } from "@/lib/admin/types";
@@ -11,8 +12,11 @@ import { hit } from "@/lib/auth/rate-limit";
 import { prisma } from "@/lib/db";
 import { notifyResellerApplied, notifyResellerOrderPlaced } from "@/lib/emails/reseller";
 import { notifyInternal } from "@/lib/mail";
-import { cancelByReseller, createApplication, ownCustomer, placeOrder, requestChange, resellerForCompany } from "@/lib/reseller/service";
-import { agreementSchema, applicationSchema, customerSchema, placeOrderSchema } from "@/lib/reseller/validation";
+import { emailOrderUpdate } from "@/lib/reseller/notify";
+import { claimInvite, attachKyc, removeKyc, saveDraft, submitApplication } from "@/lib/reseller/onboarding";
+import { cancelByReseller, ownCustomer, placeOrder, requestChange, resellerForCompany } from "@/lib/reseller/service";
+import { addressSchema, agreementSchema, applicationSchema, customerSchema, messageSchema, onboardingDraftSchema, placeOrderSchema, submitSchema } from "@/lib/reseller/validation";
+import type { ResellerKycKind } from "@prisma/client";
 
 /**
  * Partner-portal server actions.
@@ -43,28 +47,73 @@ async function approvedReseller(user: { id: string; companyId: string | null; co
   return { account, userId: user.id };
 }
 
-export async function applyAsReseller(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
-  const user = await requireUser("/partner/apply");
-  if (!user.companyId) return fail("Add your company to your account first, then apply.");
-  if (!hit(`reseller-apply:${user.id}`, 5, 3600).allowed) return fail("Too many attempts. Please try again later.");
-
-  const parsed = applicationSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return fail("Please check the highlighted fields.", flatten(parsed.error));
-
-  const result = await createApplication({
-    companyId: user.companyId,
-    applicantUserId: user.id,
-    contactName: parsed.data.contactName,
-    contactEmail: parsed.data.contactEmail,
-    contactPhone: parsed.data.contactPhone,
-    businessNote: parsed.data.businessNote,
-  });
+export async function saveOnboarding(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const user = await requireUser("/partner/onboarding");
+  if (!user.companyId) return fail("Add your company to your account first.");
+  if (!hit(`reseller-onboard:${user.id}`, 40, 3600).allowed) return fail("Too many saves. Please try again shortly.");
+  const raw = Object.fromEntries(formData);
+  const parsed = onboardingDraftSchema.safeParse(raw);
+  const address = addressSchema.safeParse(raw);
+  if (!parsed.success || !address.success) {
+    const errors = { ...(parsed.success ? {} : flatten(parsed.error)), ...(address.success ? {} : flatten(address.error)) };
+    return fail("Please check the highlighted fields.", errors);
+  }
+  const result = await saveDraft({ user: { id: user.id, companyId: user.companyId }, ...parsed.data, address: address.data });
   if (!result.ok) return fail(result.error);
+  revalidatePath("/partner/onboarding");
+  return { status: "success", message: "Saved. You can leave and come back; your application stays as a draft until you submit." };
+}
 
+export async function uploadKycDocument(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const user = await requireUser("/partner/onboarding");
+  if (!user.companyId) return fail("Add your company to your account first.");
+  if (!hit(`reseller-kyc:${user.id}`, 30, 3600).allowed) return fail("Too many uploads. Please try again shortly.");
+  const account = await prisma.resellerAccount.findUnique({ where: { companyId: user.companyId }, select: { id: true } });
+  if (!account) return fail("Save your business details first, then upload documents.");
+  const kind = String(formData.get("kind") ?? "");
+  if (!["GST_CERTIFICATE", "PAN", "INCORPORATION", "CANCELLED_CHEQUE", "MICROSOFT_PARTNER", "OTHER"].includes(kind)) return fail("Choose what this document is.");
+  const file = formData.get("document");
+  if (!(file instanceof File)) return fail("Choose a file.");
+  const result = await attachKyc({ accountId: account.id, companyId: user.companyId, userId: user.id, kind: kind as ResellerKycKind, file });
+  if (!result.ok) return fail(result.error);
+  revalidatePath("/partner/onboarding");
+  return { status: "success", message: "Uploaded." };
+}
+
+export async function removeKycDocument(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const user = await requireUser("/partner/onboarding");
+  if (!user.companyId) return fail("Add your company to your account first.");
+  const account = await prisma.resellerAccount.findUnique({ where: { companyId: user.companyId }, select: { id: true } });
+  if (!account) return fail("No application found.");
+  const result = await removeKyc({ accountId: account.id, companyId: user.companyId, documentRef: String(formData.get("documentRef") ?? "") });
+  if (!result.ok) return fail(result.error);
+  revalidatePath("/partner/onboarding");
+  return { status: "success", message: "Removed." };
+}
+
+export async function submitOnboarding(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const user = await requireUser("/partner/onboarding");
+  if (!user.companyId) return fail("Add your company to your account first.");
+  const declared = submitSchema.safeParse(Object.fromEntries(formData));
+  if (!declared.success) return fail(declared.error.issues[0]?.message ?? "Please accept the terms.");
+  const result = await submitApplication({ companyId: user.companyId });
+  if (!result.ok) return fail(result.error);
+  const account = await prisma.resellerAccount.findUnique({ where: { id: result.id }, select: { contactName: true, contactEmail: true, company: { select: { name: true } } } });
   await recordAudit({ actorId: user.id, action: "reseller.applied", entityType: "ResellerAccount", entityId: result.id });
-  await notifyResellerApplied({ company: user.companyName ?? "A company", contactName: parsed.data.contactName, contactEmail: parsed.data.contactEmail });
+  if (account) await notifyResellerApplied({ company: account.company.name, contactName: account.contactName, contactEmail: account.contactEmail });
   revalidatePath("/partner");
-  return { status: "success", message: "Application received. We will review it and email you." };
+  revalidatePath("/partner/onboarding");
+  return { status: "success", message: "Submitted. We will review it and email you." };
+}
+
+export async function claimResellerInvite(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const user = await requireUser("/partner/apply");
+  if (!user.companyId) return fail("Add your company to your account first, then use your invitation.");
+  const result = await claimInvite({ token: String(formData.get("token") ?? ""), user: { id: user.id, email: user.email, name: user.name ?? null, companyId: user.companyId } });
+  if (!result.ok) return fail(result.error);
+  await recordAudit({ actorId: user.id, action: "reseller.invite.claimed", entityType: "ResellerAccount" });
+  revalidatePath("/partner");
+  redirect("/partner/onboarding");
 }
 
 export async function addResellerCustomer(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
@@ -126,7 +175,7 @@ export async function placeResellerOrder(_previous: AdminActionState, formData: 
   const parsed = placeOrderSchema.safeParse({ customerId: formData.get("customerId"), lines, note: formData.get("note") ?? "" });
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Please check the order.", flatten(parsed.error));
 
-  const result = await placeOrder({ account: ctx.account, placedByUserId: user.id, customerId: parsed.data.customerId, lines: parsed.data.lines, note: parsed.data.note });
+  const result = await placeOrder({ account: ctx.account, placedByUserId: user.id, customerId: parsed.data.customerId, lines: parsed.data.lines, note: parsed.data.note, customerRef: String(formData.get("customerRef") ?? "").trim().slice(0, 60) || null });
   if (!result.ok) return fail(result.error);
 
   await recordAudit({ actorId: user.id, action: "reseller.order.placed", entityType: "ResellerOrder", entityId: result.reference, metadata: { totalMinor: result.totalMinor } });
@@ -154,6 +203,7 @@ export async function cancelResellerOrder(_previous: AdminActionState, formData:
   if (!result.ok) return fail(result.error);
 
   await recordAudit({ actorId: user.id, action: "reseller.order.withdrawn", entityType: "ResellerOrder", entityId: reference });
+  await emailOrderUpdate(reference, "Order withdrawn", "You withdrew this order before we picked it up. Its charge has been reversed on your statement.");
   revalidatePath("/partner/orders");
   revalidatePath(`/partner/orders/${reference}`);
   return { status: "success", message: "Order withdrawn and its charge reversed." };
@@ -178,6 +228,7 @@ export async function requestSubscriptionChange(_previous: AdminActionState, for
   if (!result.ok) return fail(result.error);
 
   await recordAudit({ actorId: user.id, action: "reseller.change.requested", entityType: "ResellerOrder", entityId: result.orderReference, metadata: { kind: parsed.data.kind } });
+  await emailOrderUpdate(result.orderReference, "We received your change request", `We have your request to ${parsed.data.kind.toLowerCase().replace("_", " ")}${parsed.data.seats ? ` (keeping ${parsed.data.seats} seats)` : ""}. We will reply on this order.`);
   await notifyInternal({ subject: `Reseller change request: ${result.orderReference}`, text: `${ctx.account.company.name} asked to ${parsed.data.kind.toLowerCase().replace("_", " ")} on order ${result.orderReference}. Open Admin, Reseller orders, Change requests.` });
   revalidatePath(`/partner/orders/${result.orderReference}`);
   return { status: "success", message: "Request sent. We will reply on this order." };
@@ -228,4 +279,20 @@ export async function updateResellerContact(_previous: AdminActionState, formDat
   await recordAudit({ actorId: user.id, action: "reseller.contact.updated", entityType: "ResellerAccount", entityId: account.id });
   revalidatePath("/partner/account");
   return { status: "success", message: "Contact saved. Order emails go to this address." };
+}
+
+export async function sendOrderMessage(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const user = await requireUser("/partner/orders");
+  const account = await resellerForCompany(user.companyId);
+  if (!account) return fail("You do not have a reseller account.");
+  if (!hit(`reseller-msg:${user.id}`, 30, 3600).allowed) return fail("Too many messages. Please try again shortly.");
+  const parsed = messageSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Write a message.");
+  const order = await prisma.resellerOrder.findFirst({ where: { reference: parsed.data.reference, resellerId: account.id }, select: { id: true } });
+  if (!order) return fail("That order was not found.");
+  await prisma.resellerOrderMessage.create({ data: { orderId: order.id, authorKind: "reseller", authorUserId: user.id, body: parsed.data.body } });
+  await emailOrderUpdate(parsed.data.reference, "We received your message", `You wrote: ${parsed.data.body}`);
+  await notifyInternal({ subject: `Reseller message on ${parsed.data.reference}`, text: `${account.company.name}: ${parsed.data.body}\n\nReply in Admin, Reseller orders, ${parsed.data.reference}.` });
+  revalidatePath(`/partner/orders/${parsed.data.reference}`);
+  return { status: "success", message: "Sent. We will reply here and by email." };
 }

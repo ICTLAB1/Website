@@ -5,7 +5,9 @@ import type { Metadata } from "next";
 import { AdminForm } from "@/components/admin/admin-form";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { Badge, StatusBadge } from "@/components/ui/badge";
-import { addLedgerEntry, decideReseller } from "@/app/admin/reseller-actions";
+import { addLedgerEntry, decideReseller, verifyKycDocument } from "@/app/admin/reseller-actions";
+import { KYC_LABEL } from "@/lib/reseller/onboarding";
+import { formatBytes } from "@/lib/documents";
 import { can } from "@/lib/auth/capabilities";
 import { requireCapability } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
@@ -22,7 +24,8 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
   const account = await prisma.resellerAccount.findUnique({
     where: { id },
     include: {
-      company: { select: { name: true, gstin: true } },
+      company: true,
+      kycDocuments: { orderBy: { createdAt: "asc" } },
       tier: true,
       customers: { where: { deletedAt: null }, orderBy: { name: "asc" } },
       orders: { orderBy: { placedAt: "desc" }, take: 20, include: { customer: { select: { name: true } } } },
@@ -30,6 +33,8 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
     },
   });
   if (!account) notFound();
+  const docMeta = account.kycDocuments.length ? await prisma.document.findMany({ where: { reference: { in: account.kycDocuments.map((d) => d.documentRef) }, deletedAt: null }, select: { reference: true, filename: true, bytes: true, verifiedAt: true } }) : [];
+  const meta = new Map(docMeta.map((d) => [d.reference, d]));
   const [tiers, credit] = await Promise.all([prisma.resellerTier.findMany({ orderBy: { displayOrder: "asc" } }), creditSummary(account)]);
   const mayDecide = can(staff, "resellers.approve");
 
@@ -45,29 +50,68 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
         {account.businessNote ? <p className="mt-3 max-w-2xl whitespace-pre-line text-[14px] text-ink-700">{account.businessNote}</p> : null}
       </header>
 
+      <section className="max-w-3xl rounded-(--radius-lg) border border-line bg-white p-5">
+        <h2 className="text-[17px] font-semibold text-graphite-900">Application details</h2>
+        <dl className="mt-3 grid grid-cols-[11rem_1fr] gap-y-1.5 text-[14px]">
+          <dt className="text-ink-500">Trading name</dt><dd>{account.tradeName ?? "—"}</dd>
+          <dt className="text-ink-500">GSTIN</dt><dd className="font-mono">{account.company.gstin ?? "—"}</dd>
+          <dt className="text-ink-500">PAN</dt><dd className="font-mono">{account.company.pan ?? "—"}</dd>
+          <dt className="text-ink-500">Address</dt><dd>{[account.company.addressLine1, account.company.city, account.company.state, account.company.postcode].filter(Boolean).join(", ") || "—"}</dd>
+          <dt className="text-ink-500">Website</dt><dd>{account.website ?? "—"}</dd>
+          <dt className="text-ink-500">Microsoft partner ID</dt><dd>{account.mpnId ?? "—"}</dd>
+          <dt className="text-ink-500">Years in business</dt><dd>{account.yearsInBusiness ?? "—"}</dd>
+          <dt className="text-ink-500">Expected seats / month</dt><dd>{account.expectedMonthlySeats ?? "—"}</dd>
+          <dt className="text-ink-500">Submitted</dt><dd>{account.submittedAt ? formatDateTime(account.submittedAt) : "Not submitted"}</dd>
+          <dt className="text-ink-500">Terms accepted</dt><dd>{account.agreementAcceptedAt ? `${account.agreementVersion}, ${formatDate(account.agreementAcceptedAt)}` : "—"}</dd>
+        </dl>
+        <h3 className="mt-5 text-[15px] font-semibold">Documents</h3>
+        <ul className="mt-2 divide-y divide-line text-[14px]">
+          {account.kycDocuments.map((k) => {
+            const d = meta.get(k.documentRef);
+            if (!d) return null;
+            return (
+              <li key={k.id} className="flex flex-wrap items-center justify-between gap-3 py-2.5">
+                <span><a href={`/documents/${k.documentRef}`} className="font-medium text-accent-700">{d.filename}</a> <span className="text-ink-500">· {KYC_LABEL[k.kind]} · {formatBytes(d.bytes)}</span></span>
+                {mayDecide ? (
+                  <AdminForm action={verifyKycDocument} submitLabel={d.verifiedAt ? "Checked ✓ (undo)" : "Mark as checked"} pendingLabel="Saving…" variant="outline" compact hidden={{ documentRef: k.documentRef, verified: d.verifiedAt ? "no" : "yes" }} />
+                ) : (d.verifiedAt ? <Badge tone="success">Checked</Badge> : null)}
+              </li>
+            );
+          })}
+          {account.kycDocuments.length === 0 ? <li className="py-2.5 text-ink-500">None uploaded.</li> : null}
+        </ul>
+      </section>
+
       <div className="grid gap-4 sm:grid-cols-3">
         <Card label="Credit limit" value={formatMoney(credit.limitMinor)} />
         <Card label="Owed" value={formatMoney(credit.usedMinor)} />
         <Card label="Available" value={formatMoney(credit.availableMinor)} />
       </div>
 
-      {mayDecide ? (
+      {mayDecide && account.status !== "DRAFT" ? (
         <section className="max-w-2xl rounded-(--radius-lg) border border-line bg-white p-5">
           <h2 className="text-[17px] font-semibold text-graphite-900">Decision, tier and credit</h2>
           <div className="mt-4 space-y-4">
-            <AdminForm action={decideReseller} submitLabel={account.status === "APPROVED" ? "Save changes" : "Approve"} pendingLabel="Saving…" hidden={{ accountId: account.id, decision: "APPROVE" }}>
-              <Field label="Pricing tier" name="tierId" required>
-                <Select name="tierId" defaultValue={account.tierId ?? ""} required>
-                  <option value="" disabled>Choose a tier</option>
-                  {tiers.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.discountBps / 100}% off)</option>)}
-                </Select>
-              </Field>
-              <Field label="Credit limit (₹)" name="creditLimitRupees" hint="The most this reseller can owe TechZoid at one time."><Input name="creditLimitRupees" type="number" min={0} step="1" defaultValue={account.creditLimitMinor / 100} /></Field>
-              <Field label="KYC notes" name="kycNotes" hint="Internal only: what you checked (GST, PAN, partner agreement)."><Textarea name="kycNotes" rows={3} defaultValue={account.kycNotes ?? ""} /></Field>
-              <Field label="Note to the reseller" name="decisionNote"><Textarea name="decisionNote" rows={2} /></Field>
-            </AdminForm>
-            <div className="flex flex-wrap gap-3 border-t border-line pt-4">
-              {account.status !== "REJECTED" && account.status !== "APPROVED" && account.status !== "SUSPENDED" ? (
+            {account.status !== "SUSPENDED" ? (
+              <AdminForm action={decideReseller} submitLabel={account.status === "APPROVED" ? "Save changes" : "Approve"} pendingLabel="Saving…" hidden={{ accountId: account.id, decision: "APPROVE" }}>
+                <Field label="Pricing tier" name="tierId" required>
+                  <Select name="tierId" defaultValue={account.tierId ?? ""} required>
+                    <option value="" disabled>Choose a tier</option>
+                    {tiers.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.discountBps / 100}% off)</option>)}
+                  </Select>
+                </Field>
+                <Field label="Credit limit (₹)" name="creditLimitRupees" hint="The most this reseller can owe TechZoid at one time."><Input name="creditLimitRupees" type="number" min={0} step="1" defaultValue={account.creditLimitMinor / 100} /></Field>
+                <Field label="KYC notes" name="kycNotes" hint="Internal only: what you checked (GST, PAN, partner agreement)."><Textarea name="kycNotes" rows={3} defaultValue={account.kycNotes ?? ""} /></Field>
+                <Field label="Note to the reseller" name="decisionNote"><Textarea name="decisionNote" rows={2} /></Field>
+              </AdminForm>
+            ) : null}
+            <div className="flex flex-wrap gap-4 border-t border-line pt-4">
+              {account.status === "APPLIED" || account.status === "INFO_REQUESTED" ? (
+                <AdminForm action={decideReseller} submitLabel="Ask for more information" pendingLabel="Sending…" variant="outline" compact hidden={{ accountId: account.id, decision: "REQUEST_INFO" }}>
+                  <Field label="What should they add or correct? (emailed to them)" name="decisionNote" required><Textarea name="decisionNote" rows={2} required /></Field>
+                </AdminForm>
+              ) : null}
+              {account.status === "APPLIED" || account.status === "INFO_REQUESTED" ? (
                 <AdminForm action={decideReseller} submitLabel="Reject" pendingLabel="Saving…" variant="danger" compact hidden={{ accountId: account.id, decision: "REJECT" }}>
                   <Field label="Reason (shown to the reseller)" name="decisionNote"><Input name="decisionNote" /></Field>
                 </AdminForm>
@@ -84,6 +128,7 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
           </div>
         </section>
       ) : null}
+      {account.status === "DRAFT" ? <p className="text-[14px] text-ink-600">This application is still a draft. It can be decided once the applicant submits it.</p> : null}
 
       <section>
         <h2 className="text-[17px] font-semibold text-graphite-900">Customers ({account.customers.length})</h2>

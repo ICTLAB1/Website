@@ -4,7 +4,8 @@ import { AdminForm } from "@/components/admin/admin-form";
 import { StatusBadge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Field, Input, Select } from "@/components/ui/form";
-import { cancelResellerOrder, requestSubscriptionChange } from "@/app/partner/actions";
+import { cancelResellerOrder, requestSubscriptionChange, sendOrderMessage } from "@/app/partner/actions";
+import { Textarea } from "@/components/ui/form";
 import { requireUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
@@ -18,7 +19,7 @@ export default async function PartnerOrder({ params }: { params: Promise<{ refer
   const { reference } = await params;
   const order = await prisma.resellerOrder.findFirst({
     where: { reference, reseller: { companyId: user.companyId ?? "none" } },
-    include: { customer: true, invoice: { select: { number: true } }, changes: { orderBy: { createdAt: "desc" } }, lines: true, events: { orderBy: { createdAt: "desc" } } },
+    include: { customer: true, invoices: { orderBy: { invoiceDate: "desc" } }, messages: { orderBy: { createdAt: "asc" } }, changes: { orderBy: { createdAt: "desc" } }, lines: true, events: { orderBy: { createdAt: "desc" } } },
   });
   if (!order) notFound();
   const at = stepIndex(order.status);
@@ -65,9 +66,21 @@ export default async function PartnerOrder({ params }: { params: Promise<{ refer
         </table>
       </div>
 
-      {order.invoice ? (
-        <p className="text-[14px]">Invoice <Link href={`/partner/invoices/${encodeURIComponent(order.invoice.number)}`} className="font-medium text-accent-700">{order.invoice.number}</Link></p>
+      {order.customerRef ? <p className="text-[14px] text-ink-600">Your reference: <strong>{order.customerRef}</strong></p> : null}
+      {order.invoices.length > 0 ? (
+        <section>
+          <h3 className="text-[15px] font-semibold text-graphite-900">Invoices</h3>
+          <ul className="mt-2 divide-y divide-line rounded-(--radius-lg) border border-line bg-white text-[14px]">
+            {order.invoices.map((i) => (
+              <li key={i.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+                <span className="font-medium">{i.number}</span><span className="text-ink-600">{formatDate(i.invoiceDate)}</span><span className="tabular-nums">{formatMoney(i.amountMinor)}</span>
+                <a href={`/documents/${i.documentRef}`} className="font-medium text-accent-700">Download</a>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
+      <p><Link href={`/partner/marketplace?reorder=${order.reference}`} className="text-[14px] font-medium text-accent-700">Order the same again</Link></p>
 
       {order.status === "PROVISIONED" ? (
         <section className="space-y-4">
@@ -107,6 +120,24 @@ export default async function PartnerOrder({ params }: { params: Promise<{ refer
             </li>
           ))}
         </ul>
+      </section>
+
+      <section>
+        <h3 className="text-[15px] font-semibold text-graphite-900">Messages</h3>
+        <ul className="mt-2 space-y-2">
+          {order.messages.map((m) => (
+            <li key={m.id} className={m.authorKind === "staff" ? "rounded-(--radius-md) bg-surface-muted px-4 py-3 text-[14px]" : "rounded-(--radius-md) border border-line bg-white px-4 py-3 text-[14px]"}>
+              <p className="text-[12px] text-ink-500">{m.authorKind === "staff" ? "TechZoid" : "You"} · {formatDateTime(m.createdAt)}</p>
+              <p className="mt-1 whitespace-pre-line">{m.body}</p>
+            </li>
+          ))}
+          {order.messages.length === 0 ? <li className="text-[14px] text-ink-500">No messages. Ask us anything about this order.</li> : null}
+        </ul>
+        <div className="mt-3 max-w-xl">
+          <AdminForm action={sendOrderMessage} submitLabel="Send message" pendingLabel="Sending…" variant="outline" compact hidden={{ reference: order.reference }}>
+            <Field label="Message" name="body" required><Textarea name="body" rows={3} required maxLength={2000} /></Field>
+          </AdminForm>
+        </div>
       </section>
 
       {resellerMayCancel(order.status) ? (

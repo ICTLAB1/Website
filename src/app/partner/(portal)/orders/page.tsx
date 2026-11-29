@@ -18,8 +18,11 @@ export default async function PartnerOrders() {
     take: 200,
     select: { reference: true, status: true, totalMinor: true, placedAt: true, customer: { select: { name: true } }, _count: { select: { lines: true } } },
   });
+  const csv = <p className="mb-3 text-right text-[13px]"><Link prefetch={false} href="/partner/orders/export" className="font-medium text-accent-700">Download as CSV</Link></p>;
   if (orders.length === 0) return <EmptyState title="No orders yet" description="Orders you place from the marketplace appear here, with their progress." />;
   return (
+    <>
+    {csv}
     <div className="scroll-x rounded-(--radius-lg) border border-line bg-white">
       <table className="w-full min-w-[640px] text-left text-[14px]">
         <thead className="border-b border-line text-[12px] uppercase tracking-wide text-ink-500">
@@ -38,5 +41,6 @@ export default async function PartnerOrders() {
         </tbody>
       </table>
     </div>
+    </>
   );
 }

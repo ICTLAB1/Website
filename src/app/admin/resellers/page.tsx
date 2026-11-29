@@ -2,10 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 import { AdminForm } from "@/components/admin/admin-form";
-import { Field, Input } from "@/components/ui/form";
+import { Field, Input, Select } from "@/components/ui/form";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/states";
-import { saveResellerTier } from "@/app/admin/reseller-actions";
+import { inviteReseller, saveResellerTier } from "@/app/admin/reseller-actions";
 import { can } from "@/lib/auth/capabilities";
 import { requireCapability } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
@@ -15,7 +15,7 @@ import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Resellers" };
 
-const TONE = { APPLIED: "warning", APPROVED: "success", REJECTED: "danger", SUSPENDED: "neutral" } as const;
+const TONE = { DRAFT: "outline", INFO_REQUESTED: "warning", APPLIED: "warning", APPROVED: "success", REJECTED: "danger", SUSPENDED: "neutral" } as const;
 
 export default async function AdminResellers() {
   const staff = await requireCapability("resellers.read");
@@ -55,6 +55,24 @@ export default async function AdminResellers() {
           </table>
         </div>
       )}
+
+      {can(staff, "resellers.approve") ? (
+        <section className="max-w-xl rounded-(--radius-lg) border border-line bg-white p-5">
+          <h2 className="text-[17px] font-semibold text-graphite-900">Invite a reseller</h2>
+          <p className="mt-1 text-[13px] text-ink-600">Emails a personal link, valid 14 days. They create an account, complete the application, and arrive with the tier and credit limit you choose here. You still approve it.</p>
+          <div className="mt-4">
+            <AdminForm action={inviteReseller} submitLabel="Send invitation" pendingLabel="Sending…" compact>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label="Their email" name="email" required><Input name="email" type="email" required /></Field>
+                <Field label="Company name" name="companyName"><Input name="companyName" /></Field>
+                <Field label="Starting tier" name="tierId"><Select name="tierId" defaultValue="">{[<option key="" value="">Decide later</option>, ...tiers.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.discountBps / 100}% off)</option>)]}</Select></Field>
+                <Field label="Starting credit limit (₹)" name="creditLimitRupees"><Input name="creditLimitRupees" type="number" min={0} /></Field>
+              </div>
+              <Field label="Personal note" name="note"><Input name="note" maxLength={600} /></Field>
+            </AdminForm>
+          </div>
+        </section>
+      ) : null}
 
       <section className="max-w-xl">
         <h2 className="text-[17px] font-semibold text-graphite-900">Pricing tiers</h2>

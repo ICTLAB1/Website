@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FormError, FormStateProvider, Input } from "@/components/ui/form";
 import { useAuthSubmit } from "@/components/auth/use-auth-submit";
 
-export function RegisterForm({ passwordMinLength }: { passwordMinLength: number }) {
+export function RegisterForm({ passwordMinLength, next }: { passwordMinLength: number; next?: string }) {
   const { pending, error, correlationId, fieldErrors, submit } = useAuthSubmit("/api/auth/register");
 
   return (
@@ -21,6 +21,7 @@ export function RegisterForm({ passwordMinLength }: { passwordMinLength: number 
             password: String(form.get("password") ?? ""),
             companyName: String(form.get("companyName") ?? ""),
             phone: String(form.get("phone") ?? ""),
+            ...(next ? { next } : {}),
           }))
         }
       >

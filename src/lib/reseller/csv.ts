@@ -14,6 +14,11 @@ const quote = (value: string | number | null | undefined) => {
   return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 };
 
+/** Any rows to CSV, with formula-neutralised, quoted cells. */
+export function toCsv(rows: Array<Array<string | number | null | undefined>>): string {
+  return rows.map((row) => row.map(quote).join(",")).join("\r\n") + "\r\n";
+}
+
 export type SheetLine = {
   reference: string;
   reseller: string;
