@@ -42,6 +42,8 @@ const prevAed = hadSettings ? sql(`select coalesce("aedRatePaise"::text, '') fro
 if (!hadSettings) sql(`insert into "SiteSettings" (id, "updatedAt") values ('singleton', now())`);
 sql(`update "SiteSettings" set "aedRatePaise" = 2260 where id='singleton'`);
 
+const prevPublishedTerms = sql(`select coalesce(string_agg(id, ','), '') from "ResellerTerms" where status='PUBLISHED'`);
+
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
 
 async function register(name, company, next = "") {
@@ -83,7 +85,7 @@ const setField = async (page, name, value) => {
 const lastCode = () => [...mails().matchAll(/reseller_email_code_not_emailed[^\n]*?"code":"(\d{6})"/g)].at(-1)?.[1];
 const goStep = (page, step) => page.goto(`${BASE}/partner/onboarding?step=${step}`, { waitUntil: "load" });
 const proceed = async (page, label = "Save and continue") => { await page.getByRole("button", { name: label, exact: true }).click(); await page.waitForTimeout(2200); };
-const tick = (page) => page.locator("input[type=checkbox][name=accurate], input[type=checkbox][name=terms], input[type=checkbox][name=sanctions], input[type=checkbox][name=antibribery], input[type=checkbox][name=exportControl], input[type=checkbox][name=dataProtection]").evaluateAll((els) => els.forEach((e) => e.click()));
+const tick = (page) => page.locator("input[type=checkbox][name=accurate], input[type=checkbox][name=sanctions], input[type=checkbox][name=antibribery], input[type=checkbox][name=exportControl], input[type=checkbox][name=dataProtection]").evaluateAll((els) => els.forEach((e) => e.click()));
 
 /** Verifies the official email with a code read from the server log (no mail server locally). Returns whether it worked. */
 async function verifyOfficialEmail(page, { wrongFirst = false } = {}) {
@@ -145,6 +147,26 @@ async function submitApplication(page, label = "Submit application") {
   await page.waitForTimeout(2500);
 }
 
+
+/** Reads and signs the terms. Refuses a signature that is not the named signatory first. */
+async function signTerms(page, signatory, title = "Director", { wrongFirst = false } = {}) {
+  await goStep(page, "terms");
+  if (wrongFirst) {
+    await page.locator('input[name="read"], input[name="authority"]').evaluateAll((els) => els.forEach((e) => e.click()));
+    await page.locator('input[name="signedName"]').fill("Somebody Else");
+    await page.locator('input[name="signedTitle"]').fill(title);
+    await page.getByRole("button", { name: "Accept the terms and sign" }).click();
+    await page.getByText(/Type the authorised signatory/).first().waitFor({ timeout: 8000 });
+    await page.locator('input[name="read"], input[name="authority"]').evaluateAll((els) => els.forEach((e) => { if (!e.checked) e.click(); }));
+  } else {
+    await page.locator('input[name="read"], input[name="authority"]').evaluateAll((els) => els.forEach((e) => e.click()));
+  }
+  await page.locator('input[name="signedName"]').fill(signatory);
+  await page.locator('input[name="signedTitle"]').fill(title);
+  await page.getByRole("button", { name: "Accept the terms and sign" }).click();
+  await page.waitForTimeout(2500);
+}
+
 /** Alpha's flow is split so the test can poke at the email step in the middle. */
 async function onboardUntilDocumentsPartial(page) {
   await page.goto(`${BASE}/partner/onboarding`, { waitUntil: "load" });
@@ -193,6 +215,33 @@ try {
   const a = await register("alpha", `Alpha Resellers ${stamp}`);
   const b = await register("bravo", `Bravo Resellers ${stamp}`);
   const admin = await signInAdmin();
+  const visitor0 = await (await browser.newContext()).newPage();
+
+  // Terms: a draft with placeholders cannot be published; once completed it can, and then applicants must accept it
+  check("a draft of the terms is seeded but not published", sql(`select count(*) from "ResellerTerms" where status='DRAFT' and body like '%[[%'`) !== "0");
+  await admin.page.goto(`${BASE}/admin/reseller-terms`, { waitUntil: "load" });
+  await admin.page.getByLabel("Version name").fill(`verify-${stamp}`);
+  await admin.page.getByRole("button", { name: "Start a new version" }).click();
+  await admin.page.waitForTimeout(2500);
+  await admin.page.goto(`${BASE}/admin/reseller-terms`, { waitUntil: "load" });
+  const termsCard = admin.page.locator("li").filter({ has: admin.page.getByRole("heading", { name: `verify-${stamp}` }) });
+  await snap(admin.page, "terms-1-admin-draft");
+  await termsCard.getByRole("button", { name: "Publish this version" }).click();
+  await admin.page.waitForTimeout(2000);
+  check("a draft with open placeholders cannot be published", sql(`select status from "ResellerTerms" where version='verify-${stamp}'`) === "DRAFT" && (await text(admin.page)).includes("Fill in every"));
+  const body = await termsCard.locator('textarea[name="body"]').inputValue();
+  await termsCard.locator('textarea[name="body"]').fill(body.replace(/\[\[[^\]]*\]\]/g, "as agreed in writing"));
+  await termsCard.getByRole("button", { name: "Save draft" }).click();
+  await admin.page.waitForTimeout(2000);
+  await admin.page.goto(`${BASE}/admin/reseller-terms`, { waitUntil: "load" });
+  await admin.page.locator("li").filter({ has: admin.page.getByRole("heading", { name: `verify-${stamp}` }) }).getByRole("button", { name: "Publish this version" }).click();
+  await admin.page.waitForTimeout(2500);
+  check("once completed it publishes, and it is the only published version", sql(`select count(*) from "ResellerTerms" where status='PUBLISHED'`) === "1" && sql(`select status from "ResellerTerms" where version='verify-${stamp}'`) === "PUBLISHED");
+  const pub = await visitor0.goto(`${BASE}/partner/terms`, { waitUntil: "load" });
+  check("the published terms are readable without an account", pub?.status() === 200 && (await text(visitor0)).includes("1. About these terms") && !(await text(visitor0)).includes("{{company}}"));
+  await snap(visitor0, "terms-2-public", false);
+  const draftUrl = await visitor0.goto(`${BASE}/partner/terms/2026-11-draft-1`, { waitUntil: "load" });
+  check("a draft version is never shown publicly", draftUrl?.status() === 404);
 
   // Onboarding
   const visitor = await (await browser.newContext()).newPage();
@@ -246,6 +295,14 @@ try {
   await uploadDocs(a.page, ["GST_CERTIFICATE", "PAN"]);
   await snap(a.page, "ob-7-documents", false);
   check("both required documents upload", sql(`select count(*) from "ResellerKycDocument" where "accountId"='${accountId}'`) === "2");
+  await submitApplication(a.page);
+  check("an application cannot be submitted before the terms are accepted", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "DRAFT" && (await text(a.page)).includes("acceptance of the legal terms"));
+  await goStep(a.page, "terms");
+  await snap(a.page, "terms-3-step");
+  await signTerms(a.page, "Sig Probe", "Director", { wrongFirst: true });
+  check("a signature that is not the named signatory is refused, the right one is recorded", sql(`select count(*) from "ResellerTermsAcceptance" where "accountId"='${accountId}'`) === "1");
+  check("the acceptance records the version, a digest, the signatory, time and an IP identifier", sql(`select "termsVersion"='verify-${stamp}' and length("bodyDigest")=64 and "signedName"='Sig Probe' and "ipHash" is not null from "ResellerTermsAcceptance" where "accountId"='${accountId}'`) === "t");
+  await snap(a.page, "terms-4-accepted", false);
   await submitApplication(a.page);
   check("a complete application can be submitted", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPLIED");
   check("with a risk rating and the declarations recorded", sql(`select "riskLevel" is not null and declarations is not null from "ResellerAccount" where id='${accountId}'`) === "t");
@@ -496,6 +553,7 @@ try {
   await submitApplication(dn.page);
   check("its required documents are the local ones", (await text(dn.page)).includes("Certificate of incorporation") && !(await text(dn.page)).includes("GST registration certificate upload"));
   await uploadDocs(dn.page, ["INCORPORATION", "SIGNATORY_ID", "TAX_REGISTRATION"]);
+  await signTerms(dn.page, "Sig Probe");
   await submitApplication(dn.page);
   check("and it can then be submitted", sql(`select status from "ResellerAccount" where id='${dAcc}'`) === "APPLIED");
   const dChecks = await completeCompliance(admin.page, dAcc);
@@ -543,6 +601,7 @@ try {
   await onboardUntilDocuments(frank.page, { country: "RU", taxId: "7707083893", city: "Moscow", postcode: "101000", contactName: "Probe Frank" });
   const fAcc = sql(`select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name='Frank Resellers ${stamp}'`);
   await uploadDocs(frank.page, ["INCORPORATION", "SIGNATORY_ID", "TAX_REGISTRATION"]);
+  await signTerms(frank.page, "Sig Probe");
   await submitApplication(frank.page);
   check("a high-risk jurisdiction is rated HIGH on submission", sql(`select "riskLevel" from "ResellerAccount" where id='${fAcc}'`) === "HIGH");
   await admin.page.goto(`${BASE}/admin/resellers/${fAcc}`, { waitUntil: "load" });
@@ -607,6 +666,8 @@ try {
     `delete from "ResellerCustomer" where "resellerId" in (select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name like '%Resellers ${stamp}')`,
     `delete from "ResellerAccount" where "companyId" in (select id from "Company" where name like '%Resellers ${stamp}')`,
     `delete from "Document" where "companyId" in (select id from "Company" where name like '%Resellers ${stamp}')`,
+    `delete from "ResellerTerms" where version='verify-${stamp}'`,
+    `update "ResellerTerms" set status='PUBLISHED' where id = any(string_to_array('${prevPublishedTerms}', ','))`,
     `delete from "ResellerTier" where id='rst${stamp}'`,
     `delete from "User" where email like 'rs_%${stamp}@example.test'`,
     `delete from "Company" where name like '%Resellers ${stamp}'`,

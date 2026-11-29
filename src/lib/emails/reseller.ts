@@ -24,7 +24,7 @@ async function toTeam(subject: string, content: EmailContent, replyTo?: string) 
   void notifyInternal({ subject, text: renderEmailText(content, config), html: renderEmailHtml(content, config), replyTo });
 }
 
-export async function notifyResellerApplied(input: { company: string; contactName: string; contactEmail: string; risk?: string }) {
+export async function notifyResellerApplied(input: { company: string; contactName: string; contactEmail: string; risk?: string; termsVersion?: string | null }) {
   await toTeam(
     `Reseller application: ${input.company}`,
     {
@@ -43,7 +43,8 @@ export async function notifyResellerApplied(input: { company: string; contactNam
     heading: "Your application is with us",
     greetingName: input.contactName,
     paragraphs: ["Thank you for applying to resell through TechZoid. Our team will review it and reply to this address."],
-    details: [["Company", input.company]],
+    details: [["Company", input.company], ...(input.termsVersion ? ([["Terms accepted", `Reseller terms, version ${input.termsVersion}`]] as Array<[string, string]>) : [])],
+    action: input.termsVersion ? { label: "Read the terms you accepted", url: `${appUrl()}/partner/terms/${encodeURIComponent(input.termsVersion)}` } : undefined,
   });
 }
 

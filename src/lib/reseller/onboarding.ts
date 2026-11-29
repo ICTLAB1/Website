@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { generateToken, hashToken } from "@/lib/auth/tokens";
 import { MAX_DOCUMENT_BYTES, storeDocument } from "@/lib/documents";
 import { DECLARATIONS, DECLARATIONS_VERSION, onboardingGaps } from "@/lib/reseller/validation";
+import { currentAcceptance } from "@/lib/reseller/terms";
 import { COUNTRIES, countryName, isIndia, KYC_LABEL_ALL, requiredDocuments, suggestedCurrency, suggestedTaxMode } from "@/lib/reseller/countries";
 import { assessRisk, isBlockedCountry, type Owner, type Risk } from "@/lib/reseller/compliance";
 import { officialEmailVerdict } from "@/lib/reseller/email-policy";
@@ -37,7 +38,8 @@ export async function loadOnboarding(companyId: string) {
     ? await prisma.document.findMany({ where: { reference: { in: account.kycDocuments.map((d) => d.documentRef) }, deletedAt: null }, select: { reference: true, filename: true, bytes: true, verifiedAt: true } })
     : [];
   const byRef = new Map(docs.map((d) => [d.reference, d]));
-  return { account, documents: account.kycDocuments.flatMap((k) => (byRef.has(k.documentRef) ? [{ ...k, ...byRef.get(k.documentRef)! }] : [])) };
+  const { terms, acceptance } = await currentAcceptance(account.id);
+  return { account, termsInfo: { published: terms, accepted: acceptance }, documents: account.kycDocuments.flatMap((k) => (byRef.has(k.documentRef) ? [{ ...k, ...byRef.get(k.documentRef)! }] : [])) };
 }
 
 type Loaded = NonNullable<Awaited<ReturnType<typeof loadOnboarding>>>;
@@ -77,6 +79,8 @@ export function gapsFor(loaded: Loaded): string[] {
   if (!account.contactEmailVerifiedAt || account.contactEmailVerified?.toLowerCase() !== account.contactEmail.toLowerCase()) gaps.push("official email verified with a code");
   if (ownersOf(account).length === 0 && !account.noOwnerOver25) gaps.push("beneficial owners (or a statement that none owns 25% or more)");
   if (account.pepDeclared == null) gaps.push("the politically-exposed-person question");
+  if (!loaded.termsInfo.published) gaps.push("the legal terms (they are not published yet: please contact TechZoid)");
+  else if (!loaded.termsInfo.accepted) gaps.push("acceptance of the legal terms");
   return gaps;
 }
 
@@ -270,7 +274,7 @@ export async function submitApplication(input: { companyId: string; accepted: st
   await prisma.resellerAccount.update({
     where: { id: loaded.account.id },
     data: {
-      status: "APPLIED", submittedAt: now, agreementVersion: "reseller-terms-2026-11", agreementAcceptedAt: now, complianceAcceptedAt: now, infoRequest: null,
+      status: "APPLIED", submittedAt: now, agreementVersion: loaded.termsInfo.accepted?.termsVersion ?? null, agreementAcceptedAt: loaded.termsInfo.accepted?.acceptedAt ?? now, complianceAcceptedAt: now, infoRequest: null,
       declarations: { version: DECLARATIONS_VERSION, acceptedAt: now.toISOString(), accepted: DECLARATIONS.map((d) => d.key) },
       riskLevel: risk.level, riskReasons: risk.reasons,
     },

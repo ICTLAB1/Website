@@ -40,6 +40,7 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
   const docMeta = account.kycDocuments.length ? await prisma.document.findMany({ where: { reference: { in: account.kycDocuments.map((d) => d.documentRef) }, deletedAt: null }, select: { reference: true, filename: true, bytes: true, verifiedAt: true } }) : [];
   const meta = new Map(docMeta.map((d) => [d.reference, d]));
   const compliance = account.status === "DRAFT" ? null : await complianceFor(account.id);
+  const acceptances = await prisma.resellerTermsAcceptance.findMany({ where: { accountId: account.id }, orderBy: { acceptedAt: "desc" } });
   const events = await prisma.resellerOnboardingEvent.findMany({ where: { accountId: account.id }, orderBy: { createdAt: "desc" }, take: 40 });
   const [tiers, credit] = await Promise.all([prisma.resellerTier.findMany({ orderBy: { displayOrder: "asc" } }), creditSummary(account)]);
   const mayDecide = can(staff, "resellers.approve");
@@ -89,7 +90,7 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
           {row("Credit requested", account.requestedCreditMinor != null ? formatMoney(account.requestedCreditMinor, account.billingCurrency) : null)}
           {row("Payment terms requested", account.requestedPaymentTerms)}
           {row("Submitted", account.submittedAt ? formatDateTime(account.submittedAt) : "Not submitted")}
-          {row("Terms accepted", account.agreementAcceptedAt ? `${account.agreementVersion}, ${formatDate(account.agreementAcceptedAt)}` : null)}
+          {row("Legal terms accepted", acceptances.length ? <>{acceptances.map((a) => (<span key={a.id} className="block">Version <Link href={`/partner/terms/${encodeURIComponent(a.termsVersion)}`} className="text-accent-700">{a.termsVersion}</Link>, signed {a.signedName}, {a.signedTitle}, {formatDateTime(a.acceptedAt)} · digest <span className="font-mono text-[12px]">{a.bodyDigest.slice(0, 12)}</span></span>))}</> : null)}
           {row("Official email", <>{account.contactEmail} {account.contactEmailVerifiedAt ? <Badge tone="success">Verified {formatDate(account.contactEmailVerifiedAt)}</Badge> : <Badge tone="danger">Not verified</Badge>}</>)}
           {row("Owners (25% or more)", ownersOf(account).map((o) => `${o.name} (${countryName(o.country)}, ${o.percent}%${o.role ? `, ${o.role}` : ""})`).join("; ") || (account.noOwnerOver25 ? "Applicant says nobody owns 25% or more" : null))}
           {row("Politically exposed person", account.pepDeclared == null ? null : account.pepDeclared ? `Yes: ${account.pepDetails ?? ""}` : "No")}

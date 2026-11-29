@@ -24,6 +24,7 @@ import { footerQuoteAndSolutionLinks } from "./2026-11-footer-quote-and-solution
 import { popularLinkCleanUrl } from "./2026-11-popular-link-clean-url";
 import { unlinkUnsoldBrands } from "./2026-11-unlink-unsold-brands";
 import { resellerDefaultTier } from "./2026-11-reseller-default-tier";
+import { resellerTermsDraft } from "./2026-11-reseller-terms-draft";
 import { adobeAutodeskProductGrids } from "./2026-11-adobe-autodesk-product-grids";
 import { plansPagesLinks } from "./2026-11-plans-pages-links";
 import { microsoftHubProductGrids } from "./2026-11-microsoft-hub-product-grids";
@@ -255,6 +256,7 @@ export const contentMigrations: ContentMigration[] = [
   nearPageOnePricePosts,
   unlinkUnsoldBrands,
   resellerDefaultTier,
+  resellerTermsDraft,
   popularLinkCleanUrl,
   footerQuoteAndSolutionLinks,
   rejectedBlogPosts,

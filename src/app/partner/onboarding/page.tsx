@@ -5,12 +5,14 @@ import { AdminForm } from "@/components/admin/admin-form";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
-import { removeKycDocument, saveOnboarding, sendOnboardingCode, startOnboarding, submitOnboarding, uploadKycDocument, verifyOnboardingCode } from "@/app/partner/actions";
+import { acceptResellerTerms, removeKycDocument, saveOnboarding, sendOnboardingCode, startOnboarding, submitOnboarding, uploadKycDocument, verifyOnboardingCode } from "@/app/partner/actions";
 import { requireUser } from "@/lib/auth/guards";
 import { formatBytes } from "@/lib/documents";
 import { isBlockedCountry } from "@/lib/reseller/compliance";
 import { COUNTRIES, countryName, ENTITY_TYPES, HEARD_FROM, isIndia, KYC_LABEL_ALL, offeredDocuments, PAYMENT_TERMS, registrationLabel, requiredDocuments, taxIdLabel, TURNOVER_BANDS } from "@/lib/reseller/countries";
 import { EDITABLE, gapsFor, loadOnboarding, ownersOf, referencesOf } from "@/lib/reseller/onboarding";
+import { TermsDocument } from "@/components/reseller/terms-document";
+import { renderedBody } from "@/lib/reseller/terms";
 import { DECLARATIONS, isStepKey, STEPS, type StepKey } from "@/lib/reseller/validation";
 import { dateInputValue, formatDate } from "@/lib/utils";
 
@@ -37,6 +39,7 @@ function done(loaded: Loaded | null): Record<StepKey, boolean> {
     profile: Boolean(account.businessNote),
     credit: referencesOf(account).some((r) => r?.name && r?.email),
     documents: requiredDocuments(account.country, Boolean(account.taxId)).every((k) => documents.some((d) => d.kind === k)),
+    terms: Boolean(loaded.termsInfo.accepted),
     review: false,
   };
 }
@@ -120,6 +123,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
               {step === "profile" ? <ProfileStep loaded={loaded} /> : null}
               {step === "credit" ? <CreditStep loaded={loaded} /> : null}
               {step === "documents" ? <DocumentsStep loaded={loaded} /> : null}
+              {step === "terms" ? <TermsStep loaded={loaded} /> : null}
               {step === "review" ? <ReviewStep loaded={loaded} progress={progress} /> : null}
               {step !== "country" && step !== "review" ? (
                 <p className="mt-4 text-[13px]">
@@ -362,7 +366,55 @@ function DocumentsStep({ loaded }: { loaded: Loaded }) {
           </div>
         </AdminForm>
       </div>
-      <p className="mt-6"><ButtonLink href="/partner/onboarding?step=review">Continue to review</ButtonLink></p>
+      <p className="mt-6"><ButtonLink href="/partner/onboarding?step=terms">Continue to the legal terms</ButtonLink></p>
+    </section>
+  );
+}
+
+async function TermsStep({ loaded }: { loaded: Loaded }) {
+  const { account, termsInfo } = loaded;
+  const published = termsInfo.published;
+  if (!published) {
+    return (
+      <section className={CARD}>
+        <Heading title="Legal terms" />
+        <p className="rounded-(--radius-md) bg-warning-50 px-4 py-3 text-[14px] text-warning-800">The reseller terms have not been published yet, so the application cannot be submitted. Please contact TechZoid and we will let you know when they are ready. Everything you have entered is saved.</p>
+      </section>
+    );
+  }
+  const accepted = termsInfo.accepted;
+  return (
+    <section className={CARD}>
+      <Heading title="Legal terms and conditions" body="Please read the terms below in full. By accepting them you agree, on behalf of your company, to be bound by them from the moment your application is approved." />
+      <p className="mb-3 text-[13px] text-ink-500">{published.title} · version {published.version} · <Link href={`/partner/terms/${encodeURIComponent(published.version)}`} className="text-accent-700" target="_blank">open as a printable page</Link></p>
+      <div className="max-h-[26rem] overflow-y-auto rounded-(--radius-md) border border-line bg-surface-muted p-5" tabIndex={0} aria-label="Reseller terms and conditions">
+        <TermsDocument body={await renderedBody(published.body)} />
+      </div>
+      {accepted ? (
+        <div className="mt-6 rounded-(--radius-md) bg-success-50 px-4 py-3 text-[14px] text-success-700">
+          <p className="font-semibold">Accepted</p>
+          <p className="mt-1">Signed by {accepted.signedName}, {accepted.signedTitle}, on {formatDate(accepted.acceptedAt)} (version {accepted.termsVersion}).</p>
+          <p className="mt-3"><ButtonLink href="/partner/onboarding?step=review">Continue to review</ButtonLink></p>
+        </div>
+      ) : (
+        <div className="mt-6">
+          <h3 className="text-[15px] font-semibold">Accept and sign</h3>
+          <p className="mt-1 text-[13px] text-ink-600">Your typed name is your signature. It must be your company&rsquo;s authorised signatory: <strong>{account.signatoryName || "not named yet (add it under People and email)"}</strong>.</p>
+          <div className="mt-3">
+            <AdminForm action={acceptResellerTerms} submitLabel="Accept the terms and sign" pendingLabel="Recording…">
+              <div className="space-y-3">
+                <Checkbox name="read" label="I have read and understood the reseller terms and conditions above." />
+                <Checkbox name="authority" label={`I am authorised to bind ${account.company.name} to them.`} />
+              </div>
+              <div className={GRID}>
+                <Field label="Full name (your signature)" name="signedName" required><Input name="signedName" autoComplete="name" maxLength={120} /></Field>
+                <Field label="Title" name="signedTitle" required><Input name="signedTitle" defaultValue={account.signatoryTitle ?? ""} maxLength={120} /></Field>
+              </div>
+            </AdminForm>
+          </div>
+          <p className="mt-3 text-[12px] text-ink-500">We record the version, a digest of the exact text shown, the date and time, your name and title, and a network address identifier as evidence of acceptance.</p>
+        </div>
+      )}
     </section>
   );
 }
@@ -390,6 +442,7 @@ function ReviewStep({ loaded, progress }: { loaded: Loaded; progress: Record<Ste
         {section("profile", "Trade profile", <>{row("What you sell", account.businessNote)}{row("Microsoft partner ID", account.mpnId)}</>)}
         {section("credit", "References and credit", <>{row("References", refs.map((r) => [r.name, r.company].filter(Boolean).join(", ")).join("; "))}{row("Credit requested", account.requestedCreditMinor != null ? `${account.billingCurrency} ${account.requestedCreditMinor / 100}` : null)}{row("Terms requested", account.requestedPaymentTerms)}</>)}
         {section("documents", "Documents", <>{row("Uploaded", loaded.documents.map((d) => KYC_LABEL_ALL[d.kind]).join("; "))}</>)}
+        {section("terms", "Legal terms", <>{row("Accepted", loaded.termsInfo.accepted ? `Version ${loaded.termsInfo.accepted.termsVersion}, signed by ${loaded.termsInfo.accepted.signedName} on ${formatDate(loaded.termsInfo.accepted.acceptedAt)}` : null)}</>)}
       </div>
       <div className="mt-6 border-t border-line pt-5">
         {gaps.length > 0 ? <p className="rounded-(--radius-md) bg-warning-50 px-4 py-3 text-[14px] text-warning-800">Still needed: {gaps.join(", ")}.</p> : <p className="text-[14px] text-success-700">Everything required is in.</p>}

@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 
 import { guard, isFailure } from "@/lib/admin/guard";
 import type { AdminActionState } from "@/lib/admin/types";
@@ -13,6 +14,7 @@ import { storeDocument, MAX_DOCUMENT_BYTES } from "@/lib/documents";
 import { emailOrderUpdate } from "@/lib/reseller/notify";
 import { createInvite, INVITE_DAYS, logEvent } from "@/lib/reseller/onboarding";
 import { complianceFor, setCheck } from "@/lib/reseller/compliance-service";
+import { publish as publishTerms } from "@/lib/reseller/terms";
 import { parseImport } from "@/lib/reseller/csv";
 import { decideApplication, moveOrder, recordLedgerEntry, resolveChange, updateChannel } from "@/lib/reseller/service";
 import { decisionSchema, inviteSchema, invoiceSchema, ledgerSchema, messageSchema, tierSchema } from "@/lib/reseller/validation";
@@ -362,4 +364,53 @@ export async function saveComplianceCheck(_previous: AdminActionState, formData:
   await recordAudit({ actorId: staff.id, action: "reseller.check", entityType: "ResellerAccount", entityId: accountId, metadata: { key: String(formData.get("key") ?? ""), status } });
   revalidatePath(`/admin/resellers/${accountId}`);
   return { status: "success", message: "Recorded." };
+}
+
+/* ───────────────────────── reseller terms ───────────────────────── */
+
+const termsDraftSchema = z.object({ version: z.string().trim().min(3, "Give the version a short name.").max(40).regex(/^[A-Za-z0-9._-]+$/, "Letters, numbers, dots, dashes and underscores only.") });
+
+/** Starts a new draft from the latest version, so a change is a new version and never an edit of one already accepted. */
+export async function createTermsDraft(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.approve" });
+  if (isFailure(staff)) return staff;
+  const parsed = termsDraftSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Check the version name.");
+  if (await prisma.resellerTerms.findUnique({ where: { version: parsed.data.version }, select: { id: true } })) return fail("That version name is already used.");
+  const latest = await prisma.resellerTerms.findFirst({ orderBy: { createdAt: "desc" } });
+  const created = await prisma.resellerTerms.create({ data: { version: parsed.data.version, title: latest?.title ?? "Reseller terms and conditions", body: latest?.body ?? "## 1. About these terms\n\n", createdByUserId: staff.id }, select: { id: true } });
+  await recordAudit({ actorId: staff.id, action: "reseller.terms.drafted", entityType: "ResellerTerms", entityId: created.id });
+  revalidatePath("/admin/reseller-terms");
+  return { status: "success", message: "Draft created from the latest version." };
+}
+
+export async function saveTermsDraft(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.approve" });
+  if (isFailure(staff)) return staff;
+  const id = String(formData.get("id") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  const body = String(formData.get("body") ?? "");
+  if (title.length < 3) return fail("Give the terms a title.");
+  if (body.trim().length < 50) return fail("The terms are empty.");
+  const draft = await prisma.resellerTerms.findUnique({ where: { id }, select: { status: true } });
+  if (!draft) return fail("That version no longer exists.");
+  if (draft.status !== "DRAFT") return fail("A published version cannot be edited: what applicants accepted must stay as they saw it. Start a new version instead.");
+  await prisma.resellerTerms.update({ where: { id }, data: { title, body } });
+  await recordAudit({ actorId: staff.id, action: "reseller.terms.edited", entityType: "ResellerTerms", entityId: id });
+  revalidatePath("/admin/reseller-terms");
+  return { status: "success", message: "Draft saved." };
+}
+
+export async function publishTermsVersion(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.approve" });
+  if (isFailure(staff)) return staff;
+  // The terms bind the whole business, so publishing is for a director or an administrator.
+  if (!["ADMIN", "DIRECTOR"].includes(staff.role ?? "")) return fail("Only a director or an administrator can publish the terms.");
+  const id = String(formData.get("id") ?? "");
+  const result = await publishTerms({ id, userId: staff.id });
+  if (!result.ok) return fail(result.error);
+  await recordAudit({ actorId: staff.id, action: "reseller.terms.published", entityType: "ResellerTerms", entityId: id });
+  revalidatePath("/admin/reseller-terms");
+  revalidatePath("/partner/terms");
+  return { status: "success", message: "Published. Applicants will now be asked to accept this version." };
 }

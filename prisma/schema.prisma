@@ -3407,6 +3407,7 @@ model ResellerAccount {
   customers ResellerCustomer[]
   kycDocuments ResellerKycDocument[]
   complianceChecks ResellerComplianceCheck[]
+  termsAcceptances ResellerTermsAcceptance[]
   onboardingEvents ResellerOnboardingEvent[]
   emailCodes ResellerEmailCode[]
   changes   ResellerChangeRequest[]
@@ -3758,4 +3759,52 @@ model ResellerEmailCode {
   createdAt DateTime        @default(now())
 
   @@index([accountId, purpose, createdAt])
+}
+
+enum ResellerTermsStatus {
+  DRAFT
+  PUBLISHED
+  RETIRED
+}
+
+/// A version of the reseller terms and conditions. Once published a version is
+/// never edited: what an applicant accepted must stay exactly what they saw, so
+/// a change is a new version. Only one version is published at a time, and a
+/// draft cannot be published while it still contains a [[placeholder]].
+model ResellerTerms {
+  id                String              @id @default(cuid())
+  version           String              @unique
+  title             String
+  /// Plain text with "## " headings and blank-line paragraphs. {{company}} and
+  /// {{address}} are filled from the site settings when it is shown.
+  body              String
+  status            ResellerTermsStatus @default(DRAFT)
+  publishedAt       DateTime?
+  publishedByUserId String?
+  createdByUserId   String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  acceptances ResellerTermsAcceptance[]
+}
+
+/// Who accepted which version, for which company, when, and from where. The
+/// digest is of the exact text shown at that moment, so the record stands on its
+/// own even if the settings the text draws on later change.
+model ResellerTermsAcceptance {
+  id               String          @id @default(cuid())
+  accountId        String
+  account          ResellerAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  termsId          String
+  terms            ResellerTerms   @relation(fields: [termsId], references: [id], onDelete: Restrict)
+  termsVersion     String
+  bodyDigest       String
+  acceptedByUserId String
+  /// Typed by the signatory as their signature.
+  signedName       String
+  signedTitle      String
+  ipHash           String?
+  acceptedAt       DateTime        @default(now())
+
+  @@index([accountId, acceptedAt])
 }

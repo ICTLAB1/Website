@@ -18,6 +18,8 @@ import { isValidGstin, normaliseGstin } from "@/lib/gstin";
 import { claimInvite, attachKyc, logEvent, removeKyc, saveOwnership, saveStep, startOrSetCountry, submitApplication } from "@/lib/reseller/onboarding";
 import { sendEmailCode, verifyEmailCode } from "@/lib/reseller/email-otp";
 import { officialEmailVerdict } from "@/lib/reseller/email-policy";
+import { acceptTerms, currentAcceptance } from "@/lib/reseller/terms";
+import { clientIp } from "@/lib/auth/request";
 import type { Owner } from "@/lib/reseller/compliance";
 import { cancelByReseller, ownCustomer, placeOrder, requestChange, resellerForCompany } from "@/lib/reseller/service";
 import { addressSchema, agreementSchema, applicationSchema, customerSchema, DECLARATIONS, isStepKey, messageSchema, ownershipSchema, placeOrderSchema, STEPS, stepSchema } from "@/lib/reseller/validation";
@@ -167,7 +169,8 @@ export async function submitOnboarding(_previous: AdminActionState, formData: Fo
   if (!result.ok) return fail(result.error);
   const account = await prisma.resellerAccount.findUnique({ where: { id: result.id }, select: { contactName: true, contactEmail: true, company: { select: { name: true } } } });
   await recordAudit({ actorId: user.id, action: "reseller.applied", entityType: "ResellerAccount", entityId: result.id, metadata: { risk: result.risk.level } });
-  if (account) await notifyResellerApplied({ company: account.company.name, contactName: account.contactName, contactEmail: account.contactEmail, risk: result.risk.level });
+  const termsAccepted = (await currentAcceptance(result.id)).acceptance;
+  if (account) await notifyResellerApplied({ company: account.company.name, contactName: account.contactName, contactEmail: account.contactEmail, risk: result.risk.level, termsVersion: termsAccepted?.termsVersion ?? null });
   revalidatePath("/partner");
   revalidatePath("/partner/onboarding");
   return { status: "success", message: "Submitted. We will review it and email you." };
@@ -365,4 +368,21 @@ export async function sendOrderMessage(_previous: AdminActionState, formData: Fo
   await notifyInternal({ subject: `Reseller message on ${parsed.data.reference}`, text: `${account.company.name}: ${parsed.data.body}\n\nReply in Admin, Reseller orders, ${parsed.data.reference}.` });
   revalidatePath(`/partner/orders/${parsed.data.reference}`);
   return { status: "success", message: "Sent. We will reply here and by email." };
+}
+
+/** Accepts the published reseller terms, signing with the typed name of the authorised signatory. */
+export async function acceptResellerTerms(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const user = await requireUser("/partner/onboarding");
+  if (!user.companyId) return fail("Add your company to your account first.");
+  if (!hit(`reseller-terms:${user.id}`, 20, 3600).allowed) return fail("Too many attempts. Please try again shortly.");
+  const account = await prisma.resellerAccount.findUnique({ where: { companyId: user.companyId }, select: { id: true } });
+  if (!account) return fail("Start your application first.");
+  if (formData.get("read") !== "on") return fail("Please confirm that you have read the terms.");
+  if (formData.get("authority") !== "on") return fail("Please confirm that you are authorised to bind the company.");
+  const result = await acceptTerms({ accountId: account.id, userId: user.id, signedName: String(formData.get("signedName") ?? ""), signedTitle: String(formData.get("signedTitle") ?? ""), ip: await clientIp() });
+  if (!result.ok) return fail(result.error);
+  await logEvent(account.id, "terms_accepted", "Legal terms accepted and signed.");
+  await recordAudit({ actorId: user.id, action: "reseller.terms.accepted", entityType: "ResellerAccount", entityId: account.id });
+  revalidatePath("/partner/onboarding");
+  redirect("/partner/onboarding?step=review");
 }

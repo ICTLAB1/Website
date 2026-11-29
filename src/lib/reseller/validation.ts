@@ -215,6 +215,7 @@ export const STEPS = [
   { key: "profile", label: "Trade profile" },
   { key: "credit", label: "References and credit" },
   { key: "documents", label: "Documents" },
+  { key: "terms", label: "Legal terms" },
   { key: "review", label: "Review and submit" },
 ] as const;
 export type StepKey = (typeof STEPS)[number]["key"];
@@ -244,7 +245,6 @@ export const ownershipSchema = z.object({
 
 export const DECLARATIONS = [
   { key: "accurate", label: "I confirm the information and documents are true and complete, and that I am authorised to apply for this company." },
-  { key: "terms", label: "I accept TechZoid's reseller terms, and understand that approval, pricing and credit are decided by TechZoid and may be changed or withdrawn." },
   { key: "sanctions", label: "Neither my company, its owners and directors, nor its customers are subject to sanctions, and we will not resell to sanctioned parties or countries." },
   { key: "antibribery", label: "My company complies with applicable anti-bribery, anti-corruption and anti-money-laundering law." },
   { key: "exportControl", label: "My company will comply with applicable export-control law and will not supply software for prohibited end uses." },

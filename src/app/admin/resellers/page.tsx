@@ -67,6 +67,8 @@ export default async function AdminResellers() {
         </div>
       )}
 
+      <p className="text-[14px]"><Link href="/admin/reseller-terms" className="font-medium text-accent-700">Reseller terms and conditions</Link></p>
+
       {can(staff, "resellers.approve") ? (
         <section className="max-w-xl rounded-(--radius-lg) border border-line bg-white p-5">
           <h2 className="text-[17px] font-semibold text-graphite-900">Invite a reseller</h2>
