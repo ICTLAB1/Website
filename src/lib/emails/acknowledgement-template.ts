@@ -42,7 +42,6 @@ const ACCENT = "#a64608";
 const INK = "#2f2a25";
 const MUTED = "#6b6259";
 const RULE = "#e3ded6";
-const TINT = "#f6f4f0";
 const PANEL = "#eef2f9";
 
 const esc = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
