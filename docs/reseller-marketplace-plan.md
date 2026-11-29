@@ -80,3 +80,25 @@ the portal. Orders go through a job queue with retries; every state change is au
 3. Who in TechZoid will own reseller operations, KYC and collections?
 4. Does the pilot start with route A, or do you want to wait for B or C?
 5. Which other brands (Adobe, Autodesk) should the same portal serve later?
+
+## Phase 1 as built (manual fulfilment)
+
+Dark-launched: nothing in the public navigation links to it. Reachable at `/partner` (and `/partner/apply`) for any signed-in user; staff work in Admin, Resellers and Admin, Reseller orders.
+
+**Flow.** A signed-in user with a company applies at `/partner/apply`. Staff with `resellers.approve` open the application, choose a pricing tier, set a credit limit, note what they checked (KYC) and approve. The reseller then adds customers (name, Microsoft tenant domain, optional GSTIN), records that each customer accepted the Microsoft Customer Agreement, and orders from the marketplace. Staff place each order in Partner Center by hand, then mark it Submitted, then Provisioned with the Microsoft subscription ID per line (and optional renewal date). The reseller sees each step.
+
+**Rules enforced in code, not only on screen.**
+- A reseller is an ordinary customer account whose company has an APPROVED `ResellerAccount`. No new user role, so nobody gains admin access by being a reseller.
+- Prices are recomputed on the server from the catalogue at the moment of ordering: catalogue price less the tier discount, GST per line. Nothing the browser sends about money is used. Tier changes affect later orders only (each order stores the discount it was priced at).
+- Orderable: active Microsoft variants of type CSP or annual/monthly subscription with a price. Anything else is not sold here.
+- Credit: the ledger sums to what the reseller owes. An order that would exceed the limit is refused; the check and the charge happen in one transaction with the reseller row locked.
+- Ordering for a customer needs their recorded Microsoft agreement.
+- A reseller can withdraw an order only while it is still Placed; cancelling reverses the charge once.
+- Marking Provisioned needs a subscription ID on every line. Provisioned and Cancelled are final.
+- Every reseller page and action resolves the reseller from the signed-in user's company and looks customers and orders up within that reseller.
+
+**Capabilities.** `resellers.read` (see everything), `resellers.write` (move orders), `resellers.approve` (decide, tier, credit, ledger, tiers). Director: read+approve. Sales manager and Operations: read+write. Accounts: all three. Admin: all.
+
+**Not built yet (later phases).** Partner Center API ordering, automatic subscription sync, reseller-facing invoices and GST documents, seat changes and renewals from the portal, online payment of the balance, sub-users inside a reseller. A starting tier called Standard (0%) is created by a content migration; set real tiers in Admin, Resellers.
+
+**Verification.** `BASE=http://localhost:3101 node scripts/verify/reseller.mjs` drives the whole flow against a local server (18 checks).

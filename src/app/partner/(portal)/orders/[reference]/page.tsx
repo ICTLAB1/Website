@@ -1,0 +1,82 @@
+import { notFound } from "next/navigation";
+
+import { AdminForm } from "@/components/admin/admin-form";
+import { StatusBadge } from "@/components/ui/badge";
+import { cancelResellerOrder } from "@/app/partner/actions";
+import { requireUser } from "@/lib/auth/guards";
+import { prisma } from "@/lib/db";
+import { formatMoney } from "@/lib/money";
+import { ORDER_STATUS_LABEL, ORDER_STEPS, resellerMayCancel, stepIndex } from "@/lib/reseller/status";
+import { formatDate, formatDateTime } from "@/lib/utils";
+
+export const metadata = { title: "Order" };
+
+export default async function PartnerOrder({ params }: { params: Promise<{ reference: string }> }) {
+  const user = await requireUser("/partner/orders");
+  const { reference } = await params;
+  const order = await prisma.resellerOrder.findFirst({
+    where: { reference, reseller: { companyId: user.companyId ?? "none" } },
+    include: { customer: true, lines: true, events: { orderBy: { createdAt: "desc" } } },
+  });
+  if (!order) notFound();
+  const at = stepIndex(order.status);
+
+  return (
+    <div className="space-y-6">
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold text-graphite-900">Order {order.reference}</h2>
+          <p className="text-[14px] text-ink-600">{order.customer.name} · placed {formatDate(order.placedAt)}</p>
+        </div>
+        <StatusBadge status={ORDER_STATUS_LABEL[order.status]} />
+      </header>
+
+      <ol className="flex flex-wrap gap-2" aria-label="Progress">
+        {ORDER_STEPS.map((step, index) => (
+          <li key={step.status} className={index <= at ? "rounded-full bg-graphite-900 px-3 py-1 text-[13px] text-white" : "rounded-full bg-ink-100 px-3 py-1 text-[13px] text-ink-600"}>{step.label}</li>
+        ))}
+        {order.status === "NEEDS_ATTENTION" ? <li className="rounded-full bg-warning-50 px-3 py-1 text-[13px] text-warning-800">Needs attention</li> : null}
+        {order.status === "CANCELLED" ? <li className="rounded-full bg-danger-50 px-3 py-1 text-[13px] text-danger-700">Cancelled</li> : null}
+      </ol>
+
+      <div className="scroll-x rounded-(--radius-lg) border border-line bg-white">
+        <table className="w-full min-w-[560px] text-left text-[14px]">
+          <thead className="border-b border-line text-[12px] uppercase tracking-wide text-ink-500">
+            <tr><th className="px-4 py-3">Product</th><th className="px-4 py-3 text-right">Seats</th><th className="px-4 py-3 text-right">Unit</th><th className="px-4 py-3 text-right">Line</th><th className="px-4 py-3">Subscription</th></tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {order.lines.map((line) => (
+              <tr key={line.id}>
+                <td className="px-4 py-3"><p className="font-medium">{line.productName}</p><p className="text-[12px] text-ink-500">{line.variantName}</p></td>
+                <td className="px-4 py-3 text-right tabular-nums">{line.seats}</td>
+                <td className="px-4 py-3 text-right tabular-nums">{formatMoney(line.unitMinor)}</td>
+                <td className="px-4 py-3 text-right tabular-nums">{formatMoney(line.lineMinor)}</td>
+                <td className="px-4 py-3 text-[13px] text-ink-600">{line.subscriptionRef ?? "Pending"}{line.renewsAt ? <span className="block text-ink-500">Renews {formatDate(line.renewsAt)}</span> : null}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot className="border-t border-line text-[14px] tabular-nums">
+            <tr><td colSpan={3} className="px-4 py-2 text-right text-ink-600">Subtotal</td><td className="px-4 py-2 text-right">{formatMoney(order.subtotalMinor)}</td><td /></tr>
+            <tr><td colSpan={3} className="px-4 py-2 text-right text-ink-600">GST</td><td className="px-4 py-2 text-right">{formatMoney(order.taxMinor)}</td><td /></tr>
+            <tr><td colSpan={3} className="px-4 py-2 text-right font-semibold">Total</td><td className="px-4 py-2 text-right font-semibold">{formatMoney(order.totalMinor)}</td><td /></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <section>
+        <h3 className="text-[15px] font-semibold text-graphite-900">History</h3>
+        <ul className="mt-2 space-y-2">
+          {order.events.map((event) => (
+            <li key={event.id} className="text-[14px] text-ink-700">
+              <span className="text-ink-500">{formatDateTime(event.createdAt)}</span> · {event.message}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {resellerMayCancel(order.status) ? (
+        <AdminForm action={cancelResellerOrder} submitLabel="Withdraw this order" pendingLabel="Withdrawing…" variant="outline" compact hidden={{ reference: order.reference }} />
+      ) : null}
+    </div>
+  );
+}

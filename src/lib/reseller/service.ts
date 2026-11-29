@@ -1,0 +1,362 @@
+import "server-only";
+
+import type { LicenceType, Prisma, ResellerAccount, ResellerOrderStatus } from "@prisma/client";
+
+import { publicVariantWhere } from "@/lib/catalogue/audience";
+import { prisma } from "@/lib/db";
+import { publicReference } from "@/lib/auth/tokens";
+import { effectivePriceMinor } from "@/lib/money";
+import { priceLine, summarise, withinCredit, creditAvailable, type PricedLine } from "@/lib/reseller/pricing";
+import { ORDER_STATUS_LABEL, resellerMayCancel, staffMayMove } from "@/lib/reseller/status";
+
+/**
+ * The reseller portal's operations.
+ *
+ * Every function that changes anything takes the identity of whoever is acting
+ * and checks what that identity may do here, because a server action that
+ * trusted its form would let a reseller name somebody else's customer. Prices are
+ * recomputed from the catalogue at the moment an order is placed; nothing the
+ * browser sends about money is used.
+ *
+ * Phase 1 is manual fulfilment: an order is recorded here and staff place it with
+ * Microsoft by hand, then move it along. The ledger is what the credit limit is
+ * checked against, so a reseller cannot order past what they owe.
+ */
+
+/** Variant types a reseller can buy through this portal. Goods and perpetual licences are quoted separately. */
+export const ORDERABLE_LICENCE_TYPES: LicenceType[] = ["CSP", "SUBSCRIPTION_ANNUAL", "SUBSCRIPTION_MONTHLY"];
+
+export type OrderFailure = { ok: false; error: string; fieldErrors?: Record<string, string[]> };
+
+export async function resellerForCompany(companyId: string | null | undefined) {
+  if (!companyId) return null;
+  return prisma.resellerAccount.findUnique({ where: { companyId }, include: { tier: true, company: { select: { name: true } } } });
+}
+
+export async function creditUsedMinor(resellerId: string, client: Prisma.TransactionClient | typeof prisma = prisma): Promise<number> {
+  const sum = await client.resellerLedgerEntry.aggregate({ where: { resellerId }, _sum: { amountMinor: true } });
+  return sum._sum.amountMinor ?? 0;
+}
+
+export async function creditSummary(account: Pick<ResellerAccount, "id" | "creditLimitMinor">) {
+  const used = await creditUsedMinor(account.id);
+  return { limitMinor: account.creditLimitMinor, usedMinor: used, availableMinor: creditAvailable(account.creditLimitMinor, used) };
+}
+
+/** Microsoft products a reseller may order, with each orderable variant. */
+export async function marketplaceProducts() {
+  const variantWhere = {
+    ...publicVariantWhere,
+    licenceType: { in: ORDERABLE_LICENCE_TYPES },
+    listPriceMinor: { gt: 0 },
+  } satisfies Prisma.ProductVariantWhereInput;
+  const products = await prisma.product.findMany({
+    where: { status: "ACTIVE", deletedAt: null, brand: { slug: "microsoft" }, variants: { some: variantWhere } },
+    orderBy: [{ popularity: "desc" }, { name: "asc" }],
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      shortDescription: true,
+      category: { select: { name: true } },
+      variants: {
+        where: variantWhere,
+        orderBy: [{ licenceType: "asc" }, { listPriceMinor: "asc" }],
+        select: { id: true, name: true, sku: true, licenceType: true, termMonths: true, listPriceMinor: true, salePriceMinor: true, gstRatePercent: true },
+      },
+    },
+  });
+  return products.map((product) => ({
+    ...product,
+    variants: product.variants.map((variant) => ({
+      id: variant.id,
+      name: variant.name,
+      sku: variant.sku,
+      licenceType: variant.licenceType,
+      termMonths: variant.termMonths,
+      listUnitMinor: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor),
+      gstRatePercent: variant.gstRatePercent,
+    })),
+  }));
+}
+
+/* ───────────────────────── applying and deciding ───────────────────────── */
+
+export async function createApplication(input: {
+  companyId: string;
+  applicantUserId: string;
+  contactName: string;
+  contactEmail: string;
+  contactPhone?: string;
+  businessNote?: string;
+}): Promise<{ ok: true; id: string } | OrderFailure> {
+  const existing = await prisma.resellerAccount.findUnique({ where: { companyId: input.companyId }, select: { id: true } });
+  if (existing) return { ok: false, error: "Your company has already applied." };
+  const created = await prisma.resellerAccount.create({
+    data: {
+      companyId: input.companyId,
+      applicantUserId: input.applicantUserId,
+      contactName: input.contactName,
+      contactEmail: input.contactEmail,
+      contactPhone: input.contactPhone || null,
+      businessNote: input.businessNote || null,
+      agreementVersion: "application-declaration-2026-11",
+      agreementAcceptedAt: new Date(),
+    },
+    select: { id: true },
+  });
+  return { ok: true, id: created.id };
+}
+
+export async function decideApplication(input: {
+  accountId: string;
+  decision: "APPROVE" | "REJECT" | "SUSPEND" | "REINSTATE";
+  tierId?: string | null;
+  creditLimitMinor?: number;
+  decisionNote?: string | null;
+  kycNotes?: string | null;
+  decidedByUserId: string;
+}): Promise<{ ok: true; status: ResellerAccount["status"] } | OrderFailure> {
+  const account = await prisma.resellerAccount.findUnique({ where: { id: input.accountId } });
+  if (!account) return { ok: false, error: "That reseller no longer exists." };
+  const target = { APPROVE: "APPROVED", REJECT: "REJECTED", SUSPEND: "SUSPENDED", REINSTATE: "APPROVED" } as const;
+  const status = target[input.decision];
+
+  // Approving needs a tier: a reseller with no tier would be charged list price by accident.
+  if (input.decision === "APPROVE" || input.decision === "REINSTATE") {
+    const tierId = input.tierId || account.tierId;
+    if (!tierId) return { ok: false, error: "Choose a pricing tier before approving." };
+    const tier = await prisma.resellerTier.findUnique({ where: { id: tierId }, select: { id: true } });
+    if (!tier) return { ok: false, error: "That pricing tier no longer exists." };
+  }
+  if (input.decision === "SUSPEND" && account.status !== "APPROVED") return { ok: false, error: "Only an approved reseller can be suspended." };
+  if (input.decision === "REINSTATE" && account.status !== "SUSPENDED") return { ok: false, error: "Only a suspended reseller can be reinstated." };
+
+  await prisma.resellerAccount.update({
+    where: { id: account.id },
+    data: {
+      status,
+      ...(input.tierId ? { tierId: input.tierId } : {}),
+      ...(input.creditLimitMinor !== undefined ? { creditLimitMinor: input.creditLimitMinor } : {}),
+      decisionNote: input.decisionNote || null,
+      ...(input.kycNotes !== undefined ? { kycNotes: input.kycNotes || null } : {}),
+      decidedAt: new Date(),
+      decidedByUserId: input.decidedByUserId,
+    },
+  });
+  return { ok: true, status };
+}
+
+/* ───────────────────────── customers ───────────────────────── */
+
+export async function ownCustomer(resellerId: string, customerId: string) {
+  return prisma.resellerCustomer.findFirst({ where: { id: customerId, resellerId, deletedAt: null } });
+}
+
+/* ───────────────────────── placing an order ───────────────────────── */
+
+export type PlacedOrder = { ok: true; reference: string; totalMinor: number; customerName: string; currency: string };
+
+/**
+ * Places an order. The checks run in this order, and each refuses with a plain
+ * sentence: the account must be approved, the customer must be this reseller's
+ * and must have accepted Microsoft's agreement, every variant must be one this
+ * portal sells, and the total must fit in what is left of the credit limit.
+ *
+ * The credit check and the charge happen in one transaction with the reseller's
+ * row locked, so two orders placed at the same instant cannot both pass a check
+ * that only one of them fits.
+ */
+export async function placeOrder(input: {
+  account: Pick<ResellerAccount, "id" | "status" | "creditLimitMinor" | "tierId">;
+  placedByUserId: string;
+  customerId: string;
+  lines: Array<{ variantId: string; seats: number }>;
+  note?: string | null;
+}): Promise<PlacedOrder | OrderFailure> {
+  if (input.account.status !== "APPROVED") return { ok: false, error: "Your reseller account is not active, so orders cannot be placed." };
+
+  const customer = await ownCustomer(input.account.id, input.customerId);
+  if (!customer) return { ok: false, error: "That customer was not found on your account." };
+  if (!customer.agreementAcceptedAt) {
+    return { ok: false, error: "Record that this customer has accepted the Microsoft customer agreement before ordering for them." };
+  }
+
+  // The same variant on two lines is one line: the seats add.
+  const merged = new Map<string, number>();
+  for (const line of input.lines) merged.set(line.variantId, (merged.get(line.variantId) ?? 0) + line.seats);
+
+  const variants = await prisma.productVariant.findMany({
+    where: {
+      id: { in: [...merged.keys()] },
+      ...publicVariantWhere,
+      licenceType: { in: [...ORDERABLE_LICENCE_TYPES] },
+      listPriceMinor: { gt: 0 },
+      product: { status: "ACTIVE", deletedAt: null, brand: { slug: "microsoft" } },
+    },
+    select: { id: true, name: true, sku: true, listPriceMinor: true, salePriceMinor: true, gstRatePercent: true, product: { select: { id: true, name: true } } },
+  });
+  if (variants.length !== merged.size) return { ok: false, error: "One of the products is no longer available. Please reload the marketplace and try again." };
+
+  const tier = input.account.tierId ? await prisma.resellerTier.findUnique({ where: { id: input.account.tierId }, select: { discountBps: true } }) : null;
+  const discountBps = tier?.discountBps ?? 0;
+
+  const priced: Array<{ variant: (typeof variants)[number]; line: PricedLine }> = [];
+  for (const variant of variants) {
+    priced.push({
+      variant,
+      line: priceLine({
+        listUnitMinor: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor),
+        seats: merged.get(variant.id)!,
+        discountBps,
+        gstRatePercent: variant.gstRatePercent,
+      }),
+    });
+  }
+  const totals = summarise(priced.map((entry) => entry.line));
+
+  try {
+    return await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "ResellerAccount" WHERE id = ${input.account.id} FOR UPDATE`;
+      const fresh = await tx.resellerAccount.findUniqueOrThrow({ where: { id: input.account.id }, select: { status: true, creditLimitMinor: true } });
+      if (fresh.status !== "APPROVED") throw new Failure("Your reseller account is not active, so orders cannot be placed.");
+      const used = await creditUsedMinor(input.account.id, tx);
+      if (!withinCredit(fresh.creditLimitMinor, used, totals.totalMinor)) {
+        throw new Failure("This order is more than the credit available on your account. Please contact TechZoid to raise your limit or settle your balance.");
+      }
+
+      const reference = publicReference("RSO");
+      const order = await tx.resellerOrder.create({
+        data: {
+          reference,
+          resellerId: input.account.id,
+          customerId: customer.id,
+          tierDiscountBps: discountBps,
+          subtotalMinor: totals.subtotalMinor,
+          taxMinor: totals.taxMinor,
+          totalMinor: totals.totalMinor,
+          placedByUserId: input.placedByUserId,
+          note: input.note || null,
+          lines: {
+            create: priced.map(({ variant, line }) => ({
+              productId: variant.product.id,
+              variantId: variant.id,
+              productName: variant.product.name,
+              variantName: variant.name,
+              sku: variant.sku,
+              seats: line.seats,
+              listUnitMinor: line.listUnitMinor,
+              unitMinor: line.unitMinor,
+              lineMinor: line.lineMinor,
+              gstRatePercent: line.gstRatePercent,
+            })),
+          },
+          events: { create: { status: "PLACED", message: "Order placed by the reseller.", actorUserId: input.placedByUserId, actorKind: "reseller" } },
+        },
+        select: { id: true, reference: true },
+      });
+      await tx.resellerLedgerEntry.create({
+        data: { resellerId: input.account.id, kind: "ORDER", amountMinor: totals.totalMinor, reference: order.reference, orderId: order.id, note: `Order ${order.reference}` },
+      });
+      return { ok: true as const, reference: order.reference, totalMinor: totals.totalMinor, customerName: customer.name, currency: "INR" };
+    });
+  } catch (error) {
+    if (error instanceof Failure) return { ok: false, error: error.message };
+    throw error;
+  }
+}
+
+class Failure extends Error {}
+
+/* ───────────────────────── moving an order ───────────────────────── */
+
+async function reverseCharge(tx: Prisma.TransactionClient, order: { id: string; resellerId: string; reference: string; totalMinor: number }, actorUserId: string | null, why: string) {
+  const reversed = await tx.resellerLedgerEntry.findFirst({ where: { orderId: order.id, kind: "REVERSAL" }, select: { id: true } });
+  if (reversed) return;
+  await tx.resellerLedgerEntry.create({
+    data: { resellerId: order.resellerId, kind: "REVERSAL", amountMinor: -order.totalMinor, reference: order.reference, orderId: order.id, note: why, createdByUserId: actorUserId },
+  });
+}
+
+export async function cancelByReseller(input: { resellerId: string; reference: string; userId: string }): Promise<{ ok: true } | OrderFailure> {
+  const order = await prisma.resellerOrder.findFirst({ where: { reference: input.reference, resellerId: input.resellerId } });
+  if (!order) return { ok: false, error: "That order was not found." };
+  if (!resellerMayCancel(order.status)) return { ok: false, error: "This order has already been picked up by TechZoid. Please contact us to change it." };
+  await prisma.$transaction(async (tx) => {
+    await tx.resellerOrder.update({ where: { id: order.id }, data: { status: "CANCELLED", cancelledAt: new Date() } });
+    await tx.resellerOrderEvent.create({ data: { orderId: order.id, status: "CANCELLED", message: "Order withdrawn by the reseller.", actorUserId: input.userId, actorKind: "reseller" } });
+    await reverseCharge(tx, order, input.userId, `Order ${order.reference} withdrawn`);
+  });
+  return { ok: true };
+}
+
+export type StaffMove = {
+  reference: string;
+  to: ResellerOrderStatus;
+  message?: string | null;
+  internalNote?: string | null;
+  actorUserId: string;
+  /** For PROVISIONED: the Microsoft subscription reference and renewal date per line. */
+  lines?: Array<{ lineId: string; subscriptionRef: string; renewsAt?: Date | null }>;
+};
+
+export async function moveOrder(input: StaffMove): Promise<{ ok: true; resellerId: string; statusLabel: string } | OrderFailure> {
+  const order = await prisma.resellerOrder.findUnique({ where: { reference: input.reference }, include: { lines: true } });
+  if (!order) return { ok: false, error: "That order was not found." };
+  if (!staffMayMove(order.status, input.to)) {
+    return { ok: false, error: `An order that is ${ORDER_STATUS_LABEL[order.status].toLowerCase()} cannot be moved to ${ORDER_STATUS_LABEL[input.to].toLowerCase()}.` };
+  }
+  if (input.to === "PROVISIONED") {
+    const byId = new Map((input.lines ?? []).map((line) => [line.lineId, line]));
+    const missing = order.lines.filter((line) => !(byId.get(line.id)?.subscriptionRef?.trim()));
+    if (missing.length > 0) return { ok: false, error: "Enter the Microsoft subscription reference for every line before marking the order provisioned." };
+  }
+  if (input.to === "NEEDS_ATTENTION" && !input.message?.trim()) {
+    return { ok: false, error: "Say what needs attention: the reseller will see it." };
+  }
+
+  const now = new Date();
+  await prisma.$transaction(async (tx) => {
+    await tx.resellerOrder.update({
+      where: { id: order.id },
+      data: {
+        status: input.to,
+        ...(input.to === "SUBMITTED" ? { submittedAt: now } : {}),
+        ...(input.to === "PROVISIONED" ? { provisionedAt: now } : {}),
+        ...(input.to === "CANCELLED" ? { cancelledAt: now } : {}),
+        ...(input.internalNote !== undefined ? { internalNote: input.internalNote || null } : {}),
+      },
+    });
+    if (input.to === "PROVISIONED") {
+      for (const line of input.lines ?? []) {
+        await tx.resellerOrderLine.update({
+          where: { id: line.lineId },
+          data: { subscriptionRef: line.subscriptionRef.trim(), renewsAt: line.renewsAt ?? null },
+        });
+      }
+    }
+    await tx.resellerOrderEvent.create({
+      data: { orderId: order.id, status: input.to, message: input.message?.trim() || ORDER_STATUS_LABEL[input.to], actorUserId: input.actorUserId, actorKind: "staff" },
+    });
+    if (input.to === "CANCELLED") await reverseCharge(tx, order, input.actorUserId, `Order ${order.reference} cancelled by TechZoid`);
+  });
+  return { ok: true, resellerId: order.resellerId, statusLabel: ORDER_STATUS_LABEL[input.to] };
+}
+
+/* ───────────────────────── the ledger ───────────────────────── */
+
+export async function recordLedgerEntry(input: {
+  resellerId: string;
+  kind: "PAYMENT" | "ADJUSTMENT";
+  /** Rupees as typed: positive is owed to TechZoid, negative reduces what is owed. A payment is always entered as a positive amount received. */
+  amountRupees: number;
+  reference?: string | null;
+  note: string;
+  createdByUserId: string;
+}) {
+  const paise = Math.round(input.amountRupees * 100);
+  const signed = input.kind === "PAYMENT" ? -Math.abs(paise) : paise;
+  return prisma.resellerLedgerEntry.create({
+    data: { resellerId: input.resellerId, kind: input.kind, amountMinor: signed, reference: input.reference || null, note: input.note, createdByUserId: input.createdByUserId },
+  });
+}

@@ -27,6 +27,8 @@ const SECTIONS: Array<{
       { href: "/admin/enquiries", label: "Enquiries" },
       { href: "/admin/quotes", label: "Quotes" },
       { href: "/admin/orders", label: "Orders" },
+      { href: "/admin/resellers", label: "Resellers" },
+      { href: "/admin/reseller-orders", label: "Reseller orders" },
       { href: "/admin/customers", label: "Customers" },
       { href: "/admin/organisations", label: "Organisations" },
       { href: "/admin/renewals", label: "Renewals" },

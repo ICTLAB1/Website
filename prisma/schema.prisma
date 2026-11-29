@@ -478,6 +478,8 @@ model Company {
   quotes     Quote[]
   orders     Order[]
   licences   Licence[]
+  /// Present once the company has applied to resell through the partner portal.
+  resellerAccount ResellerAccount?
   tickets    SupportTicket[]
   addresses  CompanyAddress[]
   contacts   CompanyContact[]
@@ -3253,4 +3255,213 @@ model ChatConversation {
   /// The retention sweep orders by this, and the admin list reads it newest
   /// first.
   @@index([updatedAt])
+}
+
+// ------------------------------ reseller portal ------------------------------
+//
+// Phase 1 of the Microsoft reseller marketplace: resellers apply, are approved by
+// TechZoid, manage their own customers and place orders that TechZoid fulfils by
+// hand in Partner Center. Everything here is additive. A reseller is an ordinary
+// CUSTOMER user whose company has an approved ResellerAccount; there is no new
+// `UserRole`, because every role except CUSTOMER counts as staff and would open
+// the admin area. Users and catalogue rows are referenced by plain id columns,
+// not foreign keys, so these tables never constrain or cascade into existing ones.
+
+enum ResellerStatus {
+  /// Submitted, awaiting TechZoid's review.
+  APPLIED
+  APPROVED
+  REJECTED
+  /// Was approved; may sign in and look, but cannot place orders.
+  SUSPENDED
+}
+
+enum ResellerOrderStatus {
+  /// Placed by the reseller, waiting for TechZoid to submit it.
+  PLACED
+  /// TechZoid has placed it with Microsoft.
+  SUBMITTED
+  /// Provisioned; subscription references and renewal dates are recorded.
+  PROVISIONED
+  NEEDS_ATTENTION
+  CANCELLED
+}
+
+enum ResellerLedgerKind {
+  /// A charge: an order placed.
+  ORDER
+  /// An order cancelled; reverses its charge.
+  REVERSAL
+  /// Money received.
+  PAYMENT
+  /// A correction made by staff, with a note.
+  ADJUSTMENT
+}
+
+/// A pricing level: the percentage taken off catalogue list price.
+model ResellerTier {
+  id           String            @id @default(cuid())
+  name         String            @unique
+  /// Basis points: 600 is 6.00%. An integer so the arithmetic never meets a float.
+  discountBps  Int               @default(0)
+  displayOrder Int               @default(100)
+  accounts     ResellerAccount[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model ResellerAccount {
+  id        String         @id @default(cuid())
+  companyId String         @unique
+  company   Company        @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  status    ResellerStatus @default(APPLIED)
+  tierId    String?
+  tier      ResellerTier?  @relation(fields: [tierId], references: [id], onDelete: SetNull)
+
+  /// What TechZoid will extend, in minor units. Zero until staff set it.
+  creditLimitMinor Int @default(0)
+
+  applicantUserId String
+  contactName     String
+  contactEmail    String
+  contactPhone    String?
+  businessNote    String?
+
+  agreementVersion    String?
+  agreementAcceptedAt DateTime?
+
+  kycNotes        String?
+  decisionNote    String?
+  decidedAt       DateTime?
+  decidedByUserId String?
+
+  customers ResellerCustomer[]
+  orders    ResellerOrder[]
+  ledger    ResellerLedgerEntry[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+}
+
+/// A reseller's own customer: the organisation whose Microsoft tenant the
+/// subscriptions are bought for.
+model ResellerCustomer {
+  id                  String          @id @default(cuid())
+  resellerId          String
+  reseller            ResellerAccount @relation(fields: [resellerId], references: [id], onDelete: Restrict)
+  name                String
+  /// The customer's tenant or primary domain, e.g. contoso.onmicrosoft.com.
+  tenantDomain        String
+  gstin               String?
+  contactName         String?
+  contactEmail        String?
+  /// Microsoft requires the customer to accept its customer agreement before
+  /// purchases. Recorded here, with who attested it, and ordering is blocked
+  /// until it is present.
+  agreementAcceptedAt DateTime?
+  agreementAcceptedBy String?
+  notes               String?
+  deletedAt           DateTime?
+  orders              ResellerOrder[]
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  @@unique([resellerId, tenantDomain])
+  @@index([resellerId])
+}
+
+model ResellerOrder {
+  id         String              @id @default(cuid())
+  reference  String              @unique
+  resellerId String
+  reseller   ResellerAccount     @relation(fields: [resellerId], references: [id], onDelete: Restrict)
+  customerId String
+  customer   ResellerCustomer    @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  status     ResellerOrderStatus @default(PLACED)
+
+  currency        String @default("INR")
+  /// The tier discount at the moment of ordering, kept so a later change to the
+  /// tier never rewrites an order already placed.
+  tierDiscountBps Int    @default(0)
+  subtotalMinor   Int    @default(0)
+  taxMinor        Int    @default(0)
+  totalMinor      Int    @default(0)
+
+  placedByUserId String
+  /// Visible to the reseller.
+  note           String?
+  /// Staff only.
+  internalNote   String?
+
+  placedAt      DateTime  @default(now())
+  submittedAt   DateTime?
+  provisionedAt DateTime?
+  cancelledAt   DateTime?
+
+  lines  ResellerOrderLine[]
+  events ResellerOrderEvent[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([resellerId, placedAt])
+  @@index([status, placedAt])
+}
+
+model ResellerOrderLine {
+  id              String        @id @default(cuid())
+  orderId         String
+  order           ResellerOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// Catalogue ids, kept for reference. The name, SKU and prices below are what
+  /// was ordered; they do not change if the catalogue does.
+  productId       String?
+  variantId       String?
+  productName     String
+  variantName     String
+  sku             String
+  seats           Int
+  listUnitMinor   Int
+  unitMinor       Int
+  lineMinor       Int
+  gstRatePercent  Int           @default(18)
+  /// Filled in by staff when the order is provisioned.
+  subscriptionRef String?
+  renewsAt        DateTime?
+
+  @@index([orderId])
+}
+
+/// Every state change of an order, for the reseller's timeline and for audit.
+model ResellerOrderEvent {
+  id          String               @id @default(cuid())
+  orderId     String
+  order       ResellerOrder        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status      ResellerOrderStatus?
+  message     String
+  actorUserId String?
+  /// "reseller", "staff" or "system".
+  actorKind   String               @default("system")
+  createdAt   DateTime             @default(now())
+
+  @@index([orderId, createdAt])
+}
+
+/// Money in and out. A positive amount is owed to TechZoid; credit used is the
+/// running sum, so the limit is checked against what has actually been charged
+/// and not yet paid.
+model ResellerLedgerEntry {
+  id              String             @id @default(cuid())
+  resellerId      String
+  reseller        ResellerAccount    @relation(fields: [resellerId], references: [id], onDelete: Restrict)
+  kind            ResellerLedgerKind
+  amountMinor     Int
+  reference       String?
+  orderId         String?
+  note            String?
+  createdByUserId String?
+  createdAt       DateTime           @default(now())
+
+  @@index([resellerId, createdAt])
 }
