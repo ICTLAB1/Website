@@ -11,7 +11,8 @@ import { formatMoney } from "@/lib/money";
 import { notifyResellerDecision, notifyResellerInfoRequested, notifyResellerInvite, notifyResellerPayment } from "@/lib/emails/reseller";
 import { storeDocument, MAX_DOCUMENT_BYTES } from "@/lib/documents";
 import { emailOrderUpdate } from "@/lib/reseller/notify";
-import { createInvite, INVITE_DAYS } from "@/lib/reseller/onboarding";
+import { createInvite, INVITE_DAYS, logEvent } from "@/lib/reseller/onboarding";
+import { complianceFor, setCheck } from "@/lib/reseller/compliance-service";
 import { parseImport } from "@/lib/reseller/csv";
 import { decideApplication, moveOrder, recordLedgerEntry, resolveChange, updateChannel } from "@/lib/reseller/service";
 import { decisionSchema, inviteSchema, invoiceSchema, ledgerSchema, messageSchema, tierSchema } from "@/lib/reseller/validation";
@@ -38,6 +39,17 @@ export async function decideReseller(_previous: AdminActionState, formData: Form
   if (!parsed.success) return fail("Please check the highlighted fields.", flatten(parsed.error));
   const accountId = String(formData.get("accountId") ?? "");
 
+  // Approving is gated on compliance: every checklist item done, documents checked, the email verified, and a director for a high-risk applicant.
+  if (parsed.data.decision === "APPROVE") {
+    const current = await prisma.resellerAccount.findUnique({ where: { id: accountId }, select: { status: true } });
+    if (current && current.status !== "APPROVED") {
+      const compliance = await complianceFor(accountId);
+      if (!compliance) return fail("That reseller no longer exists.");
+      if (compliance.blockers.length > 0) return fail(`Cannot approve yet. ${compliance.blockers.join(" ")}`);
+      if (compliance.risk.level === "HIGH" && !["ADMIN", "DIRECTOR"].includes(staff.role ?? "")) return fail("This applicant is rated high risk, so only a director or an administrator can approve it.");
+    }
+  }
+
   const result = await decideApplication({
     accountId,
     decision: parsed.data.decision,
@@ -51,6 +63,11 @@ export async function decideReseller(_previous: AdminActionState, formData: Form
   if (!result.ok) return fail(result.error);
 
   await recordAudit({ actorId: staff.id, action: `reseller.${parsed.data.decision.toLowerCase()}`, entityType: "ResellerAccount", entityId: accountId, metadata: { status: result.status } });
+  await logEvent(accountId, parsed.data.decision.toLowerCase(), { APPROVE: "Approved.", REJECT: "Rejected.", SUSPEND: "Suspended.", REINSTATE: "Reinstated.", REQUEST_INFO: "More information requested." }[parsed.data.decision], { kind: "staff", userId: staff.id });
+  if (parsed.data.decision === "APPROVE") {
+    // Checks are repeated yearly. Set once, on the first approval.
+    await prisma.resellerAccount.updateMany({ where: { id: accountId, kycReviewDueAt: null }, data: { kycReviewDueAt: new Date(Date.now() + 365 * 86_400_000) } });
+  }
   const account = await prisma.resellerAccount.findUnique({ where: { id: accountId }, select: { contactEmail: true, contactName: true, company: { select: { name: true } } } });
   if (account) {
     if (parsed.data.decision === "REQUEST_INFO") {
@@ -330,4 +347,19 @@ export async function verifyKycDocument(_previous: AdminActionState, formData: F
   await recordAudit({ actorId: staff.id, action: verified ? "reseller.kyc.verified" : "reseller.kyc.unverified", entityType: "ResellerAccount", entityId: row.accountId, metadata: { documentRef: ref } });
   revalidatePath(`/admin/resellers/${row.accountId}`);
   return { status: "success", message: verified ? "Marked as checked." : "Marked as not checked." };
+}
+
+
+/** Record the outcome of one compliance check. */
+export async function saveComplianceCheck(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await guard({ capability: "resellers.approve" });
+  if (isFailure(staff)) return staff;
+  const status = String(formData.get("status") ?? "");
+  if (!["PENDING", "PASSED", "FAILED", "NOT_APPLICABLE"].includes(status)) return fail("Choose an outcome.");
+  const accountId = String(formData.get("accountId") ?? "");
+  const result = await setCheck({ accountId, key: String(formData.get("key") ?? ""), status: status as "PASSED", note: String(formData.get("note") ?? ""), actorUserId: staff.id, actorRole: staff.role ?? "" });
+  if (!result.ok) return fail(result.error);
+  await recordAudit({ actorId: staff.id, action: "reseller.check", entityType: "ResellerAccount", entityId: accountId, metadata: { key: String(formData.get("key") ?? ""), status } });
+  revalidatePath(`/admin/resellers/${accountId}`);
+  return { status: "success", message: "Recorded." };
 }

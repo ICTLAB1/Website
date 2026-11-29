@@ -13,11 +13,14 @@ import { prisma } from "@/lib/db";
 import { notifyResellerApplied, notifyResellerOrderPlaced } from "@/lib/emails/reseller";
 import { notifyInternal } from "@/lib/mail";
 import { emailOrderUpdate } from "@/lib/reseller/notify";
-import { COUNTRIES, countryName, KYC_LABEL_ALL, suggestedCurrency, suggestedTaxMode } from "@/lib/reseller/countries";
+import { KYC_LABEL_ALL } from "@/lib/reseller/countries";
 import { isValidGstin, normaliseGstin } from "@/lib/gstin";
-import { claimInvite, attachKyc, removeKyc, saveDraft, submitApplication } from "@/lib/reseller/onboarding";
+import { claimInvite, attachKyc, logEvent, removeKyc, saveOwnership, saveStep, startOrSetCountry, submitApplication } from "@/lib/reseller/onboarding";
+import { sendEmailCode, verifyEmailCode } from "@/lib/reseller/email-otp";
+import { officialEmailVerdict } from "@/lib/reseller/email-policy";
+import type { Owner } from "@/lib/reseller/compliance";
 import { cancelByReseller, ownCustomer, placeOrder, requestChange, resellerForCompany } from "@/lib/reseller/service";
-import { addressSchema, agreementSchema, identityErrors, applicationSchema, customerSchema, messageSchema, onboardingDraftSchema, placeOrderSchema, submitSchema } from "@/lib/reseller/validation";
+import { addressSchema, agreementSchema, applicationSchema, customerSchema, DECLARATIONS, isStepKey, messageSchema, ownershipSchema, placeOrderSchema, STEPS, stepSchema } from "@/lib/reseller/validation";
 import type { ResellerKycKind } from "@prisma/client";
 
 /**
@@ -52,34 +55,81 @@ async function approvedReseller(user: { id: string; companyId: string | null; co
 export async function startOnboarding(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
   const user = await requireUser("/partner/onboarding");
   if (!user.companyId) return fail("Add your company to your account first.");
-  const country = String(formData.get("country") ?? "");
-  if (!COUNTRIES.some((c) => c.code === country)) return fail("Choose your country.");
-  const existing = await prisma.resellerAccount.findUnique({ where: { companyId: user.companyId }, select: { id: true, status: true, inviteId: true, decidedAt: true } });
-  if (existing && !["DRAFT", "INFO_REQUESTED"].includes(existing.status)) return fail("This application can no longer be edited.");
-  const defaults = existing?.inviteId || existing?.decidedAt ? {} : { billingCurrency: suggestedCurrency(country), taxMode: suggestedTaxMode(country) };
-  if (existing) await prisma.resellerAccount.update({ where: { id: existing.id }, data: { country, ...defaults } });
-  else await prisma.resellerAccount.create({ data: { companyId: user.companyId, applicantUserId: user.id, status: "DRAFT", country, contactName: user.name ?? "", contactEmail: user.email, ...defaults } });
-  await prisma.company.update({ where: { id: user.companyId }, data: { country: countryName(country) } });
+  const result = await startOrSetCountry({ user: { id: user.id, name: user.name ?? null, email: user.email, companyId: user.companyId }, country: String(formData.get("country") ?? "") });
+  if (!result.ok) return fail(result.error);
   revalidatePath("/partner/onboarding");
-  return { status: "success", message: "Saved." };
+  redirect("/partner/onboarding?step=business");
 }
 
+/** Saves one step and moves to the next. A step only writes its own fields. */
 export async function saveOnboarding(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
   const user = await requireUser("/partner/onboarding");
   if (!user.companyId) return fail("Add your company to your account first.");
-  if (!hit(`reseller-onboard:${user.id}`, 40, 3600).allowed) return fail("Too many saves. Please try again shortly.");
+  if (!hit(`reseller-onboard:${user.id}`, 80, 3600).allowed) return fail("Too many saves. Please try again shortly.");
+  const step = String(formData.get("step") ?? "");
+  if (!isStepKey(step)) return fail("Unknown step.");
   const raw = Object.fromEntries(formData);
-  const parsed = onboardingDraftSchema.safeParse(raw);
-  const address = addressSchema.safeParse(raw);
-  const identity = parsed.success ? identityErrors(parsed.data.country, parsed.data.taxId, parsed.data.pan) : {};
-  if (!parsed.success || !address.success || Object.keys(identity).length > 0) {
-    const errors = { ...(parsed.success ? {} : flatten(parsed.error)), ...(address.success ? {} : flatten(address.error)), ...identity };
-    return fail("Please check the highlighted fields.", errors);
+
+  let result;
+  if (step === "ownership") {
+    const owners: Owner[] = [];
+    for (let n = 1; n <= 5; n += 1) {
+      const name = String(raw[`owner${n}Name`] ?? "").trim();
+      const country = String(raw[`owner${n}Country`] ?? "").trim();
+      const percent = Number(raw[`owner${n}Percent`] ?? "");
+      if (!name && !country && !raw[`owner${n}Percent`]) continue;
+      if (!name || !country || !Number.isFinite(percent) || percent <= 0 || percent > 100) return fail(`Owner ${n}: enter a name, a country and a share between 1% and 100%.`);
+      owners.push({ name, country, percent, role: String(raw[`owner${n}Role`] ?? "").trim() || undefined });
+    }
+    const parsed = ownershipSchema.safeParse(raw);
+    if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Please check the answers.");
+    result = await saveOwnership({ companyId: user.companyId, owners, noOwnerOver25: parsed.data.noOwnerOver25 === "on", pepDeclared: parsed.data.pepDeclared === "yes", pepDetails: parsed.data.pepDetails });
+  } else if (step === "addresses") {
+    const address = addressSchema.safeParse(raw);
+    if (!address.success) return fail("Please check the highlighted fields.", flatten(address.error));
+    result = await saveStep({ companyId: user.companyId, step, data: {}, address: address.data });
+  } else {
+    const schema = stepSchema(step);
+    if (!schema) return fail("Unknown step.");
+    const parsed = schema.safeParse(raw);
+    if (!parsed.success) return fail("Please check the highlighted fields.", flatten(parsed.error));
+    result = await saveStep({ companyId: user.companyId, step, data: parsed.data as Record<string, unknown> });
   }
-  const result = await saveDraft({ user: { id: user.id, companyId: user.companyId }, form: parsed.data, address: address.data });
-  if (!result.ok) return fail(result.error);
+  if (!result.ok) return fail(result.error, result.fieldErrors);
   revalidatePath("/partner/onboarding");
-  return { status: "success", message: "Saved. You can leave and come back; your application stays as a draft until you submit." };
+  // The official email must be proven before moving on, so the people step stays put until it is.
+  if (step === "people") {
+    const acc = await prisma.resellerAccount.findUnique({ where: { companyId: user.companyId }, select: { contactEmail: true, contactEmailVerified: true, contactEmailVerifiedAt: true } });
+    if (!acc?.contactEmailVerifiedAt || acc.contactEmailVerified?.toLowerCase() !== acc.contactEmail.toLowerCase()) redirect("/partner/onboarding?step=people&saved=1");
+  }
+  const next = STEPS[Math.min(STEPS.findIndex((s) => s.key === step) + 1, STEPS.length - 1)]!.key;
+  redirect(`/partner/onboarding?step=${next}`);
+}
+
+/** Sends the one-time code to the official email address on the application. */
+export async function sendOnboardingCode(_previous: AdminActionState, _formData: FormData): Promise<AdminActionState> {
+  const user = await requireUser("/partner/onboarding");
+  if (!user.companyId) return fail("Add your company to your account first.");
+  const account = await prisma.resellerAccount.findUnique({ where: { companyId: user.companyId }, select: { id: true, status: true, contactEmail: true, contactName: true } });
+  if (!account || !["DRAFT", "INFO_REQUESTED"].includes(account.status)) return fail("This application can no longer be edited.");
+  const verdict = officialEmailVerdict(account.contactEmail);
+  if (!verdict.ok) return fail(verdict.error);
+  const sent = await sendEmailCode({ accountId: account.id, email: account.contactEmail, name: account.contactName || "there" });
+  if (!sent.ok) return fail(sent.error);
+  return { status: "success", message: `We sent a 6-digit code to ${account.contactEmail}. It expires in 10 minutes.` };
+}
+
+export async function verifyOnboardingCode(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const user = await requireUser("/partner/onboarding");
+  if (!user.companyId) return fail("Add your company to your account first.");
+  const account = await prisma.resellerAccount.findUnique({ where: { companyId: user.companyId }, select: { id: true } });
+  if (!account) return fail("Start your application first.");
+  const result = await verifyEmailCode({ accountId: account.id, entered: String(formData.get("code") ?? "") });
+  if (!result.ok) return fail(result.error);
+  await logEvent(account.id, "email_verified", "Official email verified with a one-time code.");
+  await recordAudit({ actorId: user.id, action: "reseller.email.verified", entityType: "ResellerAccount", entityId: account.id });
+  revalidatePath("/partner/onboarding");
+  return { status: "success", message: "Email verified." };
 }
 
 export async function uploadKycDocument(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
@@ -112,18 +162,16 @@ export async function removeKycDocument(_previous: AdminActionState, formData: F
 export async function submitOnboarding(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
   const user = await requireUser("/partner/onboarding");
   if (!user.companyId) return fail("Add your company to your account first.");
-  const declared = submitSchema.safeParse(Object.fromEntries(formData));
-  if (!declared.success) return fail(declared.error.issues[0]?.message ?? "Please accept the terms.");
-  const result = await submitApplication({ companyId: user.companyId });
+  const accepted = DECLARATIONS.filter((d) => formData.get(d.key) === "on").map((d) => d.key);
+  const result = await submitApplication({ companyId: user.companyId, accepted });
   if (!result.ok) return fail(result.error);
   const account = await prisma.resellerAccount.findUnique({ where: { id: result.id }, select: { contactName: true, contactEmail: true, company: { select: { name: true } } } });
-  await recordAudit({ actorId: user.id, action: "reseller.applied", entityType: "ResellerAccount", entityId: result.id });
-  if (account) await notifyResellerApplied({ company: account.company.name, contactName: account.contactName, contactEmail: account.contactEmail });
+  await recordAudit({ actorId: user.id, action: "reseller.applied", entityType: "ResellerAccount", entityId: result.id, metadata: { risk: result.risk.level } });
+  if (account) await notifyResellerApplied({ company: account.company.name, contactName: account.contactName, contactEmail: account.contactEmail, risk: result.risk.level });
   revalidatePath("/partner");
   revalidatePath("/partner/onboarding");
   return { status: "success", message: "Submitted. We will review it and email you." };
 }
-
 export async function claimResellerInvite(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
   const user = await requireUser("/partner/apply");
   if (!user.companyId) return fail("Add your company to your account first, then use your invitation.");

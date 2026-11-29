@@ -149,3 +149,18 @@ If either distributor later offers an API, the single place to add it is `src/li
 - Customers carry their own country and tax ID.
 
 **Business points to settle.** The catalogue is the Indian price list; Microsoft's regional price lists differ, so a dollar or dirham price converted from rupees may not match what a customer in that country would pay elsewhere. A reseller outside India also needs Microsoft to permit that sale and region. Both are decisions for you, not for this panel.
+
+## Professional onboarding with compliance (fifth pass)
+
+**A nine-step application** with a progress sidebar, per-section completion ticks, and each step saving only its own fields: Country, Business, Addresses, People and email, Ownership, Trade profile, References and credit, Documents, Review and submit. The review step shows everything with an Edit link per section and lists exactly what is missing. Submitting needs six declarations: accurate information, reseller terms, sanctions, anti-bribery and anti-money-laundering, export control, and data processing including cross-border transfer.
+
+**Official email verified by a one-time code.** The main contact's email must be on the company's own domain: personal webmail (Gmail, Yahoo, Outlook and similar) and disposable addresses are refused. A 6-digit code is emailed (10 minutes, 5 guesses, only the HMAC stored, 60 seconds between requests, 6 an hour). The code proves the exact address it was sent to; changing the address clears the proof. Submitting requires it. A domain that does not match the website is not refused but is flagged to staff.
+
+**Compliance rules (src/lib/reseller/compliance.ts).**
+- *Country policy.* Cuba, Iran, North Korea and Syria cannot apply. A list of high-risk jurisdictions (including Russia and Belarus, where Microsoft restricts sales) can apply but rates HIGH.
+- *Beneficial ownership and PEPs.* Applicants list everyone owning or controlling 25% or more (or say nobody does) and declare whether any owner, director or signatory is a politically exposed person.
+- *Risk rating* LOW, MEDIUM, HIGH or BLOCKED from the country, owners' countries, PEP, entity type, website and email-domain match, time in business, size of credit requested and how much ownership is accounted for. The reasons are shown to staff.
+- *Tax number formats* checked for India (GSTIN), UAE, Saudi Arabia, UK, US, Canada, Australia (with the ABN checksum), Singapore, New Zealand and most EU VAT formats; other countries are checked for plausibility only.
+- *Staff checklist before approval:* sanctions screening, PEP and adverse media, company registry, tax number, beneficial owners, email domain, documents (each marked checked), references, and Microsoft's permission for sales outside India. High-risk applicants add a bank check and a director's sign-off. Each item is recorded with what was checked and found. Approval is blocked until all pass; only a director or administrator can approve a high-risk applicant. Applications keep a plain history, and a KYC review is scheduled a year after approval and flagged when overdue.
+
+**What is not automated, and must not be assumed to be.** No sanctions screening of names, no registry lookup, no live tax-number verification (including EU VIES and the GST portal) is connected. Those are done by a person and recorded on the checklist. The country lists are general knowledge, not a live feed: they need review by TechZoid's compliance owner and counsel before launch, and whenever sanctions or FATF lists change. The reseller terms and privacy wording the declarations refer to have still to be supplied by the business.

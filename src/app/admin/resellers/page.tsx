@@ -19,10 +19,16 @@ export const metadata: Metadata = { title: "Resellers" };
 
 const TONE = { DRAFT: "outline", INFO_REQUESTED: "warning", APPLIED: "warning", APPROVED: "success", REJECTED: "danger", SUSPENDED: "neutral" } as const;
 
+async function loadAccounts() {
+  const rows = await prisma.resellerAccount.findMany({ orderBy: [{ status: "asc" }, { createdAt: "desc" }], include: { company: { select: { name: true } }, tier: true } });
+  const now = Date.now();
+  return rows.map((a) => ({ ...a, kycOverdue: Boolean(a.kycReviewDueAt && a.kycReviewDueAt.getTime() < now) }));
+}
+
 export default async function AdminResellers() {
   const staff = await requireCapability("resellers.read");
   const [accounts, tiers] = await Promise.all([
-    prisma.resellerAccount.findMany({ orderBy: [{ status: "asc" }, { createdAt: "desc" }], include: { company: { select: { name: true } }, tier: true } }),
+    loadAccounts(),
     prisma.resellerTier.findMany({ orderBy: { displayOrder: "asc" } }),
   ]);
   const currencies = quotableCurrencies(await currentRates());
@@ -39,15 +45,16 @@ export default async function AdminResellers() {
         <EmptyState title="No applications yet" description="They appear here when a company applies at /partner/apply." />
       ) : (
         <div className="scroll-x rounded-(--radius-lg) border border-line bg-white">
-          <table className="w-full min-w-[820px] text-left text-[14px]">
+          <table className="w-full min-w-[900px] text-left text-[14px]">
             <thead className="border-b border-line text-[12px] uppercase tracking-wide text-ink-500">
-              <tr><th className="px-4 py-3">Company</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Country</th><th className="px-4 py-3">Tier</th><th className="px-4 py-3 text-right">Credit limit</th><th className="px-4 py-3 text-right">Owed</th><th className="px-4 py-3">Applied</th></tr>
+              <tr><th className="px-4 py-3">Company</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Risk</th><th className="px-4 py-3">Country</th><th className="px-4 py-3">Tier</th><th className="px-4 py-3 text-right">Credit limit</th><th className="px-4 py-3 text-right">Owed</th><th className="px-4 py-3">Applied</th></tr>
             </thead>
             <tbody className="divide-y divide-line">
               {accounts.map((a) => (
                 <tr key={a.id}>
                   <td className="px-4 py-3"><Link href={`/admin/resellers/${a.id}`} className="font-medium text-graphite-900 hover:text-accent-700">{a.company.name}</Link></td>
                   <td className="px-4 py-3"><Badge tone={TONE[a.status]}>{a.status}</Badge></td>
+                  <td className="px-4 py-3">{a.riskLevel ? <Badge tone={a.riskLevel === "LOW" ? "success" : a.riskLevel === "MEDIUM" ? "warning" : "danger"}>{a.riskLevel}</Badge> : "—"}{a.kycOverdue ? <Badge tone="danger" className="ml-1">KYC due</Badge> : null}</td>
                   <td className="px-4 py-3">{countryName(a.country)} <span className="text-ink-500">· {a.billingCurrency}</span></td>
                   <td className="px-4 py-3">{a.tier?.name ?? "—"}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{formatMoney(a.creditLimitMinor, a.billingCurrency)}</td>

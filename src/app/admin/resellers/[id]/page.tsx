@@ -5,7 +5,9 @@ import type { Metadata } from "next";
 import { AdminForm } from "@/components/admin/admin-form";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { Badge, StatusBadge } from "@/components/ui/badge";
-import { addLedgerEntry, decideReseller, verifyKycDocument } from "@/app/admin/reseller-actions";
+import { addLedgerEntry, decideReseller, saveComplianceCheck, verifyKycDocument } from "@/app/admin/reseller-actions";
+import { complianceFor } from "@/lib/reseller/compliance-service";
+import { ownersOf } from "@/lib/reseller/onboarding";
 import { KYC_LABEL } from "@/lib/reseller/onboarding";
 import { formatBytes } from "@/lib/documents";
 import { can } from "@/lib/auth/capabilities";
@@ -37,6 +39,8 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
   if (!account) notFound();
   const docMeta = account.kycDocuments.length ? await prisma.document.findMany({ where: { reference: { in: account.kycDocuments.map((d) => d.documentRef) }, deletedAt: null }, select: { reference: true, filename: true, bytes: true, verifiedAt: true } }) : [];
   const meta = new Map(docMeta.map((d) => [d.reference, d]));
+  const compliance = account.status === "DRAFT" ? null : await complianceFor(account.id);
+  const events = await prisma.resellerOnboardingEvent.findMany({ where: { accountId: account.id }, orderBy: { createdAt: "desc" }, take: 40 });
   const [tiers, credit] = await Promise.all([prisma.resellerTier.findMany({ orderBy: { displayOrder: "asc" } }), creditSummary(account)]);
   const mayDecide = can(staff, "resellers.approve");
   const currencies = quotableCurrencies(await currentRates());
@@ -86,6 +90,10 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
           {row("Payment terms requested", account.requestedPaymentTerms)}
           {row("Submitted", account.submittedAt ? formatDateTime(account.submittedAt) : "Not submitted")}
           {row("Terms accepted", account.agreementAcceptedAt ? `${account.agreementVersion}, ${formatDate(account.agreementAcceptedAt)}` : null)}
+          {row("Official email", <>{account.contactEmail} {account.contactEmailVerifiedAt ? <Badge tone="success">Verified {formatDate(account.contactEmailVerifiedAt)}</Badge> : <Badge tone="danger">Not verified</Badge>}</>)}
+          {row("Owners (25% or more)", ownersOf(account).map((o) => `${o.name} (${countryName(o.country)}, ${o.percent}%${o.role ? `, ${o.role}` : ""})`).join("; ") || (account.noOwnerOver25 ? "Applicant says nobody owns 25% or more" : null))}
+          {row("Politically exposed person", account.pepDeclared == null ? null : account.pepDeclared ? `Yes: ${account.pepDetails ?? ""}` : "No")}
+          {row("KYC review due", account.kycReviewDueAt ? formatDate(account.kycReviewDueAt) : null)}
           {row("Sanctions and data declarations", account.complianceAcceptedAt ? formatDate(account.complianceAcceptedAt) : null)}
         </dl>
         <h3 className="mt-5 text-[15px] font-semibold">Trade references</h3>
@@ -111,6 +119,47 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
         </ul>
       </section>
 
+      {compliance ? (
+        <section className="max-w-3xl rounded-(--radius-lg) border border-line bg-white p-5">
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="text-[17px] font-semibold text-graphite-900">Compliance</h2>
+            <Badge tone={compliance.risk.level === "LOW" ? "success" : compliance.risk.level === "MEDIUM" ? "warning" : "danger"}>Risk: {compliance.risk.level}</Badge>
+          </div>
+          {compliance.risk.reasons.length > 0 ? (
+            <ul className="mt-2 list-disc pl-5 text-[14px] text-ink-700">{compliance.risk.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
+          ) : <p className="mt-2 text-[14px] text-ink-600">No risk factors found in what the applicant told us.</p>}
+          <p className="mt-3 text-[13px] text-ink-500">Nothing here is screened automatically. Names are not checked against sanctions lists, and registries and tax numbers are not looked up: each item below is done by a person and recorded. Approval stays blocked until every item passes.</p>
+          {compliance.blockers.length > 0 ? (
+            <div role="status" className="mt-3 rounded-(--radius-md) bg-warning-50 px-4 py-3 text-[14px] text-warning-800"><p className="font-semibold">Before this can be approved</p><ul className="mt-1 list-disc pl-5">{compliance.blockers.map((b) => <li key={b}>{b}</li>)}</ul></div>
+          ) : <p className="mt-3 rounded-(--radius-md) bg-success-50 px-4 py-3 text-[14px] text-success-700">All compliance checks are complete.</p>}
+          <ul className="mt-4 space-y-4">
+            {compliance.items.map((item) => {
+              const rec = compliance.rows.find((r) => r.key === item.key);
+              return (
+                <li key={item.key} className="border-t border-line pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-[15px] font-medium text-graphite-900">{item.label}</p>
+                    <Badge tone={rec?.status === "PASSED" ? "success" : rec?.status === "FAILED" ? "danger" : rec?.status === "NOT_APPLICABLE" ? "neutral" : "warning"}>{(rec?.status ?? "PENDING").replace("_", " ")}</Badge>
+                  </div>
+                  <p className="mt-1 text-[13px] text-ink-600">{item.help}</p>
+                  {rec?.note ? <p className="mt-1 text-[13px] text-ink-700">Recorded: {rec.note}{rec.checkedAt ? ` (${formatDate(rec.checkedAt)})` : ""}</p> : null}
+                  {mayDecide ? (
+                    <div className="mt-2">
+                      <AdminForm action={saveComplianceCheck} submitLabel="Record" pendingLabel="Saving…" variant="outline" compact hidden={{ accountId: account.id, key: item.key }}>
+                        <div className="grid gap-3 sm:grid-cols-[10rem_1fr]">
+                          <Field label="Outcome" name="status" required><Select name="status" defaultValue={rec?.status ?? "PASSED"}><option value="PASSED">Passed</option><option value="FAILED">Failed</option><option value="NOT_APPLICABLE">Not applicable</option><option value="PENDING">Not done</option></Select></Field>
+                          <Field label="What you checked and found" name="note"><Input name="note" defaultValue={rec?.note ?? ""} maxLength={500} /></Field>
+                        </div>
+                      </AdminForm>
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
       <div className="grid gap-4 sm:grid-cols-3">
         <Card label="Credit limit" value={formatMoney(credit.limitMinor, account.billingCurrency)} />
         <Card label="Owed" value={formatMoney(credit.usedMinor, account.billingCurrency)} />
@@ -129,7 +178,7 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
                     {tiers.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.discountBps / 100}% off)</option>)}
                   </Select>
                 </Field>
-                <Field label="Billing currency" name="billingCurrency" hint={account.billingCurrency === "INR" ? "Rupees: Indian GST applies. Another currency: an export, no GST. Fixed once orders exist. Only currencies with a rate set in Settings appear." : "A foreign currency means an export: no Indian GST. Fixed once orders exist."}>
+                <Field label="Billing currency" name="billingCurrency" required hint={account.billingCurrency === "INR" ? "Rupees: Indian GST applies. Another currency: an export, no GST. Fixed once orders exist. Only currencies with a rate set in Settings appear." : "A foreign currency means an export: no Indian GST. Fixed once orders exist."}>
                   <Select name="billingCurrency" defaultValue={account.billingCurrency}>{currencies.map((c) => <option key={c} value={c}>{c}</option>)}</Select>
                 </Field>
                 <Field label={`Credit limit (in the currency above)`} name="creditLimitRupees" hint="The most this reseller can owe TechZoid at one time."><Input name="creditLimitRupees" type="number" min={0} step="1" defaultValue={account.creditLimitMinor / 100} /></Field>
@@ -161,6 +210,14 @@ export default async function AdminReseller({ params }: { params: Promise<{ id: 
         </section>
       ) : null}
       {account.status === "DRAFT" ? <p className="text-[14px] text-ink-600">This application is still a draft. It can be decided once the applicant submits it.</p> : null}
+
+      <section className="max-w-3xl">
+        <h2 className="text-[17px] font-semibold text-graphite-900">Application history</h2>
+        <ul className="mt-2 space-y-1 text-[14px] text-ink-700">
+          {events.map((e) => <li key={e.id}><span className="text-ink-500">{formatDateTime(e.createdAt)}</span> · {e.actorKind} · {e.message}</li>)}
+          {events.length === 0 ? <li className="text-ink-500">Nothing recorded.</li> : null}
+        </ul>
+      </section>
 
       <section>
         <h2 className="text-[17px] font-semibold text-graphite-900">Customers ({account.customers.length})</h2>

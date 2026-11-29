@@ -13,7 +13,7 @@ import type { AdminActionState } from "@/lib/admin/types";
  * same prelude without importing each other.
  */
 
-export type GuardResult = { id: string } | AdminActionState;
+export type GuardResult = { id: string; role?: string } | AdminActionState;
 
 /**
  * What an action requires: administrator, or a named capability.
@@ -66,7 +66,7 @@ export async function guard(level: GuardLevel): Promise<GuardResult> {
     return { status: "error", message: "Too many changes in a short period. Please slow down." };
   }
 
-  return { id: staff.id };
+  return { id: staff.id, role: staff.role };
 }
 
 export function isFailure(value: GuardResult): value is AdminActionState {

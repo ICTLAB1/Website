@@ -24,7 +24,7 @@ async function toTeam(subject: string, content: EmailContent, replyTo?: string) 
   void notifyInternal({ subject, text: renderEmailText(content, config), html: renderEmailHtml(content, config), replyTo });
 }
 
-export async function notifyResellerApplied(input: { company: string; contactName: string; contactEmail: string }) {
+export async function notifyResellerApplied(input: { company: string; contactName: string; contactEmail: string; risk?: string }) {
   await toTeam(
     `Reseller application: ${input.company}`,
     {
@@ -33,6 +33,7 @@ export async function notifyResellerApplied(input: { company: string; contactNam
       details: [
         ["Company", input.company],
         ["Contact", `${input.contactName} <${input.contactEmail}>`],
+        ...(input.risk ? ([["Risk rating", input.risk]] as Array<[string, string]>) : []),
       ],
       action: { label: "Review the application", url: `${appUrl()}/admin/resellers` },
     },

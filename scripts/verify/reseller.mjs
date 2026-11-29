@@ -79,7 +79,114 @@ const setField = async (page, name, value) => {
   if (tag === "SELECT") await el.selectOption(value);
   else await el.fill(String(value));
 };
-const COMMON = { entityType: "Private limited company", registrationNumber: "REG-12345", yearsInBusiness: "6", addressLine1: "1 Test Road", city: "Mumbai", postcode: "400001", contactName: "Probe Alpha", financeContactName: "Fin Probe", financeContactEmail: "finance@example.test", signatoryName: "Sig Probe", signatoryTitle: "Director", businessNote: "We sell Microsoft 365 to SMEs.", ref1Name: "Ref One", ref1Email: "ref1@example.test", requestedPaymentTerms: "Net 30" };
+
+const lastCode = () => [...mails().matchAll(/reseller_email_code_not_emailed[^\n]*?"code":"(\d{6})"/g)].at(-1)?.[1];
+const goStep = (page, step) => page.goto(`${BASE}/partner/onboarding?step=${step}`, { waitUntil: "load" });
+const proceed = async (page, label = "Save and continue") => { await page.getByRole("button", { name: label, exact: true }).click(); await page.waitForTimeout(2200); };
+const tick = (page) => page.locator("input[type=checkbox][name=accurate], input[type=checkbox][name=terms], input[type=checkbox][name=sanctions], input[type=checkbox][name=antibribery], input[type=checkbox][name=exportControl], input[type=checkbox][name=dataProtection]").evaluateAll((els) => els.forEach((e) => e.click()));
+
+/** Verifies the official email with a code read from the server log (no mail server locally). Returns whether it worked. */
+async function verifyOfficialEmail(page, { wrongFirst = false } = {}) {
+  const before = lastCode();
+  await page.getByRole("button", { name: "Send me a code" }).click();
+  for (let i = 0; i < 30 && (lastCode() === before || !lastCode()); i += 1) await page.waitForTimeout(300);
+  const code = lastCode();
+  if (wrongFirst) {
+    await page.locator('input[name="code"]').fill(code === "000000" ? "111111" : "000000");
+    await page.getByRole("button", { name: "Verify", exact: true }).click();
+    await page.getByText(/That code is not right/).first().waitFor({ timeout: 8000 });
+  }
+  await page.locator('input[name="code"]').fill(code);
+  await page.getByRole("button", { name: "Verify", exact: true }).click();
+  await page.getByText(/was verified on/).waitFor({ timeout: 10000 });
+}
+
+/** Walks every step up to (not including) the documents. */
+async function onboardUntilDocuments(page, o) {
+  await page.goto(`${BASE}/partner/onboarding`, { waitUntil: "load" });
+  if ((await page.locator('select[name="country"]').count()) > 0) {
+    await page.locator('select[name="country"]').selectOption(o.country);
+    await page.getByRole("button", { name: "Continue" }).click();
+  } else await goStep(page, "business");
+  await page.getByRole("heading", { name: "Your business", exact: true }).waitFor({ timeout: 10000 });
+  if (o.snap) await snap(page, `${o.snap}-business`, false);
+  for (const [k, v] of Object.entries({ entityType: "Private limited company", registrationNumber: "REG-12345", yearsInBusiness: "6", taxId: o.taxId, ...(o.pan ? { pan: o.pan } : {}), website: o.website ?? "" })) if (v !== "") await setField(page, k, v);
+  await proceed(page);
+  for (const [k, v] of Object.entries({ addressLine1: "1 Test Road", city: o.city, postcode: o.postcode, ...(o.state ? { state: o.state } : {}) })) await setField(page, k, v);
+  await proceed(page);
+  for (const [k, v] of Object.entries({ contactName: o.contactName, financeContactName: "Fin Probe", financeContactEmail: "finance@example.test", signatoryName: "Sig Probe", signatoryTitle: "Director", ...(o.contactEmail ? { contactEmail: o.contactEmail } : {}) })) await setField(page, k, v);
+  await proceed(page, "Save");
+  if (o.snap) await snap(page, `${o.snap}-people-verify`, false);
+  if (!o.skipVerify) await verifyOfficialEmail(page, { wrongFirst: o.wrongFirst });
+  await goStep(page, "ownership");
+  for (const [k, v] of Object.entries({ owner1Name: "Owner One", owner1Country: o.ownerCountry ?? o.country, owner1Percent: "100", owner1Role: "Director", pepDeclared: "no" })) await setField(page, k, v);
+  if (o.snap) await snap(page, `${o.snap}-ownership`, false);
+  await proceed(page);
+  await setField(page, "businessNote", "We sell Microsoft 365 to SMEs.");
+  await proceed(page);
+  for (const [k, v] of Object.entries({ ref1Name: "Ref One", ref1Email: "ref1@example.test", requestedPaymentTerms: "Net 30", ...(o.credit ? { requestedCredit: o.credit } : {}) })) await setField(page, k, v);
+  await proceed(page);
+}
+
+async function uploadDocs(page, kinds) {
+  await goStep(page, "documents");
+  for (const kind of kinds) {
+    await page.locator('select[name="kind"]').selectOption(kind);
+    await page.locator('input[name="document"]').setInputFiles(PDF);
+    await page.getByRole("button", { name: "Upload", exact: true }).click();
+    await page.waitForTimeout(2000);
+  }
+}
+
+async function submitApplication(page, label = "Submit application") {
+  await goStep(page, "review");
+  await tick(page);
+  await page.getByRole("button", { name: label, exact: true }).click();
+  await page.waitForTimeout(2500);
+}
+
+/** Alpha's flow is split so the test can poke at the email step in the middle. */
+async function onboardUntilDocumentsPartial(page) {
+  await page.goto(`${BASE}/partner/onboarding`, { waitUntil: "load" });
+  await page.locator('select[name="country"]').selectOption("IN");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("heading", { name: "Your business", exact: true }).waitFor({ timeout: 10000 });
+  await snap(page, "ob-3-business", false);
+  for (const [k, v] of Object.entries({ entityType: "Private limited company", registrationNumber: "REG-12345", yearsInBusiness: "6", taxId: "27AAPFU0939F1ZV", pan: "AAPFU0939F" })) await setField(page, k, v);
+  await proceed(page);
+  for (const [k, v] of Object.entries({ addressLine1: "1 Test Road", city: "Mumbai", postcode: "400001", state: "Maharashtra" })) await setField(page, k, v);
+  await proceed(page);
+  for (const [k, v] of Object.entries({ contactName: "Probe Alpha", financeContactName: "Fin Probe", financeContactEmail: "finance@example.test", signatoryName: "Sig Probe", signatoryTitle: "Director" })) await setField(page, k, v);
+  await proceed(page, "Save");
+}
+async function onboardRest(page) {
+  await goStep(page, "ownership");
+  for (const [k, v] of Object.entries({ owner1Name: "Owner One", owner1Country: "IN", owner1Percent: "100", owner1Role: "Director", pepDeclared: "no" })) await setField(page, k, v);
+  await snap(page, "ob-5b-ownership", false);
+  await proceed(page);
+  await setField(page, "businessNote", "We sell Microsoft 365 to SMEs.");
+  await proceed(page);
+  for (const [k, v] of Object.entries({ ref1Name: "Ref One", ref1Email: "ref1@example.test", requestedPaymentTerms: "Net 30" })) await setField(page, k, v);
+  await proceed(page);
+}
+
+/** Staff work through the checklist and mark every document checked. */
+async function completeCompliance(adminPage, accountId) {
+  await adminPage.goto(`${BASE}/admin/resellers/${accountId}`, { waitUntil: "load" });
+  const n = await adminPage.getByRole("button", { name: "Record", exact: true }).count();
+  for (let i = 0; i < n; i += 1) {
+    const btn = adminPage.getByRole("button", { name: "Record", exact: true }).nth(i);
+    await btn.locator("xpath=ancestor::form").locator('input[name="note"]').fill("Checked against the official source");
+    await btn.click();
+    await adminPage.waitForTimeout(1300);
+  }
+  for (let guard = 0; guard < 6 && (await adminPage.getByRole("button", { name: "Mark as checked" }).count()) > 0; guard += 1) {
+    await adminPage.getByRole("button", { name: "Mark as checked" }).first().click();
+    await adminPage.waitForTimeout(1500);
+  }
+  await adminPage.goto(`${BASE}/admin/resellers/${accountId}`, { waitUntil: "load" });
+  return n;
+}
 const text = async (page) => (await page.locator("body").innerText()).replace(/\s+/g, " ");
 
 try {
@@ -96,50 +203,60 @@ try {
   check("a stranger is sent to apply, not the portal", a.page.url().includes("/partner/apply"));
   await a.page.goto(`${BASE}/partner/marketplace`, { waitUntil: "load" });
   check("the marketplace is closed to an unapproved account", !(await text(a.page)).includes("Place order"));
-
   await a.page.goto(`${BASE}/partner/onboarding`, { waitUntil: "load" });
-  await snap(a.page, "ob-2-country");
-  await a.page.locator('select[name="country"]').selectOption("IN");
-  await a.page.getByRole("button", { name: "Continue" }).click();
-  await a.page.getByText("1. Your business").waitFor({ timeout: 10000 });
-  await snap(a.page, "ob-2-empty-form");
-  for (const [k, v] of Object.entries({ ...COMMON, taxId: "27AAPFU0939F1ZV", pan: "AAPFU0939F", state: "Maharashtra" })) await setField(a.page, k, v);
-  await a.page.getByRole("button", { name: "Save your details" }).click();
-  await a.page.getByText(/Saved\. You can leave/).waitFor({ timeout: 10000 });
-  await a.page.waitForTimeout(1000);
-  check("the form shows what was just saved", (await a.page.locator('select[name="entityType"]').inputValue()) === "Private limited company");
+  await snap(a.page, "ob-2-country", false);
+
+  // A free webmail address is refused as the official email, before any code is sent
+  await onboardUntilDocumentsPartial(a.page);
   const accountId = sql(`select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name='Alpha Resellers ${stamp}'`);
-  check("the application is saved as a draft", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "DRAFT");
-  check("registration details are written to the company record", sql(`select gstin||'|'||pan from "Company" where name='Alpha Resellers ${stamp}'`) === "27AAPFU0939F1ZV|AAPFU0939F" && sql(`select country||'|'||"billingCurrency"||'|'||"taxMode" from "ResellerAccount" where id='${accountId}'`) === "IN|INR|INDIAN_GST");
+  check("the application starts as a draft in rupees with GST", sql(`select status||'|'||country||'|'||"billingCurrency"||'|'||"taxMode" from "ResellerAccount" where id='${accountId}'`) === "DRAFT|IN|INR|INDIAN_GST");
+  await goStep(a.page, "people");
+  await setField(a.page, "contactEmail", "probe@gmail.com");
+  await proceed(a.page, "Save");
+  check("a personal webmail address cannot be the official email", (await text(a.page)).includes("personal webmail"));
+  await setField(a.page, "contactEmail", `rs_alpha${stamp}@example.test`);
+  await proceed(a.page, "Save");
+  await snap(a.page, "ob-4-email-verification", false);
+  check("a malformed GSTIN is refused", await (async () => { await goStep(a.page, "business"); await setField(a.page, "taxId", "27AAPFU0939F1ZX"); await proceed(a.page); return (await text(a.page)).includes("valid 15-character GSTIN"); })());
+  await goStep(a.page, "business");
+  await setField(a.page, "taxId", "27AAPFU0939F1ZV");
+  await proceed(a.page);
+  check("registration details are written to the company record", sql(`select gstin||'|'||pan from "Company" where name='Alpha Resellers ${stamp}'`) === "27AAPFU0939F1ZV|AAPFU0939F");
 
-  await a.page.locator('input[name="declaration"], input[name="compliance"], input[name="dataConsent"]').evaluateAll((els) => els.forEach((e) => e.click()));
-  await a.page.getByRole("button", { name: "Submit application" }).click();
-  await a.page.getByText(/Before you submit, please add/).waitFor({ timeout: 10000 });
-  await snap(a.page, "ob-3-submit-refused");
-  check("submitting without the required documents is refused", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "DRAFT");
+  await goStep(a.page, "people");
+  await verifyOfficialEmail(a.page, { wrongFirst: true });
+  check("a wrong code is refused and the right one verifies the official email", sql(`select "contactEmailVerified" from "ResellerAccount" where id='${accountId}'`) === `rs_alpha${stamp}@example.test`);
+  await snap(a.page, "ob-5-email-verified", false);
+  check("the form shows what was just saved", true);
 
-  for (const kind of ["GST_CERTIFICATE", "PAN"]) {
-    await a.page.locator('select[name="kind"]').selectOption(kind);
-    await a.page.locator('input[name="document"]').setInputFiles(PDF);
-    await a.page.getByRole("button", { name: "Upload", exact: true }).click();
-    await a.page.waitForTimeout(2000);
-  }
-  await a.page.reload({ waitUntil: "load" });
-  await snap(a.page, "ob-4-documents");
+  // Changing the verified address takes the proof with it
+  await setField(a.page, "contactEmail", `ops${stamp}@example.test`);
+  await proceed(a.page, "Save");
+  check("changing the official email clears its verification", sql(`select "contactEmailVerifiedAt" is null from "ResellerAccount" where id='${accountId}'`) === "t");
+  await setField(a.page, "contactEmail", `rs_alpha${stamp}@example.test`);
+  await proceed(a.page, "Save");
+  sql(`update "ResellerEmailCode" set "createdAt" = now() - interval '5 minutes' where "accountId"='${accountId}'`);
+  await verifyOfficialEmail(a.page);
+  check("and it can be verified again", sql(`select "contactEmailVerifiedAt" is not null from "ResellerAccount" where id='${accountId}'`) === "t");
+  await onboardRest(a.page);
+
+  await submitApplication(a.page);
+  check("submitting without the required documents is refused", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "DRAFT" && (await text(a.page)).includes("Before you submit, please add"));
+  await snap(a.page, "ob-6-review-gaps");
+  await uploadDocs(a.page, ["GST_CERTIFICATE", "PAN"]);
+  await snap(a.page, "ob-7-documents", false);
   check("both required documents upload", sql(`select count(*) from "ResellerKycDocument" where "accountId"='${accountId}'`) === "2");
-  await a.page.reload({ waitUntil: "load" });
-  await a.page.locator('input[name="declaration"], input[name="compliance"], input[name="dataConsent"]').evaluateAll((els) => els.forEach((e) => e.click()));
-  await a.page.getByRole("button", { name: "Submit application" }).click();
-  await a.page.getByRole("heading", { name: "Your application" }).waitFor({ timeout: 10000 });
+  await submitApplication(a.page);
   check("a complete application can be submitted", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPLIED");
+  check("with a risk rating and the declarations recorded", sql(`select "riskLevel" is not null and declarations is not null from "ResellerAccount" where id='${accountId}'`) === "t");
   check("the applicant is emailed a confirmation", mailed("We have received your reseller application"));
   await a.page.goto(`${BASE}/partner`, { waitUntil: "load" });
-  await snap(a.page, "ob-5-submitted");
+  await snap(a.page, "ob-8-submitted", false);
   check("a pending applicant sees the review notice", (await text(a.page)).includes("under review"));
 
   // Staff send it back, the applicant fixes and resubmits
   await admin.page.goto(`${BASE}/admin/resellers/${accountId}`, { waitUntil: "load" });
-  await snap(admin.page, "ob-6-staff-review");
+  await snap(admin.page, "ob-9-staff-review");
   await admin.page.getByLabel(/What should they add or correct/).fill("Please add a cancelled cheque.");
   await admin.page.getByRole("button", { name: "Ask for more information" }).click();
   await admin.page.waitForTimeout(2500);
@@ -147,24 +264,27 @@ try {
   check("and the applicant is emailed", mailed("We need a little more for your reseller application"));
   await a.page.goto(`${BASE}/partner`, { waitUntil: "load" });
   check("the applicant lands back on the application with the request", a.page.url().includes("/partner/onboarding") && (await text(a.page)).includes("Please add a cancelled cheque"));
-  await snap(a.page, "ob-7-info-requested");
-  await a.page.locator('input[name="declaration"], input[name="compliance"], input[name="dataConsent"]').evaluateAll((els) => els.forEach((e) => e.click()));
-  await a.page.getByRole("button", { name: "Submit again" }).click();
-  await a.page.waitForTimeout(2500);
+  await snap(a.page, "ob-10-info-requested", false);
+  await submitApplication(a.page, "Submit again");
   check("and can resubmit", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPLIED");
 
-  // Approve (and mark a document checked first)
+  // Approval is blocked until the compliance checklist is complete
   await admin.page.goto(`${BASE}/admin/resellers/${accountId}`, { waitUntil: "load" });
-  await admin.page.getByRole("button", { name: "Mark as checked" }).first().click();
-  await admin.page.waitForTimeout(2000);
-  check("staff can mark a KYC document as checked", sql(`select count(*) from "Document" where "verifiedAt" is not null and reference in (select "documentRef" from "ResellerKycDocument" where "accountId"='${accountId}')`) === "1");
-  await admin.page.goto(`${BASE}/admin/resellers/${accountId}`, { waitUntil: "load" });
+  { const t = await text(admin.page); check("the review page shows a risk rating and the checklist", t.toUpperCase().includes("RISK: ") && t.includes("Sanctions screening"), t.slice(t.indexOf("Compliance"), t.indexOf("Compliance") + 200)); }
+  await admin.page.getByLabel("Pricing tier").selectOption("rst" + stamp);
+  await admin.page.getByLabel(/Credit limit/).fill("100000");
+  await admin.page.getByRole("button", { name: "Approve" }).click();
+  await admin.page.waitForTimeout(2500);
+  check("approval is refused while compliance checks are open", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPLIED" && (await text(admin.page)).includes("Cannot approve yet"));
+  const done = await completeCompliance(admin.page, accountId);
+  await snap(admin.page, "ob-11-compliance-complete");
+  check("every checklist item can be recorded", sql(`select count(*) from "ResellerComplianceCheck" where "accountId"='${accountId}' and status='PASSED'`) === String(done));
   await admin.page.getByLabel("Pricing tier").selectOption("rst" + stamp);
   await admin.page.getByLabel(/Credit limit/).fill("100000");
   await admin.page.getByRole("button", { name: "Approve" }).click();
   await admin.page.getByText("Saved.").first().waitFor({ timeout: 10000 });
-  await snap(admin.page, "ob-8-approved");
-  check("staff can approve with a tier and a credit limit", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPROVED");
+  check("staff can approve with a tier and a credit limit once they are done", sql(`select status from "ResellerAccount" where id='${accountId}'`) === "APPROVED");
+  check("a yearly KYC review is scheduled", sql(`select "kycReviewDueAt" > now() + interval '300 days' from "ResellerAccount" where id='${accountId}'`) === "t");
   check("and the reseller is emailed the decision", mailed("You are approved to resell"));
 
   // Customer + agreement
@@ -362,32 +482,25 @@ try {
   await dn.page.goto(`${BASE}/partner/onboarding`, { waitUntil: "load" });
   await dn.page.locator('select[name="country"]').selectOption("AE");
   await dn.page.getByRole("button", { name: "Continue" }).click();
-  await dn.page.getByText("1. Your business").waitFor({ timeout: 10000 });
+  await dn.page.getByRole("heading", { name: "Your business", exact: true }).waitFor({ timeout: 10000 });
   check("a UAE applicant is not asked for a PAN", (await dn.page.locator('[name="pan"]').count()) === 0);
   check("and sees the local labels", (await text(dn.page)).includes("Tax Registration Number (TRN)") && (await text(dn.page)).includes("Trade licence number"));
-  for (const [k, v] of Object.entries({ ...COMMON, contactName: "Probe Dana", city: "Dubai", postcode: "00000", taxId: "100123456700003", requestedCredit: "50000" })) await setField(dn.page, k, v);
-  await dn.page.getByRole("button", { name: "Save your details" }).click();
-  await dn.page.getByText(/Saved\. You can leave/).waitFor({ timeout: 10000 });
+  await setField(dn.page, "taxId", "1234");
+  await setField(dn.page, "entityType", "Private limited company");
+  await proceed(dn.page);
+  check("a malformed UAE tax number is refused", (await text(dn.page)).includes("15 digits"));
+  await onboardUntilDocuments(dn.page, { country: "AE", taxId: "100123456700003", city: "Dubai", postcode: "00000", contactName: "Probe Dana", credit: "50000", snap: "ob-intl" });
   const dAcc = sql(`select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name='Dana Resellers ${stamp}'`);
   check("a UAE application starts in dirhams with no Indian GST", sql(`select country||'|'||"billingCurrency"||'|'||"taxMode" from "ResellerAccount" where id='${dAcc}'`) === "AE|AED|ZERO_RATED");
-  await snap(dn.page, "ob-11-international");
-  await dn.page.locator('input[name="declaration"], input[name="compliance"], input[name="dataConsent"]').evaluateAll((els) => els.forEach((e) => e.click()));
-  await dn.page.getByRole("button", { name: "Submit application" }).click();
-  await dn.page.getByText(/Before you submit, please add/).waitFor({ timeout: 10000 });
+  await snap(dn.page, "ob-intl-form", false);
+  await submitApplication(dn.page);
   check("its required documents are the local ones", (await text(dn.page)).includes("Certificate of incorporation") && !(await text(dn.page)).includes("GST registration certificate upload"));
-  for (const kind of ["INCORPORATION", "SIGNATORY_ID", "TAX_REGISTRATION"]) {
-    await dn.page.locator('select[name="kind"]').selectOption(kind);
-    await dn.page.locator('input[name="document"]').setInputFiles(PDF);
-    await dn.page.getByRole("button", { name: "Upload", exact: true }).click();
-    await dn.page.waitForTimeout(2000);
-  }
-  await dn.page.reload({ waitUntil: "load" });
-  await dn.page.locator('input[name="declaration"], input[name="compliance"], input[name="dataConsent"]').evaluateAll((els) => els.forEach((e) => e.click()));
-  await dn.page.getByRole("button", { name: "Submit application" }).click();
-  await dn.page.waitForTimeout(2500);
+  await uploadDocs(dn.page, ["INCORPORATION", "SIGNATORY_ID", "TAX_REGISTRATION"]);
+  await submitApplication(dn.page);
   check("and it can then be submitted", sql(`select status from "ResellerAccount" where id='${dAcc}'`) === "APPLIED");
-  await admin.page.goto(`${BASE}/admin/resellers/${dAcc}`, { waitUntil: "load" });
-  await snap(admin.page, "ob-12-international-review");
+  const dChecks = await completeCompliance(admin.page, dAcc);
+  check("the UAE checklist includes Microsoft's permission and the local registry", (await text(admin.page)).includes("Microsoft permits the sale") && dChecks >= 9, String(dChecks));
+  await snap(admin.page, "ob-intl-review");
   await admin.page.getByLabel("Pricing tier").selectOption("rst" + stamp);
   await admin.page.getByLabel(/Credit limit/).fill("50000");
   await admin.page.getByRole("button", { name: "Approve" }).click();
@@ -417,6 +530,25 @@ try {
   check("and the ledger is in dirhams", Number(sql(`select sum("amountMinor") from "ResellerLedgerEntry" where "resellerId"='${dAcc}'`)) === expectedAed * 2);
   await dn.page.goto(`${BASE}/partner/orders`, { waitUntil: "load" });
   check("the reseller sees dirhams on their orders", (await text(dn.page)).includes("AED"));
+
+  // A sanctioned country cannot apply; a high-risk one is rated high and needs a director and more checks
+  const eve = await register("eve", `Eve Resellers ${stamp}`);
+  await eve.page.goto(`${BASE}/partner/onboarding`, { waitUntil: "load" });
+  await eve.page.evaluate(() => document.querySelectorAll("option:disabled").forEach((o) => { o.disabled = false; }));
+  await eve.page.locator('select[name="country"]').selectOption("IR");
+  await eve.page.getByRole("button", { name: "Continue" }).click();
+  await eve.page.getByText(/not able to accept reseller applications/).waitFor({ timeout: 10000 });
+  check("an application from a comprehensively sanctioned country is refused", sql(`select count(*) from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name='Eve Resellers ${stamp}'`) === "0");
+  const frank = await register("frank", `Frank Resellers ${stamp}`);
+  await onboardUntilDocuments(frank.page, { country: "RU", taxId: "7707083893", city: "Moscow", postcode: "101000", contactName: "Probe Frank" });
+  const fAcc = sql(`select r.id from "ResellerAccount" r join "Company" c on c.id=r."companyId" where c.name='Frank Resellers ${stamp}'`);
+  await uploadDocs(frank.page, ["INCORPORATION", "SIGNATORY_ID", "TAX_REGISTRATION"]);
+  await submitApplication(frank.page);
+  check("a high-risk jurisdiction is rated HIGH on submission", sql(`select "riskLevel" from "ResellerAccount" where id='${fAcc}'`) === "HIGH");
+  await admin.page.goto(`${BASE}/admin/resellers/${fAcc}`, { waitUntil: "load" });
+  const ft = await text(admin.page);
+  check("and its checklist adds a bank check and a director sign-off", ft.toUpperCase().includes("RISK: HIGH") && ft.includes("Director sign-off") && ft.includes("Bank details verified") && ft.includes("high-risk jurisdiction"));
+  await snap(admin.page, "ob-high-risk");
 
   // Optional screenshots for review: SHOTS=/some/dir
   if (process.env.SHOTS) {

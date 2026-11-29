@@ -203,3 +203,51 @@ export const tierSchema = z.object({
   name: text(60).min(2, "Name the tier."),
   discountPercent: z.coerce.number().min(0).max(100),
 });
+
+/* ───────────────────────── onboarding steps ───────────────────────── */
+
+export const STEPS = [
+  { key: "country", label: "Country" },
+  { key: "business", label: "Business" },
+  { key: "addresses", label: "Addresses" },
+  { key: "people", label: "People and email" },
+  { key: "ownership", label: "Ownership" },
+  { key: "profile", label: "Trade profile" },
+  { key: "credit", label: "References and credit" },
+  { key: "documents", label: "Documents" },
+  { key: "review", label: "Review and submit" },
+] as const;
+export type StepKey = (typeof STEPS)[number]["key"];
+export const isStepKey = (v: unknown): v is StepKey => STEPS.some((s) => s.key === v);
+
+/** The fields each step saves. A step never touches another step's fields. */
+const KEYS: Record<string, string[]> = {
+  business: ["entityType", "tradeName", "registrationNumber", "incorporatedOn", "taxId", "pan", "yearsInBusiness", "employeeCount", "annualTurnoverBand", "website"],
+  people: ["contactName", "contactEmail", "contactPhone", "financeContactName", "financeContactEmail", "technicalContactName", "technicalContactEmail", "signatoryName", "signatoryTitle"],
+  profile: ["businessNote", "customerSegments", "regionsServed", "otherBrands", "mpnId", "currentMicrosoftSeats", "expectedMonthlySeats", "hearAboutUs"],
+  credit: ["requestedCredit", "requestedPaymentTerms", "ref1Name", "ref1Company", "ref1Email", "ref1Phone", "ref2Name", "ref2Company", "ref2Email", "ref2Phone"],
+};
+
+export function stepSchema(step: string) {
+  const keys = KEYS[step];
+  if (!keys) return null;
+  const pick = Object.fromEntries(keys.map((k) => [k, true])) as Record<string, true>;
+  // The full schema requires contact name and email; a step that does not carry them must not demand them.
+  return onboardingDraftSchema.partial().pick(pick as never);
+}
+
+export const ownershipSchema = z.object({
+  noOwnerOver25: z.string().optional(),
+  pepDeclared: z.enum(["yes", "no"], { message: "Answer the question about politically exposed persons." }),
+  pepDetails: optional(600),
+});
+
+export const DECLARATIONS = [
+  { key: "accurate", label: "I confirm the information and documents are true and complete, and that I am authorised to apply for this company." },
+  { key: "terms", label: "I accept TechZoid's reseller terms, and understand that approval, pricing and credit are decided by TechZoid and may be changed or withdrawn." },
+  { key: "sanctions", label: "Neither my company, its owners and directors, nor its customers are subject to sanctions, and we will not resell to sanctioned parties or countries." },
+  { key: "antibribery", label: "My company complies with applicable anti-bribery, anti-corruption and anti-money-laundering law." },
+  { key: "exportControl", label: "My company will comply with applicable export-control law and will not supply software for prohibited end uses." },
+  { key: "dataProtection", label: "I agree that TechZoid may process this information, verify it with registries, screening providers and the references given, and transfer it between the countries where TechZoid operates, for the purposes of assessing and administering this application." },
+] as const;
+export const DECLARATIONS_VERSION = "2026-11";

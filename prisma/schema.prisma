@@ -3367,6 +3367,23 @@ model ResellerAccount {
   /// [{ name, company, email, phone }] — trade references.
   references         Json?
   complianceAcceptedAt DateTime?
+  /// The official email address proven by a one-time code, and when. Changing
+  /// the address afterwards clears this: a code proves one address, not the next.
+  contactEmailVerifiedAt DateTime?
+  contactEmailVerified   String?
+  /// [{ name, country, percent, role }]: people owning or controlling 25% or more.
+  owners             Json?
+  /// Set when the applicant says no individual owns 25% or more (for example a listed company).
+  noOwnerOver25      Boolean?
+  pepDeclared        Boolean?
+  pepDetails         String?
+  /// Which declarations were accepted, with the version of each and when.
+  declarations       Json?
+  /// LOW, MEDIUM, HIGH or BLOCKED, computed from the application and re-computed when staff open it.
+  riskLevel          String?
+  riskReasons        Json?
+  /// When the checks should be repeated. Set on approval, a year out.
+  kycReviewDueAt     DateTime?
   tradeName          String?
   website            String?
   /// Microsoft Partner Network ID, if the applicant has one.
@@ -3389,6 +3406,9 @@ model ResellerAccount {
 
   customers ResellerCustomer[]
   kycDocuments ResellerKycDocument[]
+  complianceChecks ResellerComplianceCheck[]
+  onboardingEvents ResellerOnboardingEvent[]
+  emailCodes ResellerEmailCode[]
   changes   ResellerChangeRequest[]
   invoices  ResellerInvoice[]
   orders    ResellerOrder[]
@@ -3680,4 +3700,62 @@ model ResellerOrderMessage {
   createdAt    DateTime      @default(now())
 
   @@index([orderId, createdAt])
+}
+
+enum ResellerCheckStatus {
+  PENDING
+  PASSED
+  FAILED
+  NOT_APPLICABLE
+}
+
+/// One item on the compliance checklist staff work through before approving an
+/// applicant. The list itself (which items, and which are required) is code,
+/// because it depends on the country and the risk level; this is the record of
+/// what was done, by whom and what they found.
+model ResellerComplianceCheck {
+  id          String              @id @default(cuid())
+  accountId   String
+  account     ResellerAccount     @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  key         String
+  status      ResellerCheckStatus @default(PENDING)
+  /// What was checked, against what, and the result. Required to pass or fail.
+  note        String?
+  checkedByUserId String?
+  checkedAt   DateTime?
+  updatedAt   DateTime            @updatedAt
+
+  @@unique([accountId, key])
+}
+
+/// The application's history, in plain sentences, for the review page.
+model ResellerOnboardingEvent {
+  id          String          @id @default(cuid())
+  accountId   String
+  account     ResellerAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  kind        String
+  message     String
+  actorUserId String?
+  actorKind   String          @default("applicant")
+  createdAt   DateTime        @default(now())
+
+  @@index([accountId, createdAt])
+}
+
+/// A one-time code sent to an address an applicant says is theirs. Only the
+/// HMAC of the code is stored.
+model ResellerEmailCode {
+  id        String          @id @default(cuid())
+  accountId String
+  account   ResellerAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  /// "contact" (the official address) or "finance".
+  purpose   String
+  email     String
+  codeHash  String
+  attempts  Int             @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime        @default(now())
+
+  @@index([accountId, purpose, createdAt])
 }
