@@ -52,7 +52,18 @@ export type Capability =
    * not the same set — so it is its own capability rather than a line item
    * inside somebody else's.
    */
-  | "payments.refund";
+  | "payments.refund"
+  /** Resellers and their orders: looking. */
+  | "resellers.read"
+  /** Working reseller orders and customers: moving an order along, recording subscriptions. */
+  | "resellers.write"
+  /**
+   * Deciding who may resell, and on what terms: approval, tier, credit limit and
+   * the ledger. Separate from `resellers.write` because credit is the business's
+   * money at risk, and the people who fulfil orders all day are not the people who
+   * should decide how much a reseller may owe.
+   */
+  | "resellers.approve";
 
 const ALL: Capability[] = [
   "catalogue.write",
@@ -72,6 +83,9 @@ const ALL: Capability[] = [
   "reports.read",
   "margins.read",
   "payments.refund",
+  "resellers.read",
+  "resellers.write",
+  "resellers.approve",
 ];
 
 /**
@@ -96,6 +110,8 @@ export const STAFF_CAPABILITIES: Record<UserRole, readonly Capability[]> = {
     "support.read",
     "reports.read",
     "margins.read",
+    "resellers.read",
+    "resellers.approve",
   ],
 
   SALES_MANAGER: [
@@ -109,6 +125,8 @@ export const STAFF_CAPABILITIES: Record<UserRole, readonly Capability[]> = {
     "support.read",
     "reports.read",
     "margins.read",
+    "resellers.read",
+    "resellers.write",
   ],
 
   SALES: [
@@ -133,7 +151,15 @@ export const STAFF_CAPABILITIES: Record<UserRole, readonly Capability[]> = {
     "orders.write",
   ],
 
-  OPERATIONS: ["customers.read", "quotes.read", "orders.read", "orders.write", "support.read"],
+  OPERATIONS: [
+    "customers.read",
+    "quotes.read",
+    "orders.read",
+    "orders.write",
+    "support.read",
+    "resellers.read",
+    "resellers.write",
+  ],
 
   ACCOUNTS: [
     "customers.read",
@@ -142,6 +168,9 @@ export const STAFF_CAPABILITIES: Record<UserRole, readonly Capability[]> = {
     "orders.write",
     "reports.read",
     "payments.refund",
+    "resellers.read",
+    "resellers.write",
+    "resellers.approve",
   ],
 
   SUPPORT: ["customers.read", "orders.read", "support.read", "support.write"],

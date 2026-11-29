@@ -1,3 +1,4 @@
+import { safeRedirectPath } from "@/lib/utils";
 import { jsonError, jsonOk, withErrorHandling } from "@/lib/api";
 import { requireJsonBody } from "@/lib/http/json-body";
 import { verifyCsrf } from "@/lib/auth/csrf";
@@ -131,7 +132,11 @@ export const POST = withErrorHandling("auth.register", async (request: Request) 
    * that page itself uses to decide whether to exist at all, so a deployment
    * with no mail configured still gets the honest, quieter destination.
    */
+  // Where the visitor was heading before they had an account (for example the
+  // reseller application). Same-site paths only; anything else is ignored.
+  const next = typeof (body as { next?: unknown })?.next === "string" ? (body as { next: string }).next : null;
+
   return jsonOk({
-    redirectTo: (await verificationEnforced()) ? "/verify-email/required" : "/account",
+    redirectTo: (await verificationEnforced()) ? "/verify-email/required" : safeRedirectPath(next, "/account"),
   });
 });

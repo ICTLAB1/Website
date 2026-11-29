@@ -8,9 +8,11 @@ import { getSessionUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import { contactSchema, fieldErrorsOf } from "@/lib/validation";
 import { publicReference } from "@/lib/auth/tokens";
-import { escapeHtml, notifyInternal, sendMail } from "@/lib/mail";
+import { notifyInternal } from "@/lib/mail";
+import { sendAcknowledgement } from "@/lib/emails/acknowledgement";
 import { recordAudit } from "@/lib/audit";
 import { logger } from "@/lib/logger";
+import { humanise } from "@/lib/utils";
 
 /**
  * Public contact form.
@@ -96,21 +98,16 @@ export const POST = withErrorHandling("contact.create", async (request: Request)
       .join("\n"),
   });
 
-  void sendMail({
+  void sendAcknowledgement({
+    kind: "message",
     to: input.email,
-    subject: `We have received your message (${reference})`,
-    text: [
-      `Hello ${input.name},`,
-      "",
-      `Thank you for getting in touch. Your reference is ${reference}.`,
-      "",
-      "Our team will respond to this email address. Please quote your reference in any follow-up.",
-    ].join("\n"),
-    html: [
-      `<p>Hello ${escapeHtml(input.name)},</p>`,
-      `<p>Thank you for getting in touch. Your reference is <strong>${escapeHtml(reference)}</strong>.</p>`,
-      "<p>Our team will respond to this email address. Please quote your reference in any follow-up.</p>",
-    ].join(""),
+    name: input.name,
+    reference,
+    message: input.message,
+    details: [
+      ["Topic", humanise(input.topic)],
+      ["Organisation", input.companyName ?? null],
+    ],
   });
 
   await recordAudit({

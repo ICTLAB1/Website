@@ -34,6 +34,18 @@ import { unstable_cache } from "next/cache";
  * happened to format one noticed.
  */
 export const DATE_KEYS = new Set([
+  "acceptedAt",
+  "checkedAt",
+  "contactEmailVerifiedAt",
+  "kycReviewDueAt",
+  "complianceAcceptedAt",
+  "incorporatedOn",
+  "invoiceDate",
+  "agreementAcceptedAt",
+  "cancelledAt",
+  "decidedAt",
+  "provisionedAt",
+  "renewsAt",
   "appliedAt",
   "capturedAt",
   "closedAt",

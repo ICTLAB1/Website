@@ -4,10 +4,9 @@ import { attributionLines, type Attribution } from "@/lib/attribution";
 import { prisma } from "@/lib/db";
 import { publicReference } from "@/lib/auth/tokens";
 import { resolveVariantsBySku } from "@/lib/queries/catalogue";
-import { notifyInternal, sendMail } from "@/lib/mail";
-import { renderEmailHtml, renderEmailText, type EmailContent } from "@/lib/emails/shell";
+import { notifyInternal } from "@/lib/mail";
+import { sendAcknowledgement } from "@/lib/emails/acknowledgement";
 import { absoluteUrl } from "@/lib/seo";
-import { getSiteConfig } from "@/lib/site-config";
 import { logger } from "@/lib/logger";
 import type { enquirySchema } from "@/lib/validation";
 
@@ -124,7 +123,6 @@ async function notify(
   input: EnquiryInput,
   items: Array<{ productName: string; sku: string; quantity: number }>,
 ) {
-  const config = await getSiteConfig();
   const lines = items
     .map((item) => `  • ${item.productName} (${item.sku}) — quantity ${item.quantity}`)
     .join("\n");
@@ -157,21 +155,6 @@ async function notify(
   });
 
   /*
-   * The acknowledgement, through the same shell as every other transactional
-   * email.
-   *
-   * It was the one that never got there: a handful of `<p>` tags and a `<ul>`,
-   * assembled here, while the ticket, quotation and order emails all went
-   * through `emails/shell`. So the first message a new customer ever receives
-   * from this business was the only one that did not look like it came from it.
-   */
-  const steps = [
-    "A member of the sales team reads the enquiry and checks current publisher pricing for what you asked for.",
-    "We come back to you with a written quotation, itemised, with taxes shown separately.",
-    "If anything in the list needs clarifying first, we will reply to this address before quoting.",
-  ];
-
-  /*
    * A button only where it leads somewhere.
    *
    * `/track-order` deliberately refuses reference-only lookup — status lives
@@ -186,41 +169,18 @@ async function notify(
     select: { id: true },
   });
 
-  const content: EmailContent = {
-    heading: "Thank you — we have your enquiry",
-    greetingName: input.contactName,
-    paragraphs: [
-      `Your reference is ${reference}. Quote it in any follow-up and we will find this immediately.`,
-    ],
-    lines: items.map((item) => ({
-      name: item.productName,
-      sku: item.sku,
-      quantity: item.quantity,
-    })),
-    steps,
+  await sendAcknowledgement({
+    kind: "enquiry",
+    to: input.contactEmail,
+    name: input.contactName,
+    reference,
+    lines: items.map((item) => ({ name: item.productName, sku: item.sku, quantity: item.quantity })),
     details: [
-      ["Reference", reference],
       ["Organisation", input.companyName],
-      ["Contact", input.contactName],
       ["Timeline", input.timeline.replace(/_/g, " ").toLowerCase()],
       ["Users", input.userCount ? String(input.userCount) : null],
       ["Location", [input.city, input.country].filter(Boolean).join(", ") || null],
     ],
-    action: account
-      ? {
-          label: "Follow this enquiry in your account",
-          url: absoluteUrl(`/account/enquiries/${reference}`),
-        }
-      : undefined,
-    footnote:
-      "This is an acknowledgement that your enquiry reached us. It is not a quotation, and no " +
-      "price is committed until we send one.",
-  };
-
-  await sendMail({
-    to: input.contactEmail,
-    subject: `We have received your enquiry (${reference})`,
-    text: renderEmailText(content, config),
-    html: renderEmailHtml(content, config),
+    trackUrl: account ? absoluteUrl(`/account/enquiries/${reference}`) : null,
   });
 }

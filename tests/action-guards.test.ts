@@ -19,6 +19,7 @@ import { describe, expect, it } from "vitest";
 const ACTION_DIRS = [
   path.join(process.cwd(), "src", "app", "admin"),
   path.join(process.cwd(), "src", "app", "account"),
+  path.join(process.cwd(), "src", "app", "partner"),
 ];
 
 async function actionModules(): Promise<string[]> {

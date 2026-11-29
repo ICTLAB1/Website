@@ -6,6 +6,7 @@ import { RegisterForm } from "@/components/auth/register-form";
 import { getSessionUser } from "@/lib/auth/session";
 import { PASSWORD_MIN_LENGTH } from "@/lib/password-policy";
 import { buildMetadata } from "@/lib/seo";
+import { safeRedirectPath } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
   title: "Create an account",
@@ -15,9 +16,11 @@ export const metadata: Metadata = buildMetadata({
   noIndex: true,
 });
 
-export default async function RegisterPage() {
+export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ next?: string | string[] }> }) {
+  const { next } = await searchParams;
+  const target = safeRedirectPath(Array.isArray(next) ? next[0] : next, "/account");
   const user = await getSessionUser();
-  if (user) redirect("/account");
+  if (user) redirect(target);
 
   return (
     <AuthLayout
@@ -25,7 +28,7 @@ export default async function RegisterPage() {
       description="For organisations buying software licensing. One account covers your enquiries, quotations, orders and renewals."
       aside={<AuthBenefits />}
     >
-      <RegisterForm passwordMinLength={PASSWORD_MIN_LENGTH} />
+      <RegisterForm passwordMinLength={PASSWORD_MIN_LENGTH} next={target === "/account" ? undefined : target} />
     </AuthLayout>
   );
 }

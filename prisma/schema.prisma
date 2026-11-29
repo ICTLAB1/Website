@@ -478,6 +478,8 @@ model Company {
   quotes     Quote[]
   orders     Order[]
   licences   Licence[]
+  /// Present once the company has applied to resell through the partner portal.
+  resellerAccount ResellerAccount?
   tickets    SupportTicket[]
   addresses  CompanyAddress[]
   contacts   CompanyContact[]
@@ -3253,4 +3255,556 @@ model ChatConversation {
   /// The retention sweep orders by this, and the admin list reads it newest
   /// first.
   @@index([updatedAt])
+}
+
+// ------------------------------ reseller portal ------------------------------
+//
+// Phase 1 of the Microsoft reseller marketplace: resellers apply, are approved by
+// TechZoid, manage their own customers and place orders that TechZoid fulfils by
+// hand in Partner Center. Everything here is additive. A reseller is an ordinary
+// CUSTOMER user whose company has an approved ResellerAccount; there is no new
+// `UserRole`, because every role except CUSTOMER counts as staff and would open
+// the admin area. Users and catalogue rows are referenced by plain id columns,
+// not foreign keys, so these tables never constrain or cascade into existing ones.
+
+enum ResellerStatus {
+  /// Started in the onboarding form, not yet sent.
+  DRAFT
+  /// Staff asked for more information; the applicant edits and resubmits.
+  INFO_REQUESTED
+  /// Submitted, awaiting TechZoid's review.
+  APPLIED
+  APPROVED
+  REJECTED
+  /// Was approved; may sign in and look, but cannot place orders.
+  SUSPENDED
+}
+
+enum ResellerOrderStatus {
+  /// Placed by the reseller, waiting for TechZoid to submit it.
+  PLACED
+  /// TechZoid has placed it with Microsoft.
+  SUBMITTED
+  /// Provisioned; subscription references and renewal dates are recorded.
+  PROVISIONED
+  NEEDS_ATTENTION
+  CANCELLED
+}
+
+enum ResellerLedgerKind {
+  /// A charge: an order placed.
+  ORDER
+  /// An order cancelled; reverses its charge.
+  REVERSAL
+  /// Money received.
+  PAYMENT
+  /// A correction made by staff, with a note.
+  ADJUSTMENT
+}
+
+/// A pricing level: the percentage taken off catalogue list price.
+model ResellerTier {
+  id           String            @id @default(cuid())
+  name         String            @unique
+  /// Basis points: 600 is 6.00%. An integer so the arithmetic never meets a float.
+  discountBps  Int               @default(0)
+  displayOrder Int               @default(100)
+  accounts     ResellerAccount[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model ResellerAccount {
+  id        String         @id @default(cuid())
+  companyId String         @unique
+  company   Company        @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  status    ResellerStatus @default(APPLIED)
+  tierId    String?
+  tier      ResellerTier?  @relation(fields: [tierId], references: [id], onDelete: SetNull)
+
+  /// What TechZoid will extend, in minor units. Zero until staff set it.
+  creditLimitMinor Int @default(0)
+
+  applicantUserId String
+  contactName     String
+  contactEmail    String
+  contactPhone    String?
+  businessNote    String?
+
+  /// Onboarding details, beyond what the company record already holds
+  /// (legal name, GSTIN, PAN and address live on `Company`).
+  /// ISO 3166 alpha-2 country of the reseller, e.g. "IN", "AE", "GB".
+  country            String   @default("IN")
+  /// What this reseller is billed in. INR, or a currency with an administrator-set rate.
+  billingCurrency    String   @default("INR")
+  /// Indian GST is charged on rupee supplies only; a supply billed abroad is an export.
+  taxMode            ResellerTaxMode @default(INDIAN_GST)
+  /// Private limited, LLP, LLC, FZ-LLC, sole proprietorship and so on.
+  entityType         String?
+  /// Company or trade-licence number (CIN in India).
+  registrationNumber String?
+  incorporatedOn     DateTime?
+  /// What the tax ID is called in the reseller's country (GSTIN, TRN, VAT number...) and its value.
+  taxIdType          String?
+  taxId              String?
+  /// Free-text billing address when it differs from the registered one.
+  billingAddress     String?
+  financeContactName   String?
+  financeContactEmail  String?
+  technicalContactName  String?
+  technicalContactEmail String?
+  signatoryName      String?
+  signatoryTitle     String?
+  annualTurnoverBand String?
+  customerSegments   String?
+  regionsServed      String?
+  otherBrands       String?
+  currentMicrosoftSeats Int?
+  hearAboutUs        String?
+  /// What the applicant asked for, in `billingCurrency` minor units. Staff decide the real limit.
+  requestedCreditMinor Int?
+  requestedPaymentTerms String?
+  /// [{ name, company, email, phone }] — trade references.
+  references         Json?
+  complianceAcceptedAt DateTime?
+  /// The official email address proven by a one-time code, and when. Changing
+  /// the address afterwards clears this: a code proves one address, not the next.
+  contactEmailVerifiedAt DateTime?
+  contactEmailVerified   String?
+  /// [{ name, country, percent, role }]: people owning or controlling 25% or more.
+  owners             Json?
+  /// Set when the applicant says no individual owns 25% or more (for example a listed company).
+  noOwnerOver25      Boolean?
+  pepDeclared        Boolean?
+  pepDetails         String?
+  /// Which declarations were accepted, with the version of each and when.
+  declarations       Json?
+  /// LOW, MEDIUM, HIGH or BLOCKED, computed from the application and re-computed when staff open it.
+  riskLevel          String?
+  riskReasons        Json?
+  /// When the checks should be repeated. Set on approval, a year out.
+  kycReviewDueAt     DateTime?
+  tradeName          String?
+  website            String?
+  /// Microsoft Partner Network ID, if the applicant has one.
+  mpnId              String?
+  yearsInBusiness    Int?
+  expectedMonthlySeats Int?
+  submittedAt        DateTime?
+  /// What staff asked the applicant to add or correct.
+  infoRequest        String?
+  /// The invitation this application came from, if any.
+  inviteId           String?
+
+  agreementVersion    String?
+  agreementAcceptedAt DateTime?
+
+  kycNotes        String?
+  decisionNote    String?
+  decidedAt       DateTime?
+  decidedByUserId String?
+
+  customers ResellerCustomer[]
+  kycDocuments ResellerKycDocument[]
+  complianceChecks ResellerComplianceCheck[]
+  termsAcceptances ResellerTermsAcceptance[]
+  onboardingEvents ResellerOnboardingEvent[]
+  emailCodes ResellerEmailCode[]
+  changes   ResellerChangeRequest[]
+  invoices  ResellerInvoice[]
+  orders    ResellerOrder[]
+  ledger    ResellerLedgerEntry[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+}
+
+/// A reseller's own customer: the organisation whose Microsoft tenant the
+/// subscriptions are bought for.
+model ResellerCustomer {
+  id                  String          @id @default(cuid())
+  resellerId          String
+  reseller            ResellerAccount @relation(fields: [resellerId], references: [id], onDelete: Restrict)
+  name                String
+  /// The customer's tenant or primary domain, e.g. contoso.onmicrosoft.com.
+  tenantDomain        String
+  /// ISO alpha-2 country of the customer.
+  country             String          @default("IN")
+  /// The customer's tax ID: a GSTIN for an Indian customer, a VAT or other tax number elsewhere.
+  gstin               String?
+  contactName         String?
+  contactEmail        String?
+  /// Microsoft requires the customer to accept its customer agreement before
+  /// purchases. Recorded here, with who attested it, and ordering is blocked
+  /// until it is present.
+  agreementAcceptedAt DateTime?
+  agreementAcceptedBy String?
+  notes               String?
+  deletedAt           DateTime?
+  orders              ResellerOrder[]
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  @@unique([resellerId, tenantDomain])
+  @@index([resellerId])
+}
+
+model ResellerOrder {
+  id         String              @id @default(cuid())
+  reference  String              @unique
+  resellerId String
+  reseller   ResellerAccount     @relation(fields: [resellerId], references: [id], onDelete: Restrict)
+  customerId String
+  customer   ResellerCustomer    @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  status     ResellerOrderStatus @default(PLACED)
+
+  currency        String @default("INR")
+  /// The tier discount at the moment of ordering, kept so a later change to the
+  /// tier never rewrites an order already placed.
+  tierDiscountBps Int    @default(0)
+  subtotalMinor   Int    @default(0)
+  taxMinor        Int    @default(0)
+  totalMinor      Int    @default(0)
+
+  placedByUserId String
+  /// Visible to the reseller.
+  note           String?
+  /// Staff only.
+  internalNote   String?
+
+  /// Where staff buy this order from: Microsoft directly, or a distributor's
+  /// portal. Staff only; the reseller never sees it.
+  channel         FulfilmentChannel @default(MANUAL)
+  /// The distributor's or Partner Center's own order number.
+  channelOrderRef String?
+  /// paise per one unit of `currency` at the moment of ordering; null for INR.
+  fxRatePaise     Int?
+  /// The reseller's own purchase order or customer reference, shown on staff screens and exports.
+  customerRef     String?
+
+  placedAt      DateTime  @default(now())
+  submittedAt   DateTime?
+  provisionedAt DateTime?
+  cancelledAt   DateTime?
+
+  lines    ResellerOrderLine[]
+  events   ResellerOrderEvent[]
+  invoices ResellerInvoice[]
+  messages ResellerOrderMessage[]
+  changes  ResellerChangeRequest[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([resellerId, placedAt])
+  @@index([status, placedAt])
+}
+
+model ResellerOrderLine {
+  id              String        @id @default(cuid())
+  orderId         String
+  order           ResellerOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// Catalogue ids, kept for reference. The name, SKU and prices below are what
+  /// was ordered; they do not change if the catalogue does.
+  productId       String?
+  variantId       String?
+  productName     String
+  variantName     String
+  sku             String
+  seats           Int
+  listUnitMinor   Int
+  unitMinor       Int
+  lineMinor       Int
+  gstRatePercent  Int           @default(18)
+  /// Filled in by staff when the order is provisioned.
+  subscriptionRef String?
+  renewsAt        DateTime?
+  /// What TechZoid pays the channel per seat, entered by staff. Staff only;
+  /// it is what makes the margin on a reseller order visible.
+  costUnitMinor   Int?
+
+  changes ResellerChangeRequest[]
+
+  @@index([orderId])
+}
+
+/// Every state change of an order, for the reseller's timeline and for audit.
+model ResellerOrderEvent {
+  id          String               @id @default(cuid())
+  orderId     String
+  order       ResellerOrder        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status      ResellerOrderStatus?
+  message     String
+  actorUserId String?
+  /// "reseller", "staff" or "system".
+  actorKind   String               @default("system")
+  createdAt   DateTime             @default(now())
+
+  @@index([orderId, createdAt])
+}
+
+/// Money in and out. A positive amount is owed to TechZoid; credit used is the
+/// running sum, so the limit is checked against what has actually been charged
+/// and not yet paid.
+model ResellerLedgerEntry {
+  id              String             @id @default(cuid())
+  resellerId      String
+  reseller        ResellerAccount    @relation(fields: [resellerId], references: [id], onDelete: Restrict)
+  kind            ResellerLedgerKind
+  amountMinor     Int
+  reference       String?
+  orderId         String?
+  note            String?
+  createdByUserId String?
+  createdAt       DateTime           @default(now())
+
+  @@index([resellerId, createdAt])
+}
+
+/// Where an order is bought from. The panel does not talk to any of these: staff
+/// place the order in the channel's own portal and record its number here.
+enum FulfilmentChannel {
+  MANUAL
+  PARTNER_CENTER
+  INGRAM
+  SAVEX
+}
+
+enum ResellerChangeKind {
+  REDUCE_SEATS
+  CANCEL
+  RENEW
+  OTHER
+}
+
+enum ResellerChangeStatus {
+  OPEN
+  DONE
+  REJECTED
+}
+
+/// A reseller's request to change a subscription that is already provisioned.
+/// Adding seats is a new order; everything else goes through staff, because
+/// Microsoft's own rules decide what can be reduced or cancelled and when.
+model ResellerChangeRequest {
+  id          String               @id @default(cuid())
+  resellerId  String
+  reseller    ResellerAccount      @relation(fields: [resellerId], references: [id], onDelete: Restrict)
+  orderId     String
+  order       ResellerOrder        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  lineId      String
+  line        ResellerOrderLine    @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  kind        ResellerChangeKind
+  seats       Int?
+  note        String?
+  status      ResellerChangeStatus @default(OPEN)
+  resolution  String?
+  requestedByUserId String
+  resolvedByUserId  String?
+  resolvedAt  DateTime?
+  createdAt   DateTime             @default(now())
+
+  @@index([resellerId, createdAt])
+  @@index([status, createdAt])
+}
+
+/// An invoice TechZoid raised in its own accounting system and uploaded here by
+/// hand. Nothing is generated by the portal: staff enter the number, date and
+/// amount and attach the PDF, and the reseller sees it against the order. The
+/// file itself is an ordinary `Document` owned by the reseller's company.
+model ResellerInvoice {
+  id               String          @id @default(cuid())
+  number           String          @unique
+  orderId          String
+  order            ResellerOrder   @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  resellerId       String
+  reseller         ResellerAccount @relation(fields: [resellerId], references: [id], onDelete: Restrict)
+  invoiceDate      DateTime
+  /// Total including GST, as printed on the invoice.
+  amountMinor      Int
+  note             String?
+  /// `Document.reference` of the uploaded file.
+  documentRef      String
+  uploadedByUserId String
+  createdAt        DateTime        @default(now())
+
+  @@index([resellerId, invoiceDate])
+  @@index([orderId])
+}
+
+enum ResellerKycKind {
+  GST_CERTIFICATE
+  PAN
+  INCORPORATION
+  CANCELLED_CHEQUE
+  MICROSOFT_PARTNER
+  OTHER
+  TAX_REGISTRATION
+  ADDRESS_PROOF
+  SIGNATORY_ID
+  BANK_LETTER
+}
+
+enum ResellerTaxMode {
+  /// Rupee supply: GST at the catalogue rate on each line.
+  INDIAN_GST
+  /// Billed in a foreign currency: an export, no Indian GST. The reseller accounts for any local tax.
+  ZERO_RATED
+}
+
+/// A know-your-customer document an applicant uploaded. The file is an ordinary
+/// `Document` (private, scoped to the company); staff mark it checked there.
+model ResellerKycDocument {
+  id          String          @id @default(cuid())
+  accountId   String
+  account     ResellerAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  kind        ResellerKycKind
+  /// `Document.reference`.
+  documentRef String          @unique
+  createdAt   DateTime        @default(now())
+
+  @@index([accountId])
+}
+
+/// A reseller invited by staff. The token is shown once, in the invitation
+/// email; only its hash is stored. Accepting it pre-fills the application with
+/// the tier and credit limit staff chose, but approval is still a person's call.
+model ResellerInvite {
+  id              String    @id @default(cuid())
+  tokenHash       String    @unique
+  email           String
+  companyName     String?
+  tierId          String?
+  creditLimitMinor Int      @default(0)
+  note            String?
+  billingCurrency String    @default("INR")
+  expiresAt       DateTime
+  usedAt          DateTime?
+  createdByUserId String
+  createdAt       DateTime  @default(now())
+
+  @@index([email])
+}
+
+/// A message on an order, from the reseller or from staff. Each one is emailed
+/// to the other side and kept in the order's conversation.
+model ResellerOrderMessage {
+  id           String        @id @default(cuid())
+  orderId      String
+  order        ResellerOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// "reseller" or "staff".
+  authorKind   String
+  authorUserId String
+  body         String
+  createdAt    DateTime      @default(now())
+
+  @@index([orderId, createdAt])
+}
+
+enum ResellerCheckStatus {
+  PENDING
+  PASSED
+  FAILED
+  NOT_APPLICABLE
+}
+
+/// One item on the compliance checklist staff work through before approving an
+/// applicant. The list itself (which items, and which are required) is code,
+/// because it depends on the country and the risk level; this is the record of
+/// what was done, by whom and what they found.
+model ResellerComplianceCheck {
+  id          String              @id @default(cuid())
+  accountId   String
+  account     ResellerAccount     @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  key         String
+  status      ResellerCheckStatus @default(PENDING)
+  /// What was checked, against what, and the result. Required to pass or fail.
+  note        String?
+  checkedByUserId String?
+  checkedAt   DateTime?
+  updatedAt   DateTime            @updatedAt
+
+  @@unique([accountId, key])
+}
+
+/// The application's history, in plain sentences, for the review page.
+model ResellerOnboardingEvent {
+  id          String          @id @default(cuid())
+  accountId   String
+  account     ResellerAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  kind        String
+  message     String
+  actorUserId String?
+  actorKind   String          @default("applicant")
+  createdAt   DateTime        @default(now())
+
+  @@index([accountId, createdAt])
+}
+
+/// A one-time code sent to an address an applicant says is theirs. Only the
+/// HMAC of the code is stored.
+model ResellerEmailCode {
+  id        String          @id @default(cuid())
+  accountId String
+  account   ResellerAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  /// "contact" (the official address) or "finance".
+  purpose   String
+  email     String
+  codeHash  String
+  attempts  Int             @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime        @default(now())
+
+  @@index([accountId, purpose, createdAt])
+}
+
+enum ResellerTermsStatus {
+  DRAFT
+  PUBLISHED
+  RETIRED
+}
+
+/// A version of the reseller terms and conditions. Once published a version is
+/// never edited: what an applicant accepted must stay exactly what they saw, so
+/// a change is a new version. Only one version is published at a time, and a
+/// draft cannot be published while it still contains a [[placeholder]].
+model ResellerTerms {
+  id                String              @id @default(cuid())
+  version           String              @unique
+  title             String
+  /// Plain text with "## " headings and blank-line paragraphs. {{company}} and
+  /// {{address}} are filled from the site settings when it is shown.
+  body              String
+  status            ResellerTermsStatus @default(DRAFT)
+  publishedAt       DateTime?
+  publishedByUserId String?
+  createdByUserId   String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  acceptances ResellerTermsAcceptance[]
+}
+
+/// Who accepted which version, for which company, when, and from where. The
+/// digest is of the exact text shown at that moment, so the record stands on its
+/// own even if the settings the text draws on later change.
+model ResellerTermsAcceptance {
+  id               String          @id @default(cuid())
+  accountId        String
+  account          ResellerAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  termsId          String
+  terms            ResellerTerms   @relation(fields: [termsId], references: [id], onDelete: Restrict)
+  termsVersion     String
+  bodyDigest       String
+  acceptedByUserId String
+  /// Typed by the signatory as their signature.
+  signedName       String
+  signedTitle      String
+  ipHash           String?
+  acceptedAt       DateTime        @default(now())
+
+  @@index([accountId, acceptedAt])
 }
