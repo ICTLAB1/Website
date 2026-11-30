@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import { ATTRIBUTION_KEYS } from "@/lib/attribution";
+import { ATTRIBUTION_KEYS, FIRST_TOUCH_FIELD } from "@/lib/attribution";
 import { readAttribution, type StoredAttribution } from "@/lib/attribution-client";
 
 /**
@@ -26,6 +26,7 @@ export function AttributionFields() {
       {ATTRIBUTION_KEYS.map((key) => (
         <input key={key} type="hidden" name={key} value={stored[key] ?? ""} readOnly />
       ))}
+      <input type="hidden" name={FIRST_TOUCH_FIELD} value={stored.first_touch ?? ""} readOnly />
     </>
   );
 }

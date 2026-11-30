@@ -1,6 +1,7 @@
 import "server-only";
 import type { z } from "zod";
 import { attributionLines, type Attribution } from "@/lib/attribution";
+import { leadSourceRecord } from "@/lib/lead-source-record";
 import { prisma } from "@/lib/db";
 import { publicReference } from "@/lib/auth/tokens";
 import { resolveVariantsBySku } from "@/lib/queries/catalogue";
@@ -95,6 +96,7 @@ export async function createEnquiry(
       timeline: input.timeline,
       userId: context.userId ?? null,
       companyId: context.companyId ?? null,
+      ...leadSourceRecord(input.attribution).columns,
       items: { create: items },
     },
     select: { id: true, reference: true },
@@ -132,6 +134,7 @@ async function notify(
     subject: `New enterprise enquiry ${reference} — ${input.companyName}`,
     text: [
       `Enquiry reference: ${reference}`,
+      ...leadSourceRecord(input.attribution).lines,
       "",
       `Company:   ${input.companyName}`,
       `Contact:   ${input.contactName}`,
