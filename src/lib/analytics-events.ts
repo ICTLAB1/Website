@@ -1,4 +1,6 @@
 import { ADS_CONVERSION_SEND_TO, CONVERSION_EVENTS } from "@/lib/analytics";
+import { readTouches } from "@/lib/attribution-client";
+import { leadSource } from "@/lib/lead-source";
 import { rememberLead, trackLead } from "@/lib/meta-client";
 
 /**
@@ -79,7 +81,18 @@ export function trackGenerateLead(once: string, form?: string): void {
     page_path: window.location?.pathname ?? "",
     value: 1,
     currency: "INR",
+    lead_source_label: currentLeadSourceLabel(),
   });
+}
+
+/** The same label the enquiry email shows, computed from the stored touches. */
+function currentLeadSourceLabel(): string {
+  try {
+    const { first, last } = readTouches();
+    return leadSource(last, first).label;
+  } catch {
+    return "Direct / unknown";
+  }
 }
 
 declare global {

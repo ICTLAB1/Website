@@ -4,6 +4,7 @@ import { cache } from "react";
 import { prisma } from "@/lib/db";
 import { publicVariantWhere } from "@/lib/catalogue/audience";
 import { effectivePriceMinor, formatMoney, gstAmountMinor } from "@/lib/money";
+import { annualPriceText, isAnnualPerUser } from "@/lib/price-display";
 
 /**
  * Prices in long-form copy, resolved from the catalogue when the page renders.
@@ -16,11 +17,11 @@ import { effectivePriceMinor, formatMoney, gstAmountMinor } from "@/lib/money";
  * A product with no price becomes "price on request": never an invented number,
  * never a blank.
  */
-const TOKEN = /\{\{(price|gst):([a-z0-9-]+)\}\}/g;
+const TOKEN = /\{\{(price|gst|annual):([a-z0-9-]+)\}\}/g;
 
 export const NO_PRICE_TEXT = "price on request";
 
-type Quote = { exGstMinor: number; gstRate: number };
+type Quote = { exGstMinor: number; gstRate: number; annual: boolean };
 
 /** The lowest priced public variant per product slug — the figure a listing shows as "from". */
 const loadQuotes = cache(async (key: string): Promise<Map<string, Quote>> => {
@@ -29,14 +30,22 @@ const loadQuotes = cache(async (key: string): Promise<Map<string, Quote>> => {
   if (slugs.length === 0) return result;
   const rows = await prisma.productVariant.findMany({
     where: { ...publicVariantWhere, product: { slug: { in: slugs }, status: "ACTIVE", deletedAt: null } },
-    select: { listPriceMinor: true, salePriceMinor: true, gstRatePercent: true, product: { select: { slug: true } } },
+    select: {
+      listPriceMinor: true,
+      salePriceMinor: true,
+      gstRatePercent: true,
+      termMonths: true,
+      seats: true,
+      name: true,
+      product: { select: { slug: true } },
+    },
   });
   for (const row of rows) {
     const price = effectivePriceMinor(row.listPriceMinor, row.salePriceMinor);
     if (price <= 0) continue;
     const current = result.get(row.product.slug);
     if (!current || price < current.exGstMinor) {
-      result.set(row.product.slug, { exGstMinor: price, gstRate: row.gstRatePercent });
+      result.set(row.product.slug, { exGstMinor: price, gstRate: row.gstRatePercent, annual: isAnnualPerUser(row) });
     }
   }
   return result;
@@ -54,6 +63,12 @@ export async function resolvePriceTokens(texts: string[]): Promise<string[]> {
     text.replace(TOKEN, (_, kind: string, slug: string) => {
       const quote = quotes.get(slug);
       if (!quote) return NO_PRICE_TEXT;
+      // `annual` is the one wording for a yearly per-user price. A figure that is not
+      // an annual per-user price (a monthly-billed or one-time variant) gets no
+      // monthly equivalent, only the price and "+ GST".
+      if (kind === "annual") {
+        return quote.annual ? annualPriceText(quote.exGstMinor) : `${formatMoney(quote.exGstMinor)} + GST`;
+      }
       const minor = kind === "gst" ? quote.exGstMinor + gstAmountMinor(quote.exGstMinor, quote.gstRate) : quote.exGstMinor;
       return formatMoney(minor);
     }),

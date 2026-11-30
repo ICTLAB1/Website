@@ -22,6 +22,7 @@ import {
   TENTATIVE_PRICE_NOTE,
 } from "@/lib/catalogue/quote-only";
 import { effectivePriceMinor, formatMoney } from "@/lib/money";
+import { isAnnualPerUser, monthlyEquivalentMinor } from "@/lib/price-display";
 import type { ProductListItem } from "@/lib/queries/catalogue";
 import { getSiteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -931,9 +932,10 @@ export async function CtaBannerBlock({
  * somebody arriving from a priced advertisement.
  *
  * So each card states the amount, what it is per, and which commitment it is
- * the price of, in the variant's own recorded words. Nothing is normalised
- * into a monthly equivalent: dividing an annual figure by twelve produces a
- * number that is on no price list and in no quotation.
+ * the price of, in the variant's own recorded words. An annual per-user price
+ * also shows its monthly equivalent (annual ÷ 12, nearest rupee), labelled "≈"
+ * and always beside the annual figure it came from, so a buyer cannot read the
+ * annual amount as a monthly one. A variant billed monthly is never divided.
  *
  * A plan whose product carries no price shows the quote label instead, through
  * the same `isQuoteOnly` every other surface asks.
@@ -998,9 +1000,11 @@ export function PlansBlock({
                         {formatMoney(amount, variant.currency)}
                       </p>
                       <p className="mt-1.5 text-label leading-snug text-ink-500">
-                        {variant.seats > 1
-                          ? `${variant.seats} seats`
-                          : "per user"}{" "}
+                        {isAnnualPerUser(variant)
+                          ? `/user/year (≈ ${formatMoney(monthlyEquivalentMinor(amount), variant.currency)}/month) + GST`
+                          : variant.seats > 1
+                            ? `${variant.seats} seats`
+                            : "per user"}{" "}
                         · {variant.name}
                       </p>
                     </>

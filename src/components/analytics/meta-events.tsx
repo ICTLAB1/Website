@@ -3,14 +3,12 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-import { captureAttribution } from "@/lib/attribution-client";
 import { contentName, isContentPath, META_EVENTS } from "@/lib/meta";
 import { metaConsentGranted, newEventId, trackContact, trackMeta } from "@/lib/meta-client";
 
 /**
  * The events that come from watching the page rather than from a form.
  *
- * - Keeps the ad's `utm_*` and `fbclid` for the forms to submit.
  * - A page view for each client-side navigation. The base code reports the
  *   first one itself; the App Router changes pages without reloading, so the
  *   rest would otherwise go unreported.
@@ -23,10 +21,6 @@ import { metaConsentGranted, newEventId, trackContact, trackMeta } from "@/lib/m
 export function MetaEvents() {
   const pathname = usePathname();
   const first = useRef(true);
-
-  useEffect(() => {
-    captureAttribution();
-  }, [pathname]);
 
   useEffect(() => {
     const isFirst = first.current;

@@ -55,6 +55,8 @@ export async function createDeal(input: {
   expectedCloseOn?: Date | null;
   enquiryId?: string | null;
   notes?: string | null;
+  /** Where the customer came from; carried on the `deal.created` event only. */
+  leadSource?: Record<string, string | null> | null;
   actorId: string;
 }): Promise<DealResult> {
   const title = input.title.trim();
@@ -128,6 +130,7 @@ export async function createDeal(input: {
         organisation: input.companyName?.trim() || null,
         expectedValueMinor: Math.max(0, Math.round(input.expectedValueMinor ?? 0)),
         currency: "INR",
+        ...(input.leadSource ? { leadSource: input.leadSource } : {}),
       },
     });
 
@@ -323,6 +326,16 @@ export async function createDealFromEnquiry(input: {
       contactEmail: true,
       contactPhone: true,
       requirements: true,
+      leadSourceLabel: true,
+      utmSource: true,
+      utmMedium: true,
+      utmCampaign: true,
+      utmTerm: true,
+      utmContent: true,
+      gclid: true,
+      fbclid: true,
+      referrer: true,
+      landingPage: true,
       deals: { select: { reference: true }, take: 1 },
     },
   });
@@ -347,6 +360,22 @@ export async function createDealFromEnquiry(input: {
     ownerId: input.ownerId,
     enquiryId: enquiry.id,
     notes: enquiry.requirements,
+    leadSource: enquiry.leadSourceLabel
+      ? {
+          // CRM "Source" field: the readable label.
+          source: enquiry.leadSourceLabel,
+          lead_source_label: enquiry.leadSourceLabel,
+          utm_source: enquiry.utmSource,
+          utm_medium: enquiry.utmMedium,
+          utm_campaign: enquiry.utmCampaign,
+          utm_term: enquiry.utmTerm,
+          utm_content: enquiry.utmContent,
+          gclid: enquiry.gclid,
+          fbclid: enquiry.fbclid,
+          referrer: enquiry.referrer,
+          landing_page: enquiry.landingPage,
+        }
+      : null,
     actorId: input.actorId,
   });
 }

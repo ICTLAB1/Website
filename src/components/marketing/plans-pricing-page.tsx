@@ -10,6 +10,7 @@ import { isDirectlyPurchasable } from "@/lib/catalogue/audience";
 import { PLANS_UPDATED, type PlansPage } from "@/lib/content/plans";
 import { prisma } from "@/lib/db";
 import { effectivePriceMinor, formatMoney, gstAmountMinor } from "@/lib/money";
+import { isAnnualPerUser, monthlyEquivalentMinor } from "@/lib/price-display";
 import { resolvePriceTokens } from "@/lib/price-tokens";
 import { productListSelect, type ProductListItem } from "@/lib/queries/catalogue";
 import { JsonLd, absoluteUrl } from "@/lib/seo";
@@ -56,7 +57,8 @@ function PlanCard({ product }: { product: Card }) {
           <>
             <p>
               <span className="text-[1.9rem] font-bold text-graphite-900">{formatMoney(best.price)}</span>
-              <span className="ml-1.5 text-[14px] text-ink-600">per user {termLabel(best.variant.termMonths)}</span>
+              <span className="ml-1.5 text-[14px] text-ink-600">per user {termLabel(best.variant.termMonths)}
+                {isAnnualPerUser(best.variant) ? ` (≈ ${formatMoney(monthlyEquivalentMinor(best.price))}/month)` : ""}</span>
             </p>
             <p className="text-meta text-ink-500">
               excl. GST · {formatMoney(best.price + gst)} incl. {best.variant.gstRatePercent}% GST

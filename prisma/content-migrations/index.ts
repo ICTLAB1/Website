@@ -19,6 +19,7 @@ import { adobeAppsFaqAndGuides } from "./2026-11-adobe-apps-faq-and-guides";
 import { seoPostsAndLinks } from "./2026-11-seo-posts-and-links";
 import { nearPageOnePricePosts } from "./2026-11-near-page-one-price-posts";
 import { thinProductPages } from "./2026-11-thin-product-pages";
+import { landingPageContentFixes } from "./2026-11-landing-page-content-fixes";
 import { rejectedBlogPosts } from "./2026-11-rejected-blog-posts";
 import { footerQuoteAndSolutionLinks } from "./2026-11-footer-quote-and-solution-links";
 import { popularLinkCleanUrl } from "./2026-11-popular-link-clean-url";
@@ -261,6 +262,8 @@ export const contentMigrations: ContentMigration[] = [
   footerQuoteAndSolutionLinks,
   rejectedBlogPosts,
   thinProductPages,
+  /* Pricing note, Microsoft 365 FAQ scope and /windows-server FAQs; after the migrations that created those FAQs. */
+  landingPageContentFixes,
 ];
 
 export type { ContentMigration };

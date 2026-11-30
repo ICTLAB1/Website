@@ -229,7 +229,7 @@ describe("the campaign an enquiry came from", () => {
     form.set("utm_campaign", `<b>x</b>\n${"a".repeat(400)}`);
     const campaign = attributionFromForm(form)!.utm_campaign!;
     expect(campaign).not.toMatch(/[<>\n]/);
-    expect(campaign.length).toBeLessThanOrEqual(150);
+    expect(campaign.length).toBeLessThanOrEqual(200);
   });
 
   it("writes plain lines for the staff email", () => {

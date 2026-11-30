@@ -1,4 +1,5 @@
 import { attributionLines } from "@/lib/attribution";
+import { leadSourceRecord } from "@/lib/lead-source-record";
 import { jsonError, jsonOk, withErrorHandling } from "@/lib/api";
 import { requireJsonBody } from "@/lib/http/json-body";
 import { verifyCsrf } from "@/lib/auth/csrf";
@@ -58,6 +59,7 @@ export const POST = withErrorHandling("contact.create", async (request: Request)
   const reference = publicReference("TKT");
   const campaign = attributionLines(input.attribution);
   if (campaign.length > 0) campaign.unshift("");
+  const leadSource = leadSourceRecord(input.attribution).lines;
 
   await prisma.supportTicket.create({
     data: {
@@ -66,6 +68,7 @@ export const POST = withErrorHandling("contact.create", async (request: Request)
       subject: `${input.topic}: message from ${input.name}`,
       category: input.topic,
       message: [
+        ...leadSource,
         `Name: ${input.name}`,
         `Email: ${input.email}`,
         input.phone ? `Phone: ${input.phone}` : null,
@@ -85,6 +88,7 @@ export const POST = withErrorHandling("contact.create", async (request: Request)
     subject: `Website enquiry ${reference} — ${input.topic}`,
     text: [
       `Reference: ${reference}`,
+      ...leadSource,
       `Topic:     ${input.topic}`,
       `Name:      ${input.name}`,
       `Email:     ${input.email}`,

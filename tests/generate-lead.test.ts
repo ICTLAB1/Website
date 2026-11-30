@@ -42,7 +42,13 @@ describe("generate_lead", () => {
     expect(leads()[0]).toEqual([
       "event",
       "generate_lead",
-      { form_name: "enquiry_basket", page_path: "/products/autocad", value: 1, currency: "INR" },
+      {
+        form_name: "enquiry_basket",
+        page_path: "/products/autocad",
+        value: 1,
+        currency: "INR",
+        lead_source_label: "Direct / unknown",
+      },
     ]);
     // The reference is the dedupe key, never a parameter.
     expect(JSON.stringify(leads()[0])).not.toContain("ENQ-2026-ABCDEF");

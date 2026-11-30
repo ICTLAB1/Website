@@ -3,6 +3,7 @@ import "server-only";
 import { prisma } from "@/lib/db";
 import { publicReference } from "@/lib/auth/tokens";
 import { attributionLines } from "@/lib/attribution";
+import { leadSourceRecord } from "@/lib/lead-source-record";
 import { notifyInternal } from "@/lib/mail";
 import { sendAcknowledgement } from "@/lib/emails/acknowledgement";
 import { logger } from "@/lib/logger";
@@ -77,6 +78,7 @@ export async function createRequirement(
       // count exists for the basket and is left alone rather than guessed at.
       userId: context.userId ?? null,
       companyId: context.companyId ?? null,
+      ...leadSourceRecord(requirement.attribution).columns,
     },
     select: { reference: true },
   });
@@ -149,6 +151,7 @@ async function notify(
     subject: `New requirement ${reference} — ${contact.companyName}`,
     text: [
       `Requirement reference: ${reference}`,
+      ...leadSourceRecord(requirement.attribution).lines,
       "",
       `Company:   ${contact.companyName}`,
       `Contact:   ${contact.contactName}`,

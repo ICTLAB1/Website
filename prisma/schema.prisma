@@ -1002,6 +1002,20 @@ model Enquiry {
   companyId String?
   company   Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
 
+  /// Where the visitor came from: the readable label the sales email shows, the
+  /// last visit's tags, and the first visit as JSON. All null for older rows.
+  leadSourceLabel String?
+  utmSource       String?
+  utmMedium       String?
+  utmCampaign     String?
+  utmTerm         String?
+  utmContent      String?
+  gclid           String?
+  fbclid          String?
+  referrer        String?
+  landingPage     String?
+  firstTouchJson  Json?
+
   internalNotes String?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt

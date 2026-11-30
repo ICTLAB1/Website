@@ -16,6 +16,7 @@ import {
   GoogleTag,
   GoogleTagManagerNoScript,
 } from "@/components/analytics/google-tag";
+import { AttributionCapture } from "@/components/analytics/attribution-capture";
 import { MetaPixel } from "@/components/analytics/meta-pixel";
 import { ChatWidgetGate } from "@/components/chat/chat-widget-gate";
 import { JsonLd, localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/seo";
@@ -204,6 +205,7 @@ export default async function RootLayout({
         <ClickTracker />
 
         {/* Meta's pixel: defined here, run only once the visitor has accepted. */}
+        <AttributionCapture />
         <MetaPixel />
       </body>
     </html>
