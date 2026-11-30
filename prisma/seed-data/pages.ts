@@ -3383,7 +3383,7 @@ export const pageSeeds: PageSeed[] = [
       }
     ],
     "brandSlug": "microsoft",
-    "faqTopic": null,
+    "faqTopic": "microsoft-365",
     "sections": [
       {
         "type": "HERO",
@@ -3496,7 +3496,7 @@ export const pageSeeds: PageSeed[] = [
             }
           ],
           "heading": "Plans compared",
-          "description": "All prices are per user per month equivalent, exclusive of GST, on annual commitment."
+          "description": "Prices are per user per year, shown with the monthly equivalent (annual ÷ 12), plus GST, on annual commitment."
         }
       },
       {
@@ -3605,7 +3605,7 @@ export const pageSeeds: PageSeed[] = [
       }
     ],
     "brandSlug": "microsoft",
-    "faqTopic": null,
+    "faqTopic": "microsoft-365",
     "sections": [
       {
         "type": "HERO",
@@ -3770,7 +3770,7 @@ export const pageSeeds: PageSeed[] = [
       }
     ],
     "brandSlug": "microsoft",
-    "faqTopic": null,
+    "faqTopic": "microsoft-365",
     "sections": [
       {
         "type": "HERO",
@@ -7038,8 +7038,33 @@ export const pageSeeds: PageSeed[] = [
         "displayOrder": 80,
         "visible": true,
         "data": {
-          "items": [],
-          "source": "page"
+          "items": [
+            {
+              "question": "How is Windows Server 2025 licensed?",
+              "answer": "Per physical core. Every server needs at least 16 core licences, with a minimum of 8 per processor, and they are sold in packs of 2 cores. You also need CALs for the users or devices that connect."
+            },
+            {
+              "question": "Do I need CALs as well as the server licence?",
+              "answer": "Yes. Each user or device that accesses the server needs a Windows Server CAL. Remote Desktop Services needs RDS CALs on top of those."
+            },
+            {
+              "question": "Standard vs Datacenter: which one do I need?",
+              "answer": "Standard covers 2 virtual machines per fully licensed server. Datacenter covers unlimited virtual machines, so it suits heavily virtualised hosts."
+            },
+            {
+              "question": "Can I buy 2025 and run 2022 or 2019?",
+              "answer": "Downgrade rights apply to volume and CSP perpetual licences, so an earlier version can be run. Our team confirms them for your licence type before you order."
+            },
+            {
+              "question": "User CAL or Device CAL?",
+              "answer": "Choose User CALs when people use several devices. Choose Device CALs for shared machines, such as shift workstations."
+            },
+            {
+              "question": "Do you provide a GST invoice and licence documentation?",
+              "answer": "Yes. You receive a tax invoice, and licence confirmation from Microsoft or the distributor."
+            }
+          ],
+          "source": "manual"
         }
       },
       {

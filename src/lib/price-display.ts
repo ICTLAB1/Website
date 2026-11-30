@@ -42,3 +42,27 @@ export function showInclusive(inclusiveMinor: number, display?: PriceDisplay): s
 export function statesTaxSeparately(display?: PriceDisplay): boolean {
   return !display || display.currency === "INR";
 }
+
+/**
+ * The monthly figure beside an annual one: annual ÷ 12, rounded to the nearest
+ * whole unit of currency (rupee, dollar, dirham). Computed, never typed — a
+ * figure written into copy is right on the day it is written.
+ */
+export function monthlyEquivalentMinor(annualMinor: number): number {
+  return Math.round(annualMinor / 12 / 100) * 100;
+}
+
+/**
+ * A variant whose displayed price is the per-user price of a 12-month term billed
+ * once a year. A "billed monthly" variant is priced per month already, so dividing
+ * it by twelve would be wrong; this is what keeps it out.
+ */
+export function isAnnualPerUser(variant: { termMonths: number | null; seats: number; name: string }): boolean {
+  return variant.termMonths === 12 && variant.seats <= 1 && !/month/i.test(variant.name);
+}
+
+/** "₹2,040 /user/year (≈ ₹170/month) + GST" — the one wording for an annual per-user price. */
+export function annualPriceText(annualMinor: number, currency = "INR"): string {
+  const monthly = monthlyEquivalentMinor(annualMinor);
+  return `${formatMoney(annualMinor, currency)} /user/year (≈ ${formatMoney(monthly, currency)}/month) + GST`;
+}
