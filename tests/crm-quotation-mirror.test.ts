@@ -104,3 +104,15 @@ describe("where the portal redirect may go", () => {
     expect(acceptablePortalUrl(undefined, origin)).toBeNull();
   });
 });
+
+describe("where the CRM's portal-link function is", () => {
+  it("defaults to the Netlify layout; an override must be https on the CRM's own origin", async () => {
+    const { portalLinkEndpoint } = await import("@/lib/crm/portal-link");
+    const origin = "https://crm.example.com";
+    expect(portalLinkEndpoint(origin, undefined)).toBe("https://crm.example.com/.netlify/functions/portal-link");
+    expect(portalLinkEndpoint(origin, "https://crm.example.com/api/portal-link")).toBe("https://crm.example.com/api/portal-link");
+    expect(portalLinkEndpoint(origin, "https://evil.example.com/x")).toBe("https://crm.example.com/.netlify/functions/portal-link");
+    expect(portalLinkEndpoint(origin, "http://crm.example.com/x")).toBe("https://crm.example.com/.netlify/functions/portal-link");
+    expect(portalLinkEndpoint(origin, "nonsense")).toBe("https://crm.example.com/.netlify/functions/portal-link");
+  });
+});
