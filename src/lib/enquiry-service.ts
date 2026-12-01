@@ -2,6 +2,7 @@ import "server-only";
 import type { z } from "zod";
 import { attributionLines, type Attribution } from "@/lib/attribution";
 import { leadSourceRecord } from "@/lib/lead-source-record";
+import { queueEnquiryForCrm } from "@/lib/crm/lead-events";
 import { prisma } from "@/lib/db";
 import { publicReference } from "@/lib/auth/tokens";
 import { resolveVariantsBySku } from "@/lib/queries/catalogue";
@@ -107,6 +108,9 @@ export async function createEnquiry(
     itemCount: items.length,
     // The contact's email is deliberately not logged.
   });
+
+  // The CRM hears about it as a new lead; best-effort, see `lead-events`.
+  void queueEnquiryForCrm(enquiry.reference, "enquiry");
 
   // Notifications are best-effort: a mail failure must not fail the submission,
   // because the enquiry is already safely stored.

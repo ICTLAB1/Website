@@ -41,6 +41,31 @@ function hasSubject(input: { dealId?: string | null; companyId?: string | null; 
   return Boolean(input.dealId || input.companyId || input.contactId);
 }
 
+/** The key the CRM files this deal under: its enquiry's reference when it came from one. */
+function crmKeyOf(deal: { reference: string; enquiry?: { reference: string } | null }): string {
+  return deal.enquiry?.reference ?? deal.reference;
+}
+
+/** This platform's stages in the CRM's words. */
+export function crmStageOf(stage: string): string {
+  switch (stage) {
+    case "NEW":
+      return "lead";
+    case "QUALIFYING":
+      return "qualified";
+    case "QUOTED":
+      return "quoted";
+    case "NEGOTIATION":
+      return "negotiation";
+    case "WON":
+      return "won";
+    case "LOST":
+      return "lost";
+    default:
+      return "lead";
+  }
+}
+
 export async function createDeal(input: {
   title: string;
   stage?: DealStage;
@@ -118,12 +143,19 @@ export async function createDeal(input: {
      * deal that then rolled back, and the far end believes in a deal that does
      * not exist.
      */
+    const linked = input.enquiryId
+      ? await tx.enquiry.findUnique({ where: { id: input.enquiryId }, select: { reference: true } })
+      : null;
+
     await recordCrmEvent(tx, {
       kind: "deal.created",
       entityType: "Deal",
       entityId: created.reference,
       data: {
         reference: created.reference,
+        // An enquiry is already in the CRM under its own reference; a deal made
+        // from it must land on that record rather than create a second one.
+        dealId: linked?.reference ?? created.reference,
         title,
         stage,
         source: input.source ?? "DIRECT",
@@ -180,7 +212,7 @@ export async function moveDealStage(input: {
 }): Promise<DealResult> {
   const deal = await prisma.deal.findUnique({
     where: { reference: input.reference },
-    select: { id: true, reference: true, stage: true, companyId: true },
+    select: { id: true, reference: true, stage: true, companyId: true, enquiry: { select: { reference: true } } },
   });
   if (!deal) return { ok: false, reason: "That deal no longer exists." };
 
@@ -231,7 +263,15 @@ export async function moveDealStage(input: {
         kind: "deal.stage_changed",
         entityType: "Deal",
         entityId: deal.reference,
-        data: { reference: deal.reference, from: deal.stage, to: input.stage },
+        data: {
+          reference: deal.reference,
+          from: deal.stage,
+          to: input.stage,
+          // The CRM's own vocabulary and join key, so a stage change lands on
+          // the record the enquiry created there.
+          dealId: crmKeyOf(deal),
+          toStage: crmStageOf(input.stage),
+        },
       });
 
       if (isClosed(input.stage)) {
@@ -239,7 +279,7 @@ export async function moveDealStage(input: {
           kind: input.stage === "WON" ? "deal.won" : "deal.lost",
           entityType: "Deal",
           entityId: deal.reference,
-          data: { reference: deal.reference, lostReason },
+          data: { reference: deal.reference, lostReason, dealId: crmKeyOf(deal) },
         });
       }
     }

@@ -529,16 +529,30 @@ openssl rand -hex 32
 cd /srv/techzoid/deploy && docker compose -f docker-compose.prod.yml up -d
 ```
 
-Then add a cron entry — every five minutes is ample:
+Then add a cron entry — every minute, so a retry is never more than a minute
+late (a new enquiry is also pushed the instant it lands; this collects whatever
+that missed):
 
 ```bash
 crontab -e
-# */5 * * * * curl -sS -X POST -H "x-crm-token: <the value>" https://techzoidtechnologies.com/api/crm/deliver >/dev/null
+# * * * * * curl -sS -X POST -H "x-crm-token: <the value>" https://techzoidtechnologies.com/api/crm/deliver >/dev/null
 ```
 
 Without `CRM_DELIVER_TOKEN` set, that route refuses everything and answers 404,
 which is the safe default: it both triggers outbound requests and reports what
 is queued, so it is not one to leave open because a variable was forgotten.
+
+### New enquiries reach the CRM as leads
+
+Every enquiry, requirement, BOQ upload and sales-minded contact message is
+queued as a `deal.created` event keyed by its reference (`ENQ-…` / `TKT-…`), with
+the contact, what was asked and the lead source. It is pushed straight away and,
+independently, the CRM asks `GET /api/crm/feed?after=<cursor>` every minute —
+signed with the same secret and the same `x-techzoid-signature` header, over
+`"<timestamp>.<query string>"`. The CRM applies each event once by its id, so a
+lead that arrives by both routes is one lead. A deal made from an enquiry here
+is filed under the enquiry's reference, so it updates that lead rather than
+adding a second.
 
 ### The other direction
 

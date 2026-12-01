@@ -7,7 +7,7 @@ import { recordAudit } from "@/lib/audit";
 import { ipFromRequest } from "@/lib/auth/request";
 import { decryptSecret } from "@/lib/secret-box";
 import { verifySignature } from "@/lib/crm/events";
-import { decideInbound, inboundEnvelopeSchema } from "@/lib/crm/inbound";
+import { decideInbound, inboundEnvelopeSchema, normaliseCrmEnvelope } from "@/lib/crm/inbound";
 import { logActivity, moveDealStage } from "@/lib/crm/deal-service";
 
 /**
@@ -59,7 +59,8 @@ export async function POST(request: Request) {
 
   if (!settings?.inboundEnabled || !secret) return notFound();
 
-  const signature = request.headers.get("x-crm-signature");
+  // The CRM sends this platform's own header name; the older name is still accepted.
+  const signature = request.headers.get("x-techzoid-signature") ?? request.headers.get("x-crm-signature");
   if (!signature) return notFound();
 
   /*
@@ -93,7 +94,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, detail: "Body is not JSON." }, { status: 400 });
   }
 
-  const parsed = inboundEnvelopeSchema.safeParse(body);
+  const parsed = inboundEnvelopeSchema.safeParse(normaliseCrmEnvelope(body));
   if (!parsed.success) {
     return Response.json(
       { ok: false, detail: "That is not an event envelope this side recognises." },
@@ -123,10 +124,18 @@ export async function POST(request: Request) {
     });
   }
 
-  const deal = await prisma.deal.findUnique({
-    where: { reference: envelope.entity.id.trim() },
+  // By the deal's own reference, or by the enquiry it was made from: the CRM
+  // files a deal under its enquiry's reference.
+  const deal = await prisma.deal.findFirst({
+    where: {
+      OR: [
+        { reference: envelope.entity.id.trim() },
+        { enquiry: { reference: envelope.entity.id.trim() } },
+      ],
+    },
     select: { id: true, reference: true, stage: true, stageChangedAt: true, companyId: true },
   });
+  if (deal) envelope.entity = { ...envelope.entity, id: deal.reference };
 
   const decision = decideInbound(envelope, deal);
 
