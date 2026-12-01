@@ -9,6 +9,7 @@ import { decryptSecret } from "@/lib/secret-box";
 import { verifySignature } from "@/lib/crm/events";
 import { decideInbound, inboundEnvelopeSchema, normaliseCrmEnvelope } from "@/lib/crm/inbound";
 import { logActivity, moveDealStage } from "@/lib/crm/deal-service";
+import { mirrorQuotation, quotationPayloadSchema } from "@/lib/crm/quotation-mirror";
 
 /**
  * Deliveries from the customer's own CRM.
@@ -92,6 +93,12 @@ export async function POST(request: Request) {
     body = JSON.parse(raw);
   } catch {
     return Response.json({ ok: false, detail: "Body is not JSON." }, { status: 400 });
+  }
+
+  // A quotation from the CRM is a mirror, not a deal event: it takes its own
+  // road, because nothing about it changes a pipeline.
+  if ((body as { kind?: unknown } | null)?.kind === "quotation.upsert") {
+    return handleQuotation(body as Record<string, unknown>);
   }
 
   const parsed = inboundEnvelopeSchema.safeParse(normaliseCrmEnvelope(body));
@@ -214,4 +221,58 @@ export async function POST(request: Request) {
     { ok: true, status, detail },
     { headers: { "cache-control": "no-store" } },
   );
+}
+
+/**
+ * `quotation.upsert`: the CRM's current state of one quotation.
+ *
+ * Idempotent on the sender's event id like everything else here. A refusal is a
+ * 200 with the reason, for the same reason as above — a sender retrying a
+ * payload that will never validate achieves nothing.
+ */
+async function handleQuotation(body: Record<string, unknown>): Promise<Response> {
+  const id = typeof body.id === "string" ? body.id.trim().slice(0, 200) : "";
+  if (!id) return Response.json({ ok: false, detail: "Missing event id." }, { status: 400 });
+
+  const seen = await prisma.crmInboundEvent.findUnique({ where: { id }, select: { status: true, detail: true } });
+  if (seen) return Response.json({ ok: true, status: seen.status, detail: seen.detail, duplicate: true });
+
+  const parsed = quotationPayloadSchema.safeParse(body.data);
+  const occurredAt = new Date(typeof body.occurredAt === "string" ? body.occurredAt : Date.now());
+
+  let status: "APPLIED" | "IGNORED" | "REFUSED" = "REFUSED";
+  let detail = "That is not a quotation this side recognises.";
+  let entityId = "unknown";
+
+  if (parsed.success) {
+    entityId = parsed.data.crmQuoteId;
+    const result = await mirrorQuotation(parsed.data);
+    status = result === "stored" || result === "withdrawn" ? "APPLIED" : "IGNORED";
+    detail =
+      result === "stored" ? "Quotation stored." :
+      result === "withdrawn" ? "Quotation withdrawn." :
+      result === "stale" ? "Older than the copy held here." : "Nothing to store.";
+  }
+
+  try {
+    await prisma.crmInboundEvent.create({
+      data: {
+        id,
+        kind: "quotation.upsert",
+        status,
+        occurredAt: Number.isNaN(occurredAt.getTime()) ? new Date() : occurredAt,
+        entityType: "CrmQuotation",
+        entityId,
+        detail,
+        // The sender's own envelope, as received: the quotation lines are
+        // already stored in their own table, so only the header is kept here.
+        payload: { kind: body.kind, id, occurredAt: body.occurredAt } as Prisma.InputJsonValue,
+      },
+    });
+  } catch {
+    return Response.json({ ok: true, status, detail, duplicate: true });
+  }
+
+  logger.info("crm_quotation_inbound", { id, status });
+  return Response.json({ ok: true, status, detail }, { headers: { "cache-control": "no-store" } });
 }

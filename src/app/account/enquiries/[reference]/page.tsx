@@ -10,6 +10,8 @@ import { RFQ_STATUS_LABELS } from "@/lib/rfq";
 import { ButtonLink } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/guards";
 import { getUserEnquiry } from "@/lib/queries/account";
+import { listCrmQuotationsForUserEnquiry } from "@/lib/queries/crm-quotations";
+import { CrmQuotationsTable } from "@/components/quotes/crm-quotations-table";
 import { formatMoney } from "@/lib/money";
 import { formatDate, humanise } from "@/lib/utils";
 
@@ -28,6 +30,7 @@ export default async function AccountEnquiryDetailPage({ params }: PageProps) {
    */
   const enquiry = await getUserEnquiry(user, reference);
   if (!enquiry) notFound();
+  const crmQuotations = await listCrmQuotationsForUserEnquiry(user, reference);
 
   return (
     <div className="space-y-8">
@@ -118,6 +121,13 @@ export default async function AccountEnquiryDetailPage({ params }: PageProps) {
         </div>
       </section>
 
+      {crmQuotations.length > 0 ? (
+        <section>
+          <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Quotations from your account manager</h3>
+          <CrmQuotationsTable quotations={crmQuotations} href={(id) => `/account/quotes/crm/${id}`} />
+        </section>
+      ) : null}
+
       {enquiry.quotes.length > 0 ? (
         <section>
           <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Quotations</h3>
@@ -153,7 +163,7 @@ export default async function AccountEnquiryDetailPage({ params }: PageProps) {
             </Table>
           </TableWrap>
         </section>
-      ) : (
+      ) : crmQuotations.length > 0 ? null : (
         <section className="rounded-(--radius-lg) border border-line bg-surface-muted p-5">
           <h3 className="text-[15px] font-semibold text-graphite-900">Quotation pending</h3>
           <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
