@@ -29,6 +29,26 @@ export function acceptablePortalUrl(candidate: unknown, crmOrigin: string): stri
   }
 }
 
+/**
+ * Where the CRM's `portal-link` function is.
+ *
+ * Next to its other functions on the CRM's own origin by default (the Netlify
+ * layout). A CRM hosted elsewhere — on Azure, say — sets `CRM_PORTAL_LINK_URL`
+ * to wherever it serves that function. An override must be https and on the
+ * same origin as the configured CRM endpoint, or it is ignored: it is a place
+ * a signed request is sent, and it must never be pointed at a third party.
+ */
+export function portalLinkEndpoint(crmOrigin: string, override = process.env.CRM_PORTAL_LINK_URL): string {
+  const fallback = `${crmOrigin}/.netlify/functions/portal-link`;
+  if (!override?.trim()) return fallback;
+  try {
+    const url = new URL(override.trim());
+    return url.protocol === "https:" && url.origin === crmOrigin ? url.toString() : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export async function portalLinkAvailable(): Promise<boolean> {
   return (await crmConnection()).connected;
 }
@@ -46,7 +66,7 @@ export async function requestPortalLink(input: { crmQuoteId: string; email: stri
 
   const body = JSON.stringify({ crmQuoteId: input.crmQuoteId, email: input.email });
   try {
-    const response = await fetch(`${origin}/.netlify/functions/portal-link`, {
+    const response = await fetch(portalLinkEndpoint(origin), {
       method: "POST",
       headers: {
         "content-type": "application/json",

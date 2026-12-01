@@ -554,6 +554,12 @@ lead that arrives by both routes is one lead. A deal made from an enquiry here
 is filed under the enquiry's reference, so it updates that lead rather than
 adding a second.
 
+Quotations made in the CRM are mirrored here, and a signed-in customer's
+"Review and respond" asks the CRM for a portal link. The request goes to
+`<CRM origin>/.netlify/functions/portal-link` by default; a CRM hosted anywhere
+else sets `CRM_PORTAL_LINK_URL` (https, same origin as the CRM endpoint) to
+wherever it serves that function.
+
 ### The other direction
 
 `POST https://techzoidtechnologies.com/api/crm/inbound` is where the CRM sends
