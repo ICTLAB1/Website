@@ -7,6 +7,8 @@ import { EmptyState } from "@/components/ui/states";
 import { ButtonLink } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/guards";
 import { listUserQuotes } from "@/lib/queries/account";
+import { listCrmQuotationsForUser } from "@/lib/queries/crm-quotations";
+import { CrmQuotationsTable } from "@/components/quotes/crm-quotations-table";
 import { formatMoney } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
 
@@ -14,9 +16,9 @@ export const metadata: Metadata = { title: "Quotations" };
 
 export default async function AccountQuotesPage() {
   const user = await requireUser("/account/quotes");
-  const quotes = await listUserQuotes(user);
+  const [quotes, crmQuotations] = await Promise.all([listUserQuotes(user), listCrmQuotationsForUser(user)]);
 
-  if (quotes.length === 0) {
+  if (quotes.length === 0 && crmQuotations.length === 0) {
     return (
       <EmptyState
         title="No quotations yet"
@@ -28,6 +30,17 @@ export default async function AccountQuotesPage() {
 
   return (
     <section>
+      {crmQuotations.length > 0 ? (
+        <div className="mb-10">
+          <h2 className="mb-2 text-[1.15rem]">Quotations from your account manager</h2>
+          <p className="mb-5 text-[14px] text-ink-600">
+            Prepared and sent by our sales team. They appear here as soon as they are sent.
+          </p>
+          <CrmQuotationsTable quotations={crmQuotations} href={(id) => `/account/quotes/crm/${id}`} />
+        </div>
+      ) : null}
+      {quotes.length > 0 ? (
+        <>
       <h2 className="mb-2 text-[1.15rem]">Quotations</h2>
       <p className="mb-5 text-[14px] text-ink-600">
         Open a quotation to review its lines and accept or decline it.
@@ -69,6 +82,8 @@ export default async function AccountQuotesPage() {
           </tbody>
         </Table>
       </TableWrap>
+        </>
+      ) : null}
     </section>
   );
 }

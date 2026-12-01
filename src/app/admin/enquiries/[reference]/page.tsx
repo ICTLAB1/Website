@@ -16,6 +16,8 @@ import { DELETABLE } from "@/lib/admin/deletable";
 import { isAdmin, requireStaff } from "@/lib/auth/guards";
 import { allowedTransitions, RFQ_STATUS_HINTS, RFQ_STATUS_LABELS } from "@/lib/rfq";
 import { getAdminEnquiry } from "@/lib/queries/admin";
+import { listCrmQuotationsForEnquiry } from "@/lib/queries/crm-quotations";
+import { CrmQuotationsTable } from "@/components/quotes/crm-quotations-table";
 import { formatMoney } from "@/lib/money";
 import { formatDateTime, humanise } from "@/lib/utils";
 
@@ -31,6 +33,7 @@ export default async function AdminEnquiryDetailPage({ params }: PageProps) {
 
   const enquiry = await getAdminEnquiry(reference);
   if (!enquiry) notFound();
+  const crmQuotations = await listCrmQuotationsForEnquiry(enquiry.id);
 
   // Indicative value from current catalogue prices; the actual quotation is
   // prepared separately and may differ.
@@ -60,6 +63,16 @@ export default async function AdminEnquiryDetailPage({ params }: PageProps) {
             <section>
               <h2 className="mb-4 text-[1.05rem]">Attached</h2>
               <DocumentList documents={enquiry.documents} />
+            </section>
+          ) : null}
+
+          {crmQuotations.length > 0 ? (
+            <section>
+              <h2 className="mb-1 text-[1.05rem]">Quotations in the CRM</h2>
+              <p className="mb-4 text-[13px] text-ink-500">
+                Made and sent from the CRM; this is a read-only copy, updated within a minute of any change there.
+              </p>
+              <CrmQuotationsTable quotations={crmQuotations} />
             </section>
           ) : null}
 

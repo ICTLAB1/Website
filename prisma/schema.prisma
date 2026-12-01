@@ -438,6 +438,7 @@ model User {
 
   @@index([companyId])
   @@index([role])
+  crmQuotations CrmQuotation[]
 }
 
 /// A customer organisation.
@@ -491,6 +492,7 @@ model Company {
   @@index([name])
   @@index([gstin])
   @@index([accountManagerId])
+  crmQuotations CrmQuotation[]
 }
 
 /// A delivery or billing address belonging to a company.
@@ -1021,6 +1023,7 @@ model Enquiry {
   updatedAt     DateTime @updatedAt
 
   items     EnquiryItem[]
+  crmQuotations CrmQuotation[]
   quotes    Quote[]
   documents Document[]
   deals     Deal[]
@@ -3821,4 +3824,68 @@ model ResellerTermsAcceptance {
   acceptedAt       DateTime        @default(now())
 
   @@index([accountId, acceptedAt])
+}
+
+/// A quotation made and sent in the customer's CRM, mirrored here read-only.
+///
+/// The CRM prices and sends quotations; this site only shows them — to staff on
+/// the enquiry, and to the customer in their account. It is deliberately not a
+/// `Quote`: those are built from catalogue variants, carry revisions and an
+/// accept flow, and a CRM quotation has free-text lines and its own numbering.
+/// Forcing one into the other would mean inventing products to hang lines on.
+///
+/// Holds only what the customer already has on the quotation they were sent.
+/// The sender builds it from an allowlist (no buying prices, no notes, no owner).
+model CrmQuotation {
+  id         String @id @default(cuid())
+  /// The CRM's own id for it; what an update is matched on.
+  crmQuoteId String @unique
+  /// The CRM's number, as printed on the document.
+  number     String
+  /// The CRM's wording: Sent, Accepted, Rejected, Expired.
+  status     String
+
+  /// Dates exactly as the CRM prints them (YYYY-MM-DD), not reinterpreted.
+  issuedOn   String?
+  validUntil String?
+  subject    String?
+  currency   String  @default("INR")
+  taxType    String?
+  referenceNo String?
+  paymentTerms  String?
+  deliveryTerms String?
+  preparedBy    String?
+  intro         String?
+  footer        String?
+  terms Json @default("[]")
+  items Json @default("[]")
+
+  taxableMinor Int @default(0)
+  taxMinor     Int @default(0)
+  totalMinor   Int @default(0)
+
+  /// Who the CRM says it is for; used to link it to an account when no enquiry does.
+  customerEmail   String?
+  customerCompany String?
+
+  /// Which of our records it belongs to. All optional: a quotation to a customer
+  /// who never used the website is stored, and simply not shown in any account.
+  enquiryId String?
+  enquiry   Enquiry? @relation(fields: [enquiryId], references: [id], onDelete: SetNull)
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  companyId String?
+  company   Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  /// When the CRM last changed it. An older delivery never overwrites a newer one.
+  crmUpdatedAt DateTime
+  /// Taken back to draft or deleted in the CRM: kept for the record, no longer shown.
+  withdrawnAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([enquiryId])
+  @@index([userId])
+  @@index([companyId])
 }
