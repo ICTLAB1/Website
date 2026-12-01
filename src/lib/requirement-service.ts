@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { publicReference } from "@/lib/auth/tokens";
 import { attributionLines } from "@/lib/attribution";
 import { leadSourceRecord } from "@/lib/lead-source-record";
+import { queueEnquiryForCrm } from "@/lib/crm/lead-events";
 import { notifyInternal } from "@/lib/mail";
 import { sendAcknowledgement } from "@/lib/emails/acknowledgement";
 import { logger } from "@/lib/logger";
@@ -88,6 +89,9 @@ export async function createRequirement(
     lines: requirement.lines.length,
     needsReview: requirement.lines.filter((line) => line.needsReview).length,
   });
+
+  // The CRM hears about it as a new lead; best-effort, see `lead-events`.
+  void queueEnquiryForCrm(enquiry.reference, context.kind === "BOQ" ? "boq" : "requirement");
 
   // Best-effort, after the record exists: a mail failure must not lose a
   // requirement somebody spent ten minutes writing.

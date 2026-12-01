@@ -1,5 +1,6 @@
 import { attributionLines } from "@/lib/attribution";
 import { leadSourceRecord } from "@/lib/lead-source-record";
+import { queueLeadForCrm } from "@/lib/crm/lead-events";
 import { jsonError, jsonOk, withErrorHandling } from "@/lib/api";
 import { requireJsonBody } from "@/lib/http/json-body";
 import { verifyCsrf } from "@/lib/auth/csrf";
@@ -82,6 +83,30 @@ export const POST = withErrorHandling("contact.create", async (request: Request)
       priority: input.topic === "ENTERPRISE" ? "HIGH" : "NORMAL",
     },
   });
+
+  // Sales-minded messages are leads; a support request is not.
+  if (input.topic !== "SUPPORT") {
+    const source = leadSourceRecord(input.attribution).columns;
+    void queueLeadForCrm({
+      reference,
+      kind: "contact",
+      company: input.companyName ?? null,
+      contact: input.name,
+      email: input.email,
+      phone: input.phone ?? null,
+      note: input.message,
+      leadSourceLabel: source.leadSourceLabel,
+      utmSource: source.utmSource,
+      utmMedium: source.utmMedium,
+      utmCampaign: source.utmCampaign,
+      utmTerm: source.utmTerm,
+      utmContent: source.utmContent,
+      gclid: source.gclid,
+      fbclid: source.fbclid,
+      referrer: source.referrer,
+      landingPage: source.landingPage,
+    });
+  }
 
   void notifyInternal({
     replyTo: input.email,

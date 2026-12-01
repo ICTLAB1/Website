@@ -219,3 +219,56 @@ export function decideInbound(
       : undefined,
   };
 }
+
+/** The CRM's pipeline stages in this platform's words. */
+const CRM_STAGE_TO_DEAL: Record<string, (typeof STAGES)[number]> = {
+  lead: "NEW",
+  contacted: "QUALIFYING",
+  qualified: "QUALIFYING",
+  quoted: "QUOTED",
+  negotiation: "NEGOTIATION",
+  won: "WON",
+  lost: "LOST",
+};
+
+/**
+ * The CRM's own envelope, put into the shape `decideInbound` expects.
+ *
+ * The CRM was built from this platform's documented headers and event names but
+ * not its field names, so what it sends is `{ id, kind, occurredAt, data }`
+ * with the deal's key at `data.dealId` and the stage as a lowercase `toStage`.
+ * Rather than ask the CRM to impersonate this platform's internals, this
+ * translates at the door, once, in a function that can be tested:
+ *
+ * - `entity` is built from `data.dealId`. A key the CRM took from an enquiry
+ *   arrives as `web-ENQ-…`; the `web-` prefix is the CRM's own and is removed.
+ * - `data.to` is the stage in this platform's vocabulary.
+ * - A loss with no reason gets a plain one, because a deal lost *in the CRM* is
+ *   not an error just because the CRM has no field for why.
+ *
+ * Anything already in this platform's shape is returned untouched.
+ */
+export function normaliseCrmEnvelope(body: unknown): unknown {
+  if (!body || typeof body !== "object") return body;
+  const envelope = { ...(body as Record<string, unknown>) };
+  const data = { ...((envelope.data ?? {}) as Record<string, unknown>) };
+
+  if (!envelope.entity) {
+    const raw = data.dealId ?? data.deal_id ?? data.reference;
+    if (typeof raw === "string" && raw.trim()) {
+      envelope.entity = { type: "Deal", id: raw.trim().replace(/^web-/, "") };
+    }
+  }
+
+  const toStage = typeof data.toStage === "string" ? data.toStage.trim().toLowerCase() : "";
+  if (data.to === undefined && toStage && CRM_STAGE_TO_DEAL[toStage]) {
+    data.to = CRM_STAGE_TO_DEAL[toStage];
+  }
+
+  if (envelope.kind === "deal.lost" && !(typeof data.lostReason === "string" && data.lostReason.trim())) {
+    data.lostReason = "Marked lost in the CRM.";
+  }
+
+  envelope.data = data;
+  return envelope;
+}
