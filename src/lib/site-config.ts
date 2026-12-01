@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { appUrl, optionalEnv } from "@/lib/env";
 import { prisma } from "@/lib/db";
+import { formatIndianPhone } from "@/lib/phone-format";
 import { cached } from "@/lib/queries/cached";
 import { tags } from "@/lib/cache";
 
@@ -201,8 +202,8 @@ export const getSiteConfig = cache(async () => {
       enterprise: stored(row?.emailEnterprise) ?? optionalEnv("COMPANY_EMAIL_ENTERPRISE") ?? null,
     },
     phone: {
-      sales: stored(row?.phoneSales) ?? optionalEnv("COMPANY_PHONE_SALES") ?? null,
-      support: stored(row?.phoneSupport) ?? optionalEnv("COMPANY_PHONE_SUPPORT") ?? null,
+      sales: formatIndianPhone(stored(row?.phoneSales) ?? optionalEnv("COMPANY_PHONE_SALES") ?? null),
+      support: formatIndianPhone(stored(row?.phoneSupport) ?? optionalEnv("COMPANY_PHONE_SUPPORT") ?? null),
     },
     /**
      * The grievance officer, whose name and contact the Consumer Protection
@@ -213,7 +214,7 @@ export const getSiteConfig = cache(async () => {
     grievance: {
       name: stored(row?.grievanceName) ?? optionalEnv("COMPANY_GRIEVANCE_OFFICER_NAME") ?? null,
       email: stored(row?.grievanceEmail) ?? optionalEnv("COMPANY_GRIEVANCE_OFFICER_EMAIL") ?? null,
-      phone: stored(row?.grievancePhone) ?? optionalEnv("COMPANY_GRIEVANCE_OFFICER_PHONE") ?? null,
+      phone: formatIndianPhone(stored(row?.grievancePhone) ?? optionalEnv("COMPANY_GRIEVANCE_OFFICER_PHONE") ?? null),
     },
     /**
      * The individual who runs the business, and the designation they hold —
