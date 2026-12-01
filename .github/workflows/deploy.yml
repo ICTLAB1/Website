@@ -147,6 +147,11 @@ jobs:
              # anything else here reads stdin; nothing below does (each is
              # redirected from /dev/null). Prints the length, never the value.
              sudo bash /home/azureuser/app/deploy/set-env.sh META_CAPI_TOKEN
+             # The CRM outbox retries itself: makes sure there is a delivery token
+             # in .env (generated here if absent, never printed) and installs the
+             # once-a-minute cron entry. Idempotent. Not allowed to fail the deploy:
+             # a site that deployed fine must not go red over a cron file.
+             sudo bash /home/azureuser/app/deploy/install-crm-cron.sh </dev/null || echo "install-crm-cron failed (non-fatal)"
              # ── Ownership of the data volumes ──────────────────────────────
              #
              # The image now runs as `node` rather than root. Docker applies

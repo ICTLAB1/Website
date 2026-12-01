@@ -95,6 +95,12 @@ services:
       CRM_DELIVER_TOKEN: ${CRM_DELIVER_TOKEN:-}
       QUOTE_FOLLOWUP_TOKEN: ${QUOTE_FOLLOWUP_TOKEN:-}
       RETENTION_TOKEN: ${RETENTION_TOKEN:-}
+      # Where the CRM serves its portal-link function (it is on Azure, not
+      # Netlify). Not a secret, so it has a default here rather than needing a
+      # line in .env — set-env.sh refuses a URL anyway. Override it in .env if
+      # the CRM ever moves. Named here for the same reason as the tokens above:
+      # set in .env and not listed here, it never reaches the container.
+      CRM_PORTAL_LINK_URL: ${CRM_PORTAL_LINK_URL:-https://crm.ttpldelhi.com/api/portal-link}
 
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
