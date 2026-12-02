@@ -1,4 +1,6 @@
 import { RequirementForm } from "@/components/enquiry/requirement-form";
+import { PriceDisclaimer } from "@/components/pricing/price-disclaimer";
+import { TeamQuoteBlock } from "@/components/pricing/team-quote-block";
 import { getSiteConfig } from "@/lib/site-config";
 
 /**
@@ -36,6 +38,9 @@ export async function QuickEnquiry({
   const phone = config.phone.sales;
 
   return (
+    <>
+    {/* The reason to ask, directly above the form it leads to. */}
+    {contained ? <TeamQuoteBlock product={subject} /> : null}
     <section
       id="quote"
       aria-labelledby="quote-heading"
@@ -64,10 +69,12 @@ export async function QuickEnquiry({
             ) : null}
           </div>
           <div className="rounded-(--radius-md) border border-line bg-white p-5 sm:p-6">
-            <RequirementForm compact slots={1} subject={subject} source={source} defaults={{}} />
+            <RequirementForm compact slots={1} subject={subject} source={source} defaults={{}} phone={phone} />
+            <PriceDisclaimer className="mt-5" />
           </div>
         </div>
       </div>
     </section>
+    </>
   );
 }

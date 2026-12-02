@@ -196,7 +196,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
    * What a figure in the structured data actually means.
    *
    * Every human-facing surface on this site states the basis of a price: the
-   * product page says "Tentative price, excluding GST — subject to
+   * product page says "Indicative price, excluding GST — subject to
    * confirmation" and names the commitment and the term beside each SKU, the
    * catalogue cards say "+ GST (18%) · per seat", and the price filter is
    * labelled "Price (excl. GST)". The structured data said none of it. It
@@ -489,6 +489,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   return (
     <div className="container-page pb-16">
+      {/* The product's own name, read by the call/WhatsApp links and the click events. */}
+      <span hidden data-product-name={product.name} />
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },

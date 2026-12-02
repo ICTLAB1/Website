@@ -56,7 +56,7 @@
   },
   {
    "question": "What is the Fusion price in India for one user?",
-   "answer": "The annual single-user subscription is {{price:fusion-360}} excluding GST, or {{gst:fusion-360}} including 18% GST. The website figure is tentative, and a written quotation fixes the price. Extensions are separate, so mention any advanced manufacturing, simulation or generative work in your enquiry. Ask us if you want it checked against your own team before you order."
+   "answer": "The annual single-user subscription is {{price:fusion-360}} excluding GST, or {{gst:fusion-360}} including 18% GST. The website figure is indicative, and a written quotation fixes the price. Extensions are separate, so mention any advanced manufacturing, simulation or generative work in your enquiry. Ask us if you want it checked against your own team before you order."
   },
   {
    "question": "Which Fusion capabilities need extensions?",

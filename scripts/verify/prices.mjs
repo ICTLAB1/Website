@@ -98,9 +98,9 @@ for (const [name, path] of SOFTWARE_SURFACES) {
   const body = await text();
   check(`a price appears on ${name}`, MONEY.test(body), "no currency-shaped string found");
   check(
-    `and it is marked tentative on ${name}`,
-    /tentative price/i.test(body),
-    "no \"Tentative price\" wording found",
+    `and it is marked approximate on ${name}`,
+    /approx\. price|indicative price/i.test(body),
+    "no \"Approx. price\" or \"Indicative price\" wording found",
   );
 }
 

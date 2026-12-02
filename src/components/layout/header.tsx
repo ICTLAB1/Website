@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { Logo } from "@/components/layout/logo";
 import { MegaMenu } from "@/components/layout/mega-menu";
 import { MobileNav } from "@/components/layout/mobile-nav";
@@ -11,6 +12,8 @@ import { getSessionUser } from "@/lib/auth/session";
 import { getSiteConfig } from "@/lib/site-config";
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { CurrencySwitcher } from "@/components/layout/currency-switcher";
+import { HeaderContactLinks, HeaderContactStrip } from "@/components/contact/product-contact";
+import { currencySwitcherApplies } from "@/lib/product-context";
 
 /**
  * Site header. A Server Component: the session lookup and configuration read
@@ -18,6 +21,7 @@ import { CurrencySwitcher } from "@/components/layout/currency-switcher";
  * drawer, search, basket count) are client components.
  */
 export async function Header() {
+  const pathname = (await headers()).get("x-pathname");
   const [user, config, rawNavigation, display, openJobs] = await Promise.all([
     getSessionUser(),
     Promise.resolve(getSiteConfig()),
@@ -41,6 +45,7 @@ export async function Header() {
       {/* Utility bar */}
       <div className="hidden border-b border-graphite-800 bg-graphite-900 text-graphite-100 lg:block">
         <div className="container-page flex h-9 items-center justify-end text-label">
+          <HeaderContactLinks phone={config.phone.sales} display={config.phone.sales} />
           <nav aria-label="Utility">
             <ul className="flex items-center gap-5">
               {navigation.utility.map((link) => (
@@ -94,9 +99,11 @@ export async function Header() {
               * hidden below `lg`. A visitor reading in dirhams on a phone needs
               * this at least as much as one on a desktop.
               */}
-            <div className="hidden sm:block">
-              <CurrencySwitcher current={display.currency} options={display.options} />
-            </div>
+            {currencySwitcherApplies(pathname) ? (
+              <div className="hidden sm:block">
+                <CurrencySwitcher current={display.currency} options={display.options} />
+              </div>
+            ) : null}
             <Link
               href="/search"
               className="inline-flex h-10 w-10 items-center justify-center rounded-(--radius-md) border border-line-strong text-graphite-900 lg:hidden"
@@ -136,6 +143,9 @@ export async function Header() {
           </div>
         </div>
       </div>
+
+      {/* Call and WhatsApp on a phone, product pages only. */}
+      <HeaderContactStrip phone={config.phone.sales} display={config.phone.sales} />
 
       {/* Primary navigation */}
       <div className="hidden border-t border-line lg:block">

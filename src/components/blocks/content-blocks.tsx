@@ -19,10 +19,10 @@ import type { ResolvedBlockData } from "@/lib/blocks/resolve";
 import {
   isQuoteOnly,
   QUOTE_ONLY_LABEL,
-  TENTATIVE_PRICE_NOTE,
 } from "@/lib/catalogue/quote-only";
 import { effectivePriceMinor, formatMoney } from "@/lib/money";
-import { isAnnualPerUser, monthlyEquivalentMinor } from "@/lib/price-display";
+import { annualPriceParts, isAnnualPerUser, seatUnit } from "@/lib/price-display";
+import { ApproxPriceMarker, PriceDisclaimer } from "@/components/pricing/price-disclaimer";
 import type { ProductListItem } from "@/lib/queries/catalogue";
 import { getSiteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -999,13 +999,16 @@ export function PlansBlock({
                       <p className="text-[1.5rem] font-semibold leading-none text-graphite-900">
                         {formatMoney(amount, variant.currency)}
                       </p>
-                      <p className="mt-1.5 text-label leading-snug text-ink-500">
+                      <p className="mt-1.5 text-[14px] leading-snug text-ink-700">
                         {isAnnualPerUser(variant)
-                          ? `/user/year (≈ ${formatMoney(monthlyEquivalentMinor(amount), variant.currency)}/month) + GST`
+                          ? annualPriceParts(amount, variant.currency, seatUnit(product.brand.slug)).rest
                           : variant.seats > 1
                             ? `${variant.seats} seats`
                             : "per user"}{" "}
                         · {variant.name}
+                      </p>
+                      <p className="mt-1 text-[14px]">
+                        <ApproxPriceMarker />
                       </p>
                     </>
                   ) : (
@@ -1061,9 +1064,7 @@ export function PlansBlock({
         a grid that states none reads as a page whose prices failed to load.
       */}
       {products.some((product) => !isQuoteOnly(product)) ? (
-        <p className="mt-6 max-w-3xl text-label leading-relaxed text-ink-500">
-          {TENTATIVE_PRICE_NOTE}
-        </p>
+        <PriceDisclaimer />
       ) : null}
     </BlockSection>
   );

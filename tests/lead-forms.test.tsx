@@ -40,12 +40,12 @@ describe("which pages open with the form", () => {
 describe("the form", () => {
   const html = renderToStaticMarkup(<LandingEnquiryForm products={LEAD_PAGES["adobe-licensing"]!.products} source="landing_adobe_licensing" />);
 
-  it("asks the seven things, in the order they were listed", () => {
+  it("asks the seven things, in the order they were listed (designation is optional)", () => {
     const labels = [...html.matchAll(/<label[^>]*>(.*?)<\/label>/gs)].map((m) => m[1]!.replace(/<[^>]+>/g, "").replace(/\*/g, "").replace(/&#x27;/g, "'").trim());
     expect(labels).toEqual([
       "Company name",
       "Contact person's name",
-      "Designation",
+      "Designation(optional)",
       "Corporate email",
       "Phone number",
       "Product interested in",
@@ -59,8 +59,9 @@ describe("the form", () => {
     }
   });
 
-  it("requires every one in the browser, and uses the right kind of input for each", () => {
-    expect(html.match(/ required=""/g)?.length).toBeGreaterThanOrEqual(7);
+  it("requires all but the designation in the browser, and uses the right kind of input for each", () => {
+    expect(html.match(/ required=""/g)?.length).toBeGreaterThanOrEqual(6);
+    expect(html).not.toMatch(/<input[^>]*name="contactDesignation"[^>]*required/);
     expect(html).toMatch(/<input[^>]*name="contactEmail"[^>]*type="email"|<input[^>]*type="email"[^>]*name="contactEmail"/);
     expect(html).toMatch(/type="tel"/);
     expect(html).toMatch(/<input[^>]*type="number"[^>]*min="1"|<input[^>]*min="1"[^>]*type="number"/);
@@ -168,8 +169,7 @@ describe("the action behind the form", () => {
   });
 
   it.each([
-    ["no designation", { contactDesignation: "" }, "contactDesignation"],
-    ["a one-letter designation", { contactDesignation: "x" }, "contactDesignation"],
+    ["an over-long designation", { contactDesignation: "x".repeat(121) }, "contactDesignation"],
     ["no quantity", { "lines.0.quantity": "" }, "lines.0.quantity"],
     ["a zero quantity", { "lines.0.quantity": "0" }, "lines.0.quantity"],
     ["a negative quantity", { "lines.0.quantity": "-3" }, "lines.0.quantity"],
@@ -183,6 +183,21 @@ describe("the action behind the form", () => {
     expect(result.status).toBe("error");
     expect(Object.keys(result.fieldErrors ?? {})).toContain(field);
     expect(created).toHaveLength(0);
+  });
+
+  it("takes a submission with no designation, and Indian phone numbers in any common form", async () => {
+    for (const phone of ["9711492098", "97114 92098", "+91 97114 92098"]) {
+      created.length = 0;
+      const result = await submit({ status: "idle" }, form({ contactDesignation: "", contactPhone: phone }));
+      expect(result.status, phone).toBe("success");
+      expect((created[0] as { contact: { contactPhone: string } }).contact.contactPhone).toBe("+91 9711492098");
+    }
+  });
+
+  it("tells a visitor what a phone number should look like, rather than just refusing", async () => {
+    const result = await submit({ status: "idle" }, form({ contactPhone: "call me" }));
+    expect(result.status).toBe("error");
+    expect(result.fieldErrors?.contactPhone?.[0]).toBe("Enter a phone number like 97114 92098 or +91 97114 92098.");
   });
 
   it("does not change what the other forms accept: no designation needed, a blank quantity is still 1", async () => {

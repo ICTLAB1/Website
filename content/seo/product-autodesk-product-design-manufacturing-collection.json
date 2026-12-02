@@ -52,7 +52,7 @@
  "faqs": [
   {
    "question": "What is the Product Design & Manufacturing Collection price in India?",
-   "answer": "The annual single-user subscription is {{price:autodesk-product-design-manufacturing-collection}} excluding GST, or {{gst:autodesk-product-design-manufacturing-collection}} with 18% GST. The website figure is tentative; a written quotation fixes the price. Tell us which tools each engineer uses and we will compare it with individual seats. Ask us if you want it checked against your own team before you order."
+   "answer": "The annual single-user subscription is {{price:autodesk-product-design-manufacturing-collection}} excluding GST, or {{gst:autodesk-product-design-manufacturing-collection}} with 18% GST. The website figure is indicative; a written quotation fixes the price. Tell us which tools each engineer uses and we will compare it with individual seats. Ask us if you want it checked against your own team before you order."
   },
   {
    "question": "Which products does the collection include?",

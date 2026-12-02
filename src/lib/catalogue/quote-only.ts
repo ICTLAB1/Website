@@ -130,6 +130,11 @@ export const QUOTE_ONLY_LABEL = "Price on enquiry";
  * fixes the number and nothing here does.
  */
 /*
+ * UPDATE: the wording is "indicative" again, by the business's own later
+ * decision, and the software price lists now carry `PriceDisclaimer`
+ * (components/pricing) in place of the word "Tentative". The paragraph below is
+ * the history of why the two surfaces must always agree; it still applies.
+ *
  * "Tentative", not "indicative".
  *
  * The business asked, in those words, that the prices be described as
@@ -141,7 +146,7 @@ export const QUOTE_ONLY_LABEL = "Price on enquiry";
  * all along and was the thing that said so.
  */
 export const TENTATIVE_PRICE_NOTE =
-  "Tentative price, excluding GST. Final pricing is confirmed on a written quotation, which takes account of your quantity, licensing programme and commitment term. For a discounted quotation, contact our sales team or raise an enquiry and we will get in touch with you.";
+  "Indicative price, excluding GST. Final pricing is confirmed on a written quotation, which takes account of your quantity, licensing programme and commitment term. For a discounted quotation, contact our sales team or raise an enquiry and we will get in touch with you.";
 
 /**
  * The same offer where there is no room for the sentence.

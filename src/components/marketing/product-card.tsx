@@ -8,10 +8,14 @@ import { Badge } from "@/components/ui/badge";
 import { AddToEnquiryButton } from "@/components/enquiry/add-to-enquiry-button";
 import { discountPercent, effectivePriceMinor, formatTerm } from "@/lib/money";
 import {
+  annualPriceParts,
+  isAnnualPerUser,
+  seatUnit,
   showPrice,
   statesTaxSeparately,
   type PriceDisplay,
 } from "@/lib/price-display";
+import { ApproxPriceMarker } from "@/components/pricing/price-disclaimer";
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { humanise } from "@/lib/utils";
 import { hardwareClassLabel, isHardware, isHardwareCategory } from "@/lib/catalogue/hardware";
@@ -70,6 +74,16 @@ export function ProductCard({
    * with the listing beside it.
    */
   const quoteOnly = isQuoteOnly(product);
+  /*
+   * An annual per-user price, in rupees, is shown in the one wording
+   * ("₹2,040 /user/year (≈ ₹170/month) + GST"). A converted figure keeps its own
+   * all-in form, and a variant that is billed monthly or sold once is never
+   * divided or relabelled.
+   */
+  const annual =
+    !quoteOnly && variant && statesTaxSeparately(display) && isAnnualPerUser(variant)
+      ? annualPriceParts(price, variant.currency, seatUnit(product.brand.slug))
+      : null;
   /*
    * A price on the card is not an offer to check out from the card. See
    * `DIRECT_PURCHASE_ENABLED` — the "Buy now" link below is gated on it
@@ -290,9 +304,16 @@ export function ProductCard({
             </p>
           ) : (
             <p className="flex flex-wrap items-baseline gap-2">
-              <span className="text-subsection font-semibold text-graphite-900">
-                {showPrice(price, variant!.gstRatePercent, display)}
-              </span>
+              {annual ? (
+                <span className="text-graphite-900">
+                  <span className="text-subsection font-semibold">{annual.amount}</span>{" "}
+                  <span className="text-meta font-medium">{annual.rest}</span>
+                </span>
+              ) : (
+                <span className="text-subsection font-semibold text-graphite-900">
+                  {showPrice(price, variant!.gstRatePercent, display)}
+                </span>
+              )}
               {saving ? (
                 <span className="text-meta text-ink-500 line-through">
                   {showPrice(
@@ -303,7 +324,7 @@ export function ProductCard({
                 </span>
               ) : null}
               {/*
-                "Tentative" belongs on the card, not only on the pages that
+                "Indicative" belongs on the card, not only on the pages that
                 happen to carry a note. The catalogue and the product page both
                 explain that a price is confirmed on a written quotation — but
                 this card also appears in home-page grids, on brand pages and on
@@ -317,12 +338,18 @@ export function ProductCard({
                   is. It is removed rather than replaced: one figure, and no
                   claim about tax in either direction.
                 */}
-                Tentative price
-                {statesTaxSeparately(display)
-                  ? `, excl. GST (${variant!.gstRatePercent}%)`
-                  : ""}{" "}
-                &middot;{" "}
-                {variant!.seats > 1 ? `${variant!.seats} seats` : "per seat"}
+                <ApproxPriceMarker />
+                {annual
+                  ? null
+                  : (
+                    <>
+                      {statesTaxSeparately(display)
+                        ? `, excl. GST (${variant!.gstRatePercent}%)`
+                        : ""}{" "}
+                      &middot;{" "}
+                      {variant!.seats > 1 ? `${variant!.seats} seats` : "per seat"}
+                    </>
+                  )}
                 {/*
                   The short form of the shared note. A card in a grid of
                   twenty-four has no room for the full sentence, and the full
@@ -371,7 +398,7 @@ export function ProductCard({
                 same `quoteOnly` test as the badge above, so hardware and
                 enquiry-only rows carry nothing into local storage or the
                 enquiry the customer submits, while a priced software row
-                carries the tentative figure it is showing on the card.
+                carries the indicative figure it is showing on the card.
               */
               unitPriceMinor: quoteOnly || price <= 0 ? null : price,
               currency: variant.currency,

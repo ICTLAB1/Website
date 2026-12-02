@@ -1,3 +1,4 @@
+import { TeamQuoteBlock } from "@/components/pricing/team-quote-block";
 import React from "react";
 
 import {
@@ -129,10 +130,20 @@ export function BlockRenderer({
     return accumulated;
   }, []);
 
+  /*
+   * Where "Buying for your team?" goes: once, directly after the pricing. That is
+   * the plan cards where the page has them, otherwise the first price comparison
+   * or product grid — whichever shows the figures the visitor has just read.
+   */
+  const teamAfter = ["PLANS", "PRICE_COMPARISON", "PRODUCT_GRID", "COLLECTION_GRID"]
+    .map((type) => blocks.findIndex((block) => block.type === type))
+    .find((position) => position !== -1) ?? -1;
+
   return (
     <>
       {firstHero === -1 ? afterHero : null}
-      {blocks.map((block, index) => {
+      {blocks.flatMap((block, index) => {
+        const node = ((): React.ReactNode => {
         const { tone, continues } = layout[index]!;
         const slot = index === firstHero ? afterHero : null;
 
@@ -311,6 +322,9 @@ export function BlockRenderer({
               </BlockSection>
             );
         }
+        })();
+        // Once, straight after the first block that shows prices.
+        return index === teamAfter ? [node, <TeamQuoteBlock key="team-quote" />] : [node];
       })}
     </>
   );

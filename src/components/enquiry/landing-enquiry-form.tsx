@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useFormStatus } from "react-dom";
 
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,8 @@ import { submitRequirement } from "@/app/requirement/actions";
 import type { RequirementState } from "@/lib/rfq";
 import { AttributionFields } from "@/components/analytics/attribution-fields";
 import { useRequirementConversion } from "@/components/enquiry/use-requirement-conversion";
+import { matchProductOption, QUOTE_PRODUCT_EVENT } from "@/lib/quote-preselect";
+import { QuoteThanks } from "@/components/enquiry/quote-thanks";
 
 /**
  * The seven-field enquiry form that opens a landing page.
@@ -28,12 +30,12 @@ import { useRequirementConversion } from "@/components/enquiry/use-requirement-c
  * team's attention across two inboxes, which the requirement service's own
  * comment names as the thing not to do.
  *
- * ## Why every field is required
+ * ## Which fields are required
  *
- * Each of the seven is something sales needs to reply sensibly, and the labels
- * say what is wanted rather than leaving it to a placeholder. The server checks
- * the same things the browser does; the `form` field below is what tells it
- * this is the strict form.
+ * Name, phone, work email, company, product and how many — what sales needs to
+ * reply sensibly. Designation is optional: it was a reason to leave and sales
+ * can ask on the call. The server checks the same things the browser does; the
+ * `form` field below is what tells it this is the strict form.
  */
 
 function SubmitButton({ label }: { label: string }) {
@@ -51,12 +53,15 @@ export function LandingEnquiryForm({
   quantityLabel = "Estimated quantity or number of licences",
   quantityHint = "A rough number is fine.",
   submitLabel = "Request a quotation",
+  phone = null,
 }: {
   products: readonly string[];
   source: string;
   quantityLabel?: string;
   quantityHint?: string;
   submitLabel?: string;
+  /** The sales number, for the thank-you line. */
+  phone?: string | null;
 }) {
   const [state, formAction] = useActionState<RequirementState, FormData>(submitRequirement, {
     status: "idle",
@@ -70,6 +75,22 @@ export function LandingEnquiryForm({
    * other six fields emptied, and a form that does that loses the lead.
    */
   const [values, setValues] = useState<Record<string, string>>({});
+  /*
+   * The product, chosen for the visitor when they have said which one they mean:
+   * from the address (`?product=`), or from a "Get my company quote" button on
+   * the same page. Only ever one of this form's own options.
+   */
+  useEffect(() => {
+    const choose = (wanted: string | null | undefined) => {
+      const match = matchProductOption(products, wanted);
+      if (match) setValues((current) => ({ ...current, "lines.0.description": match }));
+    };
+    choose(new URLSearchParams(window.location.search).get("product"));
+    const onChoose = (event: Event) => choose((event as CustomEvent<string>).detail);
+    window.addEventListener(QUOTE_PRODUCT_EVENT, onChoose);
+    return () => window.removeEventListener(QUOTE_PRODUCT_EVENT, onChoose);
+  }, [products]);
+
   const bind = (name: string) => ({
     name,
     value: values[name] ?? "",
@@ -82,9 +103,9 @@ export function LandingEnquiryForm({
       <div role="status" className="py-2">
         <h3 className="text-[1.25rem] font-semibold text-graphite-900">Thank you — we have your enquiry</h3>
         <p className="mt-3 text-body leading-relaxed text-ink-600">{state.message}</p>
+        <QuoteThanks phone={phone} />
         <p className="mt-4 text-meta leading-relaxed text-ink-600">
-          We will come back to you with a written quotation. Nothing is ordered and nothing is
-          charged at this stage.
+          Nothing is ordered and nothing is charged at this stage.
         </p>
       </div>
     );
@@ -92,7 +113,7 @@ export function LandingEnquiryForm({
 
   return (
     <form action={formAction} className="space-y-5">
-      {/* Tells the server this is the strict form: designation and quantity required. */}
+      {/* Tells the server this is the strict form: a quantity is required. */}
       <input type="hidden" name="form" value="landing" />
       <AttributionFields />
 
@@ -106,13 +127,13 @@ export function LandingEnquiryForm({
           <Field label="Contact person's name" name="contactName" required>
             <Input {...bind("contactName")} required maxLength={120} autoComplete="name" />
           </Field>
-          <Field label="Designation" name="contactDesignation" required>
-            <Input {...bind("contactDesignation")} required maxLength={120} autoComplete="organization-title" />
+          <Field label="Designation" name="contactDesignation">
+            <Input {...bind("contactDesignation")} maxLength={120} autoComplete="organization-title" />
           </Field>
           <Field label="Corporate email" name="contactEmail" required>
             <Input {...bind("contactEmail")} type="email" required autoComplete="email" inputMode="email" />
           </Field>
-          <Field label="Phone number" name="contactPhone" required>
+          <Field label="Phone number" name="contactPhone" required hint="With or without +91, e.g. 97114 92098.">
             <Input {...bind("contactPhone")} type="tel" required autoComplete="tel" inputMode="tel" />
           </Field>
           <Field label="Product interested in" name="lines.0.description" required>

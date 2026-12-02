@@ -10,7 +10,8 @@ import { isDirectlyPurchasable } from "@/lib/catalogue/audience";
 import { PLANS_UPDATED, type PlansPage } from "@/lib/content/plans";
 import { prisma } from "@/lib/db";
 import { effectivePriceMinor, formatMoney, gstAmountMinor } from "@/lib/money";
-import { isAnnualPerUser, monthlyEquivalentMinor } from "@/lib/price-display";
+import { annualPriceParts, isAnnualPerUser, seatUnit } from "@/lib/price-display";
+import { ApproxPriceMarker, PriceDisclaimer } from "@/components/pricing/price-disclaimer";
 import { resolvePriceTokens } from "@/lib/price-tokens";
 import { productListSelect, type ProductListItem } from "@/lib/queries/catalogue";
 import { JsonLd, absoluteUrl } from "@/lib/seo";
@@ -41,6 +42,10 @@ function PlanCard({ product }: { product: Card }) {
     .sort((a, b) => a.price - b.price);
   const best = quoteOnly ? undefined : priced[0];
   const gst = best ? gstAmountMinor(best.price, best.variant.gstRatePercent) : 0;
+  const annualParts =
+    best && isAnnualPerUser(best.variant)
+      ? annualPriceParts(best.price, best.variant.currency, seatUnit(product.brand.slug))
+      : null;
   const canBuy =
     DIRECT_PURCHASE_ENABLED &&
     best != null &&
@@ -55,13 +60,20 @@ function PlanCard({ product }: { product: Card }) {
       <div className="mt-4 border-t border-line pt-4">
         {best ? (
           <>
-            <p>
-              <span className="text-[1.9rem] font-bold text-graphite-900">{formatMoney(best.price)}</span>
-              <span className="ml-1.5 text-[14px] text-ink-600">per user {termLabel(best.variant.termMonths)}
-                {isAnnualPerUser(best.variant) ? ` (≈ ${formatMoney(monthlyEquivalentMinor(best.price))}/month)` : ""}</span>
-            </p>
-            <p className="text-meta text-ink-500">
-              excl. GST · {formatMoney(best.price + gst)} incl. {best.variant.gstRatePercent}% GST
+            {isAnnualPerUser(best.variant) ? (
+              <p>
+                <span className="text-[1.9rem] font-bold text-graphite-900">{annualParts!.amount}</span>
+                <span className="ml-1.5 text-[14px] text-ink-700">{annualParts!.rest}</span>
+              </p>
+            ) : (
+              <p>
+                <span className="text-[1.9rem] font-bold text-graphite-900">{formatMoney(best.price)}</span>
+                <span className="ml-1.5 text-[14px] text-ink-700">per user {termLabel(best.variant.termMonths)}</span>
+              </p>
+            )}
+            <p className="mt-1 text-[14px]">
+              <ApproxPriceMarker />
+              <span className="text-ink-700"> · {formatMoney(best.price + gst)} incl. {best.variant.gstRatePercent}% GST</span>
             </p>
           </>
         ) : (
@@ -142,6 +154,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
                 <PlanCard key={product.slug} product={product} />
               ))}
             </ul>
+            <PriceDisclaimer />
           </section>
         );
       })}
@@ -159,7 +172,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
           ))}
         </dl>
         <p className="mt-4 text-[14px] text-ink-600">
-          Prices are tentative, exclude GST, and are confirmed on a written quotation that takes account of your quantity and
+          Prices are indicative, exclude GST, and are confirmed on a written quotation that takes account of your quantity and
           licensing programme.
         </p>
       </section>

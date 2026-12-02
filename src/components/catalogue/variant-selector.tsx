@@ -7,11 +7,15 @@ import { Badge } from "@/components/ui/badge";
 import { discountPercent, effectivePriceMinor, formatMoney, formatTerm, gstAmountMinor } from "@/lib/money";
 import {
   showInclusive,
+  annualPriceParts,
+  isAnnualPerUser,
+  seatUnit,
   showPrice,
   statesTaxSeparately,
   type PriceDisplay,
 } from "@/lib/price-display";
-import { CATALOGUE_IS_QUOTE_ONLY, DIRECT_PURCHASE_ENABLED, TENTATIVE_PRICE_NOTE } from "@/lib/catalogue/quote-only";
+import { CATALOGUE_IS_QUOTE_ONLY, DIRECT_PURCHASE_ENABLED } from "@/lib/catalogue/quote-only";
+import { ApproxPriceMarker, PriceDisclaimer } from "@/components/pricing/price-disclaimer";
 import { cn, humanise } from "@/lib/utils";
 import { audienceNote, isDirectlyPurchasable } from "@/lib/catalogue/audience";
 import type { VariantAudience } from "@prisma/client";
@@ -61,6 +65,11 @@ export function VariantSelector({
   if (!selected) return null;
 
   const unitPrice = effectivePriceMinor(selected.listPriceMinor, selected.salePriceMinor);
+  /* The one wording for an annual per-user price, in rupees only (see lib/price-display). */
+  const annual =
+    statesTaxSeparately(display) && isAnnualPerUser(selected)
+      ? annualPriceParts(unitPrice, selected.currency, seatUnit(brandName.toLowerCase()))
+      : null;
   const saving = discountPercent(selected.listPriceMinor, selected.salePriceMinor);
   /*
    * A restricted price cannot be bought here.
@@ -193,9 +202,16 @@ export function VariantSelector({
         ) : (
           <>
             <div className="flex flex-wrap items-baseline gap-2.5">
-              <span className="text-[28px] font-semibold leading-none text-graphite-900">
-                {showPrice(unitPrice, selected.gstRatePercent, display)}
-              </span>
+              {annual ? (
+                <span className="text-graphite-900">
+                  <span className="text-[28px] font-semibold leading-none">{annual.amount}</span>{" "}
+                  <span className="text-body font-medium">{annual.rest}</span>
+                </span>
+              ) : (
+                <span className="text-[28px] font-semibold leading-none text-graphite-900">
+                  {showPrice(unitPrice, selected.gstRatePercent, display)}
+                </span>
+              )}
               {saving ? (
                 <>
                   <span className="text-body text-ink-500 line-through">
@@ -205,11 +221,14 @@ export function VariantSelector({
                 </>
               ) : null}
             </div>
-            <p className="mt-1.5 text-meta text-ink-500">
+            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[14px] text-ink-700">
+              <ApproxPriceMarker />
               {/* GST is named in rupees only — see lib/price-display. */}
-              {statesTaxSeparately(display)
-                ? `per unit, excluding GST at ${selected.gstRatePercent}%`
-                : "per unit"}
+              {annual
+                ? ` · ${selected.gstRatePercent}% GST is added to the price shown`
+                : statesTaxSeparately(display)
+                  ? ` · per unit, excluding GST at ${selected.gstRatePercent}%`
+                  : " · per unit"}
             </p>
 
           </>
@@ -321,7 +340,7 @@ export function VariantSelector({
               /*
                 No price into the basket for a variant that has none to give
                 — hardware, an enquiry-only mode, or a zero-priced row. A
-                priced software variant carries its tentative figure into the
+                priced software variant carries its indicative figure into the
                 basket and the enquiry, exactly as the page shows it.
               */
               unitPriceMinor: quoteOnly || unitPrice <= 0 ? null : unitPrice,
@@ -337,6 +356,9 @@ export function VariantSelector({
           currency-conversion caveat under a page with no currency on it is
           worse than no note at all.
         */}
+        {!quoteOnly && statesTaxSeparately(display) ? (
+          <PriceDisclaimer className="mt-4" />
+        ) : (
         <p className="mt-4 text-label leading-relaxed text-ink-500">
           {quoteOnly ? (
             <>
@@ -359,9 +381,7 @@ export function VariantSelector({
                 of a dollar or dirham total and the constant cannot know which
                 it is being read beside.
               */}
-              {statesTaxSeparately(display) ? (
-                TENTATIVE_PRICE_NOTE
-              ) : (
+              {(
                 <>
                   Indicative price, converted from our rupee list price at the rate we publish.
                   Final pricing is confirmed on a written quotation, which takes account of your
@@ -373,6 +393,7 @@ export function VariantSelector({
             </>
           )}
         </p>
+        )}
       </div>
 
       <div className="border-t border-line bg-graphite-900 px-5 py-4 text-white">
