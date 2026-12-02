@@ -16,6 +16,7 @@ import {
   type PriceDisplay,
 } from "@/lib/price-display";
 import { ApproxPriceMarker } from "@/components/pricing/price-disclaimer";
+import { ListingBuy, type ListingOption } from "@/components/catalogue/listing-buy";
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { humanise } from "@/lib/utils";
 import { hardwareClassLabel, isHardware, isHardwareCategory } from "@/lib/catalogue/hardware";
@@ -40,8 +41,16 @@ export function ProductCard({
   product,
   display,
   rating,
+  layout = "card",
 }: {
   product: ProductListItem;
+  /**
+   * "listing" is the catalogue's shopping card: logo tile, SKU and segment, a
+   * quantity box, a term-and-price dropdown and an add button. It applies only
+   * to a priced software product; hardware and quote-only products keep the
+   * card below, because there is no price or term to choose.
+   */
+  layout?: "card" | "listing";
   /**
    * The currency this visitor is reading in. Optional so the many callers that
    * only ever show rupees need not thread it through; absent means rupees.
@@ -115,6 +124,79 @@ export function ProductCard({
    * copies of that drifting apart. The homepage, brand pages and search results
    * all render mixed grids, so this has to hold both anyway.
    */
+  if (layout === "listing" && !hardware && !quoteOnly && variant && price > 0) {
+    /* One segment per card: a commercial and an education price are different
+       entitlements, not alternatives to choose between. */
+    const options: ListingOption[] = product.variants
+      .filter((v) => v.audience === variant.audience)
+      .map((v) => {
+        const unit = effectivePriceMinor(v.listPriceMinor, v.salePriceMinor);
+        const perUser = statesTaxSeparately(display) && isAnnualPerUser(v);
+        const parts = perUser ? annualPriceParts(unit, v.currency, seatUnit(product.brand.slug)) : null;
+        const amount = parts ? parts.amount : showPrice(unit, v.gstRatePercent, display);
+        const rest = parts
+          ? parts.rest
+          : `${statesTaxSeparately(display) ? `+ GST (${v.gstRatePercent}%)` : ""}${v.seats > 1 ? ` · ${v.seats} seats` : " · per seat"}`.trim();
+        return {
+          sku: v.sku,
+          variantName: v.name,
+          label: formatTerm(v.termMonths),
+          amount,
+          rest,
+          unitPriceMinor: unit > 0 ? unit : null,
+          currency: v.currency,
+        };
+      });
+    return (
+      <article className="card-hover flex h-full flex-col rounded-(--radius-lg) border border-line bg-white p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-(--radius-md) border border-line bg-white p-2">
+            {product.imageUrl ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img src={product.imageUrl} alt={`${product.name} logo`} className="h-full w-full object-contain" loading="lazy" decoding="async" />
+            ) : (
+              <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} />
+            )}
+          </div>
+          <Link
+            href={`/brands/${product.brand.slug}`}
+            className="text-label font-semibold uppercase tracking-wide text-accent-700 hover:underline"
+          >
+            {product.brand.name}
+          </Link>
+        </div>
+        <h3 className="mt-4 text-body font-semibold leading-snug text-graphite-900">
+          <Link href={`/products/${product.slug}`} className="hover:text-accent-700">
+            {product.name}
+          </Link>
+        </h3>
+        {rating ? <RatingSummary average={rating.average} count={rating.count} className="mt-2" /> : null}
+        <dl className="mt-3 space-y-1 text-label text-ink-600">
+          <div className="flex gap-2">
+            <dt className="shrink-0 font-semibold text-ink-700">SKU ID:</dt>
+            <dd className="min-w-0 truncate font-mono">{variant.sku}</dd>
+          </div>
+          <div className="flex gap-2">
+            <dt className="shrink-0 font-semibold text-ink-700">Segment:</dt>
+            <dd>{variant.audience === "EDUCATION" ? "Education" : "Commercial"}</dd>
+          </div>
+        </dl>
+        <ListingBuy
+          productSlug={product.slug}
+          productName={product.name}
+          brandName={product.brand.name}
+          options={options}
+        />
+        <Link
+          href={`/products/${product.slug}`}
+          className="mt-3 text-label font-medium text-accent-700 hover:underline"
+        >
+          View details
+        </Link>
+      </article>
+    );
+  }
+
   return (
     <article className="card-hover group flex h-full flex-col rounded-(--radius-lg) border border-line bg-white">
       {!hardware && isWideLogo(product.imageUrl) ? (
@@ -431,8 +513,10 @@ export function ProductCard({
  */
 export async function ProductGrid({
   products,
+  layout = "card",
 }: {
   products: ProductListItem[];
+  layout?: "card" | "listing";
 }) {
   const [display, ratings] = await Promise.all([
     getDisplayCurrency(),
@@ -463,6 +547,7 @@ export async function ProductGrid({
           product={product}
           display={display}
           rating={ratings.get(product.id) ?? null}
+          layout={layout}
         />
       ))}
     </RevealGroup>
