@@ -102,7 +102,7 @@ export function BrandShelfClient({
       </div>
 
       <p className="mt-3 text-[14px] text-ink-600" aria-live="polite">
-        Showing {visible.length} of {products.length} products. Prices are per user unless stated, tentative and exclude GST.
+        Showing {visible.length} of {products.length} products. Prices are per user unless stated, indicative and exclude GST.
       </p>
 
       {visible.length === 0 ? (

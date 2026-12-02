@@ -310,8 +310,8 @@ if (product) {
 }
 
 check(
-  "the page says the price is tentative and GST-exclusive",
-  /tentative price, excluding gst/i.test(visible),
+  "the page says the price is indicative and GST-exclusive",
+  /indicative price(s)?[., ]+(the prices shown are approximate list prices, )?excluding gst/i.test(visible),
   visible.slice(0, 120),
 );
 

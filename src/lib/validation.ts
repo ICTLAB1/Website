@@ -36,9 +36,10 @@ export const emailSchema = trimmed(254)
   .transform((value) => value.toLowerCase());
 
 /** Loose on purpose: international numbers vary, we only reject obvious junk. */
+export const PHONE_HELP = "Enter a phone number like 97114 92098 or +91 97114 92098.";
 export const phoneSchema = trimmed(32)
-  .min(6, "Enter a valid phone number.")
-  .regex(/^[+()\-.\s0-9]+$/, "Enter a valid phone number.");
+  .min(6, PHONE_HELP)
+  .regex(/^[+()\-.\s0-9]+$/, PHONE_HELP);
 
 /**
  * Indian GSTIN: 2-digit state code, 10-char PAN, entity digit, Z, check digit.

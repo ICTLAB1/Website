@@ -20,6 +20,7 @@ import { seoPostsAndLinks } from "./2026-11-seo-posts-and-links";
 import { nearPageOnePricePosts } from "./2026-11-near-page-one-price-posts";
 import { thinProductPages } from "./2026-11-thin-product-pages";
 import { landingPageContentFixes } from "./2026-11-landing-page-content-fixes";
+import { indicativePriceWording } from "./2026-12-indicative-price-wording";
 import { rejectedBlogPosts } from "./2026-11-rejected-blog-posts";
 import { footerQuoteAndSolutionLinks } from "./2026-11-footer-quote-and-solution-links";
 import { popularLinkCleanUrl } from "./2026-11-popular-link-clean-url";
@@ -264,6 +265,8 @@ export const contentMigrations: ContentMigration[] = [
   thinProductPages,
   /* Pricing note, Microsoft 365 FAQ scope and /windows-server FAQs; after the migrations that created those FAQs. */
   landingPageContentFixes,
+  /* "Tentative" to "indicative" in stored copy; last, so it also catches text the migrations above insert. */
+  indicativePriceWording,
 ];
 
 export type { ContentMigration };

@@ -4,7 +4,7 @@ import { cache } from "react";
 import { prisma } from "@/lib/db";
 import { publicVariantWhere } from "@/lib/catalogue/audience";
 import { effectivePriceMinor, formatMoney, gstAmountMinor } from "@/lib/money";
-import { annualPriceText, isAnnualPerUser } from "@/lib/price-display";
+import { annualPriceText, isAnnualPerUser, seatUnit } from "@/lib/price-display";
 
 /**
  * Prices in long-form copy, resolved from the catalogue when the page renders.
@@ -21,7 +21,7 @@ const TOKEN = /\{\{(price|gst|annual):([a-z0-9-]+)\}\}/g;
 
 export const NO_PRICE_TEXT = "price on request";
 
-type Quote = { exGstMinor: number; gstRate: number; annual: boolean };
+type Quote = { exGstMinor: number; gstRate: number; annual: boolean; unit: "user" | "seat" };
 
 /** The lowest priced public variant per product slug — the figure a listing shows as "from". */
 const loadQuotes = cache(async (key: string): Promise<Map<string, Quote>> => {
@@ -37,7 +37,7 @@ const loadQuotes = cache(async (key: string): Promise<Map<string, Quote>> => {
       termMonths: true,
       seats: true,
       name: true,
-      product: { select: { slug: true } },
+      product: { select: { slug: true, brand: { select: { slug: true } } } },
     },
   });
   for (const row of rows) {
@@ -45,7 +45,7 @@ const loadQuotes = cache(async (key: string): Promise<Map<string, Quote>> => {
     if (price <= 0) continue;
     const current = result.get(row.product.slug);
     if (!current || price < current.exGstMinor) {
-      result.set(row.product.slug, { exGstMinor: price, gstRate: row.gstRatePercent, annual: isAnnualPerUser(row) });
+      result.set(row.product.slug, { exGstMinor: price, gstRate: row.gstRatePercent, annual: isAnnualPerUser(row), unit: seatUnit(row.product.brand.slug) });
     }
   }
   return result;
@@ -67,7 +67,7 @@ export async function resolvePriceTokens(texts: string[]): Promise<string[]> {
       // an annual per-user price (a monthly-billed or one-time variant) gets no
       // monthly equivalent, only the price and "+ GST".
       if (kind === "annual") {
-        return quote.annual ? annualPriceText(quote.exGstMinor) : `${formatMoney(quote.exGstMinor)} + GST`;
+        return quote.annual ? annualPriceText(quote.exGstMinor, "INR", quote.unit) : `${formatMoney(quote.exGstMinor)} + GST`;
       }
       const minor = kind === "gst" ? quote.exGstMinor + gstAmountMinor(quote.exGstMinor, quote.gstRate) : quote.exGstMinor;
       return formatMoney(minor);

@@ -41,7 +41,7 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
     h1: "Microsoft 365 Business Plans and Pricing",
     breadcrumb: "Microsoft 365 business plans",
     intro:
-      "Microsoft 365 Business plans are for organisations of up to 300 seats. They differ in three ways: whether staff get the installed Office applications, whether devices are managed, and how much security protection is built in. The prices below are per user, excluding GST, taken from our catalogue, and are tentative until a written quotation confirms them.",
+      "Microsoft 365 Business plans are for organisations of up to 300 seats. They differ in three ways: whether staff get the installed Office applications, whether devices are managed, and how much security protection is built in. The prices below are per user, excluding GST, taken from our catalogue, and are indicative until a written quotation confirms them.",
     groups: [
       {
         heading: "Business plans",
@@ -78,7 +78,7 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
       {
         question: "How much does Microsoft 365 Business Premium cost in India?",
         answer:
-          "Business Premium is {{price:microsoft-365-business-premium}} per user per year excluding GST, which is {{gst:microsoft-365-business-premium}} including 18% GST. The price is tentative and fixed by a written quotation.",
+          "Business Premium is {{price:microsoft-365-business-premium}} per user per year excluding GST, which is {{gst:microsoft-365-business-premium}} including 18% GST. The price is indicative and fixed by a written quotation.",
       },
       {
         question: "Can we mix different plans in one organisation?",
@@ -111,7 +111,7 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
     h1: "Microsoft 365 Enterprise Plans and Pricing",
     breadcrumb: "Microsoft 365 enterprise plans",
     intro:
-      "The Microsoft 365 enterprise plans have no seat ceiling and add security, compliance and analytics capabilities that the Business plans do not carry. The prices below are per user, excluding GST, taken from our catalogue, and are tentative until a written quotation confirms them. Where a plan shows no price, ask for today's price.",
+      "The Microsoft 365 enterprise plans have no seat ceiling and add security, compliance and analytics capabilities that the Business plans do not carry. The prices below are per user, excluding GST, taken from our catalogue, and are indicative until a written quotation confirms them. Where a plan shows no price, ask for today's price.",
     groups: [
       {
         heading: "Microsoft 365 enterprise plans",
@@ -148,7 +148,7 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
       {
         question: "How much does Microsoft 365 E3 cost in India?",
         answer:
-          "Microsoft 365 E3 is {{price:microsoft-365-e3}} per user per year excluding GST, which is {{gst:microsoft-365-e3}} including 18% GST. The price is tentative and fixed by a written quotation.",
+          "Microsoft 365 E3 is {{price:microsoft-365-e3}} per user per year excluding GST, which is {{gst:microsoft-365-e3}} including 18% GST. The price is indicative and fixed by a written quotation.",
       },
       {
         question: "Is there a seat limit on the enterprise plans?",
@@ -181,7 +181,7 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
     h1: "Adobe Plans and Pricing",
     breadcrumb: "Adobe plans and pricing",
     intro:
-      "Adobe's business subscriptions are licensed per named user. The prices below are per user, excluding GST, taken from our catalogue, and are tentative until a written quotation confirms them. Where a plan shows no price, ask for today's price.",
+      "Adobe's business subscriptions are licensed per named user. The prices below are per user, excluding GST, taken from our catalogue, and are indicative until a written quotation confirms them. Where a plan shows no price, ask for today's price.",
     groups: [
       {
         heading: "Creative Cloud for teams",
@@ -213,7 +213,7 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
       {
         question: "How much does Creative Cloud All Apps cost in India?",
         answer:
-          "Creative Cloud All Apps for Teams is {{price:adobe-creative-cloud-all-apps-teams}} per user per year excluding GST, which is {{gst:adobe-creative-cloud-all-apps-teams}} including 18% GST. The price is tentative and fixed by a written quotation.",
+          "Creative Cloud All Apps for Teams is {{price:adobe-creative-cloud-all-apps-teams}} per user per year excluding GST, which is {{gst:adobe-creative-cloud-all-apps-teams}} including 18% GST. The price is indicative and fixed by a written quotation.",
       },
       {
         question: "Do we need Acrobat if we have Creative Cloud All Apps?",
@@ -246,7 +246,7 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
     h1: "Autodesk Plans and Pricing",
     breadcrumb: "Autodesk plans and pricing",
     intro:
-      "Autodesk subscriptions are named-user: seats follow people rather than machines. The prices below are per user, excluding GST, taken from our catalogue, and are tentative until a written quotation confirms them. Where a product shows no price, ask for today's price.",
+      "Autodesk subscriptions are named-user: seats follow people rather than machines. The prices below are per user, excluding GST, taken from our catalogue, and are indicative until a written quotation confirms them. Where a product shows no price, ask for today's price.",
     groups: [
       {
         heading: "Drafting and design",
@@ -278,7 +278,7 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
       {
         question: "How much does AutoCAD cost in India?",
         answer:
-          "AutoCAD is {{price:autocad}} per user per year excluding GST, which is {{gst:autocad}} including 18% GST. The price is tentative and fixed by a written quotation. AutoCAD LT is listed separately at {{price:autocad-lt}}.",
+          "AutoCAD is {{price:autocad}} per user per year excluding GST, which is {{gst:autocad}} including 18% GST. The price is indicative and fixed by a written quotation. AutoCAD LT is listed separately at {{price:autocad-lt}}.",
       },
       {
         question: "Why do some products show no price?",

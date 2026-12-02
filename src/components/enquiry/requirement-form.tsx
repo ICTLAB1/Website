@@ -10,6 +10,7 @@ import { submitRequirement } from "@/app/requirement/actions";
 import type { RequirementState } from "@/lib/rfq";
 import { AttributionFields } from "@/components/analytics/attribution-fields";
 import { useRequirementConversion } from "@/components/enquiry/use-requirement-conversion";
+import { QuoteThanks } from "@/components/enquiry/quote-thanks";
 
 /**
  * "Tell us what you need."
@@ -63,9 +64,10 @@ function LineSlot({
             defaultValue={defaultDescription}
           />
         </Field>
-        <Field label={compact ? "Users" : "Quantity"} name={name("quantity")}>
+        <Field label={compact ? "Users" : "Quantity"} name={name("quantity")} required={compact && index === 0}>
           <Input
             name={name("quantity")}
+            required={compact && index === 0}
             type="number"
             min={1}
             max={100000}
@@ -121,6 +123,7 @@ export function RequirementForm({
   compact = false,
   subject,
   source = "requirement",
+  phone = null,
 }: {
   slots: number;
   defaults: {
@@ -144,6 +147,8 @@ export function RequirementForm({
   subject?: string;
   /** Which form this was, reported alongside the conversion. */
   source?: string;
+  /** The sales number, for the thank-you line. */
+  phone?: string | null;
 }) {
   const [state, formAction] = useActionState<RequirementState, FormData>(submitRequirement, {
     status: "idle",
@@ -156,8 +161,9 @@ export function RequirementForm({
       <div className="rounded-(--radius-lg) border border-line bg-white p-8">
         <h2 className="text-[1.25rem]">Requirement received</h2>
         <p className="mt-3 text-body leading-relaxed text-ink-600">{state.message}</p>
+        {compact ? <QuoteThanks phone={phone} /> : null}
         <p className="mt-4 text-meta leading-relaxed text-ink-600">
-          We will come back to you with options and a written quotation. Nothing is ordered and
+          {compact ? "" : "We will come back to you with options and a written quotation. "}Nothing is ordered and
           nothing is charged at this stage.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -180,6 +186,8 @@ export function RequirementForm({
 
   return (
     <form action={formAction} className={compact ? "space-y-6" : "space-y-10"}>
+      {/* The compact form asks for a number of users and says so to the server. */}
+      {compact ? <input type="hidden" name="form" value="quick" /> : null}
       <AttributionFields />
       {state.status === "error" && state.message ? <FormError>{state.message}</FormError> : null}
 

@@ -3,6 +3,7 @@
 import { z } from "zod";
 
 import { attributionFromForm } from "@/lib/attribution";
+import { formatIndianPhone } from "@/lib/phone-format";
 import { getSessionUser } from "@/lib/auth/session";
 import { canTransact } from "@/lib/auth/guards";
 import { canInCompany } from "@/lib/auth/capabilities";
@@ -118,7 +119,9 @@ export async function submitRequirement(
   const contact = contactSchema.safeParse({
     contactName: formData.get("contactName"),
     contactEmail: formData.get("contactEmail"),
-    contactPhone: formData.get("contactPhone"),
+    // Indian numbers are accepted with or without +91 and with any spacing, and
+    // stored the one way (`+91 9711492098`); anything else is left as typed.
+    contactPhone: formatIndianPhone(String(formData.get("contactPhone") ?? "").trim()),
     companyName: formData.get("companyName"),
     gstin: String(formData.get("gstin") ?? "").toUpperCase(),
     // Absent, not blank, on the compact form — which has no city field — and
@@ -145,11 +148,13 @@ export async function submitRequirement(
    * more permissive when it is absent, because the strict checks are a subset
    * of the ones every form gets.
    */
-  const landing = formData.get("form") === "landing";
+  const formKind = formData.get("form");
+  // The landing form and the compact one both ask for a real number of users.
+  const landing = formKind === "landing" || formKind === "quick";
   const designation = String(formData.get("contactDesignation") ?? "").trim();
   const landingErrors: Record<string, string[]> = {};
   if (landing) {
-    if (designation.length < 2) landingErrors.contactDesignation = ["Enter your designation."];
+    // Optional: only a value that is there has to make sense.
     if (designation.length > 120) landingErrors.contactDesignation = ["Keep your designation under 120 characters."];
     const quantity = Number.parseInt(String(formData.get("lines.0.quantity") ?? "").trim(), 10);
     if (!Number.isFinite(quantity) || quantity < 1) {

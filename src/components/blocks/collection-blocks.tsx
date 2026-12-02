@@ -17,7 +17,8 @@ import { certificationLogo, certificationSealAlt } from "@/lib/certification-log
 import { effectivePriceMinor, formatTerm } from "@/lib/money";
 import { showPrice, statesTaxSeparately } from "@/lib/price-display";
 import { getDisplayCurrency } from "@/lib/display-currency";
-import { isQuoteOnly, TENTATIVE_PRICE_NOTE } from "@/lib/catalogue/quote-only";
+import { isQuoteOnly } from "@/lib/catalogue/quote-only";
+import { PriceDisclaimer } from "@/components/pricing/price-disclaimer";
 import type { BlockData } from "@/lib/blocks/schemas";
 import type { ProductListItem } from "@/lib/queries/catalogue";
 import { formatDate } from "@/lib/utils";
@@ -204,9 +205,7 @@ export async function PriceComparisonBlock({
             of quoted products has no figure to qualify.
           */}
           {products.some((product) => !isQuoteOnly(product)) ? (
-            <p className="mt-4 max-w-3xl text-label leading-relaxed text-ink-500">
-              {TENTATIVE_PRICE_NOTE}
-            </p>
+            <PriceDisclaimer className="mt-4" />
           ) : null}
         </>
       )}

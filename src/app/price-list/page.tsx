@@ -68,7 +68,7 @@ export default async function PriceListPage() {
       <header className="max-w-3xl">
         <h1 className="text-3xl leading-tight sm:text-[2.4rem]">Software price list for India</h1>
         <p className="mt-3 text-[16px] leading-relaxed text-ink-600">
-          Every product we supply, with its annual price per user in rupees, excluding 18% GST. Prices are tentative and
+          Every product we supply, with its annual price per user in rupees, excluding 18% GST. Prices are indicative and
           confirmed on a written quotation. Where a product has no listed price, ask for today&apos;s price. The{" "}
           <Link href="/cad-software" className="text-accent-700 underline underline-offset-2">
             CAD

@@ -53,7 +53,7 @@
   },
   {
    "question": "What is the Adobe Acrobat Pro price in India?",
-   "answer": "The annual named-user subscription is {{price:adobe-acrobat-pro-teams}} excluding GST, or {{gst:adobe-acrobat-pro-teams}} with 18% GST. The website price is tentative, and a written quotation fixes it."
+   "answer": "The annual named-user subscription is {{price:adobe-acrobat-pro-teams}} excluding GST, or {{gst:adobe-acrobat-pro-teams}} with 18% GST. The website price is indicative, and a written quotation fixes it."
   },
   {
    "question": "Can Pro compare two versions of a contract?",

@@ -52,7 +52,7 @@
  "faqs": [
   {
    "question": "What is the Inventor price in India for a single user?",
-   "answer": "The annual single-user commitment, billed yearly, is {{price:autodesk-inventor}} excluding GST, or {{gst:autodesk-inventor}} with 18% GST. The website figure is tentative and a written quotation fixes the price. Ask us if you want multi-year terms quoted. Ask us if you want it checked against your own team before you order."
+   "answer": "The annual single-user commitment, billed yearly, is {{price:autodesk-inventor}} excluding GST, or {{gst:autodesk-inventor}} with 18% GST. The website figure is indicative and a written quotation fixes the price. Ask us if you want multi-year terms quoted. Ask us if you want it checked against your own team before you order."
   },
   {
    "question": "Is Inventor better than Fusion for machine design?",

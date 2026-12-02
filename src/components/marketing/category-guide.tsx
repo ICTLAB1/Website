@@ -77,7 +77,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
             const product = bySlug.get(entry.slug);
             return product ? product.variants.some((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) > 0) : false;
           })
-            ? "Prices exclude 18% GST. Prices are tentative and confirmed on a written quotation."
+            ? "Prices exclude 18% GST. Prices are indicative and confirmed on a written quotation."
             : "Hardware is quoted to your configuration and quantity, with a GST invoice. Ask for today's price on a written quotation."}
         </p>
         <TableWrap className="mt-5">

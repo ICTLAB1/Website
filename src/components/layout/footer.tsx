@@ -1,3 +1,4 @@
+import { MobileContactBar } from "@/components/contact/product-contact";
 import Link from "next/link";
 
 import { facetRel } from "@/lib/crawl-rules";
@@ -18,6 +19,7 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   return (
+    <>
     <footer className="mt-20 border-t border-graphite-800 bg-graphite-900 text-graphite-200">
       <div className="container-page py-14">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))]">
@@ -234,5 +236,8 @@ export async function Footer() {
         </div>
       </div>
     </footer>
+    {/* Call / WhatsApp at the foot of a phone's screen, on product pages only. */}
+    <MobileContactBar phone={config.phone.sales} />
+    </>
   );
 }

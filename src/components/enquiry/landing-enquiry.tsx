@@ -1,4 +1,6 @@
 import { LandingEnquiryForm } from "@/components/enquiry/landing-enquiry-form";
+import { PriceDisclaimer } from "@/components/pricing/price-disclaimer";
+import { TeamQuoteBlock } from "@/components/pricing/team-quote-block";
 import { leadPageFor } from "@/lib/lead-pages";
 import { getSiteConfig } from "@/lib/site-config";
 
@@ -22,6 +24,9 @@ export async function LandingEnquiry({ slug }: { slug: string }) {
   const phone = config.phone.sales;
 
   return (
+    <>
+    {/* The reason to ask, directly above the form it leads to. */}
+    <TeamQuoteBlock />
     <section
       id="quote"
       aria-labelledby="quote-heading"
@@ -56,10 +61,13 @@ export async function LandingEnquiry({ slug }: { slug: string }) {
               quantityLabel={page.quantityLabel}
               quantityHint={page.quantityHint}
               submitLabel={page.submitLabel}
+              phone={phone}
             />
+            <PriceDisclaimer className="mt-5" />
           </div>
         </div>
       </div>
     </section>
+    </>
   );
 }

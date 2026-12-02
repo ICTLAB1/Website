@@ -37,7 +37,7 @@
    {
     "label": "Price",
     "thisProduct": "Confirmed on a written quotation",
-    "alternative": "{{price:microsoft-office-ltsc-professional-plus-2024}} ex GST, tentative"
+    "alternative": "{{price:microsoft-office-ltsc-professional-plus-2024}} ex GST, indicative"
    }
   ],
   "verdict": "Buy Standard for the many users whose work is documents, spreadsheets, presentations and mail. Buy [Professional Plus](/products/microsoft-office-ltsc-professional-plus-2024) for the people who actually need what it adds. Mixing the two is allowed in principle and often sensible, but confirm how your agreement treats mixed editions. If you would rather have continuing updates and hosted services, read [Office LTSC 2024 versus Microsoft 365](/blog/microsoft-office-ltsc-2024-vs-microsoft-365) first."

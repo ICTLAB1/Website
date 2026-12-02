@@ -17,7 +17,7 @@ import { captureLead } from "@/lib/assistant/lead-service";
  * software, because what it already knows is not this catalogue: the wrong
  * SKU, a discontinued edition, a price nobody quoted. Every fact returned here
  * is read from the same tables `/products` renders from, in the same
- * "tentative" framing the public pages already carry — nothing this tool
+ * "indicative" framing the public pages already carry — nothing this tool
  * says is a claim the site does not also make.
  *
  * `get_product_details` is the follow-up question answered properly: a search
@@ -46,7 +46,7 @@ export const TOOLS: ToolDefinition[] = [
   {
     name: "search_catalogue",
     description:
-      "Search the real product catalogue by name, brand or keyword. Returns up to 5 real matches with their tentative price where one is shown publicly. Use this before naming any product, brand or price — never state one from memory.",
+      "Search the real product catalogue by name, brand or keyword. Returns up to 5 real matches with their indicative price where one is shown publicly. Use this before naming any product, brand or price — never state one from memory.",
     input_schema: {
       type: "object",
       properties: {
@@ -58,7 +58,7 @@ export const TOOLS: ToolDefinition[] = [
   {
     name: "get_product_details",
     description:
-      "Everything the site knows about one product: every licence option with its term and tentative price, what is included, and the questions already answered about it. Use the slug from search_catalogue. Call this before answering 'what does it include', 'how long is the term', 'what are the options' or any comparison between two products.",
+      "Everything the site knows about one product: every licence option with its term and indicative price, what is included, and the questions already answered about it. Use the slug from search_catalogue. Call this before answering 'what does it include', 'how long is the term', 'what are the options' or any comparison between two products.",
     input_schema: {
       type: "object",
       properties: {
@@ -140,7 +140,7 @@ export async function executeTool(
       const quoted = isQuoteOnly(product);
       const priceText =
         !quoted && variant
-          ? `tentative price ${formatMoney(effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor), variant.currency)}, excluding GST`
+          ? `indicative price ${formatMoney(effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor), variant.currency)}, excluding GST`
           : "priced on request";
       return `- ${product.name} (${product.brand.name}), /products/${product.slug} — ${priceText}`;
     });

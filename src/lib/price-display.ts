@@ -61,8 +61,29 @@ export function isAnnualPerUser(variant: { termMonths: number | null; seats: num
   return variant.termMonths === 12 && variant.seats <= 1 && !/month/i.test(variant.name);
 }
 
-/** "₹2,040 /user/year (≈ ₹170/month) + GST" — the one wording for an annual per-user price. */
-export function annualPriceText(annualMinor: number, currency = "INR"): string {
+/** What a seat is called: "seat" for Autodesk and Adobe, "user" for everything else. */
+export function seatUnit(brandSlug: string | null | undefined): "seat" | "user" {
+  return brandSlug === "autodesk" || brandSlug === "adobe" ? "seat" : "user";
+}
+
+/**
+ * The one wording for an annual per-user price, in two parts so a layout can set
+ * the figure large and the rest small without ever re-typing the sentence.
+ *
+ * `amount` is "₹2,040"; `rest` is "/user/year (≈ ₹170/month) + GST". Joined with
+ * a space they are exactly "₹2,040 /user/year (≈ ₹170/month) + GST". The monthly
+ * figure is annual ÷ 12 to the nearest whole unit, computed here and never typed.
+ */
+export function annualPriceParts(annualMinor: number, currency = "INR", unit: "user" | "seat" = "user") {
   const monthly = monthlyEquivalentMinor(annualMinor);
-  return `${formatMoney(annualMinor, currency)} /user/year (≈ ${formatMoney(monthly, currency)}/month) + GST`;
+  return {
+    amount: formatMoney(annualMinor, currency),
+    rest: `/${unit}/year (≈ ${formatMoney(monthly, currency)}/month) + GST`,
+  };
+}
+
+/** "₹2,040 /user/year (≈ ₹170/month) + GST" — the one wording for an annual per-user price. */
+export function annualPriceText(annualMinor: number, currency = "INR", unit: "user" | "seat" = "user"): string {
+  const { amount, rest } = annualPriceParts(annualMinor, currency, unit);
+  return `${amount} ${rest}`;
 }

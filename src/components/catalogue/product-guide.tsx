@@ -79,7 +79,7 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
         })}
       </div>
       <p className="mt-3 text-label leading-relaxed text-ink-500">
-        Prices are tentative and confirmed on a written quotation, which takes account of your quantity and licensing
+        Prices are indicative and confirmed on a written quotation, which takes account of your quantity and licensing
         programme.
       </p>
     </section>
