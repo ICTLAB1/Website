@@ -7,7 +7,7 @@
  * the three places that send an acknowledgement. Tables and inline styles only,
  * because Outlook ignores most of modern CSS.
  *
- * The one commitment in it, a reply within 24 hours, is the business's own
+ * The one commitment in it, a reply within one working day, is the business's own
  * decision and is a parameter, so changing it is one value and not a hunt
  * through the markup.
  */
@@ -100,7 +100,7 @@ const WHAT_WE_DO: Array<[string, string]> = [
 ];
 
 function hoursLabel(hours: number): string {
-  return hours === 24 ? "24 hours" : `${hours} hours`;
+  return hours === 24 ? "one working day" : `${hours} hours`;
 }
 
 export function renderAcknowledgementHtml(input: AckInput): string {

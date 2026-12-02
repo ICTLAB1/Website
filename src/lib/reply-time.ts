@@ -5,4 +5,4 @@
  */
 export const REPLY_WITHIN_HOURS = 24;
 
-export const REPLY_WITHIN_LABEL = REPLY_WITHIN_HOURS === 24 ? "24 hours" : `${REPLY_WITHIN_HOURS} hours`;
+export const REPLY_WITHIN_LABEL = REPLY_WITHIN_HOURS === 24 ? "one working day" : `${REPLY_WITHIN_HOURS} hours`;
