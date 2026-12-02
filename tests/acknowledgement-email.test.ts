@@ -13,9 +13,9 @@ const base: AckInput = {
 };
 
 describe("acknowledgement email", () => {
-  it("promises a reply within 24 hours by default, in both forms", () => {
-    expect(renderAcknowledgementHtml(base)).toContain("Within 24 hours");
-    expect(renderAcknowledgementText(base)).toContain("within 24 hours");
+  it("promises a reply within one working day by default, in both forms", () => {
+    expect(renderAcknowledgementHtml(base)).toContain("Within one working day");
+    expect(renderAcknowledgementText(base)).toContain("within one working day");
   });
   it("takes the promise from one parameter", () => {
     expect(renderAcknowledgementHtml({ ...base, replyWithinHours: 4 })).toContain("Within 4 hours");
