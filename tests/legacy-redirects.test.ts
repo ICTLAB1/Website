@@ -164,7 +164,7 @@ describe("the destinations the brief named", () => {
     ["/product-page", "/products"],
     ["/blog/tags/smb-cyber-security", "/blog"],
     ["/blog/categories/microsoft", "/blog"],
-    ["/service-page/infrastructure-management-1", "/services"],
+    ["/service-page/infrastructure-management-1", "/managed-it-services"],
     // /contact-us is not a page on this site; /contact is.
     ["/book-online", "/contact"],
   ])("%s -> %s", async (from, to) => {
@@ -199,7 +199,7 @@ const FOUND_IN_SEARCH_CONSOLE = [
     "/product-page/microsoft-office-professional-2019-one-time-purchase-lifetime-validity-1-per",
     "/products/microsoft-office-ltsc-professional-plus-2024",
   ],
-  ["/post/what-is-a-digital-license--how-does-it-work", "/blog/how-to-buy-genuine-microsoft-licences-in-india"],
+  ["/post/what-is-a-digital-license--how-does-it-work", "/blog/what-is-a-digital-licence"],
   ["/post/microsoft-365-business-premium", "/products/microsoft-365-business-premium"],
 ] as const;
 
@@ -209,4 +209,36 @@ describe("old URLs found in Search Console on 24 November 2026", () => {
     // And the destination answers for itself rather than being redirected on.
     expect(await firstMatch(to)).toBeUndefined();
   });
+});
+
+/** The December 2026 list: each old URL, with its /ar/ copy where it has one, goes to its closest page in one hop. */
+const DECEMBER_LIST = [
+  ["/product-page/microsoft-teams-essentials", "/products/microsoft-teams-essentials"],
+  ["/product-page/microsoft-sharepoint-online-plan-1", "/products/sharepoint-online-plan-1"],
+  ["/product-page/microsoft-sharepoint-online-plan-2", "/products/sharepoint-online-plan-2"],
+  ["/product-page/microsoft-defender-for-business", "/products/microsoft-defender-for-business"],
+  ["/product-page/microsoft-project-plan-1", "/products/microsoft-project-plan-1"],
+  ["/product-page/microsoft-project-plan-3", "/products/microsoft-project-plan-3"],
+  ["/product-page/microsoft-project-plan-5", "/products/microsoft-project-plan-5"],
+  ["/product-page/microsoft-visual-studio-professional", "/products/visual-studio-professional"],
+  ["/product-page/autodesk-alias-business-license", "/products/autodesk-alias-concept"],
+  ["/product-page/microsoft-windows-10-home-english-intl-32-and-64-bits-on-usb-3-0-included-ful", "/products/windows-11-pro-upgrade"],
+  ["/post/top-productivity-software-by-leading-tech-companies", "/blog/microsoft-365-versus-google-workspace-for-indian-smes"],
+  ["/post/windows-11-pro-vs-home-what-s-the-difference", "/blog/windows-11-pro-upgrade-licence-price-in-india"],
+  ["/post/windows-10-vs-windows-11-should-businesses-upgrade-in-2026", "/blog/windows-11-pro-upgrade-licence-price-in-india"],
+  ["/post/windows-12-is-coming-should-you-buy-windows-11-in-2025", "/blog/windows-11-pro-upgrade-licence-price-in-india"],
+  ["/post/why-civil-engineering-firms-need-autodesk-civil-3d-in-2026", "/products/autodesk-civil-3d"],
+  ["/cloud", "/services/cloud"],
+  ["/refund", "/refund-policy"],
+  ["/service-page/infrastructure-management-1", "/managed-it-services"],
+] as const;
+
+describe("the December 2026 list", () => {
+  it.each(DECEMBER_LIST.flatMap(([from, to]) => [[from, to], [`/ar${from}`, to]] as const))(
+    "%s goes to %s in one hop",
+    async (from, to) => {
+      expect(await answer(from)).toEqual({ status: 301, to });
+      expect(await firstMatch(to)).toBeUndefined();
+    },
+  );
 });

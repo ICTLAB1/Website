@@ -37,8 +37,6 @@ import type { NextConfig } from "next";
 
 export type LegacyRedirect = { source: string; destination: string; statusCode: 301 };
 
-const MICROSOFT_HUB = "/brands/microsoft";
-const AUTODESK_HUB = "/brands/autodesk";
 
 /** `/product-page/<slug>` → current page. Slugs already ruled on in next.config.ts are not repeated. */
 export const PRODUCT_PAGE_REDIRECTS: Record<string, string> = {
@@ -48,6 +46,16 @@ export const PRODUCT_PAGE_REDIRECTS: Record<string, string> = {
   "inventor-business-license": "/products/autodesk-inventor",
   "microsoft365businesspremiumannuallicense": "/products/microsoft-365-business-premium",
   "m365-business-premium": "/products/microsoft-365-business-premium",
+  // These have a page of their own, which is closer than the plan or hub they used to go to.
+  "microsoft-defender-for-business": "/products/microsoft-defender-for-business",
+  "microsoft-teams-essentials": "/products/microsoft-teams-essentials",
+  "microsoft-sharepoint-online-plan-1": "/products/sharepoint-online-plan-1",
+  "microsoft-sharepoint-online-plan-2": "/products/sharepoint-online-plan-2",
+  "microsoft-project-plan-1": "/products/microsoft-project-plan-1",
+  "microsoft-project-plan-3": "/products/microsoft-project-plan-3",
+  "microsoft-project-plan-5": "/products/microsoft-project-plan-5",
+  "microsoft-visual-studio-professional": "/products/visual-studio-professional",
+  "autodesk-alias-business-license": "/products/autodesk-alias-concept",
 
   // Successor: the old version is end of life.
   "windows-server-2022-datacenter-2-core-license": "/products/windows-server-2025-datacenter",
@@ -61,10 +69,6 @@ export const PRODUCT_PAGE_REDIRECTS: Record<string, string> = {
 
   // The page that contains it.
   "autocadspecializedtoolset1yearsubscription": "/products/autocad",
-  "microsoft-defender-for-business": "/microsoft-365/business-premium",
-  "microsoft-teams-essentials": "/microsoft-365",
-  "microsoft-sharepoint-online-plan-1": "/microsoft-365",
-  "microsoft-sharepoint-online-plan-2": "/microsoft-365",
 
   // Found in Search Console on 24 November 2026 with no redirect, so each answered
   // 410. Every one goes to the product that replaces it, never to a hub.
@@ -77,12 +81,7 @@ export const PRODUCT_PAGE_REDIRECTS: Record<string, string> = {
     "/products/microsoft-office-ltsc-professional-plus-2024",
 
   // The publisher's hub: sold here as a publisher, not as this product.
-  "autodesk-alias-business-license": AUTODESK_HUB,
-  "microsoft-project-plan-1": MICROSOFT_HUB,
-  "microsoft-project-plan-3": MICROSOFT_HUB,
-  "microsoft-project-plan-5": MICROSOFT_HUB,
-  "microsoft-visual-studio-professional": MICROSOFT_HUB,
-  "microsoft-windows-10-home-english-intl-32-and-64-bits-on-usb-3-0-included-ful": MICROSOFT_HUB,
+  "microsoft-windows-10-home-english-intl-32-and-64-bits-on-usb-3-0-included-ful": "/products/windows-11-pro-upgrade",
 };
 
 /** `/post/<slug>`: each goes to the article or page that answers the same question. */
@@ -91,20 +90,20 @@ export const POST_REDIRECTS: Record<string, string> = {
   "what-is-microsoft-defender-for-business-complete-guide-for-smb-security-2026":
     "/blog/microsoft-365-business-premium-security-you-already-own",
   "where-can-i-buy-a-discounted-annual-subscription-for-office-software-in-india": "/microsoft-365",
-  "windows-10-vs-windows-11-should-businesses-upgrade-in-2026": "/products/windows-11-pro-upgrade",
+  "windows-10-vs-windows-11-should-businesses-upgrade-in-2026": "/blog/windows-11-pro-upgrade-licence-price-in-india",
   "why-buying-software-from-authorized-resellers-matters-in-2025":
     "/blog/how-to-buy-genuine-microsoft-licences-in-india",
-  "windows-12-is-coming-should-you-buy-windows-11-in-2025": "/products/windows-11-pro-upgrade",
+  "windows-12-is-coming-should-you-buy-windows-11-in-2025": "/blog/windows-11-pro-upgrade-licence-price-in-india",
   "microsoft-365-vs-microsoft-office-what-s-the-difference":
     "/blog/microsoft-office-ltsc-2024-vs-microsoft-365",
-  "windows-11-pro-vs-home-what-s-the-difference": "/products/windows-11-pro-upgrade",
-  "why-civil-engineering-firms-need-autodesk-civil-3d-in-2026": "/solutions/architecture-construction",
+  "windows-11-pro-vs-home-what-s-the-difference": "/blog/windows-11-pro-upgrade-licence-price-in-india",
+  "why-civil-engineering-firms-need-autodesk-civil-3d-in-2026": "/products/autodesk-civil-3d",
   // Also from Search Console, 24 November 2026.
-  "what-is-a-digital-license--how-does-it-work": "/blog/how-to-buy-genuine-microsoft-licences-in-india",
+  "what-is-a-digital-license--how-does-it-work": "/blog/what-is-a-digital-licence",
   "microsoft-365-business-premium": "/products/microsoft-365-business-premium",
-  // A listicle with no article or page that answers it. The blog index is the
-  // honest remainder, and was asked for by name.
-  "top-productivity-software-by-leading-tech-companies": "/blog",
+  // A listicle about cloud productivity suites (it ranked for "cloud productivity suite").
+  // The closest article is the Microsoft 365 versus Google Workspace comparison.
+  "top-productivity-software-by-leading-tech-companies": "/blog/microsoft-365-versus-google-workspace-for-indian-smes",
 };
 
 const permanent = (source: string, destination: string): LegacyRedirect => ({
@@ -118,7 +117,10 @@ export const legacyRedirects: LegacyRedirect[] = [
     permanent(`/product-page/${slug}`, destination),
     permanent(`/ar/product-page/${slug}`, destination),
   ]),
-  ...Object.entries(POST_REDIRECTS).map(([slug, destination]) => permanent(`/post/${slug}`, destination)),
+  ...Object.entries(POST_REDIRECTS).flatMap(([slug, destination]) => [
+    permanent(`/post/${slug}`, destination),
+    permanent(`/ar/post/${slug}`, destination),
+  ]),
 
   // Wix's blog index pages. Every tag and category was a listing, and the blog
   // index is the listing that replaced them.
@@ -127,6 +129,9 @@ export const legacyRedirects: LegacyRedirect[] = [
 
   // The services listing replaces every Wix service page; none of them was a
   // service this site carries under that name.
+  // Infrastructure management is what the managed IT services page covers.
+  permanent("/service-page/infrastructure-management-1", "/managed-it-services"),
+  permanent("/ar/service-page/infrastructure-management-1", "/managed-it-services"),
   permanent("/service-page/:slug", "/services"),
 
   permanent("/product-page", "/products"),
@@ -135,6 +140,9 @@ export const legacyRedirects: LegacyRedirect[] = [
   permanent("/trainingandprograms", "/services"),
   permanent("/book-online", "/contact"),
   permanent("/refund", "/refund-policy"),
+  permanent("/ar/refund", "/refund-policy"),
+  permanent("/cloud", "/services/cloud"),
+  permanent("/ar/cloud", "/services/cloud"),
 
   // The per-role pages of the old in-site job board. Jobs now live in the HR
   // portal; the roles that were listed here have no page of their own any more,
