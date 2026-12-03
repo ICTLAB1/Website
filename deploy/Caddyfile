@@ -57,7 +57,33 @@
 		host {$SITE_REDIRECT_FROM}
 		not host {$SITE_DOMAIN}
 	}
-	redir @needs_canonical https://{$SITE_DOMAIN}{uri} permanent
+	#
+	# The other name is not sent straight to the canonical one. It is asked first,
+	# because most of what search engines still request there is an old URL with a
+	# redirect of its own (a Wix /product-page/, a /post/), and answering "go to the
+	# canonical host" and then "go to the new page" is two hops where one will do.
+	# So the request goes to the app, and:
+	#   - an app redirect to a path on this site is re-issued against the canonical
+	#     host, in a single 301;
+	#   - anything else (a real page, a 404, an error) is redirected to the same
+	#     path on the canonical host, exactly as before.
+	# Whatever body the app sends back for such a request is discarded either way.
+	handle @needs_canonical {
+		reverse_proxy app:3000 {
+			header_up X-Real-IP {remote_host}
+
+			@app_redirect {
+				status 301 302 307 308
+				header Location /*
+			}
+			handle_response @app_redirect {
+				redir https://{$SITE_DOMAIN}{http.reverse_proxy.header.Location} permanent
+			}
+			handle_response {
+				redir https://{$SITE_DOMAIN}{uri} permanent
+			}
+		}
+	}
 
 	reverse_proxy app:3000 {
 		# The app reads the client address from X-Real-IP, which this line sets
