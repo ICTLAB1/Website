@@ -231,6 +231,8 @@ const DECEMBER_LIST = [
   ["/cloud", "/services/cloud"],
   ["/refund", "/refund-policy"],
   ["/service-page/infrastructure-management-1", "/managed-it-services"],
+  ["/product-page", "/products"],
+  ["/post/what-is-a-digital-license", "/blog/what-is-a-digital-licence"],
 ] as const;
 
 describe("the December 2026 list", () => {
