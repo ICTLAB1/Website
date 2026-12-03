@@ -22,6 +22,7 @@ import { thinProductPages } from "./2026-11-thin-product-pages";
 import { landingPageContentFixes } from "./2026-11-landing-page-content-fixes";
 import { indicativePriceWording } from "./2026-12-indicative-price-wording";
 import { retargetLandingPages } from "./2026-12-retarget-landing-pages";
+import { constructionCloudTitle } from "./2026-12-construction-cloud-title";
 import { rejectedBlogPosts } from "./2026-11-rejected-blog-posts";
 import { footerQuoteAndSolutionLinks } from "./2026-11-footer-quote-and-solution-links";
 import { popularLinkCleanUrl } from "./2026-11-popular-link-clean-url";
@@ -270,6 +271,8 @@ export const contentMigrations: ContentMigration[] = [
   indicativePriceWording,
   /* Adobe landing pages, the Microsoft 365 hub, the new article and menu link; after the migrations that made those pages. */
   retargetLandingPages,
+  /* Distinct title for the Construction Cloud landing page; after the migration that retitled it. */
+  constructionCloudTitle,
 ];
 
 export type { ContentMigration };
