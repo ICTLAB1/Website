@@ -135,6 +135,9 @@ export const legacyRedirects: LegacyRedirect[] = [
   permanent("/service-page/:slug", "/services"),
 
   permanent("/product-page", "/products"),
+  permanent("/ar/product-page", "/products"),
+  // The /post/ rule for this one is written out further down, where it has no /ar/ twin.
+  permanent("/ar/post/what-is-a-digital-license", "/blog/what-is-a-digital-licence"),
   permanent("/devopssolutions", "/services/cloud"),
   permanent("/roboticssolutions", "/solutions"),
   permanent("/trainingandprograms", "/services"),
