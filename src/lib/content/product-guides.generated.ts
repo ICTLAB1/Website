@@ -1342,7 +1342,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "displayName": "Microsoft 365 Business Premium",
     "seoTitle": "Microsoft 365 Premium – Price & Licence in India | TechZoid",
     "seoDescription": "Microsoft 365 Business Premium adds device management and security to desktop Office apps. See the licence price in India, with a GST invoice or quotation.",
-    "h1": "Microsoft 365 Business Premium",
+    "h1": "Microsoft 365 Business Premium Plan",
     "subheading": "Price and licence options in India, with a GST invoice",
     "whatIs": "Microsoft 365 Business Premium is the top plan in the Business range. It has the same applications and services as Business Standard: desktop Office apps, business email, Teams, SharePoint and 1 TB of OneDrive per user.\n\nWhat it adds is control. Intune manages and can remotely wipe devices, Entra ID P1 adds conditional access, Defender for Office 365 checks attachments and links, and Azure Information Protection labels documents. It suits organisations of up to 300 seats that want to manage laptops and protect data without buying separate tools.",
     "features": [
@@ -1454,7 +1454,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "displayName": "Microsoft 365 Business Standard",
     "seoTitle": "Microsoft 365 Standard – Price & Licence in India | TechZoid",
     "seoDescription": "Microsoft 365 Business Standard adds the desktop Office apps to business email and Teams. See the licence price in India, with a GST invoice or quotation.",
-    "h1": "Microsoft 365 Business Standard",
+    "h1": "Microsoft 365 Business Standard Plan",
     "subheading": "Price and licence options in India, with a GST invoice",
     "whatIs": "Microsoft 365 Business Standard is the plan most offices choose. It gives each person the installed desktop versions of Word, Excel, PowerPoint and Outlook, plus business email on your own domain, Teams, SharePoint and 1 TB of OneDrive.\n\nIt is the same service as Business Basic with the desktop apps added, so people can work offline and use the full versions of the Office apps. It does not include the device-management and security features that Business Premium adds. It suits organisations of up to 300 seats.",
     "features": [
