@@ -96,6 +96,133 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       "sophos"
     ]
   },
+  "architecture-software": {
+    "slug": "architecture-software",
+    "h1": "Architecture Software in India: Revit, AutoCAD, SketchUp & AEC Collection",
+    "intro": "Architecture software is what architects use to design buildings, produce drawing sets, build coordinated BIM models and present the result to clients. To choose, decide whether your practice works in BIM or in 2D drawings, whether you need 3D visualisation, how many people need each tool, and what your budget allows per seat.\n\nThe table below lists the products we supply that architects use, with the price from our catalogue. Prices are annual, exclude GST and are indicative until confirmed in a written quotation. Revit LT is priced on request.",
+    "sections": [
+      {
+        "heading": "What is architecture software?",
+        "markdown": "Architecture software covers four kinds of work, and most practices use more than one tool:\n\n- **Design.** Sketching massing and concepts, usually in 3D. SketchUp is widely used for this.\n- **Documentation.** Producing plans, sections, elevations and details for approval and construction. AutoCAD and AutoCAD LT do this as 2D drawings; Revit and Revit LT generate drawings from a model.\n- **BIM.** Building a single coordinated model in which every element carries data. Revit is the main Autodesk tool for this.\n- **Visualisation.** Rendering and animating the design for clients. 3ds Max is a common choice.\n\nThe AEC Collection bundles several Autodesk tools for practices where people need more than one."
+      },
+      {
+        "heading": "How to choose architecture software",
+        "markdown": "- **Practice size.** A small practice may start with AutoCAD or AutoCAD LT for drawings, or Revit LT for simplified BIM. Larger practices with several disciplines usually need full Revit.\n- **BIM or 2D?** If clients or consultants specify BIM, you need Revit. If you deliver 2D drawings in DWG, AutoCAD or AutoCAD LT is enough.\n- **Visualisation.** If concept modelling is the priority, look at SketchUp. If you produce finished renders, add 3ds Max for the people who do that work.\n- **Coordination.** Navisworks Simulate suits teams that combine models from several consultants and check them for clashes.\n- **Budget.** Price each person's real needs rather than giving everyone the largest tool. If one person uses two or more Autodesk products, price the AEC Collection against separate seats. Current prices are in the table above.\n- **Hardware.** Revit and 3ds Max run on Windows only, and BIM and rendering work needs more memory and a stronger graphics card than 2D drafting."
+      },
+      {
+        "heading": "Revit vs AutoCAD vs SketchUp",
+        "markdown": "| Product | Best for | 2D/3D/BIM | Typical user |\n|---|---|---|---|\n| Revit | Coordinated building models with drawings and schedules generated from the model | 3D BIM | Architects and engineers on BIM-led projects |\n| AutoCAD | Drafting and documentation in DWG, with an Architecture toolset | 2D and 3D | Architects and drafters producing drawing sets |\n| SketchUp | Quick 3D concept modelling and presentation | 3D | Architects and interior designers in the design stage |\n\nMany practices use two of these together, for example SketchUp for concepts and Revit or AutoCAD for documentation. See our articles on [Revit vs AutoCAD](/blog/revit-vs-autocad) and [AutoCAD vs AutoCAD LT](/blog/autocad-vs-autocad-lt)."
+      },
+      {
+        "heading": "Licensing and buying architecture software in India",
+        "markdown": "Autodesk products are sold as named-user subscriptions, so each licence is assigned to one person. The AEC Collection is a single subscription that includes several Autodesk tools.\n\nTo buy from TechZoid, request a written quotation, which fixes the price. You can then order against a purchase order, and we issue a GST invoice. We also help with activation and with assigning each seat to a named user. Prices on our website exclude GST and are indicative until quoted.\n\nFor a wider comparison, read the [AEC Collection explained](/blog/autodesk-aec-collection-explained)."
+      }
+    ],
+    "products": [
+      {
+        "slug": "revit",
+        "use": "Full BIM modelling for architecture, structure and building services",
+        "whoFor": "Practices delivering BIM-led building projects",
+        "type": "3D BIM modelling"
+      },
+      {
+        "slug": "autodesk-revit-lt",
+        "use": "Simplified 3D BIM for architectural design and documentation",
+        "whoFor": "Small architecture practices starting with BIM",
+        "type": "Simplified 3D BIM"
+      },
+      {
+        "slug": "aec-collection",
+        "use": "Revit, AutoCAD, Civil 3D, Navisworks Manage, Infraworks and more in one subscription",
+        "whoFor": "Practices where people use two or more Autodesk AEC tools",
+        "type": "AEC software bundle"
+      },
+      {
+        "slug": "autocad",
+        "use": "2D drafting and 3D design, including the Architecture toolset",
+        "whoFor": "Architects and drafters who work in DWG daily",
+        "type": "2D and 3D design"
+      },
+      {
+        "slug": "sketchup-pro",
+        "use": "3D modelling for concept design, interiors and presentation",
+        "whoFor": "Architects and interior designers who model quickly in 3D",
+        "type": "3D modelling"
+      },
+      {
+        "slug": "autocad-revit-lt-suite",
+        "use": "Revit LT and AutoCAD LT together",
+        "whoFor": "Small practices doing simplified BIM and 2D drafting",
+        "type": "2D drafting and simplified BIM"
+      },
+      {
+        "slug": "autodesk-navisworks-simulate",
+        "use": "Model coordination, clash detection and 5D simulation",
+        "whoFor": "BIM coordinators and contractors reviewing multi-discipline models",
+        "type": "Model coordination and simulation"
+      },
+      {
+        "slug": "3ds-max",
+        "use": "3D modelling, animation and rendering",
+        "whoFor": "Visualisation artists producing architectural renders",
+        "type": "3D modelling and rendering"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which software do architects use in India?",
+        "answer": "Most practices use AutoCAD for drawings, Revit where projects require BIM, and SketchUp for concept models. Larger practices add Navisworks for coordination and 3ds Max for rendering. The mix depends on what clients require and how your team already works."
+      },
+      {
+        "question": "Should an architect learn Revit or AutoCAD first?",
+        "answer": "AutoCAD is the common starting point for 2D drawings and DWG exchange. Revit is the tool to learn if you expect BIM projects. Many practices use both, so the answer depends on the projects you bid for."
+      },
+      {
+        "question": "Is SketchUp enough for architectural drawings?",
+        "answer": "SketchUp is strongest for 3D concept modelling and presentation. It includes LayOut for 2D documentation, but practices producing full construction drawing sets usually use AutoCAD or Revit. Check that your workflow suits it before relying on it for documentation."
+      },
+      {
+        "question": "Is the AEC Collection worth it for an architecture practice?",
+        "answer": "It is worth pricing when one person uses two or more of the included tools, such as Revit and AutoCAD. If each person uses only one product, buying that product alone is usually simpler. Compare quotations side by side before deciding."
+      },
+      {
+        "question": "Does Revit run on a Mac?",
+        "answer": "No. Revit is Windows-only, so Mac users need a Windows setup. SketchUp and AutoCAD have macOS versions, but check Autodesk for the features available on each platform."
+      },
+      {
+        "question": "What do I need to buy architecture software for my practice?",
+        "answer": "Request a written quotation through the enquiry page. You can then order against a purchase order, and we issue a GST invoice. Tell us how many named users you need and which tools each person will use."
+      }
+    ],
+    "related": [
+      {
+        "href": "/cad-software",
+        "label": "CAD software in India"
+      },
+      {
+        "href": "/bim-software",
+        "label": "BIM software in India"
+      },
+      {
+        "href": "/blog/revit-vs-autocad",
+        "label": "Revit vs AutoCAD"
+      },
+      {
+        "href": "/blog/best-cad-software-india",
+        "label": "Best CAD software in India"
+      },
+      {
+        "href": "/blog/autodesk-aec-collection-explained",
+        "label": "The AEC Collection explained"
+      },
+      {
+        "href": "/blog/autocad-vs-autocad-lt",
+        "label": "AutoCAD vs AutoCAD LT"
+      }
+    ],
+    "title": "Architecture Software in India – Revit & AutoCAD | TechZoid",
+    "description": "Architecture software in India: compare Revit, AutoCAD, SketchUp and the AEC Collection by BIM, 2D or visualisation use. Prices excl. GST. Get a quote today."
+  },
   "backup-software": {
     "slug": "backup-software",
     "h1": "Backup Software in India: Acronis and Business Backup Planning",
@@ -188,11 +315,15 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
   "bim-software": {
     "slug": "bim-software",
     "h1": "BIM Software in India: Revit, Revit LT, AEC Collection & Navisworks",
-    "intro": "BIM, or building information modelling, replaces a set of separate drawings with one coordinated model. Walls, slabs, ducts and pipes exist as objects with real properties, and every plan, section and schedule is a view onto that model. For Indian practices bidding on public and large private projects, BIM has moved from optional to expected.\n\nThis guide explains what BIM software does, how to choose between Revit, Revit LT and the AEC Collection, where Navisworks, Civil 3D and the cloud tools fit, and how licensing works. The comparison table lists the BIM-related products we supply. Prices shown there are annual, exclude 18% GST and are indicative until confirmed in a written quotation. A few products are priced on request.\n\nWe would rather set expectations honestly: BIM brings benefits only after the team has invested in templates, families and process.",
+    "intro": "BIM, or building information modelling, software builds one coordinated model of a building in which walls, slabs, ducts and pipes are objects with data, and plans, sections and schedules are views of that model. To choose BIM software, decide which disciplines will model, whether you need full Revit or a simplified edition, whether you need coordination and clash detection, and how many people need each tool.\n\nThe table below lists the BIM-related products we supply, with the price from our catalogue. Prices are annual, exclude GST and are indicative until confirmed in a written quotation. A few products are priced on request.",
     "sections": [
       {
         "heading": "What is BIM software?",
         "markdown": "A traditional CAD drawing is a set of lines. A BIM model is a database with geometry attached. Change a wall type once and every drawing that shows it updates, along with the schedules and quantities derived from it.\n\nRevit is the main authoring tool for architecture, structure and building services. Around it sit tools for coordination (Navisworks), infrastructure and site work (Civil 3D, Infraworks), reality capture (ReCap Pro), early-stage design (Forma) and project delivery in the cloud (Autodesk Construction Cloud).\n\nThe reason Revit is specified on public and large private projects is that coordination and clash detection happen before construction rather than during it. The same property is why adoption takes real effort. A practice moving from 2D drafting needs template and family library work before the benefit arrives."
+      },
+      {
+        "heading": "How to choose BIM software",
+        "markdown": "Work through these questions in order.\n\n- **Which disciplines will model?** Architecture, structure and building services all work in Revit. Civil and site teams use Civil 3D. A coordinator who only reviews and combines models needs Navisworks, not a modelling seat.\n- **Do you need full Revit or a simplified edition?** Full Revit covers multi-discipline modelling and multi-user worksharing. Revit LT is a simplified 3D BIM tool for architectural design and documentation. Check Autodesk's published comparison for the current differences.\n- **Do you also draw in 2D?** If drafters still produce DWG drawings alongside the model, the AutoCAD Revit LT Suite or the AEC Collection may fit better than buying each product separately.\n- **How many Autodesk products does each person use?** One product per person means buying that product. Two or more per person is where the AEC Collection is worth pricing.\n- **Do your clients specify BIM?** If a project brief names BIM deliverables, confirm the required format and software before choosing.\n- **What hardware do you have?** Revit and Civil 3D need more memory and a stronger graphics card than AutoCAD, and both run on Windows only."
       },
       {
         "heading": "Revit, Revit LT or the AEC Collection?",
@@ -201,6 +332,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "heading": "Where Navisworks and the other BIM tools fit",
         "markdown": "**Navisworks** aggregates models from different disciplines and runs clash detection. We supply **Navisworks Simulate**, which covers coordination, 5D analysis and simulation. Navisworks Manage is included in the AEC Collection but is not sold by us as a standalone product, so if clash detection is central to your workflow and you want Manage, the collection is the route to ask about.\n\n**Civil 3D** handles model-based roads, drainage, earthworks and site grading, with surfaces, alignments and corridors that update their documentation when the design changes. It is Windows-only, and the catalogue recommends 32 GB RAM for large corridors.\n\n**Infraworks** is a geospatial platform for early planning of infrastructure in real-world context.\n\n**ReCap Pro** turns scans and photographs into point clouds, useful for surveying existing buildings before renovation.\n\n**Forma for Buildings and Forma Site Design** are cloud tools for early building and site design, including analysis and review before detailed modelling starts in Revit.\n\n**Autodesk Construction Cloud** gives the whole project team a common data environment, issue and RFI tracking, and model coordination against the current model. Its value depends on how many of the project team actually use it, including the contractor. It is licensed per user across modules and quoted rather than listed."
+      },
+      {
+        "heading": "Revit vs Revit LT vs AEC Collection vs Navisworks vs Civil 3D",
+        "markdown": "These five are often considered together, but they do different jobs. Prices are in the main table above.\n\n| Product | Best for | 2D/3D/BIM | Typical user |\n|---|---|---|---|\n| Revit | Multi-discipline building design and documentation | 3D BIM | Architects, structural and MEP engineers on BIM-led projects |\n| Revit LT | Architectural design and documentation without the full toolset | 3D BIM (simplified) | Small architecture practices starting with BIM |\n| AEC Collection | Several Autodesk AEC tools under one subscription | 2D, 3D and BIM | Practices where one person uses two or more of the included tools |\n| Navisworks | Combining models, clash detection and simulation | Reviews 3D and BIM models | BIM coordinators and contractors |\n| Civil 3D | Roads, drainage, grading and site design | 3D civil modelling | Civil and infrastructure engineers |"
       },
       {
         "heading": "BIM licensing: named user, Flex and subscriptions",
@@ -219,57 +354,68 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "slug": "revit",
         "use": "Full BIM modelling for architecture, structure and building services",
-        "whoFor": "Multi-discipline design practices working on BIM-led projects"
+        "whoFor": "Multi-discipline design practices working on BIM-led projects",
+        "type": "3D BIM modelling"
       },
       {
         "slug": "autodesk-revit-lt",
         "use": "Simplified 3D BIM for architectural design and documentation",
-        "whoFor": "Small architecture practices starting with BIM"
+        "whoFor": "Small architecture practices starting with BIM",
+        "type": "Simplified 3D BIM"
       },
       {
         "slug": "autocad-revit-lt-suite",
         "use": "Revit LT and AutoCAD LT together",
-        "whoFor": "Small firms mixing BIM with 2D drafting"
+        "whoFor": "Small firms mixing BIM with 2D drafting",
+        "type": "Simplified BIM and 2D drafting"
       },
       {
         "slug": "aec-collection",
         "use": "Revit, AutoCAD, Civil 3D, Navisworks Manage, Infraworks and more",
-        "whoFor": "Practices where people use two or more Autodesk tools"
+        "whoFor": "Practices where people use two or more Autodesk tools",
+        "type": "AEC software bundle"
       },
       {
         "slug": "autodesk-navisworks-simulate",
         "use": "Model coordination, clash detection and 5D simulation",
-        "whoFor": "BIM coordinators and contractors reviewing multi-discipline models"
+        "whoFor": "BIM coordinators and contractors reviewing multi-discipline models",
+        "type": "Model coordination and simulation"
       },
       {
         "slug": "autodesk-civil-3d",
         "use": "Roads, drainage, earthworks and site design",
-        "whoFor": "Civil and infrastructure engineers"
+        "whoFor": "Civil and infrastructure engineers",
+        "type": "Civil infrastructure design"
       },
       {
         "slug": "autodesk-infraworks",
         "use": "Geospatial planning and conceptual infrastructure design",
-        "whoFor": "Infrastructure planners and early-stage design teams"
+        "whoFor": "Infrastructure planners and early-stage design teams",
+        "type": "Infrastructure planning"
       },
       {
         "slug": "autodesk-recap-pro",
         "use": "Reality capture from scans and photos",
-        "whoFor": "Surveyors and teams working on existing buildings"
+        "whoFor": "Surveyors and teams working on existing buildings",
+        "type": "Reality capture"
       },
       {
         "slug": "autodesk-forma-for-buildings",
         "use": "Cloud tools for early building design and analysis",
-        "whoFor": "Architects exploring massing and options before Revit"
+        "whoFor": "Architects exploring massing and options before Revit",
+        "type": "Early building design (cloud)"
       },
       {
         "slug": "autodesk-forma-site-design",
         "use": "Site planning and analysis with contextual data",
-        "whoFor": "Planners and developers assessing sites early"
+        "whoFor": "Planners and developers assessing sites early",
+        "type": "Site planning (cloud)"
       },
       {
         "slug": "autodesk-construction-cloud",
         "use": "Common data environment, issues, RFIs and model coordination",
-        "whoFor": "Contractors and project teams running site delivery"
+        "whoFor": "Contractors and project teams running site delivery",
+        "type": "Construction project management (cloud)"
       }
     ],
     "faqs": [
@@ -294,19 +440,23 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "answer": "No. Revit is Windows-only, with no macOS release. Our catalogue lists 16 GB RAM minimum and 32 GB or more for large models, plus a DirectX 11 capable GPU with 4 GB VRAM and SSD storage. Confirm current requirements on Autodesk's published page before buying hardware."
       },
       {
-        "question": "Can I use Autodesk Flex for BIM software?",
-        "answer": "Yes, for occasional users. Flex draws tokens on days someone actually opens a covered product, which suits reviewers and specialists. Daily users are better on a named-user subscription. Tokens expire, and not every product is eligible, so check the current list before buying."
-      },
-      {
-        "question": "Is Autodesk Construction Cloud included with the AEC Collection?",
-        "answer": "The collection includes cloud capability and Autodesk Docs, but the construction management platform is a separate line with its own licensing by module. It is quoted rather than listed, because pricing depends on the module mix and the number of external collaborators."
-      },
-      {
         "question": "What documents do I need to buy BIM software for my company?",
         "answer": "Ask for a written quotation, which fixes the price. You can order against a purchase order and we issue a GST invoice at 18% GST. We help with activation and with assigning each seat to a named user. Priced-on-request products always need a quotation first."
       }
     ],
     "related": [
+      {
+        "href": "/cad-software",
+        "label": "CAD software in India"
+      },
+      {
+        "href": "/architecture-software",
+        "label": "Architecture software in India"
+      },
+      {
+        "href": "/blog/revit-vs-autocad",
+        "label": "Revit vs AutoCAD"
+      },
       {
         "href": "/blog/autodesk-aec-collection-explained",
         "label": "The Autodesk AEC Collection explained"
@@ -322,14 +472,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/autocad-subscription-versus-the-alternatives",
         "label": "AutoCAD subscription versus the alternatives"
-      },
-      {
-        "href": "/cad-software",
-        "label": "CAD software in India"
       }
     ],
-    "title": "BIM Software in India – Revit, Revit LT, AEC Collection & Navisworks | Prices & Guide",
-    "description": "BIM software in India: Revit, Revit LT, the AEC Collection and Navisworks compared, with prices excluding GST and how to choose. Get a quote today."
+    "title": "BIM Software in India – Revit & AEC Collection | TechZoid",
+    "description": "BIM software in India: compare Revit, Revit LT, the AEC Collection and Navisworks, with prices excluding GST and how to choose. GST invoice. Get a quote today."
   },
   "business-laptops": {
     "slug": "business-laptops",
@@ -446,7 +592,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
   "cad-software": {
     "slug": "cad-software",
     "h1": "CAD Software in India: AutoCAD, Revit, Fusion & More",
-    "intro": "CAD software is what engineers, architects, designers and manufacturers use to draw, model and document things before they are built. In India the choice usually starts with AutoCAD, but the right tool depends on whether you produce drawings, building models, road corridors or machined parts. Picking the wrong category costs more than picking the wrong edition.\n\nThis guide explains the main types of CAD, how to choose between them, how Autodesk licensing works for an Indian business, and the mistakes we see most often. The comparison table below lists the CAD products we supply, with today's price pulled from our catalogue. Prices are annual, exclude 18% GST and are indicative until confirmed in a written quotation.\n\nIt is written for office managers, IT heads and design leads who have to sign off a purchase, not only for the person who will use the software.",
+    "intro": "CAD, or computer-aided design, software is used to draw, model and document buildings, machines and products before they are made. The right choice depends on four things: whether you need 2D drawings or 3D models, which discipline you work in (architecture, civil, mechanical or product design), what you can spend per person, and whether a named-user subscription suits how your team works.\n\nThe table below lists the CAD products we supply, with the price from our catalogue. Prices are annual, exclude GST and are indicative until confirmed in a written quotation.",
     "sections": [
       {
         "heading": "What is CAD software?",
@@ -458,7 +604,11 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       },
       {
         "heading": "How to choose CAD software",
-        "markdown": "Work through these questions in order:\n\n- **What do you hand over?** Drawings in DWG, machine-ready toolpaths, or a coordinated building model.\n- **What do your clients and consultants require?** Some public and large private projects specify BIM. Some supply chains expect DWG.\n- **How many people, and how often?** A daily user and a person who opens a drawing twice a month should not necessarily hold the same licence.\n- **Which operating system?** Revit, Civil 3D and Inventor are Windows-only. Fusion runs on Windows and macOS. AutoCAD on macOS has a feature set that differs from the Windows release.\n- **What hardware do you have?** Our catalogue notes for AutoCAD suggest 16 GB RAM minimum and 32 GB for large drawings and 3D work, with a DirectX 12 capable GPU with 4 GB VRAM or more. Heavier tools such as Revit and Civil 3D ask for more memory.\n- **Do you need a bundle?** If one person genuinely uses two or three Autodesk products, a collection may cost less than separate subscriptions.\n\nIf you are still unsure, ask for a comparison before buying. We would rather size the licence to the work than sell a larger one."
+        "markdown": "Decide in this order. Each answer narrows the list.\n\n- **2D or 3D?** If you hand over plans, sections and details as drawings, 2D drafting in AutoCAD or AutoCAD LT covers it. If you design objects or buildings in three dimensions and take drawings from the model, you need a 3D or BIM tool such as Revit, Inventor, Fusion or SketchUp.\n- **Which discipline?** Architects look at AutoCAD, Revit, Revit LT and SketchUp. Civil and infrastructure teams look at Civil 3D. Mechanical and product teams look at Inventor and Fusion. Visualisation work often uses 3ds Max.\n- **What do clients and consultants require?** Many Indian supply chains exchange DWG files, which favours AutoCAD or AutoCAD LT. Some public and large private projects specify BIM, which means Revit.\n- **What is the budget per person?** Price each seat, not the team. A drafter who only produces 2D drawings does not need a 3D or BIM seat, and a reviewer who opens a drawing occasionally may only need AutoCAD web or a contributor seat. Current prices are in the table above.\n- **Which licence type?** Autodesk products are sold as named-user subscriptions, one person per seat. If one person uses two or three Autodesk products, a collection can cost less than separate seats. Occasional users can be covered by Flex tokens.\n- **Which operating system and hardware?** Revit, Civil 3D and Inventor run on Windows only. Fusion runs on Windows and macOS. 3D and BIM work needs more memory than 2D drafting, so check the publisher's published requirements before buying.\n\nIf you are still unsure, ask us for a comparison before buying. We would rather size the licence to the work than sell a larger one."
+      },
+      {
+        "heading": "AutoCAD vs AutoCAD LT vs Revit vs Fusion vs SketchUp",
+        "markdown": "A short comparison of the five tools buyers most often weigh up. Prices are in the main table above.\n\n| Product | Best for | 2D/3D | Typical user |\n|---|---|---|---|\n| AutoCAD | General drafting and design with industry toolsets, working in DWG | 2D and 3D | Architects, engineers and drafters |\n| AutoCAD LT | Plain 2D drafting and documentation | 2D only | Drafters and small teams that never model in 3D |\n| Revit | Building information modelling across architecture, structure and services | 3D BIM, with 2D drawings generated from the model | BIM-led design practices and engineers |\n| Fusion | Mechanical and product design with CAD, CAM and simulation in one cloud-connected tool | 3D | Product designers and machine shops |\n| SketchUp | Fast 3D concept modelling and presentation | 3D, with 2D drawings through its LayOut companion | Architects, interior and landscape designers |\n\nThey are not direct substitutes. AutoCAD and AutoCAD LT produce drawings, Revit produces a building model, Fusion is aimed at manufacturing and SketchUp at quick 3D design. Our articles on [Revit vs AutoCAD](/blog/revit-vs-autocad) and [AutoCAD vs AutoCAD LT](/blog/autocad-vs-autocad-lt) go into more detail."
       },
       {
         "heading": "CAD licensing types explained",
@@ -477,62 +627,104 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "slug": "autocad",
         "use": "2D drafting and 3D design with industry toolsets included",
-        "whoFor": "Architects, engineers and drafters who work in DWG daily"
+        "whoFor": "Architects, engineers and drafters who work in DWG daily",
+        "type": "2D and 3D design"
       },
       {
         "slug": "autocad-lt",
         "use": "2D drafting, drawing and documentation",
-        "whoFor": "Teams that only need 2D; confirm LT renewals first"
+        "whoFor": "Teams that only need 2D; confirm LT renewals first",
+        "type": "2D drafting"
       },
       {
         "slug": "autocad-web",
         "use": "Viewing, annotating and editing DWG files in a browser or on mobile",
-        "whoFor": "Site staff and reviewers who need light access"
+        "whoFor": "Site staff and reviewers who need light access",
+        "type": "Browser-based DWG viewing and editing"
       },
       {
         "slug": "autocad-revit-lt-suite",
         "use": "Revit LT and AutoCAD LT together",
-        "whoFor": "Small architectural practices doing BIM and 2D drafting"
+        "whoFor": "Small architectural practices doing BIM and 2D drafting",
+        "type": "2D drafting and simplified BIM"
+      },
+      {
+        "slug": "revit",
+        "use": "Full BIM modelling for architecture, structure and building services",
+        "whoFor": "Practices and engineers delivering BIM-led building projects",
+        "type": "3D BIM modelling"
+      },
+      {
+        "slug": "autodesk-revit-lt",
+        "use": "Simplified 3D BIM for architectural design and documentation",
+        "whoFor": "Small architecture practices starting with BIM",
+        "type": "Simplified 3D BIM"
+      },
+      {
+        "slug": "aec-collection",
+        "use": "Revit, AutoCAD, Civil 3D, Navisworks Manage, Infraworks and more in one subscription",
+        "whoFor": "Practices where people use two or more Autodesk AEC tools",
+        "type": "AEC software bundle"
+      },
+      {
+        "slug": "sketchup-pro",
+        "use": "3D modelling for concept design, interiors and presentation",
+        "whoFor": "Architects, interior designers and landscape designers who model quickly in 3D",
+        "type": "3D modelling"
+      },
+      {
+        "slug": "3ds-max",
+        "use": "3D modelling, animation and rendering",
+        "whoFor": "Visualisation artists producing architectural and product renders",
+        "type": "3D modelling and rendering"
       },
       {
         "slug": "autodesk-civil-3d",
         "use": "Roads, drainage, grading and infrastructure design",
-        "whoFor": "Civil engineers and survey and infrastructure consultants"
+        "whoFor": "Civil engineers and survey and infrastructure consultants",
+        "type": "Civil infrastructure design"
       },
       {
         "slug": "autodesk-inventor",
         "use": "3D mechanical design, simulation and documentation",
-        "whoFor": "Mechanical engineers and product design teams"
+        "whoFor": "Mechanical engineers and product design teams",
+        "type": "3D mechanical design"
       },
       {
         "slug": "fusion-360",
         "use": "Cloud-connected CAD, CAM, simulation and PCB design",
-        "whoFor": "Product designers and small-batch manufacturers"
+        "whoFor": "Product designers and small-batch manufacturers",
+        "type": "3D CAD, CAM and simulation"
       },
       {
         "slug": "autodesk-fusion-for-design",
         "use": "Fusion with Design, Simulation and Manage extensions",
-        "whoFor": "Teams needing advanced design and simulation"
+        "whoFor": "Teams needing advanced design and simulation",
+        "type": "3D CAD with design extensions"
       },
       {
         "slug": "autodesk-fusion-for-manufacturing",
         "use": "Fusion with the Manufacturing Extension",
-        "whoFor": "Machine shops needing advanced CAM"
+        "whoFor": "Machine shops needing advanced CAM",
+        "type": "3D CAD with advanced CAM"
       },
       {
         "slug": "autodesk-fusion-contributor",
         "use": "Contributor access to Fusion and Fusion Manage workflows",
-        "whoFor": "Reviewers who take part without a full seat"
+        "whoFor": "Reviewers who take part without a full seat",
+        "type": "Review and collaboration access"
       },
       {
         "slug": "autodesk-alias-concept",
         "use": "Sketching, concept modelling and surfacing for industrial design",
-        "whoFor": "Industrial and automotive style designers"
+        "whoFor": "Industrial and automotive style designers",
+        "type": "Concept modelling and surfacing"
       },
       {
         "slug": "autodesk-product-design-manufacturing-collection",
         "use": "Inventor, AutoCAD, Fusion, Nastran and Vault in one subscription",
-        "whoFor": "Manufacturing engineers using several of these tools"
+        "whoFor": "Manufacturing engineers using several of these tools",
+        "type": "Manufacturing software bundle"
       }
     ],
     "faqs": [
@@ -545,24 +737,16 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "answer": "CAD produces drawings or geometry. BIM produces a model of a building in which every element carries data, and plans, sections and schedules are views of that single model. Change a wall type once and every drawing updates. BIM takes more setup but reduces coordination errors."
       },
       {
-        "question": "Is AutoCAD LT the same as AutoCAD?",
-        "answer": "No. LT was the 2D-focused edition. Autodesk has consolidated the AutoCAD line, so if you hold an older LT entitlement we confirm the current equivalent before renewal rather than assuming a like-for-like swap. Our catalogue lists AutoCAD LT separately for new purchases."
+        "question": "What is the difference between AutoCAD and AutoCAD LT?",
+        "answer": "AutoCAD LT is the 2D-only edition for drafting and documentation. AutoCAD adds 3D modelling and the industry toolsets, such as Architecture and Mechanical. If your team only produces 2D drawings, LT may be enough. Check Autodesk's current terms for LT renewals and eligibility before ordering, and ask us if you hold an older LT entitlement."
       },
       {
         "question": "Can two people share one AutoCAD subscription?",
         "answer": "No. Current Autodesk subscriptions are named-user: one person per seat. A seat can be reassigned when someone leaves, but not rotated through a team. If several people need occasional access, Autodesk Flex tokens are the permitted way to cover it."
       },
       {
-        "question": "Is Autodesk Flex cheaper than a subscription?",
-        "answer": "Only for occasional use. Flex is billed per day of actual use, so it favours people who open a product a few days a year. For daily or weekly users a subscription is the better deal. Work from usage reports, not estimates, and remember tokens expire."
-      },
-      {
         "question": "Can I buy a perpetual AutoCAD licence in India?",
         "answer": "Perpetual AutoCAD licences are no longer sold. Existing perpetual licences keep working within their terms, but there is no upgrade path that restores perpetual licensing. New purchases are subscriptions. See our article on perpetual versus subscription licensing for the wider picture."
-      },
-      {
-        "question": "Does Fusion run on a Mac?",
-        "answer": "Yes. Fusion supports Windows and macOS, unlike Revit, Civil 3D and Inventor, which are Windows-only. It also needs a persistent internet connection for cloud data. Confirm the currently supported operating system versions on Autodesk's published requirements before buying."
       },
       {
         "question": "What do I need to place an Autodesk order with TechZoid?",
@@ -570,6 +754,26 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       }
     ],
     "related": [
+      {
+        "href": "/bim-software",
+        "label": "BIM software in India"
+      },
+      {
+        "href": "/architecture-software",
+        "label": "Architecture software in India"
+      },
+      {
+        "href": "/blog/best-cad-software-india",
+        "label": "Best CAD software in India"
+      },
+      {
+        "href": "/blog/revit-vs-autocad",
+        "label": "Revit vs AutoCAD"
+      },
+      {
+        "href": "/blog/autocad-vs-autocad-lt",
+        "label": "AutoCAD vs AutoCAD LT"
+      },
       {
         "href": "/blog/autocad-subscription-versus-the-alternatives",
         "label": "AutoCAD subscription versus the alternatives"
@@ -585,14 +789,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/autodesk-aec-collection-explained",
         "label": "The AEC Collection explained"
-      },
-      {
-        "href": "/bim-software",
-        "label": "BIM software in India"
       }
     ],
-    "title": "CAD Software in India – AutoCAD, Revit, Fusion & More | Price & Buying Guide",
-    "description": "Compare CAD software in India: AutoCAD, AutoCAD LT, Civil 3D, Inventor and Fusion, with prices excluding GST and how to choose. Get a quote today."
+    "title": "CAD Software India – Buy AutoCAD, Revit & More | TechZoid",
+    "description": "CAD software in India: compare AutoCAD, AutoCAD LT, Revit, Fusion and SketchUp by 2D or 3D use, discipline and budget. Prices excl. GST. Get a quote today."
   },
   "data-centre-solutions": {
     "slug": "data-centre-solutions",
@@ -1244,7 +1444,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
   "video-editing-software": {
     "slug": "video-editing-software",
     "h1": "Video Editing Software in India: Premiere Pro, After Effects & Creative Cloud",
-    "intro": "Video work is rarely one application. A typical corporate or agency job moves from editing to motion graphics to sound cleanup to client review, and each stage may sit with a different person. Buying the right mix of licences matters more than picking a single \"best\" editor.\n\nThis guide covers the Adobe video and post-production tools TechZoid sells: Premiere Pro, After Effects, Audition, Frame.io and the Creative Cloud plans that bundle them. It explains what each does, how to choose between All Apps and single apps, how named-user licensing and Teams versus Enterprise work, and what to check when buying in India. It also covers the hardware point that catches many buyers out, because editing is more demanding on the machine than most office software.\n\nCurrent annual prices are on each product page. Website prices are indicative and exclude GST; a written quotation fixes the price.",
+    "intro": "Video editing software ranges from editors that assemble footage to tools for motion graphics, sound and client review, and most professional jobs use more than one. To choose, start with what your team delivers (edited video, animated graphics, audio, or all three), then decide per person between a single application and the full Creative Cloud set.\n\nThe table below lists the video and post-production products we supply, with the price from our catalogue. Prices are annual, exclude GST and are indicative until confirmed in a written quotation. Editing is also more demanding on hardware than most office software, which this guide covers.",
     "sections": [
       {
         "heading": "What video editing and post-production software covers",
@@ -1252,15 +1452,19 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       },
       {
         "heading": "The tools on this page",
-        "markdown": "- **[Premiere Pro for Teams](/products/adobe-premiere-pro-teams)** is the editing application. It offers multi-track and multi-camera timelines, Lumetri colour grading, Essential Graphics and motion templates, speech-to-text captioning, Dynamic Link with After Effects, and broadcast and web delivery presets. It runs on Windows 10 and 11 and on macOS.\n- **[After Effects for Teams](/products/adobe-after-effects-teams)** is for motion graphics and visual effects: video intros, transitions, animated graphics, and removing or extracting objects with AI-assisted tools.\n- **[Audition for Teams](/products/adobe-audition-teams)** handles audio recording, mixing and restoration for video, podcasts and social content.\n- **[Frame.io for Teams](/products/adobe-frame-io-for-teams)** is for review and approval. It gives you one place to share, review and organise creative work, with unlimited projects, sharing and access controls, and a cloud storage allowance per licence.\n- **[Creative Cloud All Apps for Teams](/products/adobe-creative-cloud-all-apps-teams)** gives each named user the whole Adobe set, which includes Premiere Pro, After Effects and Audition along with Photoshop, Illustrator and Acrobat Pro.\n- **[Creative Cloud Single App for Teams](/products/adobe-creative-cloud-single-app-teams)** gives each named user one application of your choice, so seats can be mixed under one team agreement.\n- **[Creative Cloud for Enterprise](/products/adobe-creative-cloud-enterprise)** is the same applications under an enterprise identity and governance model, quoted individually.\n\nOn today's catalogue, Premiere Pro costs {{price:adobe-premiere-pro-teams}} a year per named user, After Effects {{price:adobe-after-effects-teams}}, Audition {{price:adobe-audition-teams}} and Frame.io {{price:adobe-frame-io-for-teams}}, all excluding GST. All Apps is {{price:adobe-creative-cloud-all-apps-teams}} and a single-app seat is {{price:adobe-creative-cloud-single-app-teams}}. These figures are indicative until quoted."
+        "markdown": "- **[Premiere Pro for Teams](/products/adobe-premiere-pro-teams)** is the editing application. It offers multi-track and multi-camera timelines, Lumetri colour grading, Essential Graphics and motion templates, speech-to-text captioning, Dynamic Link with After Effects, and broadcast and web delivery presets. It runs on Windows 10 and 11 and on macOS.\n- **[After Effects for Teams](/products/adobe-after-effects-teams)** is for motion graphics and visual effects: video intros, transitions, animated graphics, and removing or extracting objects with AI-assisted tools.\n- **[Audition for Teams](/products/adobe-audition-teams)** handles audio recording, mixing and restoration for video, podcasts and social content.\n- **[Frame.io for Teams](/products/adobe-frame-io-for-teams)** is for review and approval. It gives you one place to share, review and organise creative work, with unlimited projects, sharing and access controls, and a cloud storage allowance per licence.\n- **[Creative Cloud All Apps for Teams](/products/adobe-creative-cloud-all-apps-teams)** gives each named user the whole Adobe set, which includes Premiere Pro, After Effects and Audition along with Photoshop, Illustrator and Acrobat Pro.\n- **[Creative Cloud Single App for Teams](/products/adobe-creative-cloud-single-app-teams)** gives each named user one application of your choice, so seats can be mixed under one team agreement.\n- **[Creative Cloud for Enterprise](/products/adobe-creative-cloud-enterprise)** is the same applications under an enterprise identity and governance model, quoted individually.\n\nOn today's catalogue, Premiere Pro costs {{price:adobe-premiere-pro-teams}} a year per named user, After Effects {{price:adobe-after-effects-teams}}, Audition {{price:adobe-audition-teams}} and Frame.io {{price:adobe-frame-io-for-teams}}, all excluding GST. All Apps is {{price:adobe-creative-cloud-all-apps-teams}} and a single-app seat is {{price:adobe-creative-cloud-single-app-teams}}. These figures are indicative until quoted.\n- **[Autodesk Flame](/products/autodesk-flame)** is a visual effects, compositing and finishing application, aimed at specialist post-production work rather than everyday editing.\n- **[Autodesk Media and Entertainment Collection](/products/autodesk-media-entertainment-collection)** bundles Autodesk 3D animation, modelling and visual effects tools in one subscription."
       },
       {
-        "heading": "How to choose between the applications",
-        "markdown": "Work backwards from what the team actually delivers.\n\n**Interviews, explainers and corporate video.** Premiere Pro alone is usually enough. Add Audition if you record voice-overs or fix noisy location sound often.\n\n**Ads, brand films and social content with animated graphics.** Premiere Pro plus After Effects, with Dynamic Link so graphics update inside the edit without a rendered export in between. Whoever builds titles and animation may need After Effects but never open Premiere.\n\n**Client-heavy work.** If feedback is currently collected through email threads and messaging apps, Frame.io is worth a trial. It matters most when several stakeholders must approve a cut and versions are getting mixed up."
+        "heading": "How to choose video editing software",
+        "markdown": "Work backwards from what the team actually delivers.\n\n**Interviews, explainers and corporate video.** Premiere Pro alone is usually enough. Add Audition if you record voice-overs or fix noisy location sound often.\n\n**Ads, brand films and social content with animated graphics.** Premiere Pro plus After Effects, with Dynamic Link so graphics update inside the edit without a rendered export in between. Whoever builds titles and animation may need After Effects but never open Premiere.\n\n**Client-heavy work.** If feedback is currently collected through email threads and messaging apps, Frame.io is worth a trial. It matters most when several stakeholders must approve a cut and versions are getting mixed up.\n\n**High-end visual effects and finishing.** Studios doing this work may look at Autodesk Flame or the Media and Entertainment Collection instead of, or beside, the Adobe tools. Ask us if this is your workflow so we can check fit before you buy."
       },
       {
         "heading": "All Apps or Single App: where the line falls",
         "markdown": "This is the decision that changes your annual bill the most.\n\nAccording to our Creative Cloud facts, All Apps costs less per user at around four single applications, and it also removes the work of tracking who has which tool. Below that, single-app subscriptions cost less. A team agreement can hold a mix, so you decide per seat, not per team.\n\n- **Editor who only edits:** Single App (Premiere Pro).\n- **Motion designer who also edits and retouches stills:** worth comparing the total of the single apps against All Apps.\n- **Producer or creative lead who moves between video, design and documents:** All Apps.\n- **Voice or sound specialist:** Single App (Audition).\n\nTwo cautions. First, do not buy All Apps for everyone because it is simpler: the usual finding in any studio is that two or three people need it and the rest need one or two applications each. Second, remember that Premiere Pro, After Effects and Audition all arrive with All Apps, so a video team that needs all three is usually better off there than on three separate seats. Our article on [what Creative Cloud costs a business in India](/blog/adobe-creative-cloud-price-in-india) walks through the audit."
+      },
+      {
+        "heading": "Premiere Pro vs After Effects vs Audition vs Creative Cloud",
+        "markdown": "| Product | Best for | Typical user |\n|---|---|---|\n| Premiere Pro | Editing footage, colour, captions and delivery | Editors and in-house video teams |\n| After Effects | Motion graphics, titles and visual effects | Motion designers and ad or social content teams |\n| Audition | Recording, mixing and restoring audio | Sound editors, podcasters and video teams |\n| Creative Cloud All Apps | The whole Adobe set, including all three applications above | Producers and creative leads who use four or more applications |\n\nPrices are in the main table above. A team agreement can mix All Apps and single-app seats, so you decide per person."
       },
       {
         "heading": "Licensing: named users, Teams and Enterprise",
@@ -1279,37 +1483,56 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "slug": "adobe-premiere-pro-teams",
         "use": "Professional video editing, colour, captions and delivery.",
-        "whoFor": "Editors and in-house video teams."
+        "whoFor": "Editors and in-house video teams.",
+        "type": "Video editing"
       },
       {
         "slug": "adobe-after-effects-teams",
         "use": "Motion graphics, titles and visual effects for video.",
-        "whoFor": "Motion designers and ad or social content teams."
+        "whoFor": "Motion designers and ad or social content teams.",
+        "type": "Motion graphics and visual effects"
       },
       {
         "slug": "adobe-audition-teams",
         "use": "Audio recording, mixing and restoration for video and podcasts.",
-        "whoFor": "Sound editors, podcasters and video teams with audio needs."
+        "whoFor": "Sound editors, podcasters and video teams with audio needs.",
+        "type": "Audio editing and mixing"
       },
       {
         "slug": "adobe-frame-io-for-teams",
         "use": "Share cuts, collect feedback and track approvals in one place.",
-        "whoFor": "Teams working with clients or many stakeholders."
+        "whoFor": "Teams working with clients or many stakeholders.",
+        "type": "Review and approval"
       },
       {
         "slug": "adobe-creative-cloud-all-apps-teams",
         "use": "Whole Adobe set including Premiere Pro, After Effects and Audition.",
-        "whoFor": "Producers using four or more applications regularly."
+        "whoFor": "Producers using four or more applications regularly.",
+        "type": "Full Adobe application set"
       },
       {
         "slug": "adobe-creative-cloud-single-app-teams",
         "use": "One Adobe application per named user, mixable within a team.",
-        "whoFor": "Specialists such as editors who need only one tool."
+        "whoFor": "Specialists such as editors who need only one tool.",
+        "type": "Single application per user"
       },
       {
         "slug": "adobe-creative-cloud-enterprise",
         "use": "Creative Cloud with federated sign-in and enterprise-owned storage.",
-        "whoFor": "Large teams needing identity control and asset ownership."
+        "whoFor": "Large teams needing identity control and asset ownership.",
+        "type": "Enterprise Adobe plan"
+      },
+      {
+        "slug": "autodesk-flame",
+        "use": "Visual effects, compositing and finishing for film and video",
+        "whoFor": "Post-production facilities with specialist VFX and finishing work",
+        "type": "VFX and finishing"
+      },
+      {
+        "slug": "autodesk-media-entertainment-collection",
+        "use": "Autodesk 3D animation, modelling and visual effects tools in one subscription",
+        "whoFor": "Studios producing animation and visual effects",
+        "type": "3D animation and VFX bundle"
       }
     ],
     "faqs": [
@@ -1322,10 +1545,6 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "answer": "Yes. All Apps gives each named user the full Adobe application set, including all three. Do not add separate After Effects or Audition seats for someone who already has All Apps; check each user before finalising the order."
       },
       {
-        "question": "Can we mix All Apps and single-app seats?",
-        "answer": "Yes. A team agreement can hold both, and each seat can be set per person. That is usually the right setup: a few creative leads on All Apps and specialists on the single application they actually use."
-      },
-      {
         "question": "What hardware do I need for Premiere Pro?",
         "answer": "It depends on your footage. Interviews and corporate video run well on 16 to 32 GB RAM and a mid-range GPU. For 4K multi-camera and colour work, plan for 32 GB or more, a GPU with 8 GB of video memory or more, and NVMe storage. Check Adobe's published requirements before buying machines."
       },
@@ -1336,10 +1555,6 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "What is the difference between Teams and Enterprise?",
         "answer": "Teams uses Adobe-managed identities and suits most organisations. Enterprise adds single sign-on against your directory, enterprise-owned storage that stays when a seat is reclaimed, and managed deployment. It is usually worth considering at around fifty creative seats or for compliance needs. Enterprise pricing is quoted individually."
-      },
-      {
-        "question": "Can a leaver's licence be given to a new editor?",
-        "answer": "Yes. Adobe business licences are per named user, and the administrator can unassign a seat in the Admin Console and assign it to someone else. This keeps the entitlement with the company rather than with an individual."
       },
       {
         "question": "How do I get a quotation and GST invoice for Adobe video tools?",
@@ -1368,8 +1583,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "The hidden cost of unused software licences"
       }
     ],
-    "title": "Video Editing Software in India – Premiere Pro, After Effects & Creative Cloud | Prices",
-    "description": "Video editing software in India: Premiere Pro, After Effects and Creative Cloud compared, with prices excluding GST. Get a quote today."
+    "title": "Video Editing Software – Premiere Pro in India | TechZoid",
+    "description": "Video editing software in India: compare Premiere Pro, After Effects, Audition and Creative Cloud for Teams. Prices excl. GST, GST invoice. Get a quote today."
   },
   "web-application-firewall": {
     "slug": "web-application-firewall",

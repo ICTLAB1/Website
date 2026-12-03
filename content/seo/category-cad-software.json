@@ -1,7 +1,7 @@
 {
  "slug": "cad-software",
  "h1": "CAD Software in India: AutoCAD, Revit, Fusion & More",
- "intro": "CAD software is what engineers, architects, designers and manufacturers use to draw, model and document things before they are built. In India the choice usually starts with AutoCAD, but the right tool depends on whether you produce drawings, building models, road corridors or machined parts. Picking the wrong category costs more than picking the wrong edition.\n\nThis guide explains the main types of CAD, how to choose between them, how Autodesk licensing works for an Indian business, and the mistakes we see most often. The comparison table below lists the CAD products we supply, with today's price pulled from our catalogue. Prices are annual, exclude 18% GST and are indicative until confirmed in a written quotation.\n\nIt is written for office managers, IT heads and design leads who have to sign off a purchase, not only for the person who will use the software.",
+ "intro": "CAD, or computer-aided design, software is used to draw, model and document buildings, machines and products before they are made. The right choice depends on four things: whether you need 2D drawings or 3D models, which discipline you work in (architecture, civil, mechanical or product design), what you can spend per person, and whether a named-user subscription suits how your team works.\n\nThe table below lists the CAD products we supply, with the price from our catalogue. Prices are annual, exclude GST and are indicative until confirmed in a written quotation.",
  "sections": [
   {
    "heading": "What is CAD software?",
@@ -13,7 +13,11 @@
   },
   {
    "heading": "How to choose CAD software",
-   "markdown": "Work through these questions in order:\n\n- **What do you hand over?** Drawings in DWG, machine-ready toolpaths, or a coordinated building model.\n- **What do your clients and consultants require?** Some public and large private projects specify BIM. Some supply chains expect DWG.\n- **How many people, and how often?** A daily user and a person who opens a drawing twice a month should not necessarily hold the same licence.\n- **Which operating system?** Revit, Civil 3D and Inventor are Windows-only. Fusion runs on Windows and macOS. AutoCAD on macOS has a feature set that differs from the Windows release.\n- **What hardware do you have?** Our catalogue notes for AutoCAD suggest 16 GB RAM minimum and 32 GB for large drawings and 3D work, with a DirectX 12 capable GPU with 4 GB VRAM or more. Heavier tools such as Revit and Civil 3D ask for more memory.\n- **Do you need a bundle?** If one person genuinely uses two or three Autodesk products, a collection may cost less than separate subscriptions.\n\nIf you are still unsure, ask for a comparison before buying. We would rather size the licence to the work than sell a larger one."
+   "markdown": "Decide in this order. Each answer narrows the list.\n\n- **2D or 3D?** If you hand over plans, sections and details as drawings, 2D drafting in AutoCAD or AutoCAD LT covers it. If you design objects or buildings in three dimensions and take drawings from the model, you need a 3D or BIM tool such as Revit, Inventor, Fusion or SketchUp.\n- **Which discipline?** Architects look at AutoCAD, Revit, Revit LT and SketchUp. Civil and infrastructure teams look at Civil 3D. Mechanical and product teams look at Inventor and Fusion. Visualisation work often uses 3ds Max.\n- **What do clients and consultants require?** Many Indian supply chains exchange DWG files, which favours AutoCAD or AutoCAD LT. Some public and large private projects specify BIM, which means Revit.\n- **What is the budget per person?** Price each seat, not the team. A drafter who only produces 2D drawings does not need a 3D or BIM seat, and a reviewer who opens a drawing occasionally may only need AutoCAD web or a contributor seat. Current prices are in the table above.\n- **Which licence type?** Autodesk products are sold as named-user subscriptions, one person per seat. If one person uses two or three Autodesk products, a collection can cost less than separate seats. Occasional users can be covered by Flex tokens.\n- **Which operating system and hardware?** Revit, Civil 3D and Inventor run on Windows only. Fusion runs on Windows and macOS. 3D and BIM work needs more memory than 2D drafting, so check the publisher's published requirements before buying.\n\nIf you are still unsure, ask us for a comparison before buying. We would rather size the licence to the work than sell a larger one."
+  },
+  {
+   "heading": "AutoCAD vs AutoCAD LT vs Revit vs Fusion vs SketchUp",
+   "markdown": "A short comparison of the five tools buyers most often weigh up. Prices are in the main table above.\n\n| Product | Best for | 2D/3D | Typical user |\n|---|---|---|---|\n| AutoCAD | General drafting and design with industry toolsets, working in DWG | 2D and 3D | Architects, engineers and drafters |\n| AutoCAD LT | Plain 2D drafting and documentation | 2D only | Drafters and small teams that never model in 3D |\n| Revit | Building information modelling across architecture, structure and services | 3D BIM, with 2D drawings generated from the model | BIM-led design practices and engineers |\n| Fusion | Mechanical and product design with CAD, CAM and simulation in one cloud-connected tool | 3D | Product designers and machine shops |\n| SketchUp | Fast 3D concept modelling and presentation | 3D, with 2D drawings through its LayOut companion | Architects, interior and landscape designers |\n\nThey are not direct substitutes. AutoCAD and AutoCAD LT produce drawings, Revit produces a building model, Fusion is aimed at manufacturing and SketchUp at quick 3D design. Our articles on [Revit vs AutoCAD](/blog/revit-vs-autocad) and [AutoCAD vs AutoCAD LT](/blog/autocad-vs-autocad-lt) go into more detail."
   },
   {
    "heading": "CAD licensing types explained",
@@ -32,62 +36,104 @@
   {
    "slug": "autocad",
    "use": "2D drafting and 3D design with industry toolsets included",
-   "whoFor": "Architects, engineers and drafters who work in DWG daily"
+   "whoFor": "Architects, engineers and drafters who work in DWG daily",
+   "type": "2D and 3D design"
   },
   {
    "slug": "autocad-lt",
    "use": "2D drafting, drawing and documentation",
-   "whoFor": "Teams that only need 2D; confirm LT renewals first"
+   "whoFor": "Teams that only need 2D; confirm LT renewals first",
+   "type": "2D drafting"
   },
   {
    "slug": "autocad-web",
    "use": "Viewing, annotating and editing DWG files in a browser or on mobile",
-   "whoFor": "Site staff and reviewers who need light access"
+   "whoFor": "Site staff and reviewers who need light access",
+   "type": "Browser-based DWG viewing and editing"
   },
   {
    "slug": "autocad-revit-lt-suite",
    "use": "Revit LT and AutoCAD LT together",
-   "whoFor": "Small architectural practices doing BIM and 2D drafting"
+   "whoFor": "Small architectural practices doing BIM and 2D drafting",
+   "type": "2D drafting and simplified BIM"
+  },
+  {
+   "slug": "revit",
+   "use": "Full BIM modelling for architecture, structure and building services",
+   "whoFor": "Practices and engineers delivering BIM-led building projects",
+   "type": "3D BIM modelling"
+  },
+  {
+   "slug": "autodesk-revit-lt",
+   "use": "Simplified 3D BIM for architectural design and documentation",
+   "whoFor": "Small architecture practices starting with BIM",
+   "type": "Simplified 3D BIM"
+  },
+  {
+   "slug": "aec-collection",
+   "use": "Revit, AutoCAD, Civil 3D, Navisworks Manage, Infraworks and more in one subscription",
+   "whoFor": "Practices where people use two or more Autodesk AEC tools",
+   "type": "AEC software bundle"
+  },
+  {
+   "slug": "sketchup-pro",
+   "use": "3D modelling for concept design, interiors and presentation",
+   "whoFor": "Architects, interior designers and landscape designers who model quickly in 3D",
+   "type": "3D modelling"
+  },
+  {
+   "slug": "3ds-max",
+   "use": "3D modelling, animation and rendering",
+   "whoFor": "Visualisation artists producing architectural and product renders",
+   "type": "3D modelling and rendering"
   },
   {
    "slug": "autodesk-civil-3d",
    "use": "Roads, drainage, grading and infrastructure design",
-   "whoFor": "Civil engineers and survey and infrastructure consultants"
+   "whoFor": "Civil engineers and survey and infrastructure consultants",
+   "type": "Civil infrastructure design"
   },
   {
    "slug": "autodesk-inventor",
    "use": "3D mechanical design, simulation and documentation",
-   "whoFor": "Mechanical engineers and product design teams"
+   "whoFor": "Mechanical engineers and product design teams",
+   "type": "3D mechanical design"
   },
   {
    "slug": "fusion-360",
    "use": "Cloud-connected CAD, CAM, simulation and PCB design",
-   "whoFor": "Product designers and small-batch manufacturers"
+   "whoFor": "Product designers and small-batch manufacturers",
+   "type": "3D CAD, CAM and simulation"
   },
   {
    "slug": "autodesk-fusion-for-design",
    "use": "Fusion with Design, Simulation and Manage extensions",
-   "whoFor": "Teams needing advanced design and simulation"
+   "whoFor": "Teams needing advanced design and simulation",
+   "type": "3D CAD with design extensions"
   },
   {
    "slug": "autodesk-fusion-for-manufacturing",
    "use": "Fusion with the Manufacturing Extension",
-   "whoFor": "Machine shops needing advanced CAM"
+   "whoFor": "Machine shops needing advanced CAM",
+   "type": "3D CAD with advanced CAM"
   },
   {
    "slug": "autodesk-fusion-contributor",
    "use": "Contributor access to Fusion and Fusion Manage workflows",
-   "whoFor": "Reviewers who take part without a full seat"
+   "whoFor": "Reviewers who take part without a full seat",
+   "type": "Review and collaboration access"
   },
   {
    "slug": "autodesk-alias-concept",
    "use": "Sketching, concept modelling and surfacing for industrial design",
-   "whoFor": "Industrial and automotive style designers"
+   "whoFor": "Industrial and automotive style designers",
+   "type": "Concept modelling and surfacing"
   },
   {
    "slug": "autodesk-product-design-manufacturing-collection",
    "use": "Inventor, AutoCAD, Fusion, Nastran and Vault in one subscription",
-   "whoFor": "Manufacturing engineers using several of these tools"
+   "whoFor": "Manufacturing engineers using several of these tools",
+   "type": "Manufacturing software bundle"
   }
  ],
  "faqs": [
@@ -100,24 +146,16 @@
    "answer": "CAD produces drawings or geometry. BIM produces a model of a building in which every element carries data, and plans, sections and schedules are views of that single model. Change a wall type once and every drawing updates. BIM takes more setup but reduces coordination errors."
   },
   {
-   "question": "Is AutoCAD LT the same as AutoCAD?",
-   "answer": "No. LT was the 2D-focused edition. Autodesk has consolidated the AutoCAD line, so if you hold an older LT entitlement we confirm the current equivalent before renewal rather than assuming a like-for-like swap. Our catalogue lists AutoCAD LT separately for new purchases."
+   "question": "What is the difference between AutoCAD and AutoCAD LT?",
+   "answer": "AutoCAD LT is the 2D-only edition for drafting and documentation. AutoCAD adds 3D modelling and the industry toolsets, such as Architecture and Mechanical. If your team only produces 2D drawings, LT may be enough. Check Autodesk's current terms for LT renewals and eligibility before ordering, and ask us if you hold an older LT entitlement."
   },
   {
    "question": "Can two people share one AutoCAD subscription?",
    "answer": "No. Current Autodesk subscriptions are named-user: one person per seat. A seat can be reassigned when someone leaves, but not rotated through a team. If several people need occasional access, Autodesk Flex tokens are the permitted way to cover it."
   },
   {
-   "question": "Is Autodesk Flex cheaper than a subscription?",
-   "answer": "Only for occasional use. Flex is billed per day of actual use, so it favours people who open a product a few days a year. For daily or weekly users a subscription is the better deal. Work from usage reports, not estimates, and remember tokens expire."
-  },
-  {
    "question": "Can I buy a perpetual AutoCAD licence in India?",
    "answer": "Perpetual AutoCAD licences are no longer sold. Existing perpetual licences keep working within their terms, but there is no upgrade path that restores perpetual licensing. New purchases are subscriptions. See our article on perpetual versus subscription licensing for the wider picture."
-  },
-  {
-   "question": "Does Fusion run on a Mac?",
-   "answer": "Yes. Fusion supports Windows and macOS, unlike Revit, Civil 3D and Inventor, which are Windows-only. It also needs a persistent internet connection for cloud data. Confirm the currently supported operating system versions on Autodesk's published requirements before buying."
   },
   {
    "question": "What do I need to place an Autodesk order with TechZoid?",
@@ -125,6 +163,26 @@
   }
  ],
  "related": [
+  {
+   "href": "/bim-software",
+   "label": "BIM software in India"
+  },
+  {
+   "href": "/architecture-software",
+   "label": "Architecture software in India"
+  },
+  {
+   "href": "/blog/best-cad-software-india",
+   "label": "Best CAD software in India"
+  },
+  {
+   "href": "/blog/revit-vs-autocad",
+   "label": "Revit vs AutoCAD"
+  },
+  {
+   "href": "/blog/autocad-vs-autocad-lt",
+   "label": "AutoCAD vs AutoCAD LT"
+  },
   {
    "href": "/blog/autocad-subscription-versus-the-alternatives",
    "label": "AutoCAD subscription versus the alternatives"
@@ -140,10 +198,6 @@
   {
    "href": "/blog/autodesk-aec-collection-explained",
    "label": "The AEC Collection explained"
-  },
-  {
-   "href": "/bim-software",
-   "label": "BIM software in India"
   }
  ],
  "needsVerification": [
@@ -152,6 +206,9 @@
   "Statement that AutoCAD DWG is the common exchange format in Indian practice (general knowledge).",
   "Heavier requirements for Revit/Civil 3D than AutoCAD (from catalogue: 32 GB recommended).",
   "Fusion extension detail for Fusion for Design / Manufacturing edition descriptions taken from catalogue short descriptions only.",
-  "Whether Flex eligibility covers each listed product; text tells reader to check Autodesk's current eligible list."
+  "Whether Flex eligibility covers each listed product; text tells reader to check Autodesk's current eligible list.",
+  "SketchUp Pro described as 3D modelling with LayOut for 2D documentation, and 3ds Max as 3D modelling, animation and rendering (general publisher knowledge; check against catalogue descriptions).",
+  "AutoCAD LT described as 2D only and AutoCAD as adding 3D and industry toolsets (well-established); confirm current LT renewal terms and the claim in the replaced FAQ about LT consolidation, which was removed.",
+  "Maya and CorelDRAW excluded from the CAD product list as animation and graphics tools rather than CAD."
  ]
 }

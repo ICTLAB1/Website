@@ -1,7 +1,20 @@
 {
  "slug": "revit",
  "displayName": "Revit",
- "intro": "Revit is Autodesk's building information modelling (BIM) application. Instead of drawing lines that represent a building, you build a model of walls, floors, columns, ducts and doors as objects with real properties. Plans, sections, elevations, schedules and quantities are all views of that one model, so a change made once updates everywhere it appears.\n\nIn India the buyers are architecture firms, structural and MEP consultants, project management consultancies and larger contractors, especially on public-sector and large private projects where BIM deliverables are specified. It is also where the swing from drawing to modelling is hardest, because the benefit arrives only after your templates and component library are ready.\n\nOne named-user Revit subscription is currently {{price:revit}} per year excluding GST, or {{gst:revit}} including 18% GST. Your written quotation fixes the final price.",
+ "seoTitle": "Revit Software – Buy Licence in India | TechZoid",
+ "seoDescription": "Revit software for building information modelling (BIM). See the licence price in India, who it suits and how it compares with AutoCAD, with a GST invoice.",
+ "h1": "Revit Software",
+ "subheading": "Price and licence options in India, with a GST invoice",
+ "whatIs": "Revit is Autodesk's building information modelling (BIM) software. Instead of drawing lines, you build a model of walls, floors, columns, ducts and doors as objects that carry real information such as type, size and level.\n\nPlans, sections, elevations, schedules and quantities are all views of that one model, so a change made once updates everywhere. Architects, structural engineers and MEP consultants use it to design and document buildings and to coordinate between disciplines.",
+ "features": [
+  "Parametric modelling of walls, floors, roofs, doors, ducts and structure",
+  "Plans, sections, elevations and 3D views generated from one model",
+  "Schedules and quantities taken from the model",
+  "Architecture, structure and MEP tools in one application",
+  "Shared model for coordination between disciplines",
+  "Named-user annual subscription"
+ ],
+ "intro": "Revit is Autodesk's building information modelling (BIM) software, used by architects, structural and MEP consultants and contractors to model a building once and produce drawings, schedules and quantities from it.\n\nOne named-user Revit subscription is currently {{price:revit}} per year excluding GST, or {{gst:revit}} including 18% GST. Your written quotation fixes the final price.",
  "included": "The Revit subscription in our catalogue covers these capabilities:\n\n- Parametric architectural, structural and MEP modelling\n- Automatic generation of drawings, schedules and quantities from the model\n- Worksharing, so several people can work on one model\n- Clash coordination with Navisworks\n- A family editor for building custom components\n- IFC import and export for open BIM exchange\n- Autodesk Docs integration for shared project files\n\nIt is a single named-user entitlement, billed annually. Ask us for quotations if you want a different term.",
  "whoFor": "**Where Revit pays back:**\n\n- An architectural practice that issues full coordinated drawing sets and wants plans, sections and schedules to stay in step\n- A structural or building-services consultancy that must coordinate with an architect's model\n- A developer or contractor's technical office taking quantities straight from the model\n- Firms bidding for projects that ask for a BIM execution plan or IFC deliverables\n\n**Where it is the wrong purchase:**\n\n- A drawing office whose output is 2D detail sheets and plot files only\n- A small team with no time to build templates and families before the first live project\n- Anyone who expects to run it on a Mac, because there is no macOS release\n\nThe cost that surprises people is rarely the licence. It is the weeks of setup and training before a model is as fast to produce as the drawings it replaces.",
  "vs": {

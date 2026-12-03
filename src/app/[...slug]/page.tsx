@@ -41,6 +41,8 @@ type PageProps = { params: Promise<{ slug: string[] }> };
  * a prerender that only refreshes on redeploy.
  */
 
+const AUTHORED_DESCRIPTIONS = new Set(["adobe-illustrator", "adobe-acrobat-pro", "adobe-creative-cloud", "adobe-after-effects"]);
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const page = await getPage(slug.join("/"));
@@ -57,6 +59,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildMetadata({
     title: page.title,
     description: page.description,
+    // Written to 150–160 characters for the plain product-name searches.
+    finalDescription: AUTHORED_DESCRIPTIONS.has(page.slug) && page.description.length >= 150 && page.description.length <= 160,
     path: `/${page.slug}`,
     keywords: page.keywords,
     languages: hreflangFor(`/${page.slug}`),

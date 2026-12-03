@@ -1,0 +1,119 @@
+{
+ "slug": "microsoft-365-business-premium",
+ "displayName": "Microsoft 365 Business Premium",
+ "seoTitle": "Microsoft 365 Premium – Price & Licence in India | TechZoid",
+ "seoDescription": "Microsoft 365 Business Premium adds device management and security to desktop Office apps. See the licence price in India, with a GST invoice or quotation.",
+ "h1": "Microsoft 365 Business Premium",
+ "subheading": "Price and licence options in India, with a GST invoice",
+ "whatIs": "Microsoft 365 Business Premium is the top plan in the Business range. It has the same applications and services as Business Standard: desktop Office apps, business email, Teams, SharePoint and 1 TB of OneDrive per user.\n\nWhat it adds is control. Intune manages and can remotely wipe devices, Entra ID P1 adds conditional access, Defender for Office 365 checks attachments and links, and Azure Information Protection labels documents. It suits organisations of up to 300 seats that want to manage laptops and protect data without buying separate tools.",
+ "features": [
+  "Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones per user",
+  "Business email, Teams, SharePoint and 1 TB of OneDrive per user",
+  "Intune device management and remote wipe",
+  "Entra ID P1: conditional access and self-service password reset",
+  "Defender for Office 365 Plan 1: safe attachments and safe links",
+  "Azure Information Protection labelling",
+  "Windows 11 Business upgrade rights from a qualifying Windows Pro licence"
+ ],
+ "intro": "Microsoft 365 Business Premium is Business Standard plus a security and device-management layer: Intune, conditional access, Defender for Office 365 and information protection labelling. It suits organisations of up to 300 seats that want to manage devices and protect business data with one subscription.\n\nThe annual commitment, billed yearly, is {{price:microsoft-365-business-premium}} per user excluding GST, or {{gst:microsoft-365-business-premium}} including 18% GST. Website prices are indicative; a written quotation fixes the figure.",
+ "included": "Business Premium gives each licensed person everything in Business Standard, plus:\n\n- Intune device management and remote wipe\n- Entra ID P1: conditional access and self-service password reset\n- Defender for Office 365 Plan 1: safe attachments and safe links\n- Azure Information Protection labelling\n- Windows 11 Business upgrade rights from a qualifying Windows Pro licence (it does not license a bare machine)\n\nThe base is the same as Standard: installed Office apps, a 50 GB business mailbox, Teams, SharePoint and 1 TB of OneDrive. Premium is a capability that needs configuring. Read [the security you already own in Business Premium](/blog/microsoft-365-business-premium-security-you-already-own) before deciding.",
+ "whoFor": "**A good fit:**\n\n- People who use personal phones for work mail and need a PIN requirement and remote wipe\n- Finance approvers, directors and anyone who can authorise payments\n- Staff handling client confidential data under contract, such as accounting, legal, architecture and engineering firms\n- Organisations that must show access control to an auditor, a large customer or a tender evaluator\n\n**Probably not:**\n\n- Everyone in the company by default, if nobody will configure the policies; the cost is paid whether or not the features are used\n- Frontline staff who only need email and Teams; [Business Basic](/products/microsoft-365-business-basic) is enough\n\nIf only a minority hold Premium, enforce multi-factor authentication for every account, because accounts without Premium protection are still reachable by attackers.",
+ "vs": {
+  "alternative": "Microsoft 365 Business Standard",
+  "alternativeSlug": "microsoft-365-business-standard",
+  "intro": "Premium has the same applications and services as Standard and adds control: device management, conditional access, protection for email attachments and links, and document labelling.\n\nThe question is not which plan is better but who needs the extra layer. Plans can be mixed inside one tenant, so Premium can go to the people at highest risk and Standard to everyone else.",
+  "rows": [
+   {
+    "label": "Installed Word, Excel, PowerPoint, Outlook",
+    "thisProduct": "Yes, on up to five devices per user",
+    "alternative": "Yes, on up to five devices per user"
+   },
+   {
+    "label": "Business email, Teams, SharePoint, 1 TB OneDrive",
+    "thisProduct": "Yes",
+    "alternative": "Yes"
+   },
+   {
+    "label": "Intune device management and remote wipe",
+    "thisProduct": "Yes",
+    "alternative": "No"
+   },
+   {
+    "label": "Entra ID P1 conditional access, self-service password reset",
+    "thisProduct": "Yes",
+    "alternative": "No"
+   },
+   {
+    "label": "Defender for Office 365 Plan 1 (safe attachments, safe links)",
+    "thisProduct": "Yes",
+    "alternative": "No"
+   },
+   {
+    "label": "Azure Information Protection labelling",
+    "thisProduct": "Yes",
+    "alternative": "No"
+   },
+   {
+    "label": "Annual price (ex GST)",
+    "thisProduct": "{{price:microsoft-365-business-premium}}",
+    "alternative": "{{price:microsoft-365-business-standard}}"
+   },
+   {
+    "label": "Seat maximum",
+    "thisProduct": "300",
+    "alternative": "300"
+   }
+  ],
+  "verdict": "Choose Premium for people who use personal phones for work, who can authorise payments, who handle client confidential data, or where you must prove access control. Choose [Business Standard](/products/microsoft-365-business-standard) for general office staff. Compare the per-seat difference with what Premium may replace, such as a separate endpoint protection product, a mobile device management tool or an email security gateway."
+ },
+ "licensingHeading": "Licensing and the 300-seat limit",
+ "licensing": "Microsoft 365 Business plans are licensed per **user**. Each person who needs the services gets a licence, and plans can be mixed inside one tenant. Installed apps can be used on up to five PCs or Macs, five tablets and five phones per user.\n\nThe three Business plans share one limit: 300 seats in a tenant, counted across Basic, Standard and Premium combined. If you expect to pass 300 users, plan the move to an Enterprise plan before you need it; see our [Microsoft 365 licensing guide for Indian businesses](/blog/microsoft-365-licensing-guide-for-indian-businesses).\n\nThe Windows 11 Business right is an upgrade right from a qualifying Windows Pro licence, not a licence for a bare machine; see [Windows 11 Pro versus Enterprise for business](/blog/windows-11-pro-versus-enterprise-for-business).\n\nThe catalogue lists Business Premium as an annual commitment, billed yearly. If you want a monthly or multi-year term quoted, [ask for a quotation](/enquiry).",
+ "sysreq": "- The installed apps run on current versions of Windows and macOS; confirm the supported versions on Microsoft's published page before buying hardware\n- Device management with Intune applies to enrolled devices; confirm which operating systems and device types you need to cover\n- The Windows 11 Business upgrade needs a qualifying Windows Pro licence already on the machine\n- Requirements change over time, so check Microsoft's page for the release you plan to deploy",
+ "faqs": [
+  {
+   "question": "What does Microsoft 365 Business Premium include?",
+   "answer": "Everything in Business Standard, plus Intune device management and remote wipe, Entra ID P1 conditional access and self-service password reset, Defender for Office 365 Plan 1 and Azure Information Protection labelling."
+  },
+  {
+   "question": "Is Business Premium worth it over Standard?",
+   "answer": "It is worth it for people who use personal phones for work, handle client confidential data or can authorise payments, and for organisations that must show access control. It adds cost without protection if nobody configures it."
+  },
+  {
+   "question": "Does Business Premium include antivirus for laptops?",
+   "answer": "This page does not claim endpoint antivirus. Read [the security you already own in Business Premium](/blog/microsoft-365-business-premium-security-you-already-own) for what the subscription covers before you buy separate protection."
+  },
+  {
+   "question": "Does Premium include Windows?",
+   "answer": "It includes Windows 11 Business upgrade rights from a qualifying Windows Pro licence. It does not license a bare machine."
+  },
+  {
+   "question": "How much does Microsoft 365 Business Premium cost in India?",
+   "answer": "The annual price per user is in the table at the top of this page, excluding GST and including 18% GST. It is indicative until a written quotation fixes it."
+  },
+  {
+   "question": "Can I give Premium to some staff and Standard to others?",
+   "answer": "Yes. Licences are assigned per user, so one tenant can hold several plans, up to 300 seats in total. Policies apply to the people who hold the licences for them, so enforce multi-factor authentication for everyone."
+  },
+  {
+   "question": "How many users can Business Premium have?",
+   "answer": "The Business plans share a limit of 300 seats in one tenant, counted across Basic, Standard and Premium together. Above that you need an Enterprise plan."
+  },
+  {
+   "question": "Do you supply it with a GST invoice?",
+   "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We can also help with deployment; see [Microsoft 365 services](/services/microsoft-365)."
+  }
+ ],
+ "related": [
+  "microsoft-365-business-standard",
+  "microsoft-365-business-basic",
+  "windows-11-pro-upgrade",
+  "microsoft-office-ltsc-professional-plus-2024"
+ ],
+ "needsVerification": [
+  "Premium feature list is taken from the existing plan comparison blog post; confirm against Microsoft's current plan page.",
+  "Whether Premium includes endpoint antivirus is not stated in the page; the text defers to the existing security blog post.",
+  "Supported device types for Intune enrolment are not stated.",
+  "Whether a plan can be switched mid-term depends on the agreement; text keeps this generic.",
+  "Link /blog/windows-11-pro-versus-enterprise-for-business is referenced in the existing blog; confirm it is live."
+ ]
+}

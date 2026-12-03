@@ -2,8 +2,22 @@
  "slug": "adobe-acrobat-pro-teams",
  "displayName": "Adobe Acrobat Pro for Teams",
  "seoName": "Adobe Acrobat Pro",
+ "seoTitle": "Adobe Acrobat Pro – Price & Licence in India | TechZoid",
+ "seoDescription": "Adobe Acrobat Pro for editing, signing and securing PDFs. See the annual Teams licence price in India, with a GST invoice or written quotation from TechZoid.",
+ "h1": "Adobe Acrobat Pro",
+ "subheading": "Price and licence options in India, with a GST invoice",
+ "whatIs": "Adobe Acrobat Pro is the full version of Adobe's PDF software. It lets you create PDFs, edit their text and images, combine and split files, fill and sign forms, protect documents with passwords and redact sensitive information.\n\nThe free Acrobat Reader only opens and annotates PDFs. Pro is for people who work on PDF documents, such as contracts, tender files and forms, rather than only reading them. The Teams edition adds an admin console and seats you can reassign between people.",
+ "features": [
+  "Edit text and images in existing PDFs",
+  "Create PDFs and combine or split files",
+  "Fill, sign and collect e-signatures on forms",
+  "Redact names and figures from documents",
+  "Compare two versions of a document",
+  "Password protection and permissions",
+  "Teams edition: named users with an admin console"
+ ],
  "licensingHeading": "How the subscription works",
- "intro": "Acrobat Pro is the PDF tool for people whose documents carry consequences: contracts that must be compared, tender files with names that must be removed, forms that must be collected and archives that must be kept in a stable format. The annual named-user Teams subscription is {{price:adobe-acrobat-pro-teams}} excluding GST, or {{gst:adobe-acrobat-pro-teams}} with 18% GST. A written quotation fixes the price.\n\nOur [PDF software guide](/pdf-software) explains the editions and how to choose between them. This page goes further into what Pro does in day-to-day work, so you can judge whether one particular team needs it.",
+ "intro": "Adobe Acrobat Pro is the PDF tool for creating, editing, signing, comparing and securing documents. It suits teams who handle contracts, tender files, forms and archives rather than only reading PDFs.\n\nThe annual named-user Teams subscription is {{price:adobe-acrobat-pro-teams}} excluding GST, or {{gst:adobe-acrobat-pro-teams}} with 18% GST. A written quotation fixes the price. Our [PDF software guide](/pdf-software) explains the editions and how to choose between them.",
  "included": "The capabilities that justify Pro over a basic editor, by task:\n\n- **Redaction.** Mark text, images or whole areas, then apply the redaction so content is removed from the file, not hidden under a box. Pro can also remove hidden data such as metadata, comments and embedded attachments before a file leaves your office.\n- **Comparison.** Open two versions of a contract or tender and see the differences listed, which is quicker and safer than reading both.\n- **Forms.** Turn a scanned or Word form into a fillable PDF, distribute it and gather responses.\n- **Archive and accessibility.** Save in archival PDF/A format and run an accessibility check for documents that must be readable with assistive tools.\n- **Batch work.** Run a repeatable sequence, for example OCR, rename and compress, across a folder of scans.\n- **Protection and signature.** Password and permission control, plus electronic signature requests and tracking.\n- **Platforms.** Windows, macOS, iOS and Android, with Microsoft 365 integration.\n\nThe included signature allowance is a fair-use one. High-volume or regulated signing is served by a separate Adobe product, which we can quote.",
  "whoFor": "**A good fit:**\n\n- Legal, company-secretary and compliance teams reviewing and redacting documents\n- Procurement and tender desks that issue and receive bid documents\n- HR and finance teams sharing records that contain personal data\n- Records and archive teams converting scans into searchable, long-term files\n- Any user on a Mac who needs more than reading\n\n**Probably not the right buy:**\n\n- Staff who only merge, sign or fill documents on Windows; [Standard](/products/adobe-acrobat-standard-teams) covers that\n- People already holding Creative Cloud All Apps, which includes Acrobat Pro\n- Occasional readers, for whom a free reader suffices\n\nA practical check: ask whether anyone has sent a document outside the company that they would not want to see changed or exposed. If yes, Pro's redaction and sanitising are the reason to buy.",
  "vs": {

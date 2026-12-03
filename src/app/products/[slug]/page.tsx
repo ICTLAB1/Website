@@ -33,7 +33,7 @@ import { effectivePriceMinor } from "@/lib/money";
 import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { productDescription, productTitle } from "@/lib/seo-copy";
 import { categoryPageFor, PRODUCT_GUIDES } from "@/lib/content/guides";
-import { GuidePriceBlock, ProductGuideIntro, ProductGuideSections, resolveProductGuide } from "@/components/catalogue/product-guide";
+import { GuidePriceBlock, ProductGuideIntro, ProductGuideSections, ProductGuideWhatIs, resolveProductGuide } from "@/components/catalogue/product-guide";
 import { currentCertifications } from "@/lib/queries/certifications";
 import { safeProductImage } from "@/lib/product-image";
 import { productRating, productReviews } from "@/lib/queries/reviews";
@@ -111,7 +111,10 @@ export async function generateMetadata({
      * composed from the product's name and its own sentence — see
      * `productDescription`. It never states a feature the record does not.
      */
-    description: product.seoDescription?.trim()
+    finalDescription: Boolean(PRODUCT_GUIDES[product.slug]?.seoDescription),
+    description: PRODUCT_GUIDES[product.slug]?.seoDescription
+      ? PRODUCT_GUIDES[product.slug]!.seoDescription!
+      : product.seoDescription?.trim()
       ? product.seoDescription.trim()
       : productDescription({
           name: PRODUCT_GUIDES[product.slug]?.seoName ?? PRODUCT_GUIDES[product.slug]?.displayName ?? product.name,
@@ -495,18 +498,28 @@ export default async function ProductDetailPage({ params }: PageProps) {
         items={[
           { label: "Home", href: "/" },
           { label: "Products", href: "/products" },
-          ...(parentCategory
+          ...(categoryLink
             ? [
+                // The buying guide for the category this product is sold in, e.g. "CAD software".
                 {
-                  label: parentCategory.name,
-                  href: `/products?category=${parentCategory.slug}`,
+                  label: categoryLink.label.replace(/ in India$/i, ""),
+                  href: categoryLink.href,
                 },
               ]
-            : []),
-          {
-            label: product.category.name,
-            href: `/products?category=${product.category.slug}`,
-          },
+            : [
+                ...(parentCategory
+                  ? [
+                      {
+                        label: parentCategory.name,
+                        href: `/products?category=${parentCategory.slug}`,
+                      },
+                    ]
+                  : []),
+                {
+                  label: product.category.name,
+                  href: `/products?category=${product.category.slug}`,
+                },
+              ]),
           { label: product.name },
         ]}
       />
@@ -576,9 +589,12 @@ export default async function ProductDetailPage({ params }: PageProps) {
               />
             ) : null}
             <h1 className="text-3xl leading-tight sm:text-[2.35rem]">
-              {guide ? `${guide.seoName ?? guide.displayName} – Price in India` : product.name}
+              {guide ? (guide.h1 ?? `${guide.seoName ?? guide.displayName} – Price in India`) : product.name}
             </h1>
           </div>
+          {guide?.subheading ? (
+            <p className="mt-2 max-w-2xl text-lead font-medium text-ink-600">{guide.subheading}</p>
+          ) : null}
 
           {hardware ? (
             <p className="mt-2 text-lead font-medium text-ink-600">
@@ -587,24 +603,41 @@ export default async function ProductDetailPage({ params }: PageProps) {
             </p>
           ) : null}
 
-          <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-ink-600">
-            {product.shortDescription}
-          </p>
+          {/*
+            A page written for the plain product name opens with its own two or
+            three sentences (what it is, who it is for, then the price line), so
+            the catalogue's one-liner is not repeated above it.
+          */}
+          {guide?.whatIs && !hardware ? null : (
+            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-ink-600">
+              {product.shortDescription}
+            </p>
+          )}
 
-          <AnswerBlock path={`/products/${product.slug}`} inline />
-
-          {guide && !hardware ? (
+          {guide?.whatIs && !hardware ? (
             <>
-              <GuidePriceBlock variants={product.variants} productName={guide.displayName} />
               <ProductGuideIntro guide={guide} />
+              <ProductGuideWhatIs guide={guide} />
+              <GuidePriceBlock variants={product.variants} productName={guide.displayName} />
+              <AnswerBlock path={`/products/${product.slug}`} inline />
             </>
-          ) : null}
+          ) : (
+            <>
+              <AnswerBlock path={`/products/${product.slug}`} inline />
+              {guide && !hardware ? (
+                <>
+                  <GuidePriceBlock variants={product.variants} productName={guide.displayName} />
+                  <ProductGuideIntro guide={guide} />
+                </>
+              ) : null}
+            </>
+          )}
 
           {categoryLink ? (
             <p className="mt-4 text-meta text-ink-600">
               Comparing options?{" "}
               <Link href={categoryLink.href} className="font-medium text-accent-700 underline underline-offset-2">
-                See the {categoryLink.label} buying guide
+                See all {categoryLink.label.replace(/ in India$/i, "").replace(/ Software$/, " software")}
               </Link>
               .
             </p>

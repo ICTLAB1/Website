@@ -81,10 +81,11 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
             : "Hardware is quoted to your configuration and quantity, with a GST invoice. Ask for today's price on a written quotation."}
         </p>
         <TableWrap className="mt-5">
-          <Table className="min-w-[44rem]">
+          <Table className="min-w-[48rem]">
             <thead>
               <tr>
                 <Th>Product</Th>
+                {guide.products.some((entry) => entry.type) ? <Th>Type</Th> : null}
                 <Th>Used for</Th>
                 <Th>Who it is for</Th>
                 <Th className="text-right">Price (excl. GST)</Th>
@@ -105,6 +106,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
                         {product.name}
                       </Link>
                     </Th>
+                    {guide.products.some((item) => item.type) ? <Td>{entry.type ?? ""}</Td> : null}
                     <Td>{entry.use}</Td>
                     <Td>{entry.whoFor}</Td>
                     <Td className="text-right">
