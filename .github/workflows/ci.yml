@@ -237,6 +237,47 @@ jobs:
           docker logs caddy-ci >&2 || true
           exit 1
 
+      - name: The real Caddyfile loads, and the other host redirects in one step
+        # deploy/Caddyfile is the live front door and nothing else reads it before
+        # a deploy, so it is loaded here with the real application behind it.
+        # The old-URL redirects live in the app; the other host (www) must pass
+        # them through in a single 301 rather than first hopping to the canonical
+        # host, and anything the app does not redirect must still go to the same
+        # path on the canonical host.
+        run: |
+          set -euo pipefail
+          docker run -d --name caddy-real --link app \
+            -e SITE_ADDRESS=':80' -e SITE_DOMAIN=example.test \
+            -e SITE_REDIRECT_FROM=www.example.test -e TLS_EMAIL=ci@example.test \
+            -p 8081:80 \
+            -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            caddy:2-alpine
+          ready=""
+          for attempt in $(seq 1 20); do
+            if curl -s -o /dev/null -H 'Host: example.test' http://localhost:8081/robots.txt; then ready=1; break; fi
+            sleep 1
+          done
+          if [ -z "$ready" ]; then
+            docker logs caddy-real >&2 || true
+            echo "::error::Caddy did not start with deploy/Caddyfile" >&2
+            exit 1
+          fi
+          probe() { curl -s -o /dev/null -D - -H "Host: $1" "http://localhost:8081$2" | tr -d '\r'; }
+          expect() { # host path status location
+            out="$(probe "$1" "$2")"
+            status="$(printf '%s\n' "$out" | head -1 | cut -d' ' -f2)"
+            location="$(printf '%s\n' "$out" | grep -i '^location:' | head -1 | cut -d' ' -f2-)"
+            if [ "$status" != "$3" ] || [ "$location" != "$4" ]; then
+              echo "::error::$1$2 gave $status ${location:-<no location>}; wanted $3 $4" >&2
+              exit 1
+            fi
+            echo "ok: $1$2 -> $status $location"
+          }
+          expect www.example.test /product-page 301 https://example.test/products
+          expect www.example.test /ar/product-page 301 https://example.test/products
+          expect www.example.test /about 301 https://example.test/about
+          expect example.test /product-page 301 /products
+
       - name: Container logs
         if: always()
         run: |
