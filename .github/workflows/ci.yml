@@ -246,10 +246,12 @@ jobs:
         # path on the canonical host.
         run: |
           set -euo pipefail
-          docker run -d --name caddy-real --link app \
-            -e SITE_ADDRESS=':80' -e SITE_DOMAIN=example.test \
+          # The app container shares the host's network, so Caddy does too, and
+          # reaches it as `app` through a hosts entry. It listens on 8081.
+          docker run -d --name caddy-real --network host \
+            --add-host app:127.0.0.1 \
+            -e SITE_ADDRESS=':8081' -e SITE_DOMAIN=example.test \
             -e SITE_REDIRECT_FROM=www.example.test -e TLS_EMAIL=ci@example.test \
-            -p 8081:80 \
             -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" \
             caddy:2-alpine
           ready=""
