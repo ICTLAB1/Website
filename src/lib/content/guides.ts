@@ -93,11 +93,15 @@ export const GUIDES_UPDATED = "2026-11-24";
  */
 const GUIDE_PRIORITY = ["cad-software", "bim-software", "video-editing-software", "architecture-software"];
 
+/** Products that are BIM tools first, even though the CAD guide lists them too. */
+const BIM_FIRST = new Set(["revit", "autodesk-revit-lt", "aec-collection", "autodesk-navisworks-simulate"]);
+
 /** The buying-guide page a product belongs to, if any. */
 export function categoryPageFor(productSlug: string): { href: string; label: string } | null {
   const matches = Object.values(CATEGORY_GUIDES).filter((guide) => guide.products.some((entry) => entry.slug === productSlug));
   if (matches.length === 0) return null;
   const rank = (slug: string) => {
+    if (BIM_FIRST.has(productSlug) && slug === "bim-software") return -1;
     const at = GUIDE_PRIORITY.indexOf(slug);
     return at === -1 ? GUIDE_PRIORITY.length : at;
   };
