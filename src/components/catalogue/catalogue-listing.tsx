@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EmptyState } from "@/components/ui/states";
 import { Pagination } from "@/components/ui/pagination";
 import { ButtonLink } from "@/components/ui/button";
+import { PriceDisclaimer } from "@/components/pricing/price-disclaimer";
 import { ProductGrid } from "@/components/marketing/product-card";
 import { FilterPanel, MobileFilterPanel, hasAnyFacet } from "@/components/catalogue/filter-panel";
 import { getFacets, listProducts, PAGE_SIZE, type CatalogueFilters } from "@/lib/queries/catalogue";
@@ -251,7 +252,8 @@ export async function CatalogueListing({
           />
         ) : (
           <>
-            <ProductGrid products={items} />
+            <ProductGrid products={items} layout="listing" />
+            <PriceDisclaimer className="mt-6" />
             <Pagination
               page={page}
               totalPages={totalPages}
