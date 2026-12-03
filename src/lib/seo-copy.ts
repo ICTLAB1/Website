@@ -168,6 +168,10 @@ const HARDWARE_FILLERS = [
   "One purchase order across brands.",
   "Hardware, licence and support on one quotation.",
   "Supplied against your purchase order.",
+  // Short on purpose. A hardware name that leaves 127–139 characters after the
+  // required sentences has room for nothing longer than about twenty, and every
+  // longer filler above overshoots 160 — which left seventy pages under 140.
+  "Quoted in INR.",
 ];
 const GENERAL_FILLERS = [
   "Software licensing, IT hardware and managed IT services for businesses across India.",

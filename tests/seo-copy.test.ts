@@ -99,3 +99,19 @@ describe("fitTitle", () => {
     expect(out).not.toMatch(/\s\S$/);
   });
 });
+
+describe("hardware product descriptions", () => {
+  // Seventy hardware pages were 127-139 characters: the required sentences left too little
+  // room for any filler but the new short one.
+  it("land in 140-160 for every name length that leaves 127-139 characters", () => {
+    for (let pad = 0; pad < 40; pad += 1) {
+      const name = `HP Elite Small Form Factor 800 G9${"x".repeat(pad)}`;
+      const d = productDescription({ name, shortDescription: "", kind: "hardware" });
+      expect(d.length, `${name} -> ${d.length}`).toBeGreaterThanOrEqual(140);
+      expect(d.length, `${name} -> ${d.length}`).toBeLessThanOrEqual(160);
+      expect(d).toMatch(/India/);
+      expect(d).toMatch(/GST invoice/);
+      expect(d).toMatch(/Get a quote today\.$/);
+    }
+  });
+});
