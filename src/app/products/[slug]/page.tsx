@@ -67,6 +67,15 @@ type PageProps = { params: Promise<{ slug: string }> };
  * a prerender that only refreshes on redeploy.
  */
 
+/**
+ * Titles written by hand for a product that has no guide to carry one. The
+ * Autodesk Construction Cloud landing page is titled as a guide, so the product
+ * page, which has the price, is titled for the price.
+ */
+const PRODUCT_TITLE_OVERRIDES: Record<string, string> = {
+  "autodesk-construction-cloud": "Autodesk Construction Cloud – Price & Licence | TechZoid",
+};
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
@@ -100,7 +109,9 @@ export async function generateMetadata({
      * was one pattern for the catalogue.
      */
     absoluteTitle: true,
-    title: PRODUCT_GUIDES[product.slug]?.seoTitle
+    title: PRODUCT_TITLE_OVERRIDES[product.slug]
+      ? PRODUCT_TITLE_OVERRIDES[product.slug]!
+      : PRODUCT_GUIDES[product.slug]?.seoTitle
       ? PRODUCT_GUIDES[product.slug]!.seoTitle!
       : PRODUCT_GUIDES[product.slug]
       ? productTitle(PRODUCT_GUIDES[product.slug]!.seoName ?? PRODUCT_GUIDES[product.slug]!.displayName, "software", { year: 2026 })
@@ -1133,7 +1144,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
         </section>
       ) : null}
 
-      <JsonLd data={productSchema} />
+      {/*
+        Product structured data only where there is a real price to put in its Offer.
+        Search Console reports "either offers, review, or aggregateRating should be
+        specified" for a Product with none of them, and a product page that shows
+        "Price on request" has no honest offer to declare. The visible text stays;
+        the markup goes. Nothing here may invent a price to satisfy the validator.
+      */}
+      {productSchema.offers ? <JsonLd data={productSchema} /> : null}
     </div>
   );
 }

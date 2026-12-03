@@ -23,6 +23,9 @@ import { landingPageContentFixes } from "./2026-11-landing-page-content-fixes";
 import { indicativePriceWording } from "./2026-12-indicative-price-wording";
 import { retargetLandingPages } from "./2026-12-retarget-landing-pages";
 import { constructionCloudTitle } from "./2026-12-construction-cloud-title";
+import { constructionCloudDescriptions } from "./2026-12-construction-cloud-descriptions";
+import { constructionCloudGuideTitle } from "./2026-12-construction-cloud-guide-title";
+import { mergeWhatIsMicrosoft365 } from "./2026-12-merge-what-is-microsoft-365";
 import { rejectedBlogPosts } from "./2026-11-rejected-blog-posts";
 import { footerQuoteAndSolutionLinks } from "./2026-11-footer-quote-and-solution-links";
 import { popularLinkCleanUrl } from "./2026-11-popular-link-clean-url";
@@ -273,6 +276,12 @@ export const contentMigrations: ContentMigration[] = [
   retargetLandingPages,
   /* Distinct title for the Construction Cloud landing page; after the migration that retitled it. */
   constructionCloudTitle,
+  /* Specific, distinct descriptions for the same two pages. */
+  constructionCloudDescriptions,
+  /* The landing page titled as a guide, the product page as the price page. */
+  constructionCloudGuideTitle,
+  /* One "What is Microsoft 365?" article; after the migration that published the newer one. */
+  mergeWhatIsMicrosoft365,
 ];
 
 export type { ContentMigration };
