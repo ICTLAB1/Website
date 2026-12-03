@@ -203,6 +203,18 @@ jobs:
                $compose exec -T app true </dev/null >/dev/null 2>&1 && break
                sleep 2
              done
+             # The Caddyfile is bind-mounted as one file. A pull replaces it with a new
+             # file, and the running container keeps holding the old one; `up -d` sees
+             # no change to the service and leaves Caddy alone, so an edit to the
+             # Caddyfile never took effect. Compare what the container reads with what
+             # is on disk, and recreate Caddy only when they differ (a few seconds
+             # of the front door restarting; certificates live in a volume).
+             caddy_new=$(sudo sha256sum /home/azureuser/app/deploy/Caddyfile | cut -d" " -f1)
+             caddy_live=$($compose exec -T caddy sha256sum /etc/caddy/Caddyfile </dev/null 2>/dev/null | cut -d" " -f1 || true)
+             if [ "$caddy_new" != "$caddy_live" ]; then
+               echo "Caddyfile changed since Caddy started; recreating caddy"
+               $compose up -d --force-recreate --no-deps caddy </dev/null
+             fi
              rc=0
              # Read as root: the file is in the azureuser home directory, which this user cannot open.
              sudo cat /home/azureuser/app/deploy/check-meta.mjs | $compose exec -T app node - || rc=$?
