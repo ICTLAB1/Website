@@ -24,12 +24,12 @@ const strip = (o) => { const rest = { ...o }; delete rest.needsVerification; ret
 // Search-result metadata for the category pages, written by hand rather than by the copywriter.
 const CATEGORY_META = {
   "cad-software": {
-    title: "CAD Software in India – AutoCAD, Revit, Fusion & More | Price & Buying Guide",
-    description: "Compare CAD software in India: AutoCAD, AutoCAD LT, Civil 3D, Inventor and Fusion, with prices excluding GST and how to choose. Get a quote today.",
+    title: "CAD Software India – Buy AutoCAD, Revit & More | TechZoid",
+    description: "CAD software in India: compare AutoCAD, AutoCAD LT, Revit, Fusion and SketchUp by 2D or 3D use, discipline and budget. Prices excl. GST. Get a quote today.",
   },
   "bim-software": {
-    title: "BIM Software in India – Revit, Revit LT, AEC Collection & Navisworks | Prices & Guide",
-    description: "BIM software in India: Revit, Revit LT, the AEC Collection and Navisworks compared, with prices excluding GST and how to choose. Get a quote today.",
+    title: "BIM Software in India – Revit & AEC Collection | TechZoid",
+    description: "BIM software in India: compare Revit, Revit LT, the AEC Collection and Navisworks, with prices excluding GST and how to choose. GST invoice. Get a quote today.",
   },
   "pdf-software": {
     title: "PDF Software in India – Adobe Acrobat Pro & Standard | Price & Buying Guide",
@@ -72,8 +72,12 @@ const CATEGORY_META = {
     description: "Antivirus and endpoint security for Indian businesses: Kaspersky and Sophos compared, quoted per device with a GST invoice from TechZoid. Get a quote today.",
   },
   "video-editing-software": {
-    title: "Video Editing Software in India – Premiere Pro, After Effects & Creative Cloud | Prices",
-    description: "Video editing software in India: Premiere Pro, After Effects and Creative Cloud compared, with prices excluding GST. Get a quote today.",
+    title: "Video Editing Software – Premiere Pro in India | TechZoid",
+    description: "Video editing software in India: compare Premiere Pro, After Effects, Audition and Creative Cloud for Teams. Prices excl. GST, GST invoice. Get a quote today.",
+  },
+  "architecture-software": {
+    title: "Architecture Software in India – Revit & AutoCAD | TechZoid",
+    description: "Architecture software in India: compare Revit, AutoCAD, SketchUp and the AEC Collection by BIM, 2D or visualisation use. Prices excl. GST. Get a quote today.",
   },
 };
 
@@ -109,6 +113,10 @@ writeFileSync(join(root, "src/lib/content/brand-guides.generated.ts"),
   `${banner}import type { BrandGuide } from "./guides";\n\nexport const BRAND_GUIDE_DATA: Record<string, BrandGuide> = ${JSON.stringify(brands, null, 2)};\n`);
 writeFileSync(join(root, "prisma/content-migrations/services.generated.ts"),
   `${banner}export type GeneratedService = { slug: string; name: string; category: string; summary: string; heroHeadline: string; problem: string; solution: string; benefits: string[]; process: Array<{ step: number; title: string; description: string }>; technologies: string[]; displayOrder: number; featured: boolean; faqs: Array<{ question: string; answer: string }> };\n\nexport const GENERATED_SERVICES: GeneratedService[] = ${JSON.stringify(Object.values(services), null, 2)};\n`);
+// The "What is" text and key features, for the content migration that puts them on the landing pages.
+const snippets = Object.fromEntries(Object.values(products).filter((p) => p.whatIs).map((p) => [p.slug, { whatIs: p.whatIs, features: p.features ?? [] }]));
+writeFileSync(join(root, "prisma/content-migrations/guide-snippets.generated.ts"),
+  `${banner}export const GUIDE_SNIPPETS: Record<string, { whatIs: string; features: string[] }> = ${JSON.stringify(snippets, null, 2)};\n`);
 writeFileSync(join(root, "prisma/content-migrations/seo-posts.generated.ts"),
   `${banner}export type SeoPost = { replaces?: { bodySha: string; faqSha: string }; slug: string; title: string; excerpt: string; category: string; tags: string[]; readMinutes: number; body: string; faqs: Array<{ question: string; answer: string }> };\nexport type SeoRefresh = { slug: string; newTitle: string; newExcerpt: string; appendBody: string; faqs: Array<{ question: string; answer: string }> };\n\nexport const SEO_POSTS: SeoPost[] = ${JSON.stringify(Object.values(posts), null, 2)};\n\nexport const SEO_REFRESHES: SeoRefresh[] = ${JSON.stringify(Object.values(refreshes), null, 2)};\n`);
 console.log(`${Object.keys(products).length} product guides, ${Object.keys(categories).length} category pages, ${Object.keys(brands).length} brand hubs, ${Object.keys(posts).length} posts, ${Object.keys(refreshes).length} refreshes`);

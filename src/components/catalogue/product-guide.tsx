@@ -90,6 +90,7 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
 export async function resolveProductGuide(guide: ProductGuide): Promise<ProductGuide> {
   const texts = [
     guide.intro,
+    guide.whatIs ?? "",
     guide.included,
     guide.whoFor,
     guide.vs.intro,
@@ -105,6 +106,7 @@ export async function resolveProductGuide(guide: ProductGuide): Promise<ProductG
   const resolved = {
     ...guide,
     intro: next(),
+    whatIs: ((value) => (guide.whatIs === undefined ? undefined : value))(next()),
     included: next(),
     whoFor: next(),
     vs: { ...guide.vs, intro: next(), verdict: next(), rows: guide.vs.rows },
@@ -120,6 +122,35 @@ const H2 = "mt-12 text-[1.6rem] font-bold text-graphite-900";
 
 export function ProductGuideIntro({ guide }: { guide: ProductGuide }) {
   return <Markdown body={guide.intro} className="prose-content mt-6 max-w-2xl text-[16px]" />;
+}
+
+/**
+ * "What is <product>?" and "Key features", for the pages written to be found by the
+ * plain product name. They sit above the price table: a visitor who searched the
+ * bare name wants to know what the thing is before what it costs.
+ */
+export function ProductGuideWhatIs({ guide }: { guide: ProductGuide }) {
+  if (!guide.whatIs) return null;
+  return (
+    <section aria-labelledby="what-is" className="mt-8 max-w-2xl">
+      <h2 id="what-is" className="text-[1.4rem] font-bold text-graphite-900">
+        What is {guide.displayName}?
+      </h2>
+      <Markdown body={guide.whatIs} className="prose-content mt-3 text-[16px]" />
+      {guide.features && guide.features.length > 0 ? (
+        <>
+          <h2 id="key-features" className="mt-8 text-[1.4rem] font-bold text-graphite-900">
+            Key features
+          </h2>
+          <ul className="prose-content mt-3 text-[16px]">
+            {guide.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+    </section>
+  );
 }
 
 export function ProductGuideSections({

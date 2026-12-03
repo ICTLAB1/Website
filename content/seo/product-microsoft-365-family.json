@@ -1,74 +1,87 @@
 {
  "slug": "microsoft-365-family",
  "displayName": "Microsoft 365 Family",
- "intro": "Microsoft 365 Family is the consumer subscription for a household. One subscription can be shared with other people in the same home, up to a limit set by Microsoft, each using their own sign-in and their own storage. It carries the desktop Office apps and cloud storage, in the same way Microsoft 365 Personal does for a single person.\n\nIt is a home plan. It is not licensed for organisational use, so it is not a way to cover the staff of an office, shop, clinic or school. A business should look at [Microsoft 365 Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium), which are built for organisations and managed by an administrator.\n\nOur catalogue lists Family for the household buyer. The price is not shown on the site and is confirmed on a written quotation; use the [enquiry form](/enquiry) to ask.",
- "included": "Microsoft 365 Family is a subscription, so apps and updates continue while it is active. In practical terms it gives a household:\n\n- Desktop versions of the core Office apps such as Word, Excel and PowerPoint for the people sharing it\n- Outlook for mail and calendar\n- OneDrive cloud storage, with an allowance for each person set by Microsoft\n- Sharing with other people in the household, up to Microsoft's limit\n- Updates for as long as the subscription runs\n\nIt does not give you business email on your own domain, a staff admin console, centrally enforced security policies or the controls an organisation needs to manage company data. Those belong to the Business plans.\n\nApp lists, storage amounts and the exact household limit are set by Microsoft and change, so ask us for the current description before you rely on a specific number.",
+ "intro": "Microsoft 365 Family is Microsoft's subscription for a household. One subscription covers up to six people, each with their own sign-in and their own cloud storage, using the desktop Office apps on their own devices. It is meant for people living together at home, not for colleagues and not for a business.\n\nBecause we list no price in the catalogue for this product, the site shows \"Price on enquiry\". The price is given on a written quotation: send a request through the [enquiry form](/enquiry), say how many people will use it, and we reply in writing. If only one person needs the apps, compare [Microsoft 365 Personal](/products/microsoft-365-personal).",
+ "included": "Per Microsoft's current plan description, Microsoft 365 Family gives a household:\n\n- The desktop Office apps: Word, Excel, PowerPoint and Outlook\n- 1 TB of OneDrive cloud storage for each person\n- Up to 6 users on one subscription, each with their own Microsoft account\n- Use across each person's devices, such as a PC, Mac, phone and tablet\n- Updates while the subscription is active\n\nIt does not give you business email on your own domain, an admin console or central control of company data. Those come with the Business plans. Microsoft changes app lists, allowances and sharing rules from time to time, so we confirm the current description when we quote.",
  "whoFor": "**A good fit:**\n\n- A family where parents and children each need Word, Excel and PowerPoint for school and home use\n- A household that wants separate cloud storage for each member under one subscription\n- People who would otherwise buy several individual subscriptions for the same home\n- A family that prefers continuous updates over buying a one-time edition per computer\n\n**Probably not:**\n\n- An office, shop, clinic, firm or school, even a very small one, buying for staff\n- A group of unrelated people sharing a subscription to save money\n- A business owner who intends to cover employees under a family plan\n- One person living alone, where Personal is the plain fit\n\nIf the people using the software are doing an organisation's work, that organisation needs its own business licences, whatever the head count.",
  "vs": {
   "alternative": "Microsoft 365 Personal",
   "alternativeSlug": "microsoft-365-personal",
-  "intro": "Family and Personal are consumer plans from the same product line. The difference is the number of people covered, not the capability of the apps. Neither is a business plan.\n\nIf only one person will use it, Personal is simpler and avoids paying for sharing nobody uses. If several people in the same household each need the apps, a single Family subscription normally works out tidier than several separate ones, though we confirm current terms before quoting.",
+  "intro": "Family and Personal are Microsoft's two home subscriptions. The apps are the same; the difference is how many people the subscription covers. Neither is a business plan.\n\nIf only one person will use it, Personal avoids paying for sharing nobody uses. If several people in one household each need the apps, one Family subscription is usually tidier than several Personal ones. We confirm current terms when we quote.",
   "rows": [
    {
-    "label": "Intended users",
-    "thisProduct": "A household group, up to Microsoft's limit",
-    "alternative": "One individual"
+    "label": "Users",
+    "thisProduct": "Up to 6 people",
+    "alternative": "1 person"
    },
    {
-    "label": "Intended setting",
-    "thisProduct": "Home and personal use",
-    "alternative": "Home and personal use"
+    "label": "Cloud storage",
+    "thisProduct": "1 TB OneDrive per person",
+    "alternative": "1 TB OneDrive for that person"
    },
    {
-    "label": "Organisational use",
-    "thisProduct": "Not licensed for it",
-    "alternative": "Not licensed for it"
+    "label": "Desktop apps",
+    "thisProduct": "Word, Excel, PowerPoint, Outlook",
+    "alternative": "Word, Excel, PowerPoint, Outlook"
    },
    {
-    "label": "Separate sign-ins and storage",
-    "thisProduct": "Each person has their own",
-    "alternative": "One person"
+    "label": "Devices",
+    "thisProduct": "Each person's PC, Mac, phone and tablet",
+    "alternative": "The person's PC, Mac, phone and tablet"
    },
    {
-    "label": "Admin console for staff",
-    "thisProduct": "No",
-    "alternative": "No"
+    "label": "Who it suits",
+    "thisProduct": "A household with several people who each need the apps",
+    "alternative": "One person at home"
    },
    {
-    "label": "Price",
-    "thisProduct": "Confirmed on a written quotation",
-    "alternative": "Confirmed on a written quotation"
+    "label": "Business use",
+    "thisProduct": "Not licensed for business use",
+    "alternative": "Not licensed for business use"
+   },
+   {
+    "label": "How it is bought here",
+    "thisProduct": "On a written quotation; no catalogue price",
+    "alternative": "On a written quotation; no catalogue price"
    }
   ],
-  "verdict": "Choose Family when two or more people in one home need the apps, and [Microsoft 365 Personal](/products/microsoft-365-personal) when it is only one. If the use is a business's, skip both and choose a Business plan, or a perpetual edition like [Office Home & Business 2024](/products/microsoft-office-home-and-business-2024) if a one-time purchase suits and the licence terms fit your use."
+  "verdict": "Choose Family when up to six people in one household each need the apps. Choose [Microsoft 365 Personal](/products/microsoft-365-personal) when only one person does. Choose neither for work that belongs to an organisation: use a Business plan, or a one-time edition such as [Office Home 2024](/products/microsoft-office-home-2024) where the licence terms suit your use."
  },
- "licensing": "Microsoft 365 Family is a consumer subscription owned by one person, who can invite other members of their household to share it. It is written for personal, non-business use in the home.\n\nA Business plan works differently. It is assigned to named users in an organisation's tenant, an administrator adds and removes people, and data stays under company control. A family subscription has no such structure, and an employer cannot treat it as a substitute.\n\nTwo cautions follow. First, sharing is meant for people in one household, not for colleagues or friends. Second, ownership belongs to a person; if that person leaves the arrangement, members lose access. For an overview of how the business range differs, read [Microsoft 365 plans, apps and price in India](/blog/what-is-microsoft-365-plans-apps-price-india) or browse the [Microsoft 365 range](/microsoft-365). If you are unsure which licence your situation needs, ask through the [enquiry form](/enquiry) before buying.",
- "licensingHeading": "How the licence works",
+ "licensing": "A home subscription is tied to a Microsoft account, not to a single computer. In general, setting up Family works like this:\n\n1. The person who buys it signs in to a Microsoft account, or creates one. This account owns the subscription.\n2. The owner downloads and installs the Office apps from the account's Microsoft 365 page, then opens an app such as Word and signs in to activate it.\n3. The owner invites the other household members from the account's sharing settings. Each person accepts with their own Microsoft account.\n4. Each person installs the apps on their own devices and signs in with their own account to activate.\n5. Renewal is by the owner's account. If it lapses, the apps drop to a limited mode for everyone. Microsoft sets the exact behaviour, so check its current terms.\n\nSharing is meant for people in one household, not for colleagues or friends, and Microsoft's sharing rules may change.\n\nThis is a home plan, not a business one. It is not licensed for organisational use, so a company, firm, school or government office should not buy it for staff. For business use, choose [Microsoft 365 Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium), which an administrator manages. If you are unsure which side of the line you fall on, describe your situation through the [enquiry form](/enquiry) before you pay. See also the wider [Microsoft 365 range](/microsoft-365) and our guide to [what Microsoft 365 is](/blog/what-is-microsoft-365).",
+ "licensingHeading": "How activation works",
  "sysreq": "- A supported version of Windows or macOS for the desktop apps; check Microsoft's current list before buying\n- An internet connection for sign-in, activation and periodic licence checks\n- A Microsoft account for the subscription owner, and one for each person invited\n- Free disk space for the apps on each device, which is modest on current PCs\n- Mobile and web use depends on the device and browser; confirm on Microsoft's published requirements page",
  "faqs": [
   {
-   "question": "Can a small business use Microsoft 365 Family for its staff?",
-   "answer": "No. Family is a home plan and is not licensed for organisational use, however small the business. A business should use Microsoft 365 Business Basic, Standard or Premium, which an administrator manages. Ask us if you are unsure which fits."
+   "question": "What is the difference between Microsoft 365 Family and Personal?",
+   "answer": "Family covers up to six people, each with their own sign-in and 1 TB of OneDrive storage, per Microsoft's current plan description. [Personal](/products/microsoft-365-personal) covers one person. The apps are the same. See the comparison table above."
   },
   {
-   "question": "Who counts as a household member?",
-   "answer": "Microsoft's terms define how sharing works and how many people can be added, and those details can change. In general it is meant for the people who live together. We would rather confirm the current wording with you than state a number here."
+   "question": "How many people can use Microsoft 365 Family?",
+   "answer": "Up to six people under one subscription, per Microsoft's current plan description, each using their own Microsoft account. Microsoft sets the limit and the sharing rules, and can change them, so we confirm the current wording when we quote."
   },
   {
-   "question": "Is Family cheaper than buying Personal for each person?",
-   "answer": "Usually Family suits a household of several people better than separate subscriptions, but we do not publish a figure for either. Ask for a written quotation for both and compare for your actual head count."
+   "question": "Does Microsoft 365 Family include OneDrive?",
+   "answer": "Yes. Per Microsoft's current plan description each person gets 1 TB of OneDrive cloud storage, not one allowance split between them. We confirm the current figure when we quote."
   },
   {
-   "question": "Can the family plan be claimed as a business expense?",
-   "answer": "TechZoid issues a GST invoice on every order, and software carries 18% GST. Input credit is usually claimable by GST-registered buyers, but only where the purchase is a genuine business expense. A home plan used for family purposes is unlikely to qualify, so check with your accountant."
+   "question": "Can a business use Microsoft 365 Family for its staff?",
+   "answer": "No. It is a home plan and is not licensed for business use, however small the business. Use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium) instead."
   },
   {
-   "question": "What if I want one-time pricing instead of a subscription?",
-   "answer": "Look at a perpetual edition. [Office Home 2024](/products/microsoft-office-home-2024) is a one-time purchase for a single PC or Mac, with no new features after purchase. It suits a single device better than a household sharing across many."
+   "question": "How does activation work for a family?",
+   "answer": "The owner signs in to a Microsoft account, installs the apps and activates them, then invites each household member. Each person installs the apps and signs in with their own account. The steps are set out under How activation works."
   },
   {
-   "question": "How do I get a price for Family?",
-   "answer": "The site shows no figure for this product. The price is fixed by a written quotation. Send your request through the [enquiry form](/enquiry) with the number of people and devices."
+   "question": "Is Microsoft 365 Family a subscription or a one-time purchase?",
+   "answer": "A subscription: it stays active while it is renewed. For a one-time edition that you pay for once and keep, see [Office Home 2024](/products/microsoft-office-home-2024), which covers a single device and does not receive new features."
+  },
+  {
+   "question": "Can I switch between Family and Personal?",
+   "answer": "Generally yes, since both are Microsoft home plans, but how a change is made and what happens to the remaining term is Microsoft's decision and may change. Tell us if you expect to switch and we will explain the current options."
+  },
+  {
+   "question": "Why does this page not show a price?",
+   "answer": "There is no catalogue price for this product, so the price is given on a written quotation. Send the [enquiry form](/enquiry) and say how many people will use it, and we reply in writing."
   }
  ],
  "related": [
@@ -78,10 +91,26 @@
   "microsoft-365-business-standard"
  ],
  "needsVerification": [
-  "Maximum number of people on a Family plan (described by the brief as up to six); text avoids stating a number.",
-  "Exact per-person storage allowance and app list; text kept generic.",
+  "Maximum of six users on Family (owner supplied); confirm against Microsoft's current plan description.",
+  "Exact Office app list (owner supplied Word, Excel, PowerPoint, Outlook) and 1 TB OneDrive per person; confirm current figures.",
   "Whether members must live in the same household under current Microsoft terms.",
+  "Activation and invitation steps and the limited-mode behaviour after lapse are general; confirm against Microsoft's current guidance.",
+  "Whether and how a switch between Family and Personal is allowed and what happens to the remaining term; text is hedged.",
   "Whether the plan is purchasable through TechZoid with a GST invoice; site lists it as quote-only.",
   "Current system requirements (Windows/macOS versions)."
+ ],
+ "seoTitle": "Microsoft 365 Family Subscription India | TechZoid",
+ "seoDescription": "Buy Microsoft 365 Family in India: Word, Excel, PowerPoint and Outlook with 1 TB OneDrive each for up to six people at home. Price on written quotation.",
+ "h1": "Microsoft 365 Family",
+ "subheading": "A home subscription for up to six people, with Office apps and 1 TB of OneDrive each, quoted in writing for buyers in India.",
+ "whatIs": "Microsoft 365 Family is Microsoft's subscription for a household. One subscription covers up to six people, each signing in with their own Microsoft account, so parents and children can all use Office without buying separate copies.\n\nPer Microsoft's current plan description it includes the desktop Office apps (Word, Excel, PowerPoint and Outlook) and 1 TB of OneDrive cloud storage for each person. Each person uses it across their own PC, Mac, phone and tablet.\n\nIt is a home plan. It is not the same as the Microsoft 365 Business plans that companies buy, and it is not licensed for business use.",
+ "features": [
+  "Desktop Word, Excel, PowerPoint and Outlook, per Microsoft's current plan description",
+  "Up to 6 users under one subscription",
+  "1 TB of OneDrive cloud storage for each person",
+  "Each person signs in with their own Microsoft account",
+  "Use across each person's PC, Mac, phone and tablet",
+  "Home use only: not licensed for business use",
+  "Quoted in writing, with a GST invoice on order"
  ]
 }

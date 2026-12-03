@@ -89,8 +89,22 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "slug": "adobe-acrobat-pro-teams",
     "displayName": "Adobe Acrobat Pro for Teams",
     "seoName": "Adobe Acrobat Pro",
+    "seoTitle": "Adobe Acrobat Pro – Price & Licence in India | TechZoid",
+    "seoDescription": "Adobe Acrobat Pro for editing, signing and securing PDFs. See the annual Teams licence price in India, with a GST invoice or written quotation from TechZoid.",
+    "h1": "Adobe Acrobat Pro",
+    "subheading": "Price and licence options in India, with a GST invoice",
+    "whatIs": "Adobe Acrobat Pro is the full version of Adobe's PDF software. It lets you create PDFs, edit their text and images, combine and split files, fill and sign forms, protect documents with passwords and redact sensitive information.\n\nThe free Acrobat Reader only opens and annotates PDFs. Pro is for people who work on PDF documents, such as contracts, tender files and forms, rather than only reading them. The Teams edition adds an admin console and seats you can reassign between people.",
+    "features": [
+      "Edit text and images in existing PDFs",
+      "Create PDFs and combine or split files",
+      "Fill, sign and collect e-signatures on forms",
+      "Redact names and figures from documents",
+      "Compare two versions of a document",
+      "Password protection and permissions",
+      "Teams edition: named users with an admin console"
+    ],
     "licensingHeading": "How the subscription works",
-    "intro": "Acrobat Pro is the PDF tool for people whose documents carry consequences: contracts that must be compared, tender files with names that must be removed, forms that must be collected and archives that must be kept in a stable format. The annual named-user Teams subscription is {{price:adobe-acrobat-pro-teams}} excluding GST, or {{gst:adobe-acrobat-pro-teams}} with 18% GST. A written quotation fixes the price.\n\nOur [PDF software guide](/pdf-software) explains the editions and how to choose between them. This page goes further into what Pro does in day-to-day work, so you can judge whether one particular team needs it.",
+    "intro": "Adobe Acrobat Pro is the PDF tool for creating, editing, signing, comparing and securing documents. It suits teams who handle contracts, tender files, forms and archives rather than only reading PDFs.\n\nThe annual named-user Teams subscription is {{price:adobe-acrobat-pro-teams}} excluding GST, or {{gst:adobe-acrobat-pro-teams}} with 18% GST. A written quotation fixes the price. Our [PDF software guide](/pdf-software) explains the editions and how to choose between them.",
     "included": "The capabilities that justify Pro over a basic editor, by task:\n\n- **Redaction.** Mark text, images or whole areas, then apply the redaction so content is removed from the file, not hidden under a box. Pro can also remove hidden data such as metadata, comments and embedded attachments before a file leaves your office.\n- **Comparison.** Open two versions of a contract or tender and see the differences listed, which is quicker and safer than reading both.\n- **Forms.** Turn a scanned or Word form into a fillable PDF, distribute it and gather responses.\n- **Archive and accessibility.** Save in archival PDF/A format and run an accessibility check for documents that must be readable with assistive tools.\n- **Batch work.** Run a repeatable sequence, for example OCR, rename and compress, across a folder of scans.\n- **Protection and signature.** Password and permission control, plus electronic signature requests and tracking.\n- **Platforms.** Windows, macOS, iOS and Android, with Microsoft 365 integration.\n\nThe included signature allowance is a fair-use one. High-volume or regulated signing is served by a separate Adobe product, which we can quote.",
     "whoFor": "**A good fit:**\n\n- Legal, company-secretary and compliance teams reviewing and redacting documents\n- Procurement and tender desks that issue and receive bid documents\n- HR and finance teams sharing records that contain personal data\n- Records and archive teams converting scans into searchable, long-term files\n- Any user on a Mac who needs more than reading\n\n**Probably not the right buy:**\n\n- Staff who only merge, sign or fill documents on Windows; [Standard](/products/adobe-acrobat-standard-teams) covers that\n- People already holding Creative Cloud All Apps, which includes Acrobat Pro\n- Occasional readers, for whom a free reader suffices\n\nA practical check: ask whether anyone has sent a document outside the company that they would not want to see changed or exposed. If yes, Pro's redaction and sanitising are the reason to buy.",
     "vs": {
@@ -170,8 +184,21 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "slug": "adobe-creative-cloud-all-apps-teams",
     "displayName": "Adobe Creative Cloud All Apps for Teams",
     "seoName": "Adobe Creative Cloud for Teams",
+    "seoTitle": "Adobe Creative Cloud – Price & Licence in India | TechZoid",
+    "seoDescription": "Adobe Creative Cloud software with all apps for teams. See the annual Teams licence price in India, with a GST invoice or written quotation from TechZoid.",
+    "h1": "Adobe Creative Cloud Software",
+    "subheading": "Price and licence options in India, with a GST invoice",
+    "whatIs": "Adobe Creative Cloud is Adobe's subscription for its creative applications, including Photoshop for images, Illustrator for vector artwork, InDesign for page layout, Premiere Pro and After Effects for video, Lightroom for photographs and Acrobat Pro for PDFs.\n\nThe All Apps plan gives each person the full set. The Teams edition is the business version: an admin console, seats you can reassign when staff change and one renewal date, instead of separate individual subscriptions for each person.",
+    "features": [
+      "Photoshop, Illustrator and InDesign for image, vector and layout work",
+      "Premiere Pro and After Effects for video and motion",
+      "Lightroom for photograph editing",
+      "Acrobat Pro for PDF work",
+      "Admin console for assigning and reassigning seats",
+      "Named-user annual subscription, one renewal date"
+    ],
     "licensingHeading": "How the subscription works",
-    "intro": "Creative Cloud All Apps gives each named user the full Adobe application set: Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Lightroom, Acrobat Pro and the rest. The Teams edition adds an admin console, reassignable seats and one renewal date, which is why agencies, studios and marketing departments buy it instead of individual subscriptions.\n\nThe annual commitment, billed yearly, is {{price:adobe-creative-cloud-all-apps-teams}} per user excluding GST, or {{gst:adobe-creative-cloud-all-apps-teams}} with 18% GST. The website price is indicative; a written quotation fixes it. For the wider picture see our [Creative Cloud price guide](/blog/adobe-creative-cloud-price-in-india).",
+    "intro": "Adobe Creative Cloud All Apps gives each named user the full Adobe application set: Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Lightroom, Acrobat Pro and the rest. Agencies, studios and marketing departments buy the Teams edition for its admin console and reassignable seats.\n\nThe annual commitment, billed yearly, is {{price:adobe-creative-cloud-all-apps-teams}} per user excluding GST, or {{gst:adobe-creative-cloud-all-apps-teams}} with 18% GST. The website price is indicative; a written quotation fixes it. For the wider picture see our [Creative Cloud price guide](/blog/adobe-creative-cloud-price-in-india).",
     "included": "According to our catalogue, each seat includes:\n\n- Over twenty Adobe desktop and mobile applications\n- Acrobat Pro, so a designer does not need a separate PDF seat\n- 100 GB of cloud storage per user\n- Creative Cloud Libraries for shared brand assets\n- Adobe Fonts, and Adobe Stock integration (Stock assets are licensed separately)\n- Adobe Admin Console for assigning and reclaiming seats\n- Consolidated billing on a single renewal date\n\nThe benefit is breadth without tracking. A motion designer who also retouches stills, a layout artist who occasionally edits video and a manager who needs Acrobat all use one entitlement, and the administrator does not need to remember who holds which tool.\n\nSome generative features use credits whose allowance Adobe sets and changes, so we confirm them in writing at quotation if that matters to you.",
     "whoFor": "**A good fit:**\n\n- An agency or studio where designers move between print, motion and photography\n- A marketing department producing brochures, social video and reports in-house\n- A training or media unit whose staff each need three or four applications\n- Teams that want a single renewal date and a single admin console\n\n**Probably not the right buy:**\n\n- A retoucher who only opens Photoshop, or a vector artist who only opens Illustrator\n- Staff who need only PDF handling, for whom [Acrobat Pro](/products/adobe-acrobat-pro-teams) is cheaper\n- Fleets of fifty or more seats needing federated sign-in, which [Enterprise](/products/adobe-creative-cloud-enterprise) fits better\n\nCount applications per person, not per team. One heavy user can justify All Apps while the rest of the team stays on single-app seats.",
     "vs": {
@@ -246,15 +273,27 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "adobe-photoshop-teams",
       "adobe-premiere-pro-teams",
       "adobe-creative-cloud-enterprise"
-    ],
-    "seoTitle": "Adobe Creative Cloud for Teams Price in India | TechZoid"
+    ]
   },
   "adobe-illustrator-teams": {
     "slug": "adobe-illustrator-teams",
     "displayName": "Adobe Illustrator for Teams",
     "seoName": "Adobe Illustrator",
+    "seoTitle": "Adobe Illustrator Software – Buy Licence in India | TechZoid",
+    "seoDescription": "Adobe Illustrator software for logos, icons and vector artwork. See the Teams licence price in India, with a GST invoice or written quotation from TechZoid.",
+    "h1": "Adobe Illustrator Software",
+    "subheading": "Price and licence options in India, with a GST invoice",
+    "whatIs": "Adobe Illustrator is a vector graphics application. You draw with paths and shapes instead of pixels, so logos, icons, packaging artwork and signage stay sharp at any size, from a visiting card to a hoarding.\n\nIt is the standard tool for logos and brand artwork, and it sits beside Photoshop (photo and pixel editing) and InDesign (page layout) in the Adobe range. The Teams edition is the business version, with an admin console and seats you can reassign between people.",
+    "features": [
+      "Vector drawing with paths, shapes and the Pen tool",
+      "Artwork that scales to any size without losing quality",
+      "Type and typography tools for logos and layouts",
+      "Artboards for several versions of a design in one file",
+      "Export for print and screen, including PDF and SVG",
+      "Teams edition: named users with an admin console"
+    ],
     "licensingHeading": "How the subscription works",
-    "intro": "Illustrator is Adobe's vector drawing application: the tool for logos, icons, packaging dielines, signage, technical illustration and anything that must stay sharp at any size. Unlike Photoshop, which edits pixels, Illustrator works with paths, so artwork can be scaled from a visiting card to a hoarding without loss.\n\nIn India the buyers are design studios, in-house marketing teams, printers and packaging houses, signage and apparel businesses and agencies. The Teams subscription is per named user at {{price:adobe-illustrator-teams}} per year excluding GST, or {{gst:adobe-illustrator-teams}} with 18% GST. The website price is indicative; a written quotation fixes it.",
+    "intro": "Adobe Illustrator is the vector drawing application for logos, icons, packaging, signage and technical illustration. It is bought by design studios, in-house marketing teams, printers, packaging houses and agencies.\n\nThe Teams subscription is per named user at {{price:adobe-illustrator-teams}} per year excluding GST, or {{gst:adobe-illustrator-teams}} with 18% GST. The website price is indicative; a written quotation fixes it.",
     "included": "The single-app Teams subscription gives one named person:\n\n- Vector drawing and precision path editing\n- Type on a path, variable fonts and access to Adobe Fonts\n- Artboards, so one file can hold several sizes or formats\n- Colour separation preview for print production\n- Illustrator on iPad\n- Shared Creative Cloud Libraries for colours, logos and styles\n- Admin Console seat management, with seats that can be reassigned\n\nThe libraries matter at team level: a brand's colours, character styles and logos can be shared so everyone draws from the same source. Cloud storage and technical support terms are set by Adobe and confirmed on the quotation.\n\nIt does not include Photoshop, InDesign or Premiere Pro. If a person needs several applications, compare the [All Apps plan](/products/adobe-creative-cloud-all-apps-teams) before you buy.",
     "whoFor": "**A good fit:**\n\n- A branding or packaging designer who spends most of the day drawing logos and dielines\n- A printer or signage business preparing artwork for output\n- A marketing team that needs consistent icons and brand assets across formats\n- An apparel or textile unit preparing repeat patterns and technical flats\n\n**Probably not the right buy:**\n\n- Someone who edits photographs mainly; see [Photoshop](/products/adobe-photoshop-teams)\n- A layout designer producing multi-page documents, who is better served by InDesign\n- Anyone who only needs occasional light edits, since a seat costs the same whether it is opened daily or monthly\n\nThe test is simple: ask each person which applications they opened last month. One answer suggests a single-app seat; three or four suggests All Apps.",
     "vs": {
@@ -417,7 +456,20 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "autocad-lt": {
     "slug": "autocad-lt",
     "displayName": "AutoCAD LT",
-    "intro": "AutoCAD LT is Autodesk's 2D drafting and documentation tool. It produces the same kind of DWG drawings as full AutoCAD, but it is aimed at people whose work is plans, sections, details, layouts and annotation rather than 3D modelling or specialist add-ons. Our catalogue lists it as its own annual product, separate from AutoCAD.\n\nIn India the typical LT buyer is a small architecture or interior-design studio, a civil or MEP consultant's drawing office, a fabrication or fit-out contractor, or a government-contract drafting bureau. These buyers redraw, mark up and plot all day, and they do not need to pay for capability that nobody on the team opens.\n\nThe annual subscription is currently {{price:autocad-lt}} per user per year excluding GST, or {{gst:autocad-lt}} including 18% GST. Website prices are indicative; a written quotation fixes the figure.",
+    "seoTitle": "AutoCAD LT Software – Buy Licence in India | TechZoid",
+    "seoDescription": "AutoCAD LT software for 2D drafting and documentation. See the annual licence price in India, who it suits and how it differs from AutoCAD, with a GST invoice.",
+    "h1": "AutoCAD LT Software",
+    "subheading": "Price and licence options in India, with a GST invoice",
+    "whatIs": "AutoCAD LT is Autodesk's 2D drafting software. You use it to draw, dimension and annotate plans, sections, details and layouts, and to save them as DWG files, the drawing format most architects, engineers and contractors exchange.\n\nIt is the lighter, lower-cost sibling of full AutoCAD. It covers drafting and documentation, and leaves out 3D modelling, the industry toolsets and automation, which full AutoCAD adds. If your team produces and marks up 2D drawings all day, LT is usually the product to look at first.",
+    "features": [
+      "2D drafting, dimensioning and annotation",
+      "Plans, sections, details and layout sheets",
+      "Works with DWG files, so drawings can be shared with AutoCAD users",
+      "Plotting and PDF output for issued drawings",
+      "Named-user annual subscription",
+      "Does not include 3D modelling or industry toolsets"
+    ],
+    "intro": "AutoCAD LT is Autodesk's 2D drafting and documentation software. It is aimed at architecture and interior studios, civil and MEP drawing offices, and contractors whose work is plans, sections, details and layouts rather than 3D modelling.\n\nThe annual subscription is currently {{price:autocad-lt}} per user per year excluding GST, or {{gst:autocad-lt}} including 18% GST. Website prices are indicative; a written quotation fixes the figure.",
     "included": "Our catalogue describes AutoCAD LT as cost-effective 2D CAD software for drafting, drawing and documentation. In practical terms a subscription gives one named person:\n\n- 2D drafting, dimensioning and annotation in the familiar AutoCAD environment\n- Drawing and documentation output for plans, details and layouts\n- DWG-based work, so files can be exchanged with consultants who use AutoCAD\n- A one-year annual commitment, billed yearly, assigned to a named user\n\nWe do not list a feature-by-feature sheet for LT in our catalogue, so ask us for the current Autodesk feature comparison if a specific command or file format matters to you.",
     "whoFor": "**A good fit:**\n\n- A two-to-ten person architectural or interior studio that issues drawings but models in another tool\n- A structural detailing or MEP drawing office producing 2D shop and installation drawings\n- A site engineer or planner who needs to open, edit and plot drawings without a full design licence\n- An institution or training centre teaching 2D drafting fundamentals\n\n**Probably not:**\n\n- Anyone who builds 3D solid or surface models inside the drawing\n- Teams that rely on the industry toolsets (Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D, Raster Design)\n- Offices that automate drawing production through customisation and scripting\n\nA useful test: list what each person did in the software last month. If it was all 2D, LT is a serious candidate.",
     "vs": {
@@ -573,6 +625,111 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "autocad-lt",
       "autodesk-revit-lt",
       "aec-collection"
+    ]
+  },
+  "autocad": {
+    "slug": "autocad",
+    "displayName": "AutoCAD",
+    "seoTitle": "AutoCAD Software – Buy Licence in India | TechZoid",
+    "seoDescription": "AutoCAD software for 2D drafting and 3D design. See the annual licence price in India, what is included and how it differs from AutoCAD LT, with a GST invoice.",
+    "h1": "AutoCAD Software",
+    "subheading": "Price and licence options in India, with a GST invoice",
+    "whatIs": "AutoCAD is Autodesk's computer-aided design (CAD) software. Engineers, architects, designers and draughtspeople use it to draw plans, sections, details and layouts, and to save them as DWG files, the drawing format most of the building and engineering industry exchanges.\n\nFull AutoCAD does 2D drafting and also 3D design. It adds industry toolsets for architecture, mechanical, electrical, MEP, mapping, plant design and raster images, and it can be customised and automated for repeat production work. AutoCAD LT is the lighter 2D-only product.",
+    "features": [
+      "2D drafting, dimensioning and annotation",
+      "3D modelling and visualisation",
+      "Seven industry toolsets included: Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D and Raster Design",
+      "Customisation and automation for production workflows",
+      "DWG files for exchange with consultants and contractors",
+      "Named-user annual subscription"
+    ],
+    "intro": "AutoCAD is Autodesk's CAD software for 2D drafting and 3D design. It is bought by architecture, engineering and design firms, and by drawing offices that need the industry toolsets or automation as well as plain drafting.\n\nThe annual subscription is currently {{price:autocad}} per user per year excluding GST, or {{gst:autocad}} including 18% GST. Website prices are indicative; a written quotation fixes the figure.",
+    "included": "Our catalogue describes AutoCAD as the full Autodesk CAD product. In practical terms a subscription gives one named person:\n\n- 2D drafting, dimensioning and annotation\n- 3D modelling and design\n- The seven industry toolsets: Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D and Raster Design\n- Customisation and automation for production workflows\n- A one-year annual commitment, billed yearly, assigned to a named user\n\nWe do not list a command-by-command sheet in our catalogue, so ask us for the current Autodesk feature list if a specific tool or file format matters to you.",
+    "whoFor": "**A good fit:**\n\n- Multi-discipline design and engineering firms that draw in 2D and also model in 3D\n- Teams that use the Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D or Raster Design toolsets\n- Drawing offices that automate repeat drawing production through customisation\n- The one or two seats in a drafting office that need more than LT offers\n\n**Probably not:**\n\n- A drafting office whose work is entirely 2D plans, sections and details; look at [AutoCAD LT](/products/autocad-lt)\n- Teams that have moved to model-based design and need building models rather than drawings; look at [Revit](/products/revit)\n\nA useful test: list what each person did in the software last month. If it included 3D, a toolset or automation, they need full AutoCAD.",
+    "vs": {
+      "alternative": "AutoCAD LT",
+      "alternativeSlug": "autocad-lt",
+      "intro": "The honest question is not which product is better, but whether anyone on the team uses what full AutoCAD adds. LT covers 2D drafting and documentation. Full AutoCAD adds 3D modelling, the seven industry toolsets and automation or customisation.\n\nBoth are named-user annual subscriptions and both read and write DWG files, so mixed teams are common: LT for most drafters, full AutoCAD for the people who need more.",
+      "rows": [
+        {
+          "label": "Core job",
+          "thisProduct": "2D drafting plus 3D design",
+          "alternative": "2D drafting and documentation"
+        },
+        {
+          "label": "3D modelling",
+          "thisProduct": "Included",
+          "alternative": "Not its purpose"
+        },
+        {
+          "label": "Industry toolsets",
+          "thisProduct": "Seven toolsets included",
+          "alternative": "Not part of the offer"
+        },
+        {
+          "label": "Automation and customisation",
+          "thisProduct": "Included for production workflows",
+          "alternative": "Not the focus"
+        },
+        {
+          "label": "Annual price (ex GST)",
+          "thisProduct": "{{price:autocad}}",
+          "alternative": "{{price:autocad-lt}}"
+        },
+        {
+          "label": "Typical buyer",
+          "thisProduct": "Multi-discipline design teams",
+          "alternative": "Drafting offices, small studios"
+        },
+        {
+          "label": "Licence type",
+          "thisProduct": "Named user, annual",
+          "alternative": "Named user, annual"
+        }
+      ],
+      "verdict": "Buy full AutoCAD for any seat that touches 3D, the toolsets or automation. Buy [AutoCAD LT](/products/autocad-lt) where every seat's real work is 2D. If you are unsure, licence LT broadly and put full AutoCAD only on the people who can name a specific command they need; moving a seat up at renewal is easier than carrying unused capability for years."
+    },
+    "licensing": "AutoCAD is licensed per **named user**. The subscription is assigned to one person, cannot be shared or pooled, and can be reassigned when somebody leaves. That is the main change from the old network-licence habit of buying fewer seats than people, described in [what changed with named-user licensing](/blog/autodesk-named-user-licensing-what-changed).\n\nThe catalogue lists AutoCAD as an annual commitment, billed yearly. If you want a monthly or multi-year term quoted, [ask for a quotation](/enquiry).\n\nAutodesk Flex, the pay-per-day-of-use token model, exists for occasional users; see [Flex versus named-user subscriptions](/blog/autodesk-flex-versus-named-user-subscriptions). Whether AutoCAD is covered by Flex changes over time, so we check the current eligible list before suggesting it. For anyone using it weekly, a named seat is the sensible default.",
+    "sysreq": "- Windows is the usual platform for an office drafting seat; confirm macOS availability and the toolsets you need before planning hardware\n- 3D work and large drawings need more memory and a better graphics card than plain 2D drafting\n- A single named user may install on several machines but sign in on one at a time\n- Confirm current system requirements on Autodesk's published page before buying hardware, as they change between releases",
+    "faqs": [
+      {
+        "question": "What is the difference between AutoCAD and AutoCAD LT?",
+        "answer": "LT covers 2D drafting and documentation. Full AutoCAD adds 3D modelling, the seven industry toolsets and automation or customisation. Both produce DWG files. The comparison table above sets them side by side, with the annual price of each."
+      },
+      {
+        "question": "What are the industry toolsets?",
+        "answer": "They are specialised sets of tools included in the AutoCAD subscription: Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D and Raster Design. A team uses the one or two that match its discipline; nobody needs all seven."
+      },
+      {
+        "question": "Can I buy AutoCAD for one person?",
+        "answer": "Yes. The subscription is per named user, so you can buy one seat or several. Each seat is assigned to a single person and cannot be shared between people."
+      },
+      {
+        "question": "Is the price shown on the page final?",
+        "answer": "No, website prices are indicative. A written quotation fixes the figure, and the invoice carries 18% GST, which a GST-registered business can usually claim as input credit."
+      },
+      {
+        "question": "Can AutoCAD users exchange drawings with LT users?",
+        "answer": "Yes, both work with DWG. Take care with content that exists only in full AutoCAD, such as 3D objects or toolset objects. Agree a file standard with your consultants and test with one live project first."
+      },
+      {
+        "question": "Should we use AutoCAD or Revit?",
+        "answer": "AutoCAD works from drawings made of lines and objects. Revit builds a building model from which drawings, schedules and quantities are produced. Many offices keep AutoCAD for details and existing DWG files while moving design work to Revit. See [Revit](/products/revit) and our [BIM software guide](/bim-software)."
+      },
+      {
+        "question": "Can two people share one AutoCAD subscription?",
+        "answer": "No. Named-user means one person per subscription, and sharing breaches Autodesk's terms. A seat can be reassigned when someone genuinely leaves. Shift working needs a seat per person, or Flex if the use is occasional and the product is eligible."
+      },
+      {
+        "question": "Do you supply AutoCAD with a GST invoice?",
+        "answer": "Yes. TechZoid issues a GST invoice on every order, and we can send a written quotation first. Ask through the [enquiry form](/enquiry)."
+      }
+    ],
+    "related": [
+      "autocad-lt",
+      "revit",
+      "aec-collection",
+      "autocad-revit-lt-suite"
     ]
   },
   "autodesk-civil-3d": {
@@ -1073,77 +1230,421 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "autodesk-media-entertainment-collection"
     ]
   },
+  "microsoft-365-business-basic": {
+    "slug": "microsoft-365-business-basic",
+    "displayName": "Microsoft 365 Business Basic",
+    "seoTitle": "Microsoft 365 Basic – Price & Licence in India | TechZoid",
+    "seoDescription": "Microsoft 365 Business Basic: business email, Teams and 1 TB OneDrive per user. See the annual licence price in India, with a GST invoice or written quotation.",
+    "h1": "Microsoft 365 Business Basic",
+    "subheading": "Price and licence options in India, with a GST invoice",
+    "whatIs": "Microsoft 365 Business Basic is Microsoft's entry business plan. It gives each person a business email address on your own domain, Microsoft Teams for chat and meetings, SharePoint for shared files and 1 TB of OneDrive storage.\n\nStaff use Word, Excel, PowerPoint and Outlook through the web and mobile apps. The installed desktop versions of those apps are not included; they start at Business Standard. Basic suits organisations of up to 300 seats whose people mainly need email, meetings and shared files.",
+    "features": [
+      "Business email on your own domain, with a 50 GB mailbox",
+      "Teams meetings, chat and shared channels",
+      "1 TB of OneDrive storage per user",
+      "SharePoint team sites and shared libraries",
+      "Web and mobile versions of the Office apps",
+      "Administration through the Microsoft 365 admin centre",
+      "Up to 300 seats per tenant"
+    ],
+    "intro": "Microsoft 365 Business Basic is the entry business plan: email on your own domain, Teams, SharePoint, 1 TB of OneDrive per user and the web and mobile Office apps. It does not include the installed desktop Office apps. It suits organisations of up to 300 seats whose staff mainly need email, meetings and shared files.\n\nThe annual commitment, billed yearly, is {{price:microsoft-365-business-basic}} per user excluding GST, or {{gst:microsoft-365-business-basic}} including 18% GST. Website prices are indicative; a written quotation fixes the figure.",
+    "included": "Business Basic gives each licensed person:\n\n- Business email on your own domain, with a 50 GB mailbox\n- Teams meetings, chat and shared channels\n- 1 TB of OneDrive storage\n- SharePoint team sites and shared libraries\n- Web and mobile versions of Word, Excel, PowerPoint and Outlook\n- Administration through the Microsoft 365 admin centre\n\nThe installed desktop Office apps are not included, and neither are the device-management and security features of Business Premium. Our [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium) sets all three side by side.",
+    "whoFor": "**A good fit:**\n\n- Frontline, field and shop-floor staff who read mail, join Teams calls and open the occasional document\n- Branch or warehouse users who share devices\n- Companies that already own desktop Office another way, for example volume licences, and only want email, Teams and storage\n- Part-time or seasonal staff you add and remove as demand changes\n\n**Probably not:**\n\n- Anyone who works in large Excel workbooks all day; the web version does not do everything the desktop app does\n- People who need to work offline in Word, Excel or PowerPoint\n- Staff on personal phones handling confidential data, where device management and protection matter; look at Business Premium\n\nIf someone complains about the web apps within the first week, they were not a Basic user.",
+    "vs": {
+      "alternative": "Microsoft 365 Business Standard",
+      "alternativeSlug": "microsoft-365-business-standard",
+      "intro": "Basic and Standard run the same core service: Exchange email on your own domain, Teams, SharePoint and 1 TB of OneDrive per user. The practical difference is the installed desktop Office applications, which Standard includes and Basic does not.\n\nPlans can be mixed inside one tenant, so the usual answer is Basic for staff who live in email and Teams, and Standard for people who work in documents and spreadsheets all day.",
+      "rows": [
+        {
+          "label": "Installed Word, Excel, PowerPoint, Outlook",
+          "thisProduct": "No",
+          "alternative": "Yes, on up to five devices per user"
+        },
+        {
+          "label": "Web and mobile Office apps",
+          "thisProduct": "Yes",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Business email on your own domain",
+          "thisProduct": "Yes, 50 GB mailbox",
+          "alternative": "Yes, 50 GB mailbox"
+        },
+        {
+          "label": "Teams",
+          "thisProduct": "Yes",
+          "alternative": "Yes"
+        },
+        {
+          "label": "OneDrive storage per user",
+          "thisProduct": "1 TB",
+          "alternative": "1 TB"
+        },
+        {
+          "label": "Annual price (ex GST)",
+          "thisProduct": "{{price:microsoft-365-business-basic}}",
+          "alternative": "{{price:microsoft-365-business-standard}}"
+        },
+        {
+          "label": "Seat maximum",
+          "thisProduct": "300",
+          "alternative": "300"
+        }
+      ],
+      "verdict": "Choose Basic for people who do not need installed Office apps. Choose [Business Standard](/products/microsoft-365-business-standard) for anyone who works in Excel, Word or PowerPoint all day or needs to work offline. If you are unsure, Standard is the safer default for office staff, and a user can be moved between plans later, though the mechanics depend on the agreement the subscription sits under, so confirm before committing."
+    },
+    "licensingHeading": "Licensing and the 300-seat limit",
+    "licensing": "Microsoft 365 Business plans are licensed per **user**. Each person who needs the services gets a licence, and plans can be mixed inside one tenant.\n\nThe three Business plans share one limit: 300 seats in a tenant, counted across Basic, Standard and Premium combined. If you expect to pass 300 users, plan the move to an Enterprise plan before you need it; see our [Microsoft 365 licensing guide for Indian businesses](/blog/microsoft-365-licensing-guide-for-indian-businesses).\n\nThe catalogue lists Business Basic as an annual commitment, billed yearly. If you want a monthly or multi-year term quoted, [ask for a quotation](/enquiry).",
+    "sysreq": "- The web apps run in a current browser on Windows, macOS or ChromeOS, so Basic works on devices that could not run the desktop apps\n- Mobile apps are available for phones and tablets\n- The installed desktop Office apps are not part of Basic\n- Confirm current requirements on Microsoft's published pages before planning devices, as they change over time",
+    "faqs": [
+      {
+        "question": "Does Microsoft 365 Business Basic include the Office apps?",
+        "answer": "It includes the web and mobile versions of Word, Excel, PowerPoint and Outlook. It does not include the installed desktop versions. Those come with Business Standard and Business Premium."
+      },
+      {
+        "question": "Do I get business email with Business Basic?",
+        "answer": "Yes. Each user gets a mailbox on your own domain, with a 50 GB mailbox, along with Teams, SharePoint and 1 TB of OneDrive."
+      },
+      {
+        "question": "How much does Microsoft 365 Business Basic cost in India?",
+        "answer": "The annual price per user is in the table at the top of this page, excluding GST and including 18% GST. It is indicative until a written quotation fixes it."
+      },
+      {
+        "question": "Can I mix Basic and Standard in one organisation?",
+        "answer": "Yes. Licences are assigned per user, so one tenant can hold several plans. Many organisations give Basic to frontline staff and Standard to office staff."
+      },
+      {
+        "question": "How many users can Business Basic have?",
+        "answer": "The Business plans share a limit of 300 seats in one tenant, counted across Basic, Standard and Premium together. Above that you need an Enterprise plan."
+      },
+      {
+        "question": "Is Business Basic enough for a small company?",
+        "answer": "It can be, if people mainly use email, Teams and shared files. If anyone works in large spreadsheets or needs to work offline, give those people Standard instead. See the [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium)."
+      },
+      {
+        "question": "Does Basic include device management or advanced security?",
+        "answer": "No. Intune device management, conditional access, Defender for Office 365 and information protection labelling are part of [Business Premium](/products/microsoft-365-business-premium)."
+      },
+      {
+        "question": "Do you supply it with a GST invoice?",
+        "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We can also help with setup and migration; see [Microsoft 365 services](/services/microsoft-365)."
+      }
+    ],
+    "related": [
+      "microsoft-365-business-standard",
+      "microsoft-365-business-premium",
+      "onedrive-for-business-plan-1",
+      "microsoft-office-ltsc-professional-plus-2024"
+    ]
+  },
+  "microsoft-365-business-premium": {
+    "slug": "microsoft-365-business-premium",
+    "displayName": "Microsoft 365 Business Premium",
+    "seoTitle": "Microsoft 365 Premium – Price & Licence in India | TechZoid",
+    "seoDescription": "Microsoft 365 Business Premium adds device management and security to desktop Office apps. See the licence price in India, with a GST invoice or quotation.",
+    "h1": "Microsoft 365 Business Premium",
+    "subheading": "Price and licence options in India, with a GST invoice",
+    "whatIs": "Microsoft 365 Business Premium is the top plan in the Business range. It has the same applications and services as Business Standard: desktop Office apps, business email, Teams, SharePoint and 1 TB of OneDrive per user.\n\nWhat it adds is control. Intune manages and can remotely wipe devices, Entra ID P1 adds conditional access, Defender for Office 365 checks attachments and links, and Azure Information Protection labels documents. It suits organisations of up to 300 seats that want to manage laptops and protect data without buying separate tools.",
+    "features": [
+      "Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones per user",
+      "Business email, Teams, SharePoint and 1 TB of OneDrive per user",
+      "Intune device management and remote wipe",
+      "Entra ID P1: conditional access and self-service password reset",
+      "Defender for Office 365 Plan 1: safe attachments and safe links",
+      "Azure Information Protection labelling",
+      "Windows 11 Business upgrade rights from a qualifying Windows Pro licence"
+    ],
+    "intro": "Microsoft 365 Business Premium is Business Standard plus a security and device-management layer: Intune, conditional access, Defender for Office 365 and information protection labelling. It suits organisations of up to 300 seats that want to manage devices and protect business data with one subscription.\n\nThe annual commitment, billed yearly, is {{price:microsoft-365-business-premium}} per user excluding GST, or {{gst:microsoft-365-business-premium}} including 18% GST. Website prices are indicative; a written quotation fixes the figure.",
+    "included": "Business Premium gives each licensed person everything in Business Standard, plus:\n\n- Intune device management and remote wipe\n- Entra ID P1: conditional access and self-service password reset\n- Defender for Office 365 Plan 1: safe attachments and safe links\n- Azure Information Protection labelling\n- Windows 11 Business upgrade rights from a qualifying Windows Pro licence (it does not license a bare machine)\n\nThe base is the same as Standard: installed Office apps, a 50 GB business mailbox, Teams, SharePoint and 1 TB of OneDrive. Premium is a capability that needs configuring. Read [the security you already own in Business Premium](/blog/microsoft-365-business-premium-security-you-already-own) before deciding.",
+    "whoFor": "**A good fit:**\n\n- People who use personal phones for work mail and need a PIN requirement and remote wipe\n- Finance approvers, directors and anyone who can authorise payments\n- Staff handling client confidential data under contract, such as accounting, legal, architecture and engineering firms\n- Organisations that must show access control to an auditor, a large customer or a tender evaluator\n\n**Probably not:**\n\n- Everyone in the company by default, if nobody will configure the policies; the cost is paid whether or not the features are used\n- Frontline staff who only need email and Teams; [Business Basic](/products/microsoft-365-business-basic) is enough\n\nIf only a minority hold Premium, enforce multi-factor authentication for every account, because accounts without Premium protection are still reachable by attackers.",
+    "vs": {
+      "alternative": "Microsoft 365 Business Standard",
+      "alternativeSlug": "microsoft-365-business-standard",
+      "intro": "Premium has the same applications and services as Standard and adds control: device management, conditional access, protection for email attachments and links, and document labelling.\n\nThe question is not which plan is better but who needs the extra layer. Plans can be mixed inside one tenant, so Premium can go to the people at highest risk and Standard to everyone else.",
+      "rows": [
+        {
+          "label": "Installed Word, Excel, PowerPoint, Outlook",
+          "thisProduct": "Yes, on up to five devices per user",
+          "alternative": "Yes, on up to five devices per user"
+        },
+        {
+          "label": "Business email, Teams, SharePoint, 1 TB OneDrive",
+          "thisProduct": "Yes",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Intune device management and remote wipe",
+          "thisProduct": "Yes",
+          "alternative": "No"
+        },
+        {
+          "label": "Entra ID P1 conditional access, self-service password reset",
+          "thisProduct": "Yes",
+          "alternative": "No"
+        },
+        {
+          "label": "Defender for Office 365 Plan 1 (safe attachments, safe links)",
+          "thisProduct": "Yes",
+          "alternative": "No"
+        },
+        {
+          "label": "Azure Information Protection labelling",
+          "thisProduct": "Yes",
+          "alternative": "No"
+        },
+        {
+          "label": "Annual price (ex GST)",
+          "thisProduct": "{{price:microsoft-365-business-premium}}",
+          "alternative": "{{price:microsoft-365-business-standard}}"
+        },
+        {
+          "label": "Seat maximum",
+          "thisProduct": "300",
+          "alternative": "300"
+        }
+      ],
+      "verdict": "Choose Premium for people who use personal phones for work, who can authorise payments, who handle client confidential data, or where you must prove access control. Choose [Business Standard](/products/microsoft-365-business-standard) for general office staff. Compare the per-seat difference with what Premium may replace, such as a separate endpoint protection product, a mobile device management tool or an email security gateway."
+    },
+    "licensingHeading": "Licensing and the 300-seat limit",
+    "licensing": "Microsoft 365 Business plans are licensed per **user**. Each person who needs the services gets a licence, and plans can be mixed inside one tenant. Installed apps can be used on up to five PCs or Macs, five tablets and five phones per user.\n\nThe three Business plans share one limit: 300 seats in a tenant, counted across Basic, Standard and Premium combined. If you expect to pass 300 users, plan the move to an Enterprise plan before you need it; see our [Microsoft 365 licensing guide for Indian businesses](/blog/microsoft-365-licensing-guide-for-indian-businesses).\n\nThe Windows 11 Business right is an upgrade right from a qualifying Windows Pro licence, not a licence for a bare machine; see [Windows 11 Pro versus Enterprise for business](/blog/windows-11-pro-versus-enterprise-for-business).\n\nThe catalogue lists Business Premium as an annual commitment, billed yearly. If you want a monthly or multi-year term quoted, [ask for a quotation](/enquiry).",
+    "sysreq": "- The installed apps run on current versions of Windows and macOS; confirm the supported versions on Microsoft's published page before buying hardware\n- Device management with Intune applies to enrolled devices; confirm which operating systems and device types you need to cover\n- The Windows 11 Business upgrade needs a qualifying Windows Pro licence already on the machine\n- Requirements change over time, so check Microsoft's page for the release you plan to deploy",
+    "faqs": [
+      {
+        "question": "What does Microsoft 365 Business Premium include?",
+        "answer": "Everything in Business Standard, plus Intune device management and remote wipe, Entra ID P1 conditional access and self-service password reset, Defender for Office 365 Plan 1 and Azure Information Protection labelling."
+      },
+      {
+        "question": "Is Business Premium worth it over Standard?",
+        "answer": "It is worth it for people who use personal phones for work, handle client confidential data or can authorise payments, and for organisations that must show access control. It adds cost without protection if nobody configures it."
+      },
+      {
+        "question": "Does Business Premium include antivirus for laptops?",
+        "answer": "This page does not claim endpoint antivirus. Read [the security you already own in Business Premium](/blog/microsoft-365-business-premium-security-you-already-own) for what the subscription covers before you buy separate protection."
+      },
+      {
+        "question": "Does Premium include Windows?",
+        "answer": "It includes Windows 11 Business upgrade rights from a qualifying Windows Pro licence. It does not license a bare machine."
+      },
+      {
+        "question": "How much does Microsoft 365 Business Premium cost in India?",
+        "answer": "The annual price per user is in the table at the top of this page, excluding GST and including 18% GST. It is indicative until a written quotation fixes it."
+      },
+      {
+        "question": "Can I give Premium to some staff and Standard to others?",
+        "answer": "Yes. Licences are assigned per user, so one tenant can hold several plans, up to 300 seats in total. Policies apply to the people who hold the licences for them, so enforce multi-factor authentication for everyone."
+      },
+      {
+        "question": "How many users can Business Premium have?",
+        "answer": "The Business plans share a limit of 300 seats in one tenant, counted across Basic, Standard and Premium together. Above that you need an Enterprise plan."
+      },
+      {
+        "question": "Do you supply it with a GST invoice?",
+        "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We can also help with deployment; see [Microsoft 365 services](/services/microsoft-365)."
+      }
+    ],
+    "related": [
+      "microsoft-365-business-standard",
+      "microsoft-365-business-basic",
+      "windows-11-pro-upgrade",
+      "microsoft-office-ltsc-professional-plus-2024"
+    ]
+  },
+  "microsoft-365-business-standard": {
+    "slug": "microsoft-365-business-standard",
+    "displayName": "Microsoft 365 Business Standard",
+    "seoTitle": "Microsoft 365 Standard – Price & Licence in India | TechZoid",
+    "seoDescription": "Microsoft 365 Business Standard adds the desktop Office apps to business email and Teams. See the licence price in India, with a GST invoice or quotation.",
+    "h1": "Microsoft 365 Business Standard",
+    "subheading": "Price and licence options in India, with a GST invoice",
+    "whatIs": "Microsoft 365 Business Standard is the plan most offices choose. It gives each person the installed desktop versions of Word, Excel, PowerPoint and Outlook, plus business email on your own domain, Teams, SharePoint and 1 TB of OneDrive.\n\nIt is the same service as Business Basic with the desktop apps added, so people can work offline and use the full versions of the Office apps. It does not include the device-management and security features that Business Premium adds. It suits organisations of up to 300 seats.",
+    "features": [
+      "Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones per user",
+      "Business email on your own domain, with a 50 GB mailbox",
+      "Teams meetings, chat and shared channels",
+      "1 TB of OneDrive storage per user",
+      "SharePoint team sites and shared libraries",
+      "Web and mobile versions of the Office apps",
+      "Up to 300 seats per tenant"
+    ],
+    "intro": "Microsoft 365 Business Standard adds the installed desktop Office apps to business email, Teams, SharePoint and 1 TB of OneDrive per user. It is the usual choice for office staff in finance, sales, HR, operations and administration, in organisations of up to 300 seats.\n\nThe annual commitment, billed yearly, is {{price:microsoft-365-business-standard}} per user excluding GST, or {{gst:microsoft-365-business-standard}} including 18% GST. Website prices are indicative; a written quotation fixes the figure.",
+    "included": "Business Standard gives each licensed person:\n\n- Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones\n- Business email on your own domain, with a 50 GB mailbox\n- Teams meetings, chat and shared channels\n- 1 TB of OneDrive storage\n- SharePoint team sites and shared libraries\n- Web and mobile versions of the Office apps\n- Administration through the Microsoft 365 admin centre\n\nIt does not include Intune device management, conditional access, Defender for Office 365 or information protection labelling. Those are in Business Premium. Our [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium) shows all three together.",
+    "whoFor": "**A good fit:**\n\n- Office-based staff in finance, sales, HR, operations and administration\n- Anyone who exchanges tender documents, bids and financial models in prescribed formats with larger companies or government departments\n- Consultants and professionals who work offline at client sites or while travelling\n- Small firms that want one plan for nearly everyone\n\n**Probably not:**\n\n- Frontline staff who only need email and Teams; [Business Basic](/products/microsoft-365-business-basic) costs less\n- People on personal phones, finance approvers and anyone handling client confidential data, where device management and protection matter; look at Business Premium\n\nIf you are unsure which plan to start with, Standard is the safe middle.",
+    "vs": {
+      "alternative": "Microsoft 365 Business Premium",
+      "alternativeSlug": "microsoft-365-business-premium",
+      "intro": "Standard and Premium have the same applications and services. Premium adds control: device management, conditional access, protection for email attachments and links, and labelling of documents.\n\nPremium is a capability rather than a product that works on arrival. Switched on without configuration, it adds cost without adding protection, so the question is whether someone will set it up and use it.",
+      "rows": [
+        {
+          "label": "Installed Word, Excel, PowerPoint, Outlook",
+          "thisProduct": "Yes, on up to five devices per user",
+          "alternative": "Yes, on up to five devices per user"
+        },
+        {
+          "label": "Business email, Teams, SharePoint, 1 TB OneDrive",
+          "thisProduct": "Yes",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Intune device management and remote wipe",
+          "thisProduct": "No",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Entra ID P1 conditional access, self-service password reset",
+          "thisProduct": "No",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Defender for Office 365 Plan 1 (safe attachments, safe links)",
+          "thisProduct": "No",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Azure Information Protection labelling",
+          "thisProduct": "No",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Annual price (ex GST)",
+          "thisProduct": "{{price:microsoft-365-business-standard}}",
+          "alternative": "{{price:microsoft-365-business-premium}}"
+        },
+        {
+          "label": "Seat maximum",
+          "thisProduct": "300",
+          "alternative": "300"
+        }
+      ],
+      "verdict": "Choose Standard for general office staff. Choose [Business Premium](/products/microsoft-365-business-premium) for people who use personal phones for work mail, who can authorise payments, who handle client confidential data, or where you must show access control to an auditor or customer. Plans can be mixed in one tenant, so Premium can go only to the people who need it."
+    },
+    "licensingHeading": "Licensing and the 300-seat limit",
+    "licensing": "Microsoft 365 Business plans are licensed per **user**. Each person who needs the services gets a licence, and plans can be mixed inside one tenant. Installed apps can be used on up to five PCs or Macs, five tablets and five phones per user.\n\nThe three Business plans share one limit: 300 seats in a tenant, counted across Basic, Standard and Premium combined. If you expect to pass 300 users, plan the move to an Enterprise plan before you need it; see our [Microsoft 365 licensing guide for Indian businesses](/blog/microsoft-365-licensing-guide-for-indian-businesses).\n\nThe catalogue lists Business Standard as an annual commitment, billed yearly. If you want a monthly or multi-year term quoted, [ask for a quotation](/enquiry).",
+    "sysreq": "- The installed apps run on current versions of Windows and macOS; confirm the supported versions on Microsoft's published page before buying hardware\n- Tablet and phone apps are included, on up to five of each per user\n- Web versions of the apps work in a current browser\n- Requirements change over time, so check Microsoft's page for the release you plan to deploy",
+    "faqs": [
+      {
+        "question": "What is the difference between Business Basic and Business Standard?",
+        "answer": "Standard adds the installed desktop versions of Word, Excel, PowerPoint and Outlook. Basic has the web and mobile versions only. Email, Teams, SharePoint and 1 TB of OneDrive are the same."
+      },
+      {
+        "question": "What is the difference between Business Standard and Business Premium?",
+        "answer": "The applications and services are the same. Premium adds Intune device management, Entra ID P1 conditional access, Defender for Office 365 Plan 1 and Azure Information Protection labelling."
+      },
+      {
+        "question": "How many devices can I install the Office apps on?",
+        "answer": "Each user can install the apps on up to five PCs or Macs, five tablets and five phones."
+      },
+      {
+        "question": "How much does Microsoft 365 Business Standard cost in India?",
+        "answer": "The annual price per user is in the table at the top of this page, excluding GST and including 18% GST. It is indicative until a written quotation fixes it."
+      },
+      {
+        "question": "Can I mix Standard with other plans?",
+        "answer": "Yes. Licences are assigned per user, so one tenant can hold Basic, Standard and Premium together, up to 300 seats in total."
+      },
+      {
+        "question": "Do I need to be online to use the desktop apps?",
+        "answer": "You can work offline in the installed apps. They need to connect to the internet from time to time so the subscription stays active; Microsoft's documentation gives the current interval."
+      },
+      {
+        "question": "Is Business Standard a one-time purchase?",
+        "answer": "No, it is a subscription, billed yearly in our catalogue. If you want a one-time, fixed version of Office instead, see [Office LTSC Professional Plus 2024](/products/microsoft-office-ltsc-professional-plus-2024)."
+      },
+      {
+        "question": "Do you supply it with a GST invoice?",
+        "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We can also help with migration and setup; see [Microsoft 365 services](/services/microsoft-365)."
+      }
+    ],
+    "related": [
+      "microsoft-365-business-basic",
+      "microsoft-365-business-premium",
+      "microsoft-office-ltsc-professional-plus-2024",
+      "microsoft-office-home-and-business-2024"
+    ]
+  },
   "microsoft-365-family": {
     "slug": "microsoft-365-family",
     "displayName": "Microsoft 365 Family",
-    "intro": "Microsoft 365 Family is the consumer subscription for a household. One subscription can be shared with other people in the same home, up to a limit set by Microsoft, each using their own sign-in and their own storage. It carries the desktop Office apps and cloud storage, in the same way Microsoft 365 Personal does for a single person.\n\nIt is a home plan. It is not licensed for organisational use, so it is not a way to cover the staff of an office, shop, clinic or school. A business should look at [Microsoft 365 Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium), which are built for organisations and managed by an administrator.\n\nOur catalogue lists Family for the household buyer. The price is not shown on the site and is confirmed on a written quotation; use the [enquiry form](/enquiry) to ask.",
-    "included": "Microsoft 365 Family is a subscription, so apps and updates continue while it is active. In practical terms it gives a household:\n\n- Desktop versions of the core Office apps such as Word, Excel and PowerPoint for the people sharing it\n- Outlook for mail and calendar\n- OneDrive cloud storage, with an allowance for each person set by Microsoft\n- Sharing with other people in the household, up to Microsoft's limit\n- Updates for as long as the subscription runs\n\nIt does not give you business email on your own domain, a staff admin console, centrally enforced security policies or the controls an organisation needs to manage company data. Those belong to the Business plans.\n\nApp lists, storage amounts and the exact household limit are set by Microsoft and change, so ask us for the current description before you rely on a specific number.",
+    "intro": "Microsoft 365 Family is Microsoft's subscription for a household. One subscription covers up to six people, each with their own sign-in and their own cloud storage, using the desktop Office apps on their own devices. It is meant for people living together at home, not for colleagues and not for a business.\n\nBecause we list no price in the catalogue for this product, the site shows \"Price on enquiry\". The price is given on a written quotation: send a request through the [enquiry form](/enquiry), say how many people will use it, and we reply in writing. If only one person needs the apps, compare [Microsoft 365 Personal](/products/microsoft-365-personal).",
+    "included": "Per Microsoft's current plan description, Microsoft 365 Family gives a household:\n\n- The desktop Office apps: Word, Excel, PowerPoint and Outlook\n- 1 TB of OneDrive cloud storage for each person\n- Up to 6 users on one subscription, each with their own Microsoft account\n- Use across each person's devices, such as a PC, Mac, phone and tablet\n- Updates while the subscription is active\n\nIt does not give you business email on your own domain, an admin console or central control of company data. Those come with the Business plans. Microsoft changes app lists, allowances and sharing rules from time to time, so we confirm the current description when we quote.",
     "whoFor": "**A good fit:**\n\n- A family where parents and children each need Word, Excel and PowerPoint for school and home use\n- A household that wants separate cloud storage for each member under one subscription\n- People who would otherwise buy several individual subscriptions for the same home\n- A family that prefers continuous updates over buying a one-time edition per computer\n\n**Probably not:**\n\n- An office, shop, clinic, firm or school, even a very small one, buying for staff\n- A group of unrelated people sharing a subscription to save money\n- A business owner who intends to cover employees under a family plan\n- One person living alone, where Personal is the plain fit\n\nIf the people using the software are doing an organisation's work, that organisation needs its own business licences, whatever the head count.",
     "vs": {
       "alternative": "Microsoft 365 Personal",
       "alternativeSlug": "microsoft-365-personal",
-      "intro": "Family and Personal are consumer plans from the same product line. The difference is the number of people covered, not the capability of the apps. Neither is a business plan.\n\nIf only one person will use it, Personal is simpler and avoids paying for sharing nobody uses. If several people in the same household each need the apps, a single Family subscription normally works out tidier than several separate ones, though we confirm current terms before quoting.",
+      "intro": "Family and Personal are Microsoft's two home subscriptions. The apps are the same; the difference is how many people the subscription covers. Neither is a business plan.\n\nIf only one person will use it, Personal avoids paying for sharing nobody uses. If several people in one household each need the apps, one Family subscription is usually tidier than several Personal ones. We confirm current terms when we quote.",
       "rows": [
         {
-          "label": "Intended users",
-          "thisProduct": "A household group, up to Microsoft's limit",
-          "alternative": "One individual"
+          "label": "Users",
+          "thisProduct": "Up to 6 people",
+          "alternative": "1 person"
         },
         {
-          "label": "Intended setting",
-          "thisProduct": "Home and personal use",
-          "alternative": "Home and personal use"
+          "label": "Cloud storage",
+          "thisProduct": "1 TB OneDrive per person",
+          "alternative": "1 TB OneDrive for that person"
         },
         {
-          "label": "Organisational use",
-          "thisProduct": "Not licensed for it",
-          "alternative": "Not licensed for it"
+          "label": "Desktop apps",
+          "thisProduct": "Word, Excel, PowerPoint, Outlook",
+          "alternative": "Word, Excel, PowerPoint, Outlook"
         },
         {
-          "label": "Separate sign-ins and storage",
-          "thisProduct": "Each person has their own",
-          "alternative": "One person"
+          "label": "Devices",
+          "thisProduct": "Each person's PC, Mac, phone and tablet",
+          "alternative": "The person's PC, Mac, phone and tablet"
         },
         {
-          "label": "Admin console for staff",
-          "thisProduct": "No",
-          "alternative": "No"
+          "label": "Who it suits",
+          "thisProduct": "A household with several people who each need the apps",
+          "alternative": "One person at home"
         },
         {
-          "label": "Price",
-          "thisProduct": "Confirmed on a written quotation",
-          "alternative": "Confirmed on a written quotation"
+          "label": "Business use",
+          "thisProduct": "Not licensed for business use",
+          "alternative": "Not licensed for business use"
+        },
+        {
+          "label": "How it is bought here",
+          "thisProduct": "On a written quotation; no catalogue price",
+          "alternative": "On a written quotation; no catalogue price"
         }
       ],
-      "verdict": "Choose Family when two or more people in one home need the apps, and [Microsoft 365 Personal](/products/microsoft-365-personal) when it is only one. If the use is a business's, skip both and choose a Business plan, or a perpetual edition like [Office Home & Business 2024](/products/microsoft-office-home-and-business-2024) if a one-time purchase suits and the licence terms fit your use."
+      "verdict": "Choose Family when up to six people in one household each need the apps. Choose [Microsoft 365 Personal](/products/microsoft-365-personal) when only one person does. Choose neither for work that belongs to an organisation: use a Business plan, or a one-time edition such as [Office Home 2024](/products/microsoft-office-home-2024) where the licence terms suit your use."
     },
-    "licensing": "Microsoft 365 Family is a consumer subscription owned by one person, who can invite other members of their household to share it. It is written for personal, non-business use in the home.\n\nA Business plan works differently. It is assigned to named users in an organisation's tenant, an administrator adds and removes people, and data stays under company control. A family subscription has no such structure, and an employer cannot treat it as a substitute.\n\nTwo cautions follow. First, sharing is meant for people in one household, not for colleagues or friends. Second, ownership belongs to a person; if that person leaves the arrangement, members lose access. For an overview of how the business range differs, read [Microsoft 365 plans, apps and price in India](/blog/what-is-microsoft-365-plans-apps-price-india) or browse the [Microsoft 365 range](/microsoft-365). If you are unsure which licence your situation needs, ask through the [enquiry form](/enquiry) before buying.",
-    "licensingHeading": "How the licence works",
+    "licensing": "A home subscription is tied to a Microsoft account, not to a single computer. In general, setting up Family works like this:\n\n1. The person who buys it signs in to a Microsoft account, or creates one. This account owns the subscription.\n2. The owner downloads and installs the Office apps from the account's Microsoft 365 page, then opens an app such as Word and signs in to activate it.\n3. The owner invites the other household members from the account's sharing settings. Each person accepts with their own Microsoft account.\n4. Each person installs the apps on their own devices and signs in with their own account to activate.\n5. Renewal is by the owner's account. If it lapses, the apps drop to a limited mode for everyone. Microsoft sets the exact behaviour, so check its current terms.\n\nSharing is meant for people in one household, not for colleagues or friends, and Microsoft's sharing rules may change.\n\nThis is a home plan, not a business one. It is not licensed for organisational use, so a company, firm, school or government office should not buy it for staff. For business use, choose [Microsoft 365 Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium), which an administrator manages. If you are unsure which side of the line you fall on, describe your situation through the [enquiry form](/enquiry) before you pay. See also the wider [Microsoft 365 range](/microsoft-365) and our guide to [what Microsoft 365 is](/blog/what-is-microsoft-365).",
+    "licensingHeading": "How activation works",
     "sysreq": "- A supported version of Windows or macOS for the desktop apps; check Microsoft's current list before buying\n- An internet connection for sign-in, activation and periodic licence checks\n- A Microsoft account for the subscription owner, and one for each person invited\n- Free disk space for the apps on each device, which is modest on current PCs\n- Mobile and web use depends on the device and browser; confirm on Microsoft's published requirements page",
     "faqs": [
       {
-        "question": "Can a small business use Microsoft 365 Family for its staff?",
-        "answer": "No. Family is a home plan and is not licensed for organisational use, however small the business. A business should use Microsoft 365 Business Basic, Standard or Premium, which an administrator manages. Ask us if you are unsure which fits."
+        "question": "What is the difference between Microsoft 365 Family and Personal?",
+        "answer": "Family covers up to six people, each with their own sign-in and 1 TB of OneDrive storage, per Microsoft's current plan description. [Personal](/products/microsoft-365-personal) covers one person. The apps are the same. See the comparison table above."
       },
       {
-        "question": "Who counts as a household member?",
-        "answer": "Microsoft's terms define how sharing works and how many people can be added, and those details can change. In general it is meant for the people who live together. We would rather confirm the current wording with you than state a number here."
+        "question": "How many people can use Microsoft 365 Family?",
+        "answer": "Up to six people under one subscription, per Microsoft's current plan description, each using their own Microsoft account. Microsoft sets the limit and the sharing rules, and can change them, so we confirm the current wording when we quote."
       },
       {
-        "question": "Is Family cheaper than buying Personal for each person?",
-        "answer": "Usually Family suits a household of several people better than separate subscriptions, but we do not publish a figure for either. Ask for a written quotation for both and compare for your actual head count."
+        "question": "Does Microsoft 365 Family include OneDrive?",
+        "answer": "Yes. Per Microsoft's current plan description each person gets 1 TB of OneDrive cloud storage, not one allowance split between them. We confirm the current figure when we quote."
       },
       {
-        "question": "Can the family plan be claimed as a business expense?",
-        "answer": "TechZoid issues a GST invoice on every order, and software carries 18% GST. Input credit is usually claimable by GST-registered buyers, but only where the purchase is a genuine business expense. A home plan used for family purposes is unlikely to qualify, so check with your accountant."
+        "question": "Can a business use Microsoft 365 Family for its staff?",
+        "answer": "No. It is a home plan and is not licensed for business use, however small the business. Use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium) instead."
       },
       {
-        "question": "What if I want one-time pricing instead of a subscription?",
-        "answer": "Look at a perpetual edition. [Office Home 2024](/products/microsoft-office-home-2024) is a one-time purchase for a single PC or Mac, with no new features after purchase. It suits a single device better than a household sharing across many."
+        "question": "How does activation work for a family?",
+        "answer": "The owner signs in to a Microsoft account, installs the apps and activates them, then invites each household member. Each person installs the apps and signs in with their own account. The steps are set out under How activation works."
       },
       {
-        "question": "How do I get a price for Family?",
-        "answer": "The site shows no figure for this product. The price is fixed by a written quotation. Send your request through the [enquiry form](/enquiry) with the number of people and devices."
+        "question": "Is Microsoft 365 Family a subscription or a one-time purchase?",
+        "answer": "A subscription: it stays active while it is renewed. For a one-time edition that you pay for once and keep, see [Office Home 2024](/products/microsoft-office-home-2024), which covers a single device and does not receive new features."
+      },
+      {
+        "question": "Can I switch between Family and Personal?",
+        "answer": "Generally yes, since both are Microsoft home plans, but how a change is made and what happens to the remaining term is Microsoft's decision and may change. Tell us if you expect to switch and we will explain the current options."
+      },
+      {
+        "question": "Why does this page not show a price?",
+        "answer": "There is no catalogue price for this product, so the price is given on a written quotation. Send the [enquiry form](/enquiry) and say how many people will use it, and we reply in writing."
       }
     ],
     "related": [
@@ -1151,79 +1652,106 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "microsoft-office-home-2024",
       "microsoft-office-home-and-business-2024",
       "microsoft-365-business-standard"
+    ],
+    "seoTitle": "Microsoft 365 Family Subscription India | TechZoid",
+    "seoDescription": "Buy Microsoft 365 Family in India: Word, Excel, PowerPoint and Outlook with 1 TB OneDrive each for up to six people at home. Price on written quotation.",
+    "h1": "Microsoft 365 Family",
+    "subheading": "A home subscription for up to six people, with Office apps and 1 TB of OneDrive each, quoted in writing for buyers in India.",
+    "whatIs": "Microsoft 365 Family is Microsoft's subscription for a household. One subscription covers up to six people, each signing in with their own Microsoft account, so parents and children can all use Office without buying separate copies.\n\nPer Microsoft's current plan description it includes the desktop Office apps (Word, Excel, PowerPoint and Outlook) and 1 TB of OneDrive cloud storage for each person. Each person uses it across their own PC, Mac, phone and tablet.\n\nIt is a home plan. It is not the same as the Microsoft 365 Business plans that companies buy, and it is not licensed for business use.",
+    "features": [
+      "Desktop Word, Excel, PowerPoint and Outlook, per Microsoft's current plan description",
+      "Up to 6 users under one subscription",
+      "1 TB of OneDrive cloud storage for each person",
+      "Each person signs in with their own Microsoft account",
+      "Use across each person's PC, Mac, phone and tablet",
+      "Home use only: not licensed for business use",
+      "Quoted in writing, with a GST invoice on order"
     ]
   },
   "microsoft-365-personal": {
     "slug": "microsoft-365-personal",
     "displayName": "Microsoft 365 Personal",
-    "intro": "Microsoft 365 Personal is Microsoft's consumer subscription for one individual. It bundles the desktop Office apps with cloud storage and some extra services, and it is meant for home and personal use. It is a different product line from the Microsoft 365 Business plans that organisations buy.\n\nThat distinction matters more than it looks. Personal is a home plan for one person. It is not licensed for organisational use, so a company, firm, school or government office should not be buying it for staff. If you are buying for a business, go straight to [Microsoft 365 Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium).\n\nWe list Personal in our catalogue for the individual buyer, such as a freelancer's own home PC or a student's family laptop. The price is not shown on the site; it is confirmed on a written quotation, which you can request through the [enquiry form](/enquiry).",
-    "included": "Microsoft 365 Personal is a subscription, so the apps stay current for as long as it is active. In practical terms it gives one person:\n\n- The desktop versions of the core Office apps such as Word, Excel and PowerPoint\n- Outlook, for mail and calendar\n- Cloud storage through OneDrive, with an allowance set by Microsoft\n- Installation on the person's own devices, signed in with their Microsoft account\n- Ongoing updates while the subscription is active\n\nWhat it does not give you is anything an organisation depends on: no business-grade email on your own domain, no central user management, no admin console for staff, and no Microsoft Teams as a managed business service. Those come with the Business plans.\n\nExact app lists, storage allowances and bundled extras change from time to time, so ask us for the current Microsoft description before you rely on a specific item.",
+    "intro": "Microsoft 365 Personal is Microsoft's subscription for one person using Office at home. It combines the desktop Office apps with OneDrive cloud storage and runs on that person's own devices. It is meant for one individual, not for a household and not for a business.\n\nBecause we list no price in the catalogue for this product, the site shows \"Price on enquiry\". The price is given on a written quotation: send a request through the [enquiry form](/enquiry), say who will use it, and we reply in writing. If you want to compare it with the household plan, see [Microsoft 365 Family](/products/microsoft-365-family).",
+    "included": "Per Microsoft's current plan description, Microsoft 365 Personal gives one person:\n\n- The desktop Office apps: Word, Excel, PowerPoint and Outlook\n- 1 TB of OneDrive cloud storage\n- 1 user (the plan is for one person only)\n- Use across that person's devices, such as a PC, Mac, phone and tablet, signed in with a Microsoft account\n- Updates while the subscription is active\n\nIt does not give you anything an organisation depends on: no business email on your own domain, no admin console and no central user management. Those come with the Business plans. Microsoft changes app lists and allowances from time to time, so we confirm the current description when we quote.",
     "whoFor": "**A good fit:**\n\n- One person who wants current Word, Excel and PowerPoint for personal use at home\n- A student or job-seeker working on personal documents and CVs\n- A household member who wants their own cloud storage separate from others\n- Someone who prefers subscription updates over a one-time purchase\n\n**Probably not:**\n\n- Any company, partnership, school, trust or government office buying for staff\n- A freelancer or consultant using the software to earn income, until the licence terms are checked against that use\n- Two or more people who want to share one subscription, where the family plan is the nearer product\n- Anyone who wants to pay once and stop, where a perpetual Office 2024 edition suits better\n\nA simple test: if the person using it is doing the organisation's work, the organisation needs a business licence, not a personal one.",
     "vs": {
       "alternative": "Microsoft 365 Family",
       "alternativeSlug": "microsoft-365-family",
-      "intro": "Personal and Family are sister consumer plans. The difference is who may use the subscription: Personal is for one individual, while Family is for a household group. Both are home plans and neither is a substitute for a business licence.\n\nThe choice is usually arithmetic. If only one person needs the apps, Personal is the plain fit. If several people in the same home need them, one Family subscription is normally tidier than several separate Personal ones. We confirm current terms before quoting.",
+      "intro": "Personal and Family are Microsoft's two home subscriptions. The apps are the same; the difference is how many people the subscription covers. Neither is a business plan.\n\nIf one person needs the apps, Personal is the plain fit. If several people in one household each need them, one Family subscription is usually tidier than several Personal ones. We confirm current terms when we quote.",
       "rows": [
         {
-          "label": "Intended users",
-          "thisProduct": "One individual",
-          "alternative": "A household group, up to the limit Microsoft sets"
+          "label": "Users",
+          "thisProduct": "1 person",
+          "alternative": "Up to 6 people"
         },
         {
-          "label": "Intended setting",
-          "thisProduct": "Home and personal use",
-          "alternative": "Home and personal use"
+          "label": "Cloud storage",
+          "thisProduct": "1 TB OneDrive for that person",
+          "alternative": "1 TB OneDrive per person"
         },
         {
-          "label": "Organisational use",
-          "thisProduct": "Not licensed for it",
-          "alternative": "Not licensed for it"
+          "label": "Desktop apps",
+          "thisProduct": "Word, Excel, PowerPoint, Outlook",
+          "alternative": "Word, Excel, PowerPoint, Outlook"
         },
         {
-          "label": "Desktop Office apps",
-          "thisProduct": "Included while active",
-          "alternative": "Included while active"
+          "label": "Devices",
+          "thisProduct": "The person's PC, Mac, phone and tablet",
+          "alternative": "Each person's PC, Mac, phone and tablet"
         },
         {
-          "label": "Admin console for staff",
-          "thisProduct": "No",
-          "alternative": "No"
+          "label": "Who it suits",
+          "thisProduct": "One person at home",
+          "alternative": "A household with several people who each need the apps"
         },
         {
-          "label": "Price",
-          "thisProduct": "Confirmed on a written quotation",
-          "alternative": "Confirmed on a written quotation"
+          "label": "Business use",
+          "thisProduct": "Not licensed for business use",
+          "alternative": "Not licensed for business use"
+        },
+        {
+          "label": "How it is bought here",
+          "thisProduct": "On a written quotation; no catalogue price",
+          "alternative": "On a written quotation; no catalogue price"
         }
       ],
-      "verdict": "Choose Personal when one person is the user and the use is personal. Choose [Microsoft 365 Family](/products/microsoft-365-family) when several people in one household each need the apps. Choose neither when the work belongs to an organisation: use a Business plan, or a perpetual edition such as [Office Home & Business 2024](/products/microsoft-office-home-and-business-2024) if you want to pay once and the use qualifies."
+      "verdict": "Choose Personal when one person will use it at home. Choose [Microsoft 365 Family](/products/microsoft-365-family) when up to six people in a household each need the apps. Choose neither for work that belongs to an organisation: use a Business plan, or a one-time edition such as [Office Home 2024](/products/microsoft-office-home-2024) where the licence terms suit your use."
     },
-    "licensing": "Microsoft 365 Personal is a subscription tied to one person's Microsoft account. It is a consumer licence, written for personal, non-business use by that individual.\n\nBusiness plans are different. They are assigned to named users inside an organisation's tenant and managed by an administrator, who can add and remove people, apply security settings and control data. Personal has none of that, which is why it should not be used to cover staff.\n\nIf you are unsure which side of the line your use falls on, do not guess. Describe the situation through the [enquiry form](/enquiry) and we will point you to the right plan before you pay. For an overview of how the business plans differ, read [Microsoft 365 plans, apps and price in India](/blog/what-is-microsoft-365-plans-apps-price-india), and see the wider [Microsoft 365 range](/microsoft-365).",
-    "licensingHeading": "How the licence works",
+    "licensing": "A home subscription is tied to a Microsoft account, not to a single computer. In general, setting it up works like this:\n\n1. Sign in to a Microsoft account, or create one if the person does not have one. This account owns the subscription.\n2. Download and install the Office apps from that account's Microsoft 365 page on the PC or Mac.\n3. Open an app such as Word and sign in with the same account. The app activates and unlocks the subscription features.\n4. On a phone or tablet, install the app and sign in with the same account.\n5. Renewal is also by account: the subscription stays active while it is renewed, and the apps drop to a limited mode if it lapses. Microsoft sets the exact behaviour, so check its current terms.\n\nBecause the subscription belongs to the account, keep that sign-in safe and use an email address the person will still have in a year's time.\n\nThis is a home plan, not a business one. It is not licensed for organisational use, so a company, firm, school or government office should not buy it for staff. For business use, choose [Microsoft 365 Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium), which an administrator manages. If you are unsure which side of the line you fall on, describe your situation through the [enquiry form](/enquiry) before you pay. See also the wider [Microsoft 365 range](/microsoft-365) and our guide to [what Microsoft 365 is](/blog/what-is-microsoft-365).",
+    "licensingHeading": "How activation works",
     "sysreq": "- A supported version of Windows or macOS for the desktop apps; check Microsoft's current list before buying\n- An internet connection to sign in, activate and keep the subscription valid\n- Enough free disk space for the apps, which is modest on any current business or home PC\n- A Microsoft account for the person who will own the subscription\n- Mobile and web access depends on the device and browser; confirm on Microsoft's published requirements page",
     "faqs": [
       {
-        "question": "Can my company buy Microsoft 365 Personal for employees?",
-        "answer": "No. Personal is a home plan for one individual and is not licensed for organisational use. A company should use Microsoft 365 Business Basic, Standard or Premium, which are managed by an administrator and designed for staff. If you are not sure, ask us before buying."
+        "question": "What is the difference between Microsoft 365 Personal and Family?",
+        "answer": "Personal is for one person. [Family](/products/microsoft-365-family) is for a household of up to six people, each with their own sign-in and their own 1 TB of OneDrive storage, per Microsoft's current plan description. The apps are the same. See the comparison table above."
       },
       {
-        "question": "I am a freelancer working from home. Is Personal acceptable?",
-        "answer": "That depends on the terms Microsoft applies to commercial use of the consumer plan, and we do not want to guess. Treat income-earning work as a business case and check the current licence wording, or choose a Business plan, which is built for it."
+        "question": "Does Microsoft 365 Personal include OneDrive?",
+        "answer": "Yes. Per Microsoft's current plan description it includes 1 TB of OneDrive cloud storage for the one user. Microsoft can change allowances, so we confirm the current figure when we quote."
       },
       {
-        "question": "Do I get a GST invoice for Personal?",
-        "answer": "TechZoid issues a GST invoice on every order. Software is charged at 18% GST, and input credit is usually claimable by GST-registered buyers. Credit still depends on the purchase being a legitimate business expense, which brings back the question of whether Personal is the right licence."
+        "question": "Which apps does Microsoft 365 Personal include?",
+        "answer": "The desktop Office apps: Word, Excel, PowerPoint and Outlook, installed on the person's PC or Mac, with mobile versions for a phone or tablet. Microsoft sometimes adds apps to the plan, so ask us for the current list."
       },
       {
-        "question": "What is the difference between Personal and Business Standard?",
-        "answer": "Personal is for one person at home. Business Standard is assigned to named users in an organisation, comes with administration and business email and collaboration services, and is the plan most small offices start with. See the [Business Standard page](/products/microsoft-365-business-standard) for the current details."
+        "question": "Can a company buy Microsoft 365 Personal for staff?",
+        "answer": "No. It is a home plan and is not licensed for business use. A company should use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium)."
       },
       {
-        "question": "Is a perpetual Office edition cheaper than a subscription?",
-        "answer": "Not automatically. A one-time edition avoids renewals but gets no new features, and it covers one device. Over a few years the comparison depends on how long you keep the device. Compare against [Office Home 2024](/products/microsoft-office-home-2024) and ask for quotations for both."
+        "question": "How does activation work?",
+        "answer": "You sign in to a Microsoft account, install the apps, then open one and sign in with the same account. The subscription is tied to the account, so it follows the person across their devices. The steps are set out under How activation works."
       },
       {
-        "question": "How do I get a price for Personal?",
-        "answer": "The site shows no figure for this product. The price is confirmed on a written quotation, which fixes it. Send the request through the [enquiry form](/enquiry) and say who will use it and where."
+        "question": "Is Microsoft 365 Personal a subscription or a one-time purchase?",
+        "answer": "A subscription: you keep it active by renewing, and the apps stay current while it is. If you would rather pay once, look at [Office Home 2024](/products/microsoft-office-home-2024), a one-time edition that does not receive new features."
+      },
+      {
+        "question": "Can I switch from Personal to Family later?",
+        "answer": "Generally yes, since both are Microsoft home plans, but how the change is made and what happens to the remaining term is Microsoft's decision and may change. Tell us if you expect to switch and we will explain the current options."
+      },
+      {
+        "question": "Why does this page not show a price?",
+        "answer": "There is no catalogue price for this product, so the price is given on a written quotation. Send the [enquiry form](/enquiry) and we reply in writing."
       }
     ],
     "related": [
@@ -1231,6 +1759,20 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "microsoft-office-home-2024",
       "microsoft-365-business-standard",
       "microsoft-365-business-basic"
+    ],
+    "seoTitle": "Microsoft 365 Personal Subscription India | TechZoid",
+    "seoDescription": "Buy Microsoft 365 Personal in India: Word, Excel, PowerPoint and Outlook plus 1 TB OneDrive for one person at home. Price on a written quotation, GST invoice.",
+    "h1": "Microsoft 365 Personal",
+    "subheading": "A one-person home subscription for Word, Excel, PowerPoint and OneDrive, quoted in writing for buyers in India.",
+    "whatIs": "Microsoft 365 Personal is Microsoft's subscription for one person using Office at home. Rather than buying Office once, you pay for as long as you want it, and the apps stay up to date while the subscription is active.\n\nPer Microsoft's current plan description it includes the desktop Office apps (Word, Excel, PowerPoint and Outlook) and 1 TB of OneDrive cloud storage. You sign in with a Microsoft account and use it across your own PC, Mac, phone and tablet.\n\nIt is a home plan for a single user. It is not the same as the Microsoft 365 Business plans that companies buy, and it is not licensed for business use.",
+    "features": [
+      "Desktop Word, Excel, PowerPoint and Outlook, per Microsoft's current plan description",
+      "1 TB of OneDrive cloud storage for the one user",
+      "One user, signed in with their own Microsoft account",
+      "Use across the person's PC, Mac, phone and tablet",
+      "Updates for as long as the subscription is active",
+      "Home use only: not licensed for business use",
+      "Quoted in writing, with a GST invoice on order"
     ]
   },
   "microsoft-office-home-2024": {
@@ -1401,7 +1943,20 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "microsoft-office-ltsc-professional-plus-2024": {
     "slug": "microsoft-office-ltsc-professional-plus-2024",
     "displayName": "Microsoft Office LTSC Professional Plus 2024",
-    "intro": "Office LTSC Professional Plus 2024 is the larger of Microsoft's two long-term servicing channel editions of Office. Like the Standard edition, it is perpetual and volume-licensed: you buy once, run a fixed version without a subscription, and keep a stable feature set for years. It adds further applications beyond the core suite for the roles that use them.\n\nThe buyers are organisations that value a frozen version: government departments, laboratories, regulated businesses, networks with restricted internet access and desktop fleets under strict change control. The catalogue price is currently {{price:microsoft-office-ltsc-professional-plus-2024}} excluding GST, or {{gst:microsoft-office-ltsc-professional-plus-2024}} including 18% GST. Website prices are indicative; a written quotation fixes the figure and we confirm quantity-related terms there.",
+    "seoTitle": "Office 2024 Professional Plus – Licence in India | TechZoid",
+    "seoDescription": "Microsoft Office LTSC Professional Plus 2024: a one-time, volume-licensed Office. See the licence price in India, with a GST invoice or written quotation.",
+    "h1": "Office LTSC Professional Plus 2024",
+    "subheading": "Price and licence options in India, with a GST invoice",
+    "whatIs": "Office LTSC Professional Plus 2024 is the long-term servicing channel edition of Microsoft Office. You buy it once and run a fixed version, with no monthly or annual subscription, and the feature set stays the same for the life of the release.\n\nIt includes the core desktop applications such as Word, Excel, PowerPoint and Outlook, plus further applications for the roles that use them. It is sold under volume licensing to organisations, and it suits government departments, laboratories, regulated businesses and offline or restricted networks that want a stable, unchanging Office.",
+    "features": [
+      "One-time purchase, no subscription",
+      "Fixed feature set that does not change between updates",
+      "Word, Excel, PowerPoint and Outlook as core desktop applications",
+      "Further applications beyond the Standard edition",
+      "Volume licensing for organisations",
+      "Suited to restricted or offline networks"
+    ],
+    "intro": "Office LTSC Professional Plus 2024 is the larger of Microsoft's two long-term servicing channel editions of Office: a perpetual, volume-licensed version for organisations that want a fixed feature set and no subscription.\n\nThe catalogue price is currently {{price:microsoft-office-ltsc-professional-plus-2024}} excluding GST, or {{gst:microsoft-office-ltsc-professional-plus-2024}} including 18% GST. Website prices are indicative; a written quotation fixes the figure and we confirm quantity-related terms there.",
     "included": "Professional Plus 2024 is a suite of desktop apps for an organisation. In practical terms it gives you:\n\n- The core desktop apps Word, Excel, PowerPoint and Outlook\n- Further applications beyond those in the Standard edition, as listed in Microsoft's current edition description\n- A perpetual licence for the version you buy, with no subscription\n- A feature set that stays fixed between updates\n- Security and quality updates for that version\n\nWe deliberately do not list the extra applications here, because the list is Microsoft's to publish and it is the detail that should decide the purchase. Ask us for the current edition sheet and check it against what your teams actually open.\n\nLike all LTSC editions it is not a hosted service. It does not supply mailboxes, cloud storage plans, an admin console for users or new features after release.",
     "whoFor": "**A good fit:**\n\n- An organisation that needs the extra applications in the larger edition for some roles\n- Regulated or restricted environments that must hold one version for years\n- IT teams that deploy and patch on their own schedule and want no feature churn\n- Offices on networks with limited internet access\n- Buyers who prefer a one-time purchase to a recurring subscription\n\n**Probably not:**\n\n- Offices whose users only need the core apps, where [Office LTSC Standard 2024](/products/microsoft-office-ltsc-standard-2024) may be enough\n- Teams that want hosted email, Teams, shared storage and continuing features, where Microsoft 365 is built for the job\n- A very small office, where a single-device edition may be simpler\n- Organisations that need new Office features as soon as Microsoft ships them\n\nBefore standardising on this edition, list who really needs the extra applications. The answer is often a minority of staff.",
     "vs": {
@@ -1805,7 +2360,20 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "revit": {
     "slug": "revit",
     "displayName": "Revit",
-    "intro": "Revit is Autodesk's building information modelling (BIM) application. Instead of drawing lines that represent a building, you build a model of walls, floors, columns, ducts and doors as objects with real properties. Plans, sections, elevations, schedules and quantities are all views of that one model, so a change made once updates everywhere it appears.\n\nIn India the buyers are architecture firms, structural and MEP consultants, project management consultancies and larger contractors, especially on public-sector and large private projects where BIM deliverables are specified. It is also where the swing from drawing to modelling is hardest, because the benefit arrives only after your templates and component library are ready.\n\nOne named-user Revit subscription is currently {{price:revit}} per year excluding GST, or {{gst:revit}} including 18% GST. Your written quotation fixes the final price.",
+    "seoTitle": "Revit Software – Buy Licence in India | TechZoid",
+    "seoDescription": "Revit software for building information modelling (BIM). See the licence price in India, who it suits and how it compares with AutoCAD, with a GST invoice.",
+    "h1": "Revit Software",
+    "subheading": "Price and licence options in India, with a GST invoice",
+    "whatIs": "Revit is Autodesk's building information modelling (BIM) software. Instead of drawing lines, you build a model of walls, floors, columns, ducts and doors as objects that carry real information such as type, size and level.\n\nPlans, sections, elevations, schedules and quantities are all views of that one model, so a change made once updates everywhere. Architects, structural engineers and MEP consultants use it to design and document buildings and to coordinate between disciplines.",
+    "features": [
+      "Parametric modelling of walls, floors, roofs, doors, ducts and structure",
+      "Plans, sections, elevations and 3D views generated from one model",
+      "Schedules and quantities taken from the model",
+      "Architecture, structure and MEP tools in one application",
+      "Shared model for coordination between disciplines",
+      "Named-user annual subscription"
+    ],
+    "intro": "Revit is Autodesk's building information modelling (BIM) software, used by architects, structural and MEP consultants and contractors to model a building once and produce drawings, schedules and quantities from it.\n\nOne named-user Revit subscription is currently {{price:revit}} per year excluding GST, or {{gst:revit}} including 18% GST. Your written quotation fixes the final price.",
     "included": "The Revit subscription in our catalogue covers these capabilities:\n\n- Parametric architectural, structural and MEP modelling\n- Automatic generation of drawings, schedules and quantities from the model\n- Worksharing, so several people can work on one model\n- Clash coordination with Navisworks\n- A family editor for building custom components\n- IFC import and export for open BIM exchange\n- Autodesk Docs integration for shared project files\n\nIt is a single named-user entitlement, billed annually. Ask us for quotations if you want a different term.",
     "whoFor": "**Where Revit pays back:**\n\n- An architectural practice that issues full coordinated drawing sets and wants plans, sections and schedules to stay in step\n- A structural or building-services consultancy that must coordinate with an architect's model\n- A developer or contractor's technical office taking quantities straight from the model\n- Firms bidding for projects that ask for a BIM execution plan or IFC deliverables\n\n**Where it is the wrong purchase:**\n\n- A drawing office whose output is 2D detail sheets and plot files only\n- A small team with no time to build templates and families before the first live project\n- Anyone who expects to run it on a Mac, because there is no macOS release\n\nThe cost that surprises people is rarely the licence. It is the weeks of setup and training before a model is as fast to produce as the drawings it replaces.",
     "vs": {

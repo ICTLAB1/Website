@@ -76,6 +76,12 @@ export function buildMetadata(input: {
    */
   languages?: Record<string, string>;
   description: string;
+  /**
+   * The description is written for the search result and is used exactly as given,
+   * without the India / GST invoice / call-to-action tail `fitDescription` adds.
+   * For pages whose description was authored to 150–160 characters.
+   */
+  finalDescription?: boolean;
   path: string;
   type?: "website" | "article";
   publishedTime?: Date | string | null;
@@ -110,7 +116,8 @@ export function buildMetadata(input: {
   // An indexable page's description is brought to 140–160 characters, saying India
   // (and, on a commercial page, GST invoice and a call to action). A private page
   // keeps whatever it was given: nobody searches for it.
-  const description = input.noIndex ? input.description : fitDescription(input.description, input.path);
+  const description =
+    input.noIndex || input.finalDescription ? input.description : fitDescription(input.description, input.path);
 
   // Sixty characters at most, keyword first, with the site name only where it fits.
   // Always absolute: the fitting decides whether the name is there, so the layout

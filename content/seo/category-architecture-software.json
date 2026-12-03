@@ -1,0 +1,132 @@
+{
+ "slug": "architecture-software",
+ "h1": "Architecture Software in India: Revit, AutoCAD, SketchUp & AEC Collection",
+ "intro": "Architecture software is what architects use to design buildings, produce drawing sets, build coordinated BIM models and present the result to clients. To choose, decide whether your practice works in BIM or in 2D drawings, whether you need 3D visualisation, how many people need each tool, and what your budget allows per seat.\n\nThe table below lists the products we supply that architects use, with the price from our catalogue. Prices are annual, exclude GST and are indicative until confirmed in a written quotation. Revit LT is priced on request.",
+ "sections": [
+  {
+   "heading": "What is architecture software?",
+   "markdown": "Architecture software covers four kinds of work, and most practices use more than one tool:\n\n- **Design.** Sketching massing and concepts, usually in 3D. SketchUp is widely used for this.\n- **Documentation.** Producing plans, sections, elevations and details for approval and construction. AutoCAD and AutoCAD LT do this as 2D drawings; Revit and Revit LT generate drawings from a model.\n- **BIM.** Building a single coordinated model in which every element carries data. Revit is the main Autodesk tool for this.\n- **Visualisation.** Rendering and animating the design for clients. 3ds Max is a common choice.\n\nThe AEC Collection bundles several Autodesk tools for practices where people need more than one."
+  },
+  {
+   "heading": "How to choose architecture software",
+   "markdown": "- **Practice size.** A small practice may start with AutoCAD or AutoCAD LT for drawings, or Revit LT for simplified BIM. Larger practices with several disciplines usually need full Revit.\n- **BIM or 2D?** If clients or consultants specify BIM, you need Revit. If you deliver 2D drawings in DWG, AutoCAD or AutoCAD LT is enough.\n- **Visualisation.** If concept modelling is the priority, look at SketchUp. If you produce finished renders, add 3ds Max for the people who do that work.\n- **Coordination.** Navisworks Simulate suits teams that combine models from several consultants and check them for clashes.\n- **Budget.** Price each person's real needs rather than giving everyone the largest tool. If one person uses two or more Autodesk products, price the AEC Collection against separate seats. Current prices are in the table above.\n- **Hardware.** Revit and 3ds Max run on Windows only, and BIM and rendering work needs more memory and a stronger graphics card than 2D drafting."
+  },
+  {
+   "heading": "Revit vs AutoCAD vs SketchUp",
+   "markdown": "| Product | Best for | 2D/3D/BIM | Typical user |\n|---|---|---|---|\n| Revit | Coordinated building models with drawings and schedules generated from the model | 3D BIM | Architects and engineers on BIM-led projects |\n| AutoCAD | Drafting and documentation in DWG, with an Architecture toolset | 2D and 3D | Architects and drafters producing drawing sets |\n| SketchUp | Quick 3D concept modelling and presentation | 3D | Architects and interior designers in the design stage |\n\nMany practices use two of these together, for example SketchUp for concepts and Revit or AutoCAD for documentation. See our articles on [Revit vs AutoCAD](/blog/revit-vs-autocad) and [AutoCAD vs AutoCAD LT](/blog/autocad-vs-autocad-lt)."
+  },
+  {
+   "heading": "Licensing and buying architecture software in India",
+   "markdown": "Autodesk products are sold as named-user subscriptions, so each licence is assigned to one person. The AEC Collection is a single subscription that includes several Autodesk tools.\n\nTo buy from TechZoid, request a written quotation, which fixes the price. You can then order against a purchase order, and we issue a GST invoice. We also help with activation and with assigning each seat to a named user. Prices on our website exclude GST and are indicative until quoted.\n\nFor a wider comparison, read the [AEC Collection explained](/blog/autodesk-aec-collection-explained)."
+  }
+ ],
+ "products": [
+  {
+   "slug": "revit",
+   "use": "Full BIM modelling for architecture, structure and building services",
+   "whoFor": "Practices delivering BIM-led building projects",
+   "type": "3D BIM modelling"
+  },
+  {
+   "slug": "autodesk-revit-lt",
+   "use": "Simplified 3D BIM for architectural design and documentation",
+   "whoFor": "Small architecture practices starting with BIM",
+   "type": "Simplified 3D BIM"
+  },
+  {
+   "slug": "aec-collection",
+   "use": "Revit, AutoCAD, Civil 3D, Navisworks Manage, Infraworks and more in one subscription",
+   "whoFor": "Practices where people use two or more Autodesk AEC tools",
+   "type": "AEC software bundle"
+  },
+  {
+   "slug": "autocad",
+   "use": "2D drafting and 3D design, including the Architecture toolset",
+   "whoFor": "Architects and drafters who work in DWG daily",
+   "type": "2D and 3D design"
+  },
+  {
+   "slug": "sketchup-pro",
+   "use": "3D modelling for concept design, interiors and presentation",
+   "whoFor": "Architects and interior designers who model quickly in 3D",
+   "type": "3D modelling"
+  },
+  {
+   "slug": "autocad-revit-lt-suite",
+   "use": "Revit LT and AutoCAD LT together",
+   "whoFor": "Small practices doing simplified BIM and 2D drafting",
+   "type": "2D drafting and simplified BIM"
+  },
+  {
+   "slug": "autodesk-navisworks-simulate",
+   "use": "Model coordination, clash detection and 5D simulation",
+   "whoFor": "BIM coordinators and contractors reviewing multi-discipline models",
+   "type": "Model coordination and simulation"
+  },
+  {
+   "slug": "3ds-max",
+   "use": "3D modelling, animation and rendering",
+   "whoFor": "Visualisation artists producing architectural renders",
+   "type": "3D modelling and rendering"
+  }
+ ],
+ "faqs": [
+  {
+   "question": "Which software do architects use in India?",
+   "answer": "Most practices use AutoCAD for drawings, Revit where projects require BIM, and SketchUp for concept models. Larger practices add Navisworks for coordination and 3ds Max for rendering. The mix depends on what clients require and how your team already works."
+  },
+  {
+   "question": "Should an architect learn Revit or AutoCAD first?",
+   "answer": "AutoCAD is the common starting point for 2D drawings and DWG exchange. Revit is the tool to learn if you expect BIM projects. Many practices use both, so the answer depends on the projects you bid for."
+  },
+  {
+   "question": "Is SketchUp enough for architectural drawings?",
+   "answer": "SketchUp is strongest for 3D concept modelling and presentation. It includes LayOut for 2D documentation, but practices producing full construction drawing sets usually use AutoCAD or Revit. Check that your workflow suits it before relying on it for documentation."
+  },
+  {
+   "question": "Is the AEC Collection worth it for an architecture practice?",
+   "answer": "It is worth pricing when one person uses two or more of the included tools, such as Revit and AutoCAD. If each person uses only one product, buying that product alone is usually simpler. Compare quotations side by side before deciding."
+  },
+  {
+   "question": "Does Revit run on a Mac?",
+   "answer": "No. Revit is Windows-only, so Mac users need a Windows setup. SketchUp and AutoCAD have macOS versions, but check Autodesk for the features available on each platform."
+  },
+  {
+   "question": "What do I need to buy architecture software for my practice?",
+   "answer": "Request a written quotation through the enquiry page. You can then order against a purchase order, and we issue a GST invoice. Tell us how many named users you need and which tools each person will use."
+  }
+ ],
+ "related": [
+  {
+   "href": "/cad-software",
+   "label": "CAD software in India"
+  },
+  {
+   "href": "/bim-software",
+   "label": "BIM software in India"
+  },
+  {
+   "href": "/blog/revit-vs-autocad",
+   "label": "Revit vs AutoCAD"
+  },
+  {
+   "href": "/blog/best-cad-software-india",
+   "label": "Best CAD software in India"
+  },
+  {
+   "href": "/blog/autodesk-aec-collection-explained",
+   "label": "The AEC Collection explained"
+  },
+  {
+   "href": "/blog/autocad-vs-autocad-lt",
+   "label": "AutoCAD vs AutoCAD LT"
+  }
+ ],
+ "needsVerification": [
+  "SketchUp Pro described as 3D modelling with LayOut for 2D documentation; 3ds Max described as 3D modelling and rendering and Windows-only (general publisher knowledge).",
+  "Revit described as Windows-only and AutoCAD as including an Architecture toolset (well-established; confirm current versions).",
+  "SketchUp and AutoCAD macOS availability stated generically; confirm supported versions.",
+  "Which software architects use in India is general market knowledge, not a statistic.",
+  "Navisworks Simulate described for coordination and clash detection per catalogue wording used on the BIM page."
+ ]
+}

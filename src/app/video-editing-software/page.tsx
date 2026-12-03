@@ -10,7 +10,7 @@ const SLUG = "video-editing-software";
 export function generateMetadata(): Metadata {
   const guide = CATEGORY_GUIDES[SLUG];
   if (!guide) return {};
-  return buildMetadata({ title: guide.title, absoluteTitle: true, description: guide.description, path: `/${SLUG}` });
+  return buildMetadata({ title: guide.title, absoluteTitle: true, finalDescription: true, description: guide.description, path: `/${SLUG}` });
 }
 
 export default async function Page() {
