@@ -19,7 +19,7 @@ import { SEO_POSTS } from "./seo-posts.generated";
  * - **The Microsoft 365 hub** gets a "For home" / "For business" split with links to
  *   every plan page, because home searches ("microsoft 365 personal") and business
  *   searches arrive at the same hub.
- * - **`/blog/what-is-microsoft-365`** is published (it is written in
+ * - **`/blog/what-is-microsoft-365-plans-apps-price-india`** is published (it is written in
  *   `content/seo/blog-what-is-microsoft-365.json`).
  * - **`/architecture-software`** is linked from the Products menu and the Software
  *   footer column, once, like the other buying guides.
@@ -124,7 +124,7 @@ const HOME_LINKS = {
       description: "For a household of up to six people, each with their own storage.",
     },
     {
-      href: "/blog/what-is-microsoft-365",
+      href: "/blog/what-is-microsoft-365-plans-apps-price-india",
       label: "What is Microsoft 365?",
       description: "A plain-language guide to the home, business and enterprise plans.",
     },

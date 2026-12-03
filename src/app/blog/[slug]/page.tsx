@@ -45,8 +45,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildMetadata({
     title: post.title,
     description: post.excerpt,
-    // Written to 150–160 characters for the plain "what is Microsoft 365" searches.
-    finalDescription: post.slug === "what-is-microsoft-365" && post.excerpt.length >= 150 && post.excerpt.length <= 160,
+    // Written to 150–160 characters for the "what is Microsoft 365" searches (the merged article).
+    finalDescription: post.slug === "what-is-microsoft-365-plans-apps-price-india" && post.excerpt.length >= 150 && post.excerpt.length <= 160,
     path: `/blog/${post.slug}`,
     type: "article",
     publishedTime: post.publishedAt,

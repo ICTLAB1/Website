@@ -135,6 +135,8 @@ export const legacyRedirects: LegacyRedirect[] = [
   permanent("/service-page/:slug", "/services"),
 
   permanent("/product-page", "/products"),
+  // The newer "What is Microsoft 365?" article was merged into the older one, which Google already ranked.
+  permanent("/blog/what-is-microsoft-365", "/blog/what-is-microsoft-365-plans-apps-price-india"),
   permanent("/ar/product-page", "/products"),
   // The /post/ rule for this one is written out further down, where it has no /ar/ twin.
   permanent("/ar/post/what-is-a-digital-license", "/blog/what-is-a-digital-licence"),

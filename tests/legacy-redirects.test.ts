@@ -161,6 +161,8 @@ describe("the destinations the brief named", () => {
     ["/product-page/m365-business-premium", "/products/microsoft-365-business-premium"],
     ["/ar/product-page/microsoft-365-business-standard-annual-subscription", "/products/microsoft-365-business-standard"],
     ["/refund", "/refund-policy"],
+    // The newer "What is Microsoft 365?" article was merged into the older one Google already ranked.
+    ["/blog/what-is-microsoft-365", "/blog/what-is-microsoft-365-plans-apps-price-india"],
     ["/product-page", "/products"],
     ["/blog/tags/smb-cyber-security", "/blog"],
     ["/blog/categories/microsoft", "/blog"],
