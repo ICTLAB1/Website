@@ -46,6 +46,12 @@ export type ProductGuide = {
   whatIs?: string;
   /** "Key features": short bullets, shown straight after `whatIs` and before the price table. */
   features?: string[];
+  /**
+   * Show only this guide's own FAQs, not the brand's or the product's on top of them. For the
+   * pages built to be the single target for a product's price searches, which carry five or
+   * six focused questions and nothing else.
+   */
+  ownFaqsOnly?: boolean;
   licensing: string;
   sysreq: string;
   faqs: Faq[];

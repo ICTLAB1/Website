@@ -1,10 +1,10 @@
 {
  "slug": "microsoft-365-business-standard",
  "displayName": "Microsoft 365 Business Standard",
- "seoTitle": "Microsoft 365 Standard – Price & Licence in India | TechZoid",
- "seoDescription": "Microsoft 365 Business Standard adds the desktop Office apps to business email and Teams. See the licence price in India, with a GST invoice or quotation.",
- "h1": "Microsoft 365 Business Standard Plan",
- "subheading": "Price and licence options in India, with a GST invoice",
+ "seoTitle": "Microsoft 365 Standard Price in India 2026 | TechZoid",
+ "seoDescription": "Microsoft 365 Business Standard price in India: yearly and monthly cost per user excluding and including 18% GST, what is included and how to get a quote.",
+ "h1": "Microsoft 365 Business Standard price in India",
+ "subheading": "Yearly and monthly price per user, excluding and including GST",
  "whatIs": "Microsoft 365 Business Standard is the plan most offices choose. It gives each person the installed desktop versions of Word, Excel, PowerPoint and Outlook, plus business email on your own domain, Teams, SharePoint and 1 TB of OneDrive.\n\nIt is the same service as Business Basic with the desktop apps added, so people can work offline and use the full versions of the Office apps. It does not include the device-management and security features that Business Premium adds. It suits organisations of up to 300 seats.",
  "features": [
   "Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones per user",
@@ -15,7 +15,7 @@
   "Web and mobile versions of the Office apps",
   "Up to 300 seats per tenant"
  ],
- "intro": "Microsoft 365 Business Standard adds the installed desktop Office apps to business email, Teams, SharePoint and 1 TB of OneDrive per user. It is the usual choice for office staff in finance, sales, HR, operations and administration, in organisations of up to 300 seats.\n\nThe annual commitment, billed yearly, is {{price:microsoft-365-business-standard}} per user excluding GST, or {{gst:microsoft-365-business-standard}} including 18% GST. Website prices are indicative; a written quotation fixes the figure.",
+ "intro": "Microsoft 365 Business Standard costs {{annual:microsoft-365-business-standard}} in India, excluding GST, or {{gst:microsoft-365-business-standard}} per year including 18% GST, on an annual commitment billed yearly. That adds the installed desktop Word, Excel, PowerPoint and Outlook to business email, Teams, SharePoint and 1 TB of OneDrive per user. Prices are indicative; a written quotation fixes the figure.\n\nMicrosoft 365 Business Standard adds the installed desktop Office apps to business email, Teams, SharePoint and 1 TB of OneDrive per user. It is the usual choice for office staff in finance, sales, HR, operations and administration, in organisations of up to 300 seats.",
  "included": "Business Standard gives each licensed person:\n\n- Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones\n- Business email on your own domain, with a 50 GB mailbox\n- Teams meetings, chat and shared channels\n- 1 TB of OneDrive storage\n- SharePoint team sites and shared libraries\n- Web and mobile versions of the Office apps\n- Administration through the Microsoft 365 admin centre\n\nIt does not include Intune device management, conditional access, Defender for Office 365 or information protection labelling. Those are in Business Premium. Our [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium) shows all three together.",
  "whoFor": "**A good fit:**\n\n- Office-based staff in finance, sales, HR, operations and administration\n- Anyone who exchanges tender documents, bids and financial models in prescribed formats with larger companies or government departments\n- Consultants and professionals who work offline at client sites or while travelling\n- Small firms that want one plan for nearly everyone\n\n**Probably not:**\n\n- Frontline staff who only need email and Teams; [Business Basic](/products/microsoft-365-business-basic) costs less\n- People on personal phones, finance approvers and anyone handling client confidential data, where device management and protection matter; look at Business Premium\n\nIf you are unsure which plan to start with, Standard is the safe middle.",
  "vs": {
@@ -71,6 +71,18 @@
  "sysreq": "- The installed apps run on current versions of Windows and macOS; confirm the supported versions on Microsoft's published page before buying hardware\n- Tablet and phone apps are included, on up to five of each per user\n- Web versions of the apps work in a current browser\n- Requirements change over time, so check Microsoft's page for the release you plan to deploy",
  "faqs": [
   {
+   "question": "How much does Microsoft 365 cost per user in India?",
+   "answer": "Microsoft 365 Business Standard costs {{annual:microsoft-365-business-standard}} excluding GST, or {{gst:microsoft-365-business-standard}} per user per year including 18% GST. Business Basic is {{annual:microsoft-365-business-basic}} and Business Premium {{annual:microsoft-365-business-premium}}. Prices are indicative until a written quotation fixes them."
+  },
+  {
+   "question": "Can I pay monthly?",
+   "answer": "The price in our catalogue is for the annual commitment, billed yearly, and the monthly figure on this page is that price divided by 12 for comparison. Standard is also sold on a monthly term at a higher rate; ask for a written quotation to compare the two."
+  },
+  {
+   "question": "Do I get a GST invoice?",
+   "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
+  },
+  {
    "question": "What is the difference between Business Basic and Business Standard?",
    "answer": "Standard adds the installed desktop versions of Word, Excel, PowerPoint and Outlook. Basic has the web and mobile versions only. Email, Teams, SharePoint and 1 TB of OneDrive are the same."
   },
@@ -79,28 +91,8 @@
    "answer": "The applications and services are the same. Premium adds Intune device management, Entra ID P1 conditional access, Defender for Office 365 Plan 1 and Azure Information Protection labelling."
   },
   {
-   "question": "How many devices can I install the Office apps on?",
-   "answer": "Each user can install the apps on up to five PCs or Macs, five tablets and five phones."
-  },
-  {
-   "question": "How much does Microsoft 365 Business Standard cost in India?",
-   "answer": "The annual price per user is in the table at the top of this page, excluding GST and including 18% GST. It is indicative until a written quotation fixes it."
-  },
-  {
-   "question": "Can I mix Standard with other plans?",
-   "answer": "Yes. Licences are assigned per user, so one tenant can hold Basic, Standard and Premium together, up to 300 seats in total."
-  },
-  {
-   "question": "Do I need to be online to use the desktop apps?",
-   "answer": "You can work offline in the installed apps. They need to connect to the internet from time to time so the subscription stays active; Microsoft's documentation gives the current interval."
-  },
-  {
    "question": "Is Business Standard a one-time purchase?",
    "answer": "No, it is a subscription, billed yearly in our catalogue. If you want a one-time, fixed version of Office instead, see [Office LTSC Professional Plus 2024](/products/microsoft-office-ltsc-professional-plus-2024)."
-  },
-  {
-   "question": "Do you supply it with a GST invoice?",
-   "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We can also help with migration and setup; see [Microsoft 365 services](/services/microsoft-365)."
   }
  ],
  "related": [
@@ -114,5 +106,6 @@
   "Offline use and how often the apps must reconnect is general knowledge; the text defers the interval to Microsoft.",
   "Supported Windows and macOS versions are not stated; page tells reader to check Microsoft.",
   "Whether a plan can be switched mid-term depends on the agreement; text keeps this generic."
- ]
+ ],
+ "ownFaqsOnly": true
 }

@@ -64,11 +64,12 @@ describe("the reseller hubs", () => {
 });
 
 describe("map and hub links", () => {
-  it("builds the three map links from the address", () => {
+  it("embeds the office by address and links to the Google Business Profile listing itself", () => {
     const links = officeMapLinks({ name: "TechZoid Technologies Private Limited", address: "407, Pearl Business Park, New Delhi 110034" });
     expect(links.embed).toMatch(/^https:\/\/www\.google\.com\/maps\?q=.+&output=embed$/);
-    expect(links.directions).toMatch(/destination=407/);
-    expect(links.profile).toMatch(/query=TechZoid/);
+    // The profile's own cid link, not a search that could land on another listing.
+    expect(links.profile).toBe("https://www.google.com/maps?cid=2609714992727643814");
+    expect(links.directions).toBe(links.profile);
   });
 
   it("sends the three big brands to their reseller hub and every other brand to its brand page", () => {

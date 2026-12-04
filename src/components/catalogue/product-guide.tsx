@@ -5,6 +5,7 @@ import { Markdown } from "@/components/markdown";
 import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
 import type { ProductGuide } from "@/lib/content/guides";
 import { effectivePriceMinor, formatMoney, gstAmountMinor } from "@/lib/money";
+import { monthlyEquivalentMinor } from "@/lib/price-display";
 import { resolvePriceTokens } from "@/lib/price-tokens";
 
 /**
@@ -40,6 +41,12 @@ function variantForTerm(variants: Variant[], months: number): Variant | null {
 }
 
 export function GuidePriceBlock({ variants, productName }: { variants: Variant[]; productName: string }) {
+  const rows = TERMS.flatMap((term) => {
+    const variant = variantForTerm(variants, term.months);
+    return variant ? [{ term, variant }] : [];
+  });
+  const annual = rows.find((row) => row.term.months === 12)?.variant;
+
   return (
     <section
       aria-labelledby="guide-price"
@@ -48,36 +55,67 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
       <h2 id="guide-price" className="text-[1.1rem] font-semibold text-graphite-900">
         {productName} price in India
       </h2>
-      <p className="mt-1 text-meta text-ink-600">Per user, excluding 18% GST, with the GST-inclusive figure beside it.</p>
-      <div className="mt-4 divide-y divide-line">
-        {TERMS.map((term) => {
-          const variant = variantForTerm(variants, term.months);
-          if (!variant) {
-            return (
-              <div key={term.label} className="flex flex-wrap items-center justify-between gap-3 py-3">
-                <span className="font-medium text-graphite-900">{term.label}</span>
-                <ButtonLink href="/enquiry" variant="outline" size="sm">
-                  Get today&apos;s price
-                </ButtonLink>
-              </div>
-            );
-          }
-          const exGst = effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor);
-          const gst = gstAmountMinor(exGst, variant.gstRatePercent);
-          return (
-            <div key={term.label} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
-              <span className="font-medium text-graphite-900">{term.label}</span>
-              <span className="text-right">
-                <span className="text-[1.25rem] font-bold text-graphite-900">{formatMoney(exGst)}</span>
-                <span className="ml-1 text-meta text-ink-600">excl. GST</span>
-                <span className="block text-meta text-ink-600">
-                  {formatMoney(exGst + gst)} incl. {variant.gstRatePercent}% GST
-                </span>
-              </span>
-            </div>
-          );
-        })}
-      </div>
+      {rows.length === 0 ? (
+        <>
+          <p className="mt-2 text-[16px] font-semibold text-graphite-900">Price on request</p>
+          <p className="mt-1 text-meta text-ink-600">This product is quoted in writing, with a GST invoice on order.</p>
+          <div className="mt-4">
+            <ButtonLink href="/enquiry" variant="outline" size="sm">
+              Ask for a price
+            </ButtonLink>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="mt-1 text-meta text-ink-600">Per user, with and without 18% GST. Only the terms we list are shown.</p>
+          {/* A real table, so a crawler and a screen reader both get rows and columns. */}
+          <TableWrap className="mt-4">
+            <Table>
+              <thead>
+                <tr>
+                  <Th>Term</Th>
+                  <Th className="text-right">Excl. GST</Th>
+                  <Th className="text-right">Incl. GST</Th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(({ term, variant }) => {
+                  const exGst = effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor);
+                  const gst = gstAmountMinor(exGst, variant.gstRatePercent);
+                  return (
+                    <Tr key={term.label}>
+                      <Th scope="row" className="normal-case tracking-normal text-[14px] font-semibold text-graphite-900">
+                        {term.label}
+                      </Th>
+                      <Td className="text-right text-[1.05rem] font-bold text-graphite-900">{formatMoney(exGst)}</Td>
+                      <Td className="text-right">
+                        {formatMoney(exGst + gst)} <span className="text-label text-ink-500">({variant.gstRatePercent}% GST)</span>
+                      </Td>
+                    </Tr>
+                  );
+                })}
+                {annual ? (
+                  (() => {
+                    // The yearly price spread over twelve months, labelled as exactly that: it is not a monthly term.
+                    const exGst = effectivePriceMinor(annual.listPriceMinor, annual.salePriceMinor);
+                    const month = monthlyEquivalentMinor(exGst);
+                    const monthGst = monthlyEquivalentMinor(exGst + gstAmountMinor(exGst, annual.gstRatePercent));
+                    return (
+                      <Tr>
+                        <Th scope="row" className="normal-case tracking-normal text-[14px] font-semibold text-graphite-900">
+                          Per month (yearly price ÷ 12)
+                        </Th>
+                        <Td className="text-right">{formatMoney(month)}</Td>
+                        <Td className="text-right">{formatMoney(monthGst)}</Td>
+                      </Tr>
+                    );
+                  })()
+                ) : null}
+              </tbody>
+            </Table>
+          </TableWrap>
+        </>
+      )}
       <p className="mt-3 text-label leading-relaxed text-ink-500">
         Prices are indicative and confirmed on a written quotation, which takes account of your quantity and licensing
         programme.

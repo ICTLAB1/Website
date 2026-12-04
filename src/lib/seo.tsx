@@ -1,3 +1,4 @@
+import { GOOGLE_BUSINESS_PROFILE_URL } from "@/lib/office-map";
 import { fitDescription, fitTitle } from "@/lib/seo-copy";
 import type { Metadata } from "next";
 import { appUrl } from "@/lib/env";
@@ -374,6 +375,8 @@ export async function localBusinessSchema() {
     },
     ...(config.phone.sales ? { telephone: config.phone.sales } : {}),
     ...(config.email.sales ? { email: config.email.sales } : {}),
+    // The business's own Google Business Profile listing.
+    hasMap: GOOGLE_BUSINESS_PROFILE_URL,
     // Same reasoning as `organizationSchema`'s `sameAs`: only ever the
     // profiles an administrator has actually entered, never inferred.
     ...(config.profileUrls.length > 0 ? { sameAs: config.profileUrls } : {}),

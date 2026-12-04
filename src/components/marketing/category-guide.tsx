@@ -22,6 +22,13 @@ import { formatDate } from "@/lib/utils";
  * buyers ask. The price in the table and in the grid comes from the product's own
  * variants, never from the copy.
  */
+/** The price pages a category page points at by their price-search names. */
+const PRICE_ANCHORS: Array<{ slug: string; label: string }> = [
+  { slug: "autocad", label: "AutoCAD price in India" },
+  { slug: "autocad-lt", label: "AutoCAD LT price in India" },
+  { slug: "revit", label: "Revit price in India" },
+];
+
 export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
   const products = await getProductsBySlugs(guide.products.map((entry) => entry.slug));
   const bySlug = new Map(products.map((product) => [product.slug, product]));
@@ -129,6 +136,23 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
         </TableWrap>
       </section>
       ) : null}
+
+      {(() => {
+        const anchors = PRICE_ANCHORS.filter((anchor) => guide.products.some((entry) => entry.slug === anchor.slug));
+        return anchors.length > 0 ? (
+          <p className="mt-4 max-w-3xl text-[15px] text-ink-700">
+            Price pages:{" "}
+            {anchors.map((anchor, index) => (
+              <span key={anchor.slug}>
+                {index > 0 ? " · " : ""}
+                <Link href={`/products/${anchor.slug}`} className="font-medium text-accent-700 underline underline-offset-2">
+                  {anchor.label}
+                </Link>
+              </span>
+            ))}
+          </p>
+        ) : null;
+      })()}
 
       <div className="mt-6 max-w-3xl">
         {sections.map((section) => (

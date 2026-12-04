@@ -289,7 +289,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
    * question, so there is one FAQ list and one FAQPage block.
    */
   const baseFaqs = product.faqs.length > 0 ? product.faqs : product.brand.faqs;
-  const faqs = guide
+  const faqs = guide?.ownFaqsOnly
+    ? guide.faqs
+    : guide
     ? [
         ...guide.faqs,
         ...baseFaqs.filter(
@@ -538,6 +540,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   href: `/products?category=${product.category.slug}`,
                 },
               ]),
+          // The brand's hub between the category and the product, so the trail reads category, brand, product.
+          ...(!hardware ? [{ label: product.brand.name, href: brandHubPath(product.brand.slug) }] : []),
           { label: product.name },
         ]}
       />
@@ -613,7 +617,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           {guide?.subheading ? (
             <p className="mt-2 max-w-2xl text-lead font-medium text-ink-600">{guide.subheading}</p>
           ) : null}
-          {hasRealPrice && !hardware ? <LastUpdated date={lastUpdated} /> : null}
+          {(hasRealPrice || guide?.whatIs) && !hardware ? <LastUpdated date={lastUpdated} /> : null}
 
           {hardware ? (
             <p className="mt-2 text-lead font-medium text-ink-600">
@@ -1186,7 +1190,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       */}
       {productSchema.offers ? <JsonLd data={productSchema} /> : null}
       {/* When this page was last changed, in the schema as well as on the page. */}
-      {hasRealPrice && !hardware ? (
+      {(hasRealPrice || guide?.whatIs) && !hardware ? (
         <JsonLd
           data={{
             "@context": "https://schema.org",

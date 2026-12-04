@@ -1,10 +1,10 @@
 {
  "slug": "revit",
  "displayName": "Revit",
- "seoTitle": "Revit Software – Buy Licence in India | TechZoid",
- "seoDescription": "Revit software for building information modelling (BIM). See the licence price in India, who it suits and how it compares with AutoCAD, with a GST invoice.",
- "h1": "Revit Software",
- "subheading": "Price and licence options in India, with a GST invoice",
+ "seoTitle": "Revit Price in India 2026 – Buy Genuine Licence | TechZoid",
+ "seoDescription": "Revit price in India: yearly and monthly cost per user excluding and including 18% GST, what the BIM subscription includes and how to get a written quote.",
+ "h1": "Revit price in India",
+ "subheading": "Yearly and monthly price per user, excluding and including GST",
  "whatIs": "Revit is Autodesk's building information modelling (BIM) software. Instead of drawing lines, you build a model of walls, floors, columns, ducts and doors as objects that carry real information such as type, size and level.\n\nPlans, sections, elevations, schedules and quantities are all views of that one model, so a change made once updates everywhere. Architects, structural engineers and MEP consultants use it to design and document buildings and to coordinate between disciplines.",
  "features": [
   "Parametric modelling of walls, floors, roofs, doors, ducts and structure",
@@ -14,7 +14,7 @@
   "Shared model for coordination between disciplines",
   "Named-user annual subscription"
  ],
- "intro": "Revit is Autodesk's building information modelling (BIM) software, used by architects, structural and MEP consultants and contractors to model a building once and produce drawings, schedules and quantities from it.\n\nOne named-user Revit subscription is currently {{price:revit}} per year excluding GST, or {{gst:revit}} including 18% GST. Your written quotation fixes the final price.",
+ "intro": "Revit costs {{annual:revit}} in India, excluding GST, or {{gst:revit}} per year including 18% GST. That is one named-user subscription for BIM modelling, with drawings, schedules and quantities produced from a single building model. Prices are indicative; a written quotation fixes the figure.\n\nRevit is Autodesk's building information modelling (BIM) software, used by architects, structural and MEP consultants and contractors to model a building once and produce drawings, schedules and quantities from it.",
  "included": "The Revit subscription in our catalogue covers these capabilities:\n\n- Parametric architectural, structural and MEP modelling\n- Automatic generation of drawings, schedules and quantities from the model\n- Worksharing, so several people can work on one model\n- Clash coordination with Navisworks\n- A family editor for building custom components\n- IFC import and export for open BIM exchange\n- Autodesk Docs integration for shared project files\n\nIt is a single named-user entitlement, billed annually. Ask us for quotations if you want a different term.",
  "whoFor": "**Where Revit pays back:**\n\n- An architectural practice that issues full coordinated drawing sets and wants plans, sections and schedules to stay in step\n- A structural or building-services consultancy that must coordinate with an architect's model\n- A developer or contractor's technical office taking quantities straight from the model\n- Firms bidding for projects that ask for a BIM execution plan or IFC deliverables\n\n**Where it is the wrong purchase:**\n\n- A drawing office whose output is 2D detail sheets and plot files only\n- A small team with no time to build templates and families before the first live project\n- Anyone who expects to run it on a Mac, because there is no macOS release\n\nThe cost that surprises people is rarely the licence. It is the weeks of setup and training before a model is as fast to produce as the drawings it replaces.",
  "vs": {
@@ -64,28 +64,28 @@
  "sysreq": "- Windows 11 or Windows 10, 64-bit only; there is no macOS release\n- 16 GB RAM is the minimum; 32 GB or more for large models, which is the single biggest performance factor\n- A DirectX 11 capable GPU with 4 GB VRAM or more; a top-tier card is rarely where the budget should go\n- SSD storage strongly recommended for local models and caches\n- Single-thread processor speed matters more than core count for most work\n- Confirm current requirements on Autodesk's published page before buying hardware",
  "faqs": [
   {
-   "question": "Can we run Revit on a MacBook?",
-   "answer": "Not natively. There is no macOS release, so Mac users normally run Windows on a separate partition or a dedicated Windows machine. Check how your team's hardware is configured before you order licences, because model performance depends on RAM and SSD speed and a thin laptop will struggle on a large project."
+   "question": "How much does Revit cost in India?",
+   "answer": "Revit costs {{annual:revit}} excluding GST, or {{gst:revit}} per year including 18% GST, for one named user. Prices are indicative until a written quotation fixes them."
   },
   {
-   "question": "Is Revit worth it for a five-person architecture firm?",
-   "answer": "It is if your clients or consultants ask for models, or you lose time keeping drawings consistent by hand. It is not if your output is mainly 2D sets and nobody has weeks to prepare templates. Many small firms start with one Revit seat for a pilot project and keep the others on drafting tools."
+   "question": "Is Revit free?",
+   "answer": "No. Revit is a paid subscription. Autodesk offers a free trial, and free educational access to eligible students and educators, but a business needs a commercial subscription."
   },
   {
    "question": "What is the difference between Revit and Revit LT?",
    "answer": "Revit LT is the simplified 3D BIM tool for architectural design and documentation, while Revit is the full application with multi-discipline modelling and features such as worksharing. For a small architectural office the LT route can be enough. Ask us for the current Autodesk feature comparison before committing to the larger subscription."
   },
   {
-   "question": "Do consultants need Revit if the architect uses it?",
-   "answer": "Not necessarily, but structural and building-services consultants who coordinate against the architect's model usually benefit from working in it directly. IFC import and export allow some exchange between tools, though round-tripping loses information. Agree a BIM exchange method early and test it on a small package."
+   "question": "Can we run Revit on a MacBook?",
+   "answer": "Not natively. There is no macOS release, so Mac users normally run Windows on a separate partition or a dedicated Windows machine. Check how your team's hardware is configured before you order licences, because model performance depends on RAM and SSD speed and a thin laptop will struggle on a large project."
   },
   {
-   "question": "How many Revit seats does a project need?",
-   "answer": "Licence people, not projects. Count those who model or edit daily, and consider whether reviewers and managers could use Flex instead. Because worksharing allows several people on one model, you do not need a seat per drawing sheet. A short usage review before purchase typically trims the quantity."
+   "question": "Can I pay monthly?",
+   "answer": "The price in our catalogue is for the 1-year subscription, billed yearly. The monthly figure on this page is that annual price divided by 12, for comparison. If you want a monthly or 3-year term, ask for a written quotation."
   },
   {
-   "question": "Can we buy Revit with an AutoCAD subscription in one go?",
-   "answer": "Yes. You can buy both individually, or compare the AEC Collection, which includes Revit and AutoCAD plus Civil 3D, Navisworks and more. It usually wins for people who use two or more of the tools. We will quote both options so you can see the gap on your own numbers."
+   "question": "Do I get a GST invoice?",
+   "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
   }
  ],
  "related": [
@@ -98,5 +98,6 @@
   "Claim that round-tripping via IFC loses information (general knowledge).",
   "Whether Revit is eligible for Autodesk Flex is not in site facts; text says to confirm.",
   "Mac users running Windows on a partition or separate machine (general practice)."
- ]
+ ],
+ "ownFaqsOnly": true
 }
