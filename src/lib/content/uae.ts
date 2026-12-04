@@ -4,7 +4,7 @@ import type { Faq } from "./guides";
  * Copy for the UAE section under /ae.
  *
  * The UAE pages are quote-only: no price appears on any of them, in rupees or in
- * dirhams. Quotations are issued in AED with UAE VAT shown as its own line where it applies. Everything said about the Ajman office comes from the site settings at
+ * dirhams. Everything said about the Ajman office comes from the site settings at
  * render time (address, phone, registrations), not from this file.
  */
 export type UaePageCopy = {
@@ -22,7 +22,7 @@ export type UaePageCopy = {
 
 export const UAE_UPDATED = "2026-11-24";
 
-export const UAE_PAGES: Record<"home" | "microsoft-365" | "autodesk" | "adobe" | "autocad" | "adobe-creative-cloud", UaePageCopy> = {
+export const UAE_PAGES: Record<"home" | "microsoft-365" | "autodesk" | "adobe", UaePageCopy> = {
   home: {
     path: "/ae",
     indiaPath: "/",
@@ -32,7 +32,7 @@ export const UAE_PAGES: Record<"home" | "microsoft-365" | "autodesk" | "adobe" |
     h1: "Microsoft, Adobe & Autodesk Licensing in the UAE",
     breadcrumb: "UAE",
     intro: [
-      "TechZoid Technologies supplies Microsoft, Adobe and Autodesk software licences to businesses in the United Arab Emirates from an office in the Ajman Free Zone, alongside our head office in New Delhi, India. We serve GCC customers from the UAE. If your company is in the UAE and you need Microsoft 365, Adobe Creative Cloud or Acrobat, or AutoCAD and the other Autodesk products, you can ask us for a written quotation and we will return it for the programme and region that applies to you.",
+      "TechZoid Technologies supplies Microsoft, Adobe and Autodesk software licences to businesses in the United Arab Emirates from an office in the Ajman Free Zone, alongside our head office in New Delhi, India. If your company is in the UAE and you need Microsoft 365, Adobe Creative Cloud or Acrobat, or AutoCAD and the other Autodesk products, you can ask us for a written quotation and we will return it for the programme and region that applies to you.",
       "This section is for buyers in the UAE. Buyers in India should use the main site, which lists indicative rupee prices and invoices with GST. UAE pricing is quote-only: we do not publish prices here, because the right programme, currency and tax treatment depend on who is buying and where, and we would rather confirm them on a quotation than show a figure that does not apply to you.",
     ],
     sections: [
@@ -74,11 +74,6 @@ export const UAE_PAGES: Record<"home" | "microsoft-365" | "autodesk" | "adobe" |
       },
     ],
     faqs: [
-      {
-        question: "Are UAE quotations in AED, and is VAT included?",
-        answer:
-          "Yes. We quote UAE customers in dirhams (AED), and UAE VAT (5%) is shown as a separate line on the quotation and invoice where it applies.",
-      },
       {
         question: "Does TechZoid supply Microsoft, Adobe and Autodesk licences in the UAE?",
         answer:
@@ -144,11 +139,6 @@ export const UAE_PAGES: Record<"home" | "microsoft-365" | "autodesk" | "adobe" |
     ],
     faqs: [
       {
-        question: "Are UAE quotations in AED, and is VAT included?",
-        answer:
-          "Yes. We quote UAE customers in dirhams (AED), and UAE VAT (5%) is shown as a separate line on the quotation and invoice where it applies.",
-      },
-      {
         question: "How do I get a Microsoft 365 quotation in the UAE?",
         answer:
           "Use the enquiry form and tell us the plan, the number of users, the term and the legal name of the company to be invoiced. We reply with a written quotation.",
@@ -195,11 +185,6 @@ export const UAE_PAGES: Record<"home" | "microsoft-365" | "autodesk" | "adobe" |
       },
     ],
     faqs: [
-      {
-        question: "Are UAE quotations in AED, and is VAT included?",
-        answer:
-          "Yes. We quote UAE customers in dirhams (AED), and UAE VAT (5%) is shown as a separate line on the quotation and invoice where it applies.",
-      },
       {
         question: "How do I get an Autodesk quotation in the UAE?",
         answer:
@@ -248,11 +233,6 @@ export const UAE_PAGES: Record<"home" | "microsoft-365" | "autodesk" | "adobe" |
     ],
     faqs: [
       {
-        question: "Are UAE quotations in AED, and is VAT included?",
-        answer:
-          "Yes. We quote UAE customers in dirhams (AED), and UAE VAT (5%) is shown as a separate line on the quotation and invoice where it applies.",
-      },
-      {
         question: "How do I get an Adobe quotation in the UAE?",
         answer:
           "Use the enquiry form and tell us the products, the number of named users, the term and the company to be invoiced. We reply with a written quotation.",
@@ -270,98 +250,6 @@ export const UAE_PAGES: Record<"home" | "microsoft-365" | "autodesk" | "adobe" |
     ],
     links: [
       { href: "/adobe", label: "Adobe: full details and indicative India prices" },
-      { href: "/ae", label: "TechZoid in the UAE" },
-    ],
-  },
-  autocad: {
-    path: "/ae/autocad",
-    indiaPath: "/products/autocad",
-    title: "AutoCAD Subscription for UAE Businesses | TechZoid",
-    description:
-      "AutoCAD and AutoCAD LT subscriptions for UAE firms, quoted in AED with VAT shown separately by TechZoid from Ajman. Ask for a written quotation today.",
-    h1: "AutoCAD for UAE Businesses",
-    breadcrumb: "AutoCAD",
-    intro: [
-      "TechZoid quotes AutoCAD and AutoCAD LT subscriptions to engineering, architecture and construction firms in the UAE from our Ajman Free Zone office. We serve GCC customers from the UAE.",
-      "Tell us the product, the number of seats and the term, and we return a written quotation in AED, with UAE VAT shown as a separate line where it applies.",
-    ],
-    sections: [
-      {
-        heading: "Which AutoCAD do I need?",
-        bullets: [
-          "[AutoCAD](/products/autocad): 2D and 3D design, industry toolsets, web and mobile apps and customisation.",
-          "[AutoCAD LT](/products/autocad-lt): 2D drafting and documentation at a lower price.",
-          "Several products across a team? The [Architecture, Engineering & Construction Collection](/aec-collection) bundles them under one subscription.",
-        ],
-        paragraphs: ["Our [CAD software guide](/cad-software) compares the options in detail, and the [Autodesk page](/ae/autodesk) covers the rest of the range."],
-      },
-    ],
-    faqs: [
-      {
-        question: "How do I get an AutoCAD quotation in the UAE?",
-        answer:
-          "Use the enquiry form and tell us the product, the number of seats, the term and the company to be invoiced. We reply with a written quotation.",
-      },
-      {
-        question: "Are UAE quotations in AED, and is VAT included?",
-        answer:
-          "Yes. We quote UAE customers in dirhams (AED), and UAE VAT (5%) is shown as a separate line on the quotation and invoice where it applies.",
-      },
-      {
-        question: "Can you supply customers elsewhere in the Gulf?",
-        answer:
-          "We serve GCC customers from the UAE. Tell us the country and the company to be invoiced and we confirm what applies on the quotation.",
-      },
-    ],
-    links: [
-      { href: "/products/autocad", label: "AutoCAD: full details and indicative India prices" },
-      { href: "/ae/autodesk", label: "Autodesk in the UAE" },
-      { href: "/ae", label: "TechZoid in the UAE" },
-    ],
-  },
-  "adobe-creative-cloud": {
-    path: "/ae/adobe-creative-cloud-teams",
-    indiaPath: "/products/adobe-creative-cloud-all-apps-teams",
-    title: "Adobe Creative Cloud Teams for UAE Businesses | TechZoid",
-    description:
-      "Adobe Creative Cloud All Apps for Teams for UAE companies, quoted in AED with VAT shown separately by TechZoid from Ajman. Ask for a written quotation today.",
-    h1: "Adobe Creative Cloud for Teams in the UAE",
-    breadcrumb: "Creative Cloud Teams",
-    intro: [
-      "TechZoid quotes Adobe Creative Cloud All Apps for Teams to design, marketing and media teams in the UAE from our Ajman Free Zone office. We serve GCC customers from the UAE.",
-      "Tell us the number of named users and the term, and we return a written quotation in AED, with UAE VAT shown as a separate line where it applies.",
-    ],
-    sections: [
-      {
-        heading: "What a Teams seat includes",
-        bullets: [
-          "[Creative Cloud All Apps for Teams](/products/adobe-creative-cloud-all-apps-teams): the full set of Adobe creative applications under one named-user seat.",
-          "Only need one application? See [Photoshop](/products/adobe-photoshop-teams), [Illustrator](/products/adobe-illustrator-teams) or [Premiere Pro](/products/adobe-premiere-pro-teams).",
-          "Seats are managed in the Adobe Admin Console and can be reassigned when people change role.",
-        ],
-        paragraphs: ["The [Adobe page for the UAE](/ae/adobe) lists the whole range, and our [video editing software guide](/video-editing-software) helps you choose."],
-      },
-    ],
-    faqs: [
-      {
-        question: "How do I get a Creative Cloud quotation in the UAE?",
-        answer:
-          "Use the enquiry form and tell us the number of named users, the term and the company to be invoiced. We reply with a written quotation.",
-      },
-      {
-        question: "Are UAE quotations in AED, and is VAT included?",
-        answer:
-          "Yes. We quote UAE customers in dirhams (AED), and UAE VAT (5%) is shown as a separate line on the quotation and invoice where it applies.",
-      },
-      {
-        question: "Can you supply customers elsewhere in the Gulf?",
-        answer:
-          "We serve GCC customers from the UAE. Tell us the country and the company to be invoiced and we confirm what applies on the quotation.",
-      },
-    ],
-    links: [
-      { href: "/products/adobe-creative-cloud-all-apps-teams", label: "Creative Cloud All Apps for Teams: full details and indicative India prices" },
-      { href: "/ae/adobe", label: "Adobe in the UAE" },
       { href: "/ae", label: "TechZoid in the UAE" },
     ],
   },
