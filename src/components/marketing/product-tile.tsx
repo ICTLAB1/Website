@@ -1,0 +1,123 @@
+import Link from "next/link";
+
+import { BrandLogoFrame } from "@/components/catalogue/brand-logo-frame";
+import { RatingSummary } from "@/components/reviews/stars";
+import { isQuoteOnly } from "@/lib/catalogue/quote-only";
+import { discountPercent, effectivePriceMinor } from "@/lib/money";
+import {
+  annualPriceParts,
+  isAnnualPerUser,
+  seatUnit,
+  showPrice,
+  statesTaxSeparately,
+  type PriceDisplay,
+} from "@/lib/price-display";
+import type { ProductListItem } from "@/lib/queries/catalogue";
+import type { Aggregate } from "@/lib/reviews";
+
+/**
+ * The shopping tile used in the homepage shelves: a logo area, the brand in
+ * small capitals, the name, stars where there are reviews, the price, and one
+ * full-width strip along the bottom.
+ *
+ * It states only what the catalogue records. A struck-through list price and
+ * "Save n%" appear only when the variant really carries a lower sale price and
+ * the product is not quote-only; every other tile says what it is — "Get a
+ * quote" where there is no price, "View details" where there is one. The price
+ * wording is the card's own (`annualPriceParts`, `showPrice`), so a tile and a
+ * card beside it cannot disagree.
+ */
+export function ProductTile({
+  product,
+  display,
+  rating,
+}: {
+  product: ProductListItem;
+  display?: PriceDisplay;
+  rating?: Aggregate | null;
+}) {
+  const variant = product.variants[0];
+  const quoteOnly = isQuoteOnly(product);
+  const unit = variant ? effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) : 0;
+  const priced = !quoteOnly && variant != null && unit > 0;
+  const saving = priced && variant ? discountPercent(variant.listPriceMinor, variant.salePriceMinor) : null;
+
+  let amount = "";
+  let rest = "";
+  if (priced && variant) {
+    const parts =
+      statesTaxSeparately(display) && isAnnualPerUser(variant)
+        ? annualPriceParts(unit, variant.currency, seatUnit(product.brand.slug))
+        : null;
+    amount = parts ? parts.amount : showPrice(unit, variant.gstRatePercent, display);
+    rest = parts ? parts.rest : statesTaxSeparately(display) ? `+ GST (${variant.gstRatePercent}%)` : "";
+  }
+  const listLine =
+    saving && variant && !(statesTaxSeparately(display) && isAnnualPerUser(variant))
+      ? showPrice(variant.listPriceMinor, variant.gstRatePercent, display)
+      : null;
+
+  return (
+    <article className="group flex h-full w-[15.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-(--radius-lg) border border-line bg-white shadow-sm transition-shadow hover:shadow-md sm:w-[16.5rem]">
+      <Link
+        href={`/products/${product.slug}`}
+        aria-hidden="true"
+        tabIndex={-1}
+        className="relative flex h-36 items-center justify-center border-b border-line bg-white p-5"
+      >
+        {product.imageUrl ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={product.imageUrl}
+            alt=""
+            width={160}
+            height={96}
+            className="max-h-24 w-auto max-w-full object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} />
+        )}
+        {saving ? (
+          <span className="absolute left-3 top-3 rounded-full bg-danger-600 px-2 py-0.5 text-label font-semibold text-white">
+            {saving}% off
+          </span>
+        ) : null}
+      </Link>
+
+      <div className="flex flex-1 flex-col p-4">
+        <Link
+          href={`/brands/${product.brand.slug}`}
+          className="text-label font-semibold uppercase tracking-wide text-ink-500 hover:text-accent-700"
+        >
+          {product.brand.name}
+        </Link>
+        <h3 className="mt-1 text-[15px] font-semibold leading-snug text-graphite-900">
+          <Link href={`/products/${product.slug}`} className="clamp-2 hover:text-accent-700">
+            {product.name}
+          </Link>
+        </h3>
+        {rating ? <RatingSummary average={rating.average} count={rating.count} className="mt-2" /> : null}
+        <p className="mt-auto pt-3 text-[15px] font-bold text-graphite-900">
+          {priced ? (
+            <>
+              {listLine ? <span className="mr-1.5 text-meta font-normal text-ink-500 line-through">{listLine}</span> : null}
+              {amount}
+              {rest ? <span className="ml-1 text-label font-normal text-ink-600">{rest}</span> : null}
+            </>
+          ) : (
+            "Price on request"
+          )}
+        </p>
+      </div>
+
+      <Link
+        href={priced ? `/products/${product.slug}` : `/products/${product.slug}#quote`}
+        className="flex h-10 items-center justify-center bg-accent-700 text-label font-semibold uppercase tracking-wide text-white hover:bg-accent-800 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
+      >
+        {saving ? `Save up to ${saving}%` : priced ? "View details" : "Get a quote"}
+      </Link>
+    </article>
+  );
+}
