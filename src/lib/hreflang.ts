@@ -10,6 +10,8 @@ const PAIRS: Record<string, string> = {
   "/microsoft-365": "/ae/microsoft-365",
   "/autodesk": "/ae/autodesk",
   "/adobe": "/ae/adobe",
+  "/products/autocad": "/ae/autocad",
+  "/products/adobe-creative-cloud-all-apps-teams": "/ae/adobe-creative-cloud-teams",
 };
 
 /** The `languages` map for a page on either side of a pair, or undefined for a page with no counterpart. */
