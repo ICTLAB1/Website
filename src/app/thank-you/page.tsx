@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ThankYouTracker } from "@/components/analytics/thank-you-tracker";
 import { ButtonLink } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/seo";
+import { whatsappHref } from "@/lib/product-context";
 import { getSiteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = buildMetadata({
@@ -24,6 +25,7 @@ export const metadata: Metadata = buildMetadata({
 export default async function ThankYouPage() {
   const config = await getSiteConfig();
   const email = config.email.sales ?? "sales@techzoidtechnologies.com";
+  const wa = whatsappHref(config.phone.sales, "my enquiry", "/thank-you");
 
   return (
     <div className="container-page flex min-h-[60vh] items-center py-16">
@@ -54,6 +56,11 @@ export default async function ThankYouPage() {
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {wa ? (
+            <ButtonLink href={wa} variant="outline">
+              Message us on WhatsApp
+            </ButtonLink>
+          ) : null}
           <ButtonLink href="/">Back to home</ButtonLink>
         </div>
       </div>

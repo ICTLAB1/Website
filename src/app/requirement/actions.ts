@@ -78,12 +78,46 @@ function readLine(formData: FormData, index: number): unknown | null {
   } satisfies Partial<RequirementLine> & { description: string; quantity: number };
 }
 
+/** The bulk-quote form's terms and the page it was sent from, as the lines sales reads. */
+const BULK_TERMS: Record<string, string> = {
+  monthly: "Monthly",
+  "1yr": "1 year",
+  "3yr": "3 years",
+};
+
+function bulkContext(formData: FormData, gstin: string | undefined): string {
+  const term = BULK_TERMS[String(formData.get("term") ?? "")] ?? "Not stated";
+  // A path only. Whatever the browser sent, a query string or another host is dropped.
+  const rawPage = String(formData.get("sourcePage") ?? "").split(/[?#]/)[0] ?? "";
+  const page = /^\/[A-Za-z0-9/_.-]{0,200}$/.test(rawPage) ? rawPage : "";
+  const message = String(formData.get("message") ?? "").trim().slice(0, 1500);
+  return [
+    "Bulk quote request (50+ seats)",
+    `Licence term: ${term}`,
+    gstin ? `GSTIN: ${gstin}` : null,
+    page ? `Sent from page: ${page}` : null,
+    message ? `\nMessage:\n${message}` : null,
+  ]
+    .filter((line): line is string => line !== null)
+    .join("\n");
+}
+
 export async function submitRequirement(
   _previous: RequirementState,
   formData: FormData,
 ): Promise<RequirementState> {
   const user = await getSessionUser();
   const ip = await clientIp();
+
+  /*
+   * A honeypot: a field a person never sees (hidden off-screen, not focusable)
+   * and a script filling in every input does. Answered with the same refusal
+   * wording as any other failure and recorded nowhere — no enquiry, no CRM
+   * lead, no conversion — so a bot learns nothing it can adapt to.
+   */
+  if (String(formData.get("website") ?? "").trim().length > 0) {
+    return { status: "error", message: "We could not send that. Please call or WhatsApp us instead." };
+  }
 
   const limit = hit(
     `requirement:${user?.id ?? ip ?? "anonymous"}`,
@@ -150,7 +184,8 @@ export async function submitRequirement(
    */
   const formKind = formData.get("form");
   // The landing form and the compact one both ask for a real number of users.
-  const landing = formKind === "landing" || formKind === "quick";
+  const bulk = formKind === "bulk";
+  const landing = formKind === "landing" || formKind === "quick" || bulk;
   const designation = String(formData.get("contactDesignation") ?? "").trim();
   const landingErrors: Record<string, string[]> = {};
   if (landing) {
@@ -186,7 +221,7 @@ export async function submitRequirement(
     deliveryLocation: String(formData.get("deliveryLocation") ?? "").trim() || undefined,
     requiredBy: String(formData.get("requiredBy") ?? "").trim() || undefined,
     budgetNote: String(formData.get("budgetNote") ?? "").trim() || undefined,
-    context: String(formData.get("context") ?? "").trim() || undefined,
+    context: bulk ? bulkContext(formData, contact.data.gstin) : String(formData.get("context") ?? "").trim() || undefined,
     contactDesignation: designation || undefined,
     attribution: attributionFromForm(formData),
   });

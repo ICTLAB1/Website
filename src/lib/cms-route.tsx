@@ -10,6 +10,7 @@ import { BlockRenderer } from "@/components/blocks";
 import { QuickEnquiry } from "@/components/enquiry/quick-enquiry";
 import { photoForPath } from "@/lib/page-photos";
 import { LandingEnquiry } from "@/components/enquiry/landing-enquiry";
+import { M365PlanPicker } from "@/components/marketing/pickers";
 import { leadPageFor } from "@/lib/lead-pages";
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
 import { PartnerShowcase } from "@/components/marketing/partner-showcase";
@@ -145,6 +146,7 @@ export async function CmsPage({ slug }: { slug: string }) {
             <DocumentDates page={page} />
             <AnswerBlock path={`/${slug}`} />
             <BrandShelf slug={slug} />
+            {slug === "microsoft-365" ? <M365PlanPicker /> : null}
             {opensWithForm ? <LandingEnquiry slug={slug} /> : null}
           </>
         }
