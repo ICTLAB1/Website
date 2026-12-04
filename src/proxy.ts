@@ -1,3 +1,4 @@
+import { MAP_PAGES } from "@/lib/office-map";
 import { NextResponse, type NextRequest } from "next/server";
 
 import {
@@ -58,6 +59,7 @@ function buildCsp(
   isDevelopment: boolean,
   allowAnalytics: boolean,
   allowTagDebug: boolean,
+  allowMap = false,
 ): string {
   // Meta's hosts, only where analytics runs and only while the pixel is switched on.
   const metaHosts = META_ENABLED ? META_CSP : { script: [], connect: [], img: [] };
@@ -102,6 +104,8 @@ function buildCsp(
       const framed = [
         ...(allowAnalytics ? ANALYTICS_CSP.frame : []),
         ...(allowTagDebug ? ANALYTICS_DEBUG_HOSTS : []),
+        // The office map, on the few pages that embed it and nowhere else.
+        ...(allowMap ? ["https://www.google.com"] : []),
       ];
       return framed.length > 0 ? framed : ["'none'"];
     })(),
@@ -214,6 +218,7 @@ export function proxy(request: NextRequest) {
     isDevelopment,
     allowAnalytics,
     allowTagDebug,
+    MAP_PAGES.includes(pathname),
   );
 
   const requestHeaders = new Headers(request.headers);

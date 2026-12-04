@@ -75,6 +75,24 @@ const ANSWERS: Record<string, Answer> = {
       { q: "Which is better, Revit or the AEC Collection?", a: "Revit alone suits a person who only models. The AEC Collection suits a person who uses several Autodesk tools, where a collection can cost less than separate subscriptions." },
     ],
   },
+  "/architecture-software": {
+    brand: "autodesk",
+    answer:
+      "Architecture software is used to design, document and present buildings, from 2D drawings to a full BIM model. In India, Revit costs {{annual:revit}} and AutoCAD, which includes the Architecture toolset, costs {{annual:autocad}}. TechZoid is {reseller}, and quotes every product on a written quotation with a GST invoice.",
+    qas: [
+      { q: "How much does architecture software cost in India?", a: "On our catalogue prices, Revit is {{annual:revit}} and AutoCAD is {{annual:autocad}}, per user per year excluding GST. Prices are indicative and fixed by a written quotation." },
+      { q: "Which architecture software should a small practice buy?", a: "A practice that delivers BIM models buys Revit. A practice that mainly produces 2D drawings can start with AutoCAD or AutoCAD LT. The page compares the options." },
+    ],
+  },
+  "/video-editing-software": {
+    brand: "multi",
+    answer:
+      "Video editing software cuts footage into a finished film, and post-production software adds motion graphics, effects and sound. In India, Adobe Premiere Pro for Teams costs {{annual:adobe-premiere-pro-teams}}, After Effects for Teams {{annual:adobe-after-effects-teams}} and Creative Cloud All Apps for Teams {{annual:adobe-creative-cloud-all-apps-teams}}. TechZoid quotes each on a written quotation with a GST invoice.",
+    qas: [
+      { q: "How much does video editing software cost in India?", a: "On our catalogue prices, Premiere Pro for Teams is {{annual:adobe-premiere-pro-teams}}, After Effects for Teams is {{annual:adobe-after-effects-teams}} and Creative Cloud All Apps for Teams is {{annual:adobe-creative-cloud-all-apps-teams}}. Prices are indicative and fixed by a written quotation." },
+      { q: "Should an editor buy Premiere Pro or Creative Cloud All Apps?", a: "Premiere Pro alone suits an editor who only cuts footage. All Apps suits a person who also uses After Effects, Audition and the other applications, where one subscription can cost less than several single-app seats." },
+    ],
+  },
   "/microsoft-365": {
     brand: "microsoft",
     answer:

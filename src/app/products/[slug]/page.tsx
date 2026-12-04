@@ -32,7 +32,10 @@ import { getProductBySlug, getProductsBySlugs, getRelatedProducts } from "@/lib/
 import { effectivePriceMinor } from "@/lib/money";
 import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { productDescription, productTitle } from "@/lib/seo-copy";
-import { categoryPageFor, PRODUCT_GUIDES } from "@/lib/content/guides";
+import { brandHubPath } from "@/lib/brand-hubs";
+import { LastUpdated, ProductPriceAnswer, VariantPriceTable } from "@/components/catalogue/price-answer";
+import { answerFor } from "@/lib/content/answers";
+import { categoryPageFor, GUIDES_UPDATED, PRODUCT_GUIDES } from "@/lib/content/guides";
 import { GuidePriceBlock, ProductGuideIntro, ProductGuideSections, ProductGuideWhatIs, resolveProductGuide } from "@/components/catalogue/product-guide";
 import { currentCertifications } from "@/lib/queries/certifications";
 import { safeProductImage } from "@/lib/product-image";
@@ -205,6 +208,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
     .sort((a, b) => a - b);
   const lowestPrice = variantPrices[0];
   const highestPrice = variantPrices[variantPrices.length - 1];
+  // A real price on show: the same test the structured data uses for its Offer.
+  const hasRealPrice = Boolean(lowestPrice) && !isQuoteOnly(product);
+  // "Last updated": the later of the record's own change and the last review of the product copy.
+  const lastUpdated = new Date(Math.max(product.updatedAt.getTime(), new Date(GUIDES_UPDATED).getTime()));
 
   /**
    * What a figure in the structured data actually means.
@@ -606,6 +613,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           {guide?.subheading ? (
             <p className="mt-2 max-w-2xl text-lead font-medium text-ink-600">{guide.subheading}</p>
           ) : null}
+          {hasRealPrice && !hardware ? <LastUpdated date={lastUpdated} /> : null}
 
           {hardware ? (
             <p className="mt-2 text-lead font-medium text-ink-600">
@@ -641,6 +649,20 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   <ProductGuideIntro guide={guide} />
                 </>
               ) : null}
+              {/* A direct price answer and a plain price table where the page has neither already. */}
+              {!guide && !hardware && hasRealPrice ? (
+                <>
+                  {answerFor(`/products/${product.slug}`) ? null : (
+                    <ProductPriceAnswer
+                      name={product.name}
+                      shortDescription={product.shortDescription}
+                      variants={product.variants}
+                      year={new Date().getFullYear()}
+                    />
+                  )}
+                  <VariantPriceTable name={product.name} variants={product.variants} />
+                </>
+              ) : null}
             </>
           )}
 
@@ -649,6 +671,17 @@ export default async function ProductDetailPage({ params }: PageProps) {
               Comparing options?{" "}
               <Link href={categoryLink.href} className="font-medium text-accent-700 underline underline-offset-2">
                 See all {categoryLink.label.replace(/ in India$/i, "").replace(/ Software$/, " software")}
+              </Link>
+              .
+            </p>
+          ) : null}
+
+          {/* The brand's hub, so every product page passes weight up to the page that is meant to rank for the brand. */}
+          {!hardware ? (
+            <p className="mt-2 text-meta text-ink-600">
+              More from {product.brand.name}:{" "}
+              <Link href={brandHubPath(product.brand.slug)} className="font-medium text-accent-700 underline underline-offset-2">
+                {product.brand.name} reseller in India
               </Link>
               .
             </p>
@@ -1072,7 +1105,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           certifications={certifications}
           offices={offices}
           categoryLink={categoryLink}
-          brandLink={{ href: `/brands/${product.brand.slug}`, label: `${product.brand.name} reseller in India` }}
+          brandLink={{ href: brandHubPath(product.brand.slug), label: `${product.brand.name} reseller in India` }}
           related={guideRelated.map((item) => ({ slug: item.slug, name: item.name }))}
         />
       ) : null}
@@ -1152,6 +1185,18 @@ export default async function ProductDetailPage({ params }: PageProps) {
         the markup goes. Nothing here may invent a price to satisfy the validator.
       */}
       {productSchema.offers ? <JsonLd data={productSchema} /> : null}
+      {/* When this page was last changed, in the schema as well as on the page. */}
+      {hasRealPrice && !hardware ? (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: product.name,
+            url: absoluteUrl(`/products/${product.slug}`),
+            dateModified: lastUpdated.toISOString(),
+          }}
+        />
+      ) : null}
     </div>
   );
 }

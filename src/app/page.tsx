@@ -51,6 +51,10 @@ export default async function HomePageRoute() {
     ) : null;
   };
 
+  // The "Popular licences & prices" links, found by heading so its position in the list does not matter.
+  const popularLicences =
+    blocks.find((block) => block.type === "LINK_LIST" && (block.data as { heading?: string }).heading === "Popular licences & prices") ?? null;
+
   const hero = at(0, "HERO");
   const industries = at(14, "INDUSTRY_GRID");
   const gem = at(12, "SPLIT_PANEL");
@@ -122,10 +126,12 @@ export default async function HomePageRoute() {
 
   const slots: HomeSlots = {
     afterBrands: show([1, "LOGO_MARQUEE"], [2, "ICON_POINTS"]),
-    afterSolutions: show(
-      [3, "COLLECTION_GRID"],
-      [4, "PRODUCT_GRID"],
-      [5, "PRODUCT_GRID"],
+    afterSolutions: (
+      <>
+        {show([3, "COLLECTION_GRID"], [4, "PRODUCT_GRID"])}
+        {popularLicences ? <BlockRenderer blocks={[popularLicences]} resolved={resolved} /> : null}
+        {show([5, "PRODUCT_GRID"])}
+      </>
     ),
     afterProcurement: show(
       [6, "SPLIT_PANEL"],

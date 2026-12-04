@@ -356,8 +356,11 @@ export async function localBusinessSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: config.tradingName,
-    alternateName: config.entityName !== config.tradingName ? config.entityName : undefined,
+    // One entity wherever it appears, so a page-level LocalBusiness with more detail merges with this one.
+    "@id": `${config.url}/#localbusiness`,
+    // The registered name, as on the Google Business Profile; the trading name is the alternate.
+    name: config.entityName,
+    alternateName: config.entityName !== config.tradingName ? config.tradingName : undefined,
     url: config.url,
     image: absoluteUrl(ORGANISATION_LOGO),
     logo: absoluteUrl(ORGANISATION_LOGO),
@@ -403,6 +406,23 @@ export async function localBusinessSchema() {
      * either field is worse than an absent one: it is a specific, checkable
      * claim with nothing behind it.
      */
+  };
+}
+
+/**
+ * The same LocalBusiness as `localBusinessSchema`, with what a local page adds: the
+ * places it serves and a link to the office on a map. Same `@id`, so it describes one
+ * business, not a second one. Nothing here is invented: the cities are the ones the page
+ * lists and the map link is built from the address already in the settings.
+ */
+export async function localBusinessPageSchema(input: { areas: string[]; mapUrl: string; description: string }) {
+  const base = await localBusinessSchema();
+  if (!base) return null;
+  return {
+    ...base,
+    description: input.description,
+    hasMap: input.mapUrl,
+    areaServed: input.areas.map((name) => ({ "@type": "City", name })),
   };
 }
 
