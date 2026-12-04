@@ -58,7 +58,7 @@ export function HeaderContactLinks({ phone, display }: Props) {
   const pathname = usePathname();
   const product = useProductName();
   const tel = telHref(phone);
-  const wa = whatsappHref(phone, product);
+  const wa = whatsappHref(phone, product, pathname);
   if (!isProductPath(pathname) || (!tel && !wa)) return null;
   return (
     <ul className="mr-auto flex items-center gap-5" aria-label="Contact sales">
@@ -87,7 +87,7 @@ export function HeaderContactStrip({ phone, display }: Props) {
   const pathname = usePathname();
   const product = useProductName();
   const tel = telHref(phone);
-  const wa = whatsappHref(phone, product);
+  const wa = whatsappHref(phone, product, pathname);
   if (!isProductPath(pathname) || (!tel && !wa)) return null;
   return (
     <div className="border-t border-line bg-surface-muted lg:hidden">
@@ -149,7 +149,7 @@ export function MobileContactBar({ phone }: { phone: string | null }) {
   }, [pathname]);
 
   const tel = telHref(phone);
-  const wa = whatsappHref(phone, product);
+  const wa = whatsappHref(phone, product, pathname);
   if (!isProductPath(pathname) || (!tel && !wa)) return null;
 
   const hidden = formVisible || bannerShown;

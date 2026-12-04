@@ -1,3 +1,4 @@
+import { BulkQuoteForm } from "@/components/enquiry/bulk-quote-form";
 import { RequirementForm } from "@/components/enquiry/requirement-form";
 import { PriceDisclaimer } from "@/components/pricing/price-disclaimer";
 import { TeamQuoteBlock } from "@/components/pricing/team-quote-block";
@@ -25,7 +26,10 @@ export async function QuickEnquiry({
   source,
   heading = "Get a written quotation",
   contained = true,
+  bulk = false,
 }: {
+  /** The fuller form: seats, term, GSTIN. Used on product pages. */
+  bulk?: boolean;
   /** False where the caller is already inside the page container. */
   contained?: boolean;
   /** Prefills "what you need". A product page passes the product's name. */
@@ -53,8 +57,9 @@ export async function QuickEnquiry({
               {heading}
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
-              Tell us the product and the number of users. We reply with an itemised quotation
-              and a GST invoice follows the order. Nothing is ordered or charged by sending this.
+              {bulk
+                ? "Tell us the product, how many seats and for how long. We reply with an itemised quotation within one working day, and a GST invoice follows the order. Nothing is ordered or charged by sending this."
+                : "Tell us the product and the number of users. We reply with an itemised quotation and a GST invoice follows the order. Nothing is ordered or charged by sending this."}
             </p>
             {phone ? (
               <p className="mt-5 text-[15px] leading-relaxed text-ink-600">
@@ -69,7 +74,11 @@ export async function QuickEnquiry({
             ) : null}
           </div>
           <div className="rounded-(--radius-md) border border-line bg-white p-5 sm:p-6">
-            <RequirementForm compact slots={1} subject={subject} source={source} defaults={{}} phone={phone} />
+            {bulk ? (
+              <BulkQuoteForm product={subject ?? ""} source={source} />
+            ) : (
+              <RequirementForm compact slots={1} subject={subject} source={source} defaults={{}} phone={phone} />
+            )}
             <PriceDisclaimer className="mt-5" />
           </div>
         </div>

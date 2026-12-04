@@ -7,7 +7,7 @@ import { leadSource } from "@/lib/lead-source";
 import { isProductPath, productNameFor } from "@/lib/product-context";
 
 /**
- * Counts taps on phone and WhatsApp links.
+ * Counts taps on phone, WhatsApp and email links and on quote buttons.
  *
  * One listener for the whole page rather than a handler on each link, because
  * these links come from many places — the header, the footer, a CMS block, a
@@ -35,6 +35,30 @@ export function kindOf(href: string): "click_to_call" | "click_whatsapp" | null 
   return null;
 }
 
+/**
+ * Every GA4 event one click should send.
+ *
+ * The two older names (`click_to_call`, `click_whatsapp`) stay because reports
+ * and audiences already use them; the newer ones are the names the key events
+ * are set up under. A quote button is anything marked `data-quote-cta`, a link
+ * to the page's own `#quote` form, or a link to a quote page. None of them
+ * carries the number, the address or anything typed by the visitor.
+ */
+const QUOTE_PATHS = /^\/(enquiry|requirement|get-a-quote)(\/|$)/;
+
+export function eventsFor(href: string, marked = false): string[] {
+  const value = href.trim().toLowerCase();
+  const events: string[] = [];
+  const kind = kindOf(value);
+  if (kind === "click_to_call") events.push("click_to_call", "phone_click");
+  else if (kind === "click_whatsapp") events.push("click_whatsapp", "whatsapp_click");
+  else if (value.startsWith("mailto:")) events.push("email_click");
+  else if (marked || value.startsWith("#quote") || QUOTE_PATHS.test(value.split(/[?#]/)[0] ?? "")) {
+    events.push("quote_cta_click");
+  }
+  return events;
+}
+
 /** The product the page (or the link itself) names, when it is a product page. */
 function productFor(link: Element): { product?: string } {
   const own = link.getAttribute("data-product")?.trim();
@@ -59,15 +83,17 @@ export function ClickTracker() {
     function onClick(event: MouseEvent) {
       const target = event.target;
       if (!(target instanceof Element)) return;
-      const link = target.closest("a[href]");
-      if (!link) return;
-      const kind = kindOf(link.getAttribute("href") ?? "");
-      if (!kind || typeof window.gtag !== "function") return;
-      window.gtag("event", kind, {
+      const marked = target.closest("[data-quote-cta]");
+      const link = target.closest("a[href]") ?? marked;
+      if (!link || typeof window.gtag !== "function") return;
+      const events = eventsFor(link.getAttribute("href") ?? "", Boolean(marked));
+      if (events.length === 0) return;
+      const params = {
         page_path: window.location.pathname,
         ...productFor(link),
         lead_source_label: currentLeadSourceLabel(),
-      });
+      };
+      for (const name of events) window.gtag("event", name, params);
     }
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);

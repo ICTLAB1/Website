@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { kindOf } from "@/components/analytics/click-tracker";
+import { eventsFor, kindOf } from "@/components/analytics/click-tracker";
 import {
   PRICE_DISCLAIMER_BODY,
   PRICE_DISCLAIMER_CTA,
@@ -76,11 +76,15 @@ describe("call and WhatsApp links", () => {
     expect(whatsappNumber("97114 92098")).toBe("919711492098");
     const href = whatsappHref("+91 9711492098", "AutoCAD")!;
     expect(href.startsWith("https://wa.me/919711492098?text=")).toBe(true);
-    expect(decodeURIComponent(href.split("text=")[1]!)).toBe("Hi TechZoid, I need a quote for AutoCAD");
+    expect(decodeURIComponent(href.split("text=")[1]!)).toBe("Hi TechZoid, I'd like a quote for AutoCAD");
   });
   it("gives nothing for a number it cannot use", () => {
     expect(telHref(null)).toBeNull();
     expect(whatsappHref("abc", "X")).toBeNull();
+    const from = whatsappHref("+91 9711492098", "AutoCAD", "/products/autocad?utm_source=x#a")!;
+    expect(decodeURIComponent(from.split("text=")[1]!)).toBe(
+      "Hi TechZoid, I'd like a quote for AutoCAD (from techzoidtechnologies.com/products/autocad)",
+    );
   });
   it("counts every phone and WhatsApp link, and nothing else", () => {
     expect(kindOf("tel:+919711492098")).toBe("click_to_call");
@@ -89,6 +93,14 @@ describe("call and WhatsApp links", () => {
     expect(kindOf("whatsapp://send?phone=1")).toBe("click_whatsapp");
     expect(kindOf("/contact")).toBeNull();
     expect(kindOf("mailto:a@b.c")).toBeNull();
+    expect(eventsFor("tel:+919711492098")).toEqual(["click_to_call", "phone_click"]);
+    expect(eventsFor("https://wa.me/1?text=Hi")).toEqual(["click_whatsapp", "whatsapp_click"]);
+    expect(eventsFor("mailto:a@b.c")).toEqual(["email_click"]);
+    expect(eventsFor("#quote")).toEqual(["quote_cta_click"]);
+    expect(eventsFor("/enquiry")).toEqual(["quote_cta_click"]);
+    expect(eventsFor("/get-a-quote/bulk?x=1")).toEqual(["quote_cta_click"]);
+    expect(eventsFor("/contact")).toEqual([]);
+    expect(eventsFor("/contact", true)).toEqual(["quote_cta_click"]);
     expect(kindOf("#quote")).toBeNull();
   });
 });

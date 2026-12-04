@@ -50,6 +50,8 @@ import { AnswerBlock } from "@/components/marketing/answer-block";
 import { CustomerSay } from "@/components/reviews/customer-say";
 import { getSiteConfig } from "@/lib/site-config";
 import { QuickEnquiry } from "@/components/enquiry/quick-enquiry";
+import { AutoCadPicker } from "@/components/marketing/pickers";
+import { PriceTrustStrip } from "@/components/pricing/price-trust-strip";
 import { getDisplayCurrency } from "@/lib/display-currency";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -1041,6 +1043,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               purchaseMode={product.purchaseMode}
             />
           )}
+          <PriceTrustStrip productName={guide?.displayName ?? product.name} path={`/products/${product.slug}`} />
         </aside>
       </div>
 
@@ -1150,7 +1153,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
         "Add to enquiry" suits somebody building a list; this suits somebody
         who wants one price and would otherwise have to leave the page to ask.
       */}
+      {product.slug === "autocad-lt" ? <AutoCadPicker contained={false} /> : null}
+
       <QuickEnquiry
+        bulk
         contained={false}
         subject={product.name}
         source="product_page"

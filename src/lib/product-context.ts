@@ -91,10 +91,24 @@ export function whatsappNumber(phone: string | null | undefined): string | null 
   return digits.length >= 11 ? digits : null;
 }
 
-export function whatsappHref(phone: string | null | undefined, product: string): string | null {
+/** Named in the prefilled message so sales can see which page the chat started from. */
+export const WHATSAPP_SITE_HOST = "techzoidtechnologies.com";
+
+/**
+ * `wa.me` link with the message already typed. With `pagePath` the message ends
+ * "(from techzoidtechnologies.com/products/autocad)" — the path only, never a
+ * query string, so nothing the visitor arrived with is repeated into a chat.
+ */
+export function whatsappHref(
+  phone: string | null | undefined,
+  product: string,
+  pagePath?: string | null,
+): string | null {
   const number = whatsappNumber(phone);
   if (!number) return null;
-  const message = `Hi TechZoid, I need a quote for ${product}`;
+  const path = (pagePath ?? "").split(/[?#]/)[0] ?? "";
+  const from = path.startsWith("/") ? ` (from ${WHATSAPP_SITE_HOST}${path === "/" ? "" : path})` : "";
+  const message = `Hi TechZoid, I'd like a quote for ${product}${from}`;
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
