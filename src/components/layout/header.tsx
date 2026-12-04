@@ -13,7 +13,7 @@ import { getSiteConfig } from "@/lib/site-config";
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { CurrencySwitcher } from "@/components/layout/currency-switcher";
 import { HeaderContactLinks, HeaderContactStrip } from "@/components/contact/product-contact";
-import { currencySwitcherApplies } from "@/lib/product-context";
+import { currencySwitcherApplies, isProductPath, telHref } from "@/lib/product-context";
 
 /**
  * Site header. A Server Component: the session lookup and configuration read
@@ -46,6 +46,25 @@ export async function Header() {
       <div className="hidden border-b border-graphite-800 bg-graphite-900 text-graphite-100 lg:block">
         <div className="container-page flex h-9 items-center justify-end text-label">
           <HeaderContactLinks phone={config.phone.sales} display={config.phone.sales} />
+          {/* Everywhere else the sales phone and email are on the bar too, as on a shop. */}
+          {!isProductPath(pathname) && (config.phone.sales || config.email.sales) ? (
+            <ul className="mr-auto flex items-center gap-5" aria-label="Contact sales">
+              {config.email.sales ? (
+                <li>
+                  <a href={`mailto:${config.email.sales}`} className="hover:text-white hover:underline">
+                    {config.email.sales}
+                  </a>
+                </li>
+              ) : null}
+              {telHref(config.phone.sales) ? (
+                <li>
+                  <a href={telHref(config.phone.sales)!} className="font-medium text-white hover:underline">
+                    {config.phone.sales}
+                  </a>
+                </li>
+              ) : null}
+            </ul>
+          ) : null}
           <nav aria-label="Utility">
             <ul className="flex items-center gap-5">
               {navigation.utility.map((link) => (

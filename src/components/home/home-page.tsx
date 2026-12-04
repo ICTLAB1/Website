@@ -1,3 +1,4 @@
+import { ProductShelves } from "@/components/home/product-shelves";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import Image from "next/image";
 import Link from "next/link";
@@ -430,6 +431,9 @@ export async function HomePage({
           ))}
         </dl>
       </section>
+
+      {/* Shelves of products, straight under the opening: where a buyer expects to start shopping. */}
+      <ProductShelves />
 
       {/* Partnerships: only designations the brand record may state, with the artwork the publisher issued. */}
       {partners.length > 0 ? (
