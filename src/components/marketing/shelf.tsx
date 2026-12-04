@@ -16,7 +16,7 @@ export function Shelf({ id, title, action, children }: { id: string; title: stri
     if (!el) return;
     el.scrollBy({ left: direction * Math.max(el.clientWidth * 0.8, 240), behavior: "smooth" });
   };
-  const arrow = "inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-strong bg-white text-graphite-900 hover:border-accent-700 hover:text-accent-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-700";
+  const arrow = "inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-strong bg-white text-graphite-900 hover:border-shop-blue-600 hover:text-shop-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shop-blue-600";
   return (
     <section aria-labelledby={id} className="container-page py-6 lg:py-8">
       <div className="mb-4 flex items-center justify-between gap-4">

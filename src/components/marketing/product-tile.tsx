@@ -94,7 +94,7 @@ export function ProductTile({
           {product.brand.name}
         </Link>
         <h3 className="mt-1 text-[15px] font-semibold leading-snug text-graphite-900">
-          <Link href={`/products/${product.slug}`} className="clamp-2 hover:text-accent-700">
+          <Link href={`/products/${product.slug}`} className="clamp-2 hover:text-shop-blue-700">
             {product.name}
           </Link>
         </h3>
@@ -114,7 +114,7 @@ export function ProductTile({
 
       <Link
         href={priced ? `/products/${product.slug}` : `/products/${product.slug}#quote`}
-        className="flex h-10 items-center justify-center bg-accent-700 text-label font-semibold uppercase tracking-wide text-white hover:bg-accent-800 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
+        className="flex h-10 items-center justify-center bg-shop-green-600 text-label font-bold uppercase tracking-wide text-white hover:bg-shop-green-700 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
       >
         {saving ? `Save up to ${saving}%` : priced ? "View details" : "Get a quote"}
       </Link>
