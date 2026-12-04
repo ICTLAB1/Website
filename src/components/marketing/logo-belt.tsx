@@ -90,6 +90,7 @@ function BeltFace({ item }: { item: BeltItem }) {
          * rather than a lazy one.
          */
         loading="eager"
+        fetchPriority="low"
         decoding="async"
       />
     );

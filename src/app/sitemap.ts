@@ -1,6 +1,7 @@
 import { LOCAL_PAGES_UPDATED, LOCAL_PAGE_ROUTES } from "@/lib/content/local-pages";
 import { BRAND_GUIDES, GUIDES_UPDATED, GUIDE_ROUTES, PRODUCT_GUIDES } from "@/lib/content/guides";
 import type { MetadataRoute } from "next";
+import { hreflangFor } from "@/lib/hreflang";
 import { prisma } from "@/lib/db";
 import { appUrl } from "@/lib/env";
 import { tags } from "@/lib/cache";
@@ -112,8 +113,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const add = (entry: MetadataRoute.Sitemap[number]) => {
     const existing = bySitemapUrl.get(entry.url);
+    const path = entry.url.slice(base.length) || "/";
+    const languages = hreflangFor(path);
     bySitemapUrl.set(entry.url, {
       ...entry,
+      ...(languages
+        ? { alternates: { languages: Object.fromEntries(Object.entries(languages).map(([tag, p]) => [tag, `${base}${p === "/" ? "" : p}`])) } }
+        : {}),
       priority: Math.max(entry.priority ?? 0, existing?.priority ?? 0),
     });
   };

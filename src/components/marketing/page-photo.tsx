@@ -29,6 +29,9 @@ export function PhotoBackdrop({
         alt={photo.alt}
         fill
         priority={priority}
+        // The opening photograph is the largest thing on screen. Saying so is what keeps
+        // the small logos beside it from being fetched first.
+        fetchPriority={priority ? "high" : "auto"}
         sizes="100vw"
         className="-z-20 object-cover object-[85%_22%]"
       />

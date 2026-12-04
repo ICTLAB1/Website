@@ -110,6 +110,10 @@ services:
       MAIL_FROM: ${MAIL_FROM:-}
       SALES_NOTIFICATION_EMAIL: ${SALES_NOTIFICATION_EMAIL:-}
 
+      # Server-only. Azure Application Insights connection string for server
+      # error reports (see src/lib/error-monitoring.ts). Empty = reporting off.
+      APPLICATIONINSIGHTS_CONNECTION_STRING: ${APPLICATIONINSIGHTS_CONNECTION_STRING:-}
+
       # Server-only. Meta Conversions API: the token, and the optional Events
       # Manager test code. Never exposed to the browser.
       META_CAPI_TOKEN: ${META_CAPI_TOKEN:-}

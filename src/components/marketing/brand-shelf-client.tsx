@@ -72,7 +72,7 @@ export function BrandShelfClient({
             className={chip(active === "all")}
             style={active === "all" ? { backgroundColor: accent } : undefined}
           >
-            All <span className="ml-1.5 opacity-80">{products.length}</span>
+            All <span className="ml-1.5 font-semibold">{products.length}</span>
           </button>
           {groups
             .filter((group) => counts.has(group.key))
@@ -85,7 +85,7 @@ export function BrandShelfClient({
                 className={chip(active === group.key)}
                 style={active === group.key ? { backgroundColor: accent } : undefined}
               >
-                {group.name} <span className="ml-1.5 opacity-80">{counts.get(group.key)}</span>
+                {group.name} <span className="ml-1.5 font-semibold">{counts.get(group.key)}</span>
               </button>
             ))}
         </div>
