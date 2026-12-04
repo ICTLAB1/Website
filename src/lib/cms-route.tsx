@@ -151,7 +151,7 @@ export async function CmsPage({ slug }: { slug: string }) {
       />
 
       {/* The company pages that say who the business is and what it is accredited for. */}
-      {slug === "about" || slug === "enterprise" ? <PartnerShowcase /> : null}
+      {["about", "enterprise", "microsoft", "adobe", "autodesk"].includes(slug) ? <PartnerShowcase /> : null}
 
       {/* The three hubs link every product under them and the articles about the same subject. */}
       <HubIndex slug={slug} />

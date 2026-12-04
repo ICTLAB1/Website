@@ -1,3 +1,4 @@
+import { OfficeMap } from "@/components/contact/office-map";
 import { PartnerShowcase } from "@/components/marketing/partner-showcase";
 import { PhotoHeader } from "@/components/marketing/page-photo";
 import { photoForPath } from "@/lib/page-photos";
@@ -138,6 +139,8 @@ export default async function ContactPage() {
                     ))}
                   </dl>
                 ) : null}
+                {/* The office on a map, with directions and the Google Business Profile listing. */}
+                <OfficeMap name={config.entityName} address={config.formattedAddress} className="mt-4" />
               </div>
             ) : null}
 

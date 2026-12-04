@@ -1,3 +1,4 @@
+import { LOCAL_PAGES_UPDATED, LOCAL_PAGE_ROUTES } from "@/lib/content/local-pages";
 import { BRAND_GUIDES, GUIDES_UPDATED, GUIDE_ROUTES, PRODUCT_GUIDES } from "@/lib/content/guides";
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
@@ -148,6 +149,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // Brand overview pages sit one level above their product pages.
       priority: page.slug === "" ? 1 : page.slug.includes("/") ? 0.7 : 0.8,
     });
+  }
+
+  // The Delhi / NCR pages, with the date they were last revised.
+  for (const route of LOCAL_PAGE_ROUTES) {
+    add({ url: canonical(route), lastModified: new Date(LOCAL_PAGES_UPDATED), changeFrequency: "monthly", priority: 0.7 });
   }
 
   // The buying guides: category pages and the price list, with the date they were last revised.

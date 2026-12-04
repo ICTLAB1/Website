@@ -9,6 +9,7 @@ import { getFaqsByTopic, getPostBySlug, getRelatedPosts } from "@/lib/queries/co
 import { FaqList } from "@/components/ui/accordion";
 import { resolvePriceTokens } from "@/lib/price-tokens";
 import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
+import { AUTHOR_NAME, AuthorBox } from "@/components/blog/author-box";
 import { getSiteConfig } from "@/lib/site-config";
 import { Markdown } from "@/components/markdown";
 import { formatDate } from "@/lib/utils";
@@ -127,6 +128,8 @@ export default async function BlogPostPage({ params }: PageProps) {
           </ul>
         ) : null}
 
+        <AuthorBox />
+
         <aside className="mt-10 rounded-(--radius-lg) bg-graphite-900 p-6 sm:p-8">
           <h2 className="text-[1.35rem] text-white">Need this applied to your organisation?</h2>
           <p className="mt-3 text-[14px] leading-relaxed text-graphite-200">
@@ -178,7 +181,13 @@ export default async function BlogPostPage({ params }: PageProps) {
           url: absoluteUrl(`/blog/${post.slug}`),
           datePublished: post.publishedAt?.toISOString(),
           dateModified: post.updatedAt.toISOString(),
-          author: { "@type": "Organization", name: "TechZoid Technologies" },
+          // The team credited in the byline box, as part of the business that publishes it.
+          author: {
+            "@type": "Organization",
+            name: AUTHOR_NAME,
+            url: absoluteUrl("/about"),
+            parentOrganization: { "@id": `${config.url}/#localbusiness` },
+          },
           publisher: {
             "@type": "Organization",
             name: config.entityName,

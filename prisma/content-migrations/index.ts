@@ -26,6 +26,8 @@ import { constructionCloudTitle } from "./2026-12-construction-cloud-title";
 import { constructionCloudDescriptions } from "./2026-12-construction-cloud-descriptions";
 import { constructionCloudGuideTitle } from "./2026-12-construction-cloud-guide-title";
 import { mergeWhatIsMicrosoft365 } from "./2026-12-merge-what-is-microsoft-365";
+import { resellerHubs } from "./2026-12-reseller-hubs";
+import { rankingLinks } from "./2026-12-ranking-links";
 import { rejectedBlogPosts } from "./2026-11-rejected-blog-posts";
 import { footerQuoteAndSolutionLinks } from "./2026-11-footer-quote-and-solution-links";
 import { popularLinkCleanUrl } from "./2026-11-popular-link-clean-url";
@@ -282,6 +284,10 @@ export const contentMigrations: ContentMigration[] = [
   constructionCloudGuideTitle,
   /* One "What is Microsoft 365?" article; after the migration that published the newer one. */
   mergeWhatIsMicrosoft365,
+  /* Reseller-in-India titles, a why-buy section and FAQs on the three brand hubs. */
+  resellerHubs,
+  /* Home block, Delhi links and Trustpilot; after the migrations that made the pages they link. */
+  rankingLinks,
 ];
 
 export type { ContentMigration };
