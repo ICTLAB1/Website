@@ -15,10 +15,9 @@ import { HUB_COPY } from "./hub-reseller-copy.data";
  * every one of its product pages, and these are about buying through a reseller, not
  * about any one product.
  *
- * Titles and H1s say "Authorised <brand> Reseller in India", as the owner asked; the body copy
- * states partner status only through the
- * confirmed badges (see `lib/brand-partner`), so the copy says "Solutions Partner" or
- * "Certified Reseller" where the badge does, and nothing where there is none.
+ * Titles and H1s say "Authorised <brand> Reseller in India" for all three, Autodesk included:
+ * the owner has confirmed that wording. The partner badges shown on the page are still only
+ * the ones the brand records hold (see `lib/brand-partner`).
  *
  * Idempotent, and respectful of admin-panel edits: the title, description and headline are
  * replaced only while they are still the exact text below, a section is added only while
