@@ -1,3 +1,4 @@
+import { ProductShelves } from "@/components/home/product-shelves";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import Image from "next/image";
 import Link from "next/link";
@@ -284,27 +285,41 @@ export async function HomePage({
       <section className="relative isolate overflow-hidden bg-career-navy-dark text-white">
         <PhotoBackdrop photo={team} />
         <div className="container-page relative py-12 lg:py-16">
-          <div className="max-w-2xl">
-            <h1 className="text-[2.25rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-[3.25rem]">
+          <div className="max-w-3xl">
+            <h1 className="text-[2rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-[2.75rem]">
               Microsoft, Adobe &amp; Autodesk Licensing Partner in India
             </h1>
-            <p className="mt-5 inline-flex items-center gap-2 rounded-(--radius-md) border border-white/20 bg-white/10 px-3 py-1.5 text-[0.9375rem] font-medium text-white">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-career-orange" />
-              {hero.headline}
+            <p className="mt-3 text-[1.25rem] font-semibold leading-snug text-white sm:text-[1.5rem]">
+              Find &amp; buy the right software for your business
             </p>
-            <p className="mt-4 text-[1.5rem] font-extrabold leading-tight text-white sm:text-[1.75rem]">
-              Enterprise IT Solutions. <span className="text-[#ff9a52]">Simplified.</span>
+            <p className="mt-2 max-w-2xl text-[1rem] leading-relaxed text-white/90">
+              Search, compare and buy genuine licences. {hero.subheadline}
             </p>
-            <p className="mt-4 text-label font-semibold uppercase tracking-[0.12em] text-[#ffb27a]">
-              {hero.eyebrow}
+          </div>
+
+          <div className="mt-6 max-w-3xl">
+            <SearchBox
+              size="lg"
+              label="Search products and solutions"
+              placeholder="Search products, keywords, e.g. Adobe"
+            />
+            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-white/90">
+              <span>Popular:</span>
+              {(hero.searchTerms.length > 0 ? hero.searchTerms : ["Microsoft 365", "AutoCAD", "Adobe Creative Cloud", "Windows Server"]).map((term) => (
+                <Link
+                  key={term}
+                  href={`/search?q=${encodeURIComponent(term)}`}
+                  rel="nofollow"
+                  className="rounded-full border border-white/30 px-3 py-0.5 text-white hover:bg-white/10"
+                >
+                  {term}
+                </Link>
+              ))}
             </p>
-            <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-white/90">
-              {hero.subheadline}
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href={hero.primaryCta.href}
-                className="inline-flex min-h-11 items-center gap-2 rounded-(--radius-md) bg-[#c2530a] px-5 font-semibold text-white hover:bg-[#a64608] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-11 items-center gap-2 rounded-(--radius-md) bg-shop-green-600 px-5 font-semibold text-white hover:bg-shop-green-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {hero.primaryCta.label} {arrow}
               </Link>
@@ -318,35 +333,6 @@ export async function HomePage({
               ) : null}
             </div>
           </div>
-
-          {hero.showSearch ? (
-            <div className="mt-8 max-w-2xl">
-              <SearchBox
-                size="lg"
-                label="Search products and solutions"
-                placeholder="What software or solution are you looking for?"
-              />
-              {hero.searchTerms.length > 0 ? (
-                <p className="mt-3 text-meta text-white/85">
-                  Popular:{" "}
-                  {hero.searchTerms.map((term, index) => (
-                    <span key={term}>
-                      {index > 0 ? (
-                        <span className="text-white/50"> · </span>
-                      ) : null}
-                      <Link
-                        href={`/search?q=${encodeURIComponent(term)}`}
-                        rel="nofollow"
-                        className="text-white underline-offset-2 hover:underline"
-                      >
-                        {term}
-                      </Link>
-                    </span>
-                  ))}
-                </p>
-              ) : null}
-            </div>
-          ) : null}
 
           <ul className="mt-10 grid grid-cols-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
             {HERO_POINTS.map(([label, href, path], index) => (
@@ -379,32 +365,6 @@ export async function HomePage({
             ))}
           </ul>
 
-          {data.brands.length > 0 ? (
-            <ul
-              aria-label="Technology brands we supply"
-              className="mt-8 flex flex-wrap items-center gap-3"
-            >
-              {data.brands.map((brand) => (
-                <li key={brand.slug}>
-                  <BrandLogoLink
-                    live={liveBrands.has(brand.slug)}
-                    href={`/brands/${brand.slug}`}
-                    className="flex h-14 min-w-24 items-center justify-center rounded-(--radius-md) bg-white px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={brand.logoUrl ?? ""}
-                      alt={brand.name}
-                      loading="eager"
-                      // Eager so the row never shifts, low so twenty-odd small marks do not queue ahead of the hero photograph.
-                      fetchPriority="low"
-                      className="h-7 w-auto max-w-[7rem] object-contain"
-                    />
-                  </BrandLogoLink>
-                </li>
-              ))}
-            </ul>
-          ) : null}
         </div>
       </section>
 
@@ -430,6 +390,44 @@ export async function HomePage({
           ))}
         </dl>
       </section>
+
+      {/* Shelves of products, straight under the opening: where a buyer expects to start shopping. */}
+      <ProductShelves />
+
+      {/* The brands, as a plain logo wall under the shelves. */}
+      {data.brands.length > 0 ? (
+        <section aria-labelledby="home-brand-wall" className="border-b border-line bg-white py-10">
+          <div className="container-page text-center">
+            <h2 id="home-brand-wall" className="text-[1.5rem] font-bold text-graphite-900 sm:text-[1.75rem]">
+              Top brand authorised partner &amp; trusted reseller
+            </h2>
+            <p className="mx-auto mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-600">
+              Licensing, cloud, software and hardware from the publishers and manufacturers below, on one quotation and one purchase order.
+            </p>
+            <ul aria-label="Technology brands we supply" className="mt-8 grid grid-cols-3 items-center gap-x-4 gap-y-6 sm:grid-cols-4 lg:grid-cols-6">
+              {data.brands.map((brand) => (
+                <li key={brand.slug} className="flex justify-center">
+                  <BrandLogoLink
+                    live={liveBrands.has(brand.slug)}
+                    href={`/brands/${brand.slug}`}
+                    className="flex h-14 w-full max-w-[9rem] items-center justify-center px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-700"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={brand.logoUrl ?? ""}
+                      alt={brand.name}
+                      loading="lazy"
+                      width={120}
+                      height={40}
+                      className="h-9 w-auto max-w-full object-contain"
+                    />
+                  </BrandLogoLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       {/* Partnerships: only designations the brand record may state, with the artwork the publisher issued. */}
       {partners.length > 0 ? (

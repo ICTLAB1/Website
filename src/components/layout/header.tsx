@@ -13,7 +13,7 @@ import { getSiteConfig } from "@/lib/site-config";
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { CurrencySwitcher } from "@/components/layout/currency-switcher";
 import { HeaderContactLinks, HeaderContactStrip } from "@/components/contact/product-contact";
-import { currencySwitcherApplies } from "@/lib/product-context";
+import { currencySwitcherApplies, isProductPath, telHref } from "@/lib/product-context";
 
 /**
  * Site header. A Server Component: the session lookup and configuration read
@@ -42,29 +42,46 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white">
-      {/* Utility bar */}
-      <div className="hidden border-b border-graphite-800 bg-graphite-900 text-graphite-100 lg:block">
-        <div className="container-page flex h-9 items-center justify-end text-label">
-          <HeaderContactLinks phone={config.phone.sales} display={config.phone.sales} />
+      {/* Utility bar: pages on the left, what we are in the middle, how to reach sales on the right. */}
+      <div className="hidden bg-shop-blue-700 text-white lg:block">
+        <div className="container-page flex h-9 items-center gap-6 text-label">
           <nav aria-label="Utility">
             <ul className="flex items-center gap-5">
               {navigation.utility.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-white hover:underline">
+                  <Link href={link.href} className="text-white/85 hover:text-white hover:underline">
                     {link.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href={user ? "/account" : "/login"}
-                  className="font-medium text-white hover:underline"
-                >
-                  {user ? `Account (${user.name.split(" ")[0]})` : "Login"}
-                </Link>
-              </li>
             </ul>
           </nav>
+          <p className="mx-auto hidden items-center gap-2 font-medium text-white xl:flex">
+            <span aria-hidden="true" className="text-shop-amber-500">★</span>
+            Microsoft, Adobe &amp; Autodesk licensing partner in India
+          </p>
+          <HeaderContactLinks phone={config.phone.sales} display={config.phone.sales} />
+          {!isProductPath(pathname) && (config.phone.sales || config.email.sales) ? (
+            <ul className="ml-auto flex items-center gap-5" aria-label="Contact sales">
+              {config.email.sales ? (
+                <li>
+                  <a href={`mailto:${config.email.sales}`} className="text-white/85 hover:text-white hover:underline">
+                    {config.email.sales}
+                  </a>
+                </li>
+              ) : null}
+              {telHref(config.phone.sales) ? (
+                <li>
+                  <a href={telHref(config.phone.sales)!} className="font-semibold text-white hover:underline">
+                    {config.phone.sales}
+                  </a>
+                </li>
+              ) : null}
+            </ul>
+          ) : null}
+          <Link href={user ? "/account" : "/login"} className="font-semibold text-white hover:underline">
+            {user ? `Account (${user.name.split(" ")[0]})` : "Login"}
+          </Link>
         </div>
       </div>
 
@@ -86,7 +103,7 @@ export async function Header() {
             ) : null}
           </div>
 
-          <div className="ml-auto hidden max-w-md flex-1 lg:block xl:max-w-lg">
+          <div className="ml-auto hidden max-w-xl flex-1 lg:block xl:max-w-2xl">
             <SearchBox
               label="Search the site"
               placeholder="Search software, SKU or solution"
