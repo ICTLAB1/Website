@@ -89,12 +89,12 @@ export function ProductTile({
       <div className="flex flex-1 flex-col p-4">
         <Link
           href={`/brands/${product.brand.slug}`}
-          className="text-label font-semibold uppercase tracking-wide text-ink-500 hover:text-accent-700"
+          className="inline-flex min-h-6 items-center text-label font-semibold uppercase tracking-wide text-ink-500 hover:text-shop-blue-700"
         >
           {product.brand.name}
         </Link>
         <h3 className="mt-1 text-[15px] font-semibold leading-snug text-graphite-900">
-          <Link href={`/products/${product.slug}`} className="clamp-2 hover:text-shop-blue-700">
+          <Link href={`/products/${product.slug}`} className="clamp-2 inline-block min-h-6 py-0.5 hover:text-shop-blue-700">
             {product.name}
           </Link>
         </h3>
