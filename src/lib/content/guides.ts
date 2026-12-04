@@ -116,4 +116,4 @@ export function categoryPageFor(productSlug: string): { href: string; label: str
 }
 
 /** Every route the guides add, for the sitemap. */
-export const GUIDE_ROUTES = [...Object.keys(CATEGORY_GUIDES).map((slug) => `/${slug}`), ...PLANS_ROUTES, "/price-list", "/ae", "/ae/microsoft-365", "/ae/autodesk", "/ae/adobe", "/ae/autocad", "/ae/adobe-creative-cloud-teams"];
+export const GUIDE_ROUTES = [...Object.keys(CATEGORY_GUIDES).map((slug) => `/${slug}`), ...PLANS_ROUTES, "/price-list", "/ae", "/ae/microsoft-365", "/ae/autodesk", "/ae/adobe"];

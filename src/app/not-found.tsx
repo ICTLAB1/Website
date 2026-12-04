@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import { ButtonLink } from "@/components/ui/button";
 
 export default function NotFound() {
@@ -21,24 +19,6 @@ export default function NotFound() {
         <ButtonLink href="/contact" variant="ghost">
           Contact us
         </ButtonLink>
-      </div>
-      <div className="mt-10 max-w-xl text-[15px] text-ink-600">
-        <p className="font-medium text-graphite-900">Popular places</p>
-        <ul className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-1">
-          {[
-            { href: "/microsoft", label: "Microsoft licensing" },
-            { href: "/adobe", label: "Adobe licensing" },
-            { href: "/autodesk", label: "Autodesk licensing" },
-            { href: "/microsoft-365", label: "Microsoft 365" },
-            { href: "/get-a-quote/bulk", label: "Get a bulk quote" },
-          ].map((link) => (
-            <li key={link.href}>
-              <Link href={link.href} className="text-accent-700 underline underline-offset-2">
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   );

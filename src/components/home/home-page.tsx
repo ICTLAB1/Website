@@ -396,8 +396,6 @@ export async function HomePage({
                       src={brand.logoUrl ?? ""}
                       alt={brand.name}
                       loading="eager"
-                      // Eager so the row never shifts, low so twenty-odd small marks do not queue ahead of the hero photograph.
-                      fetchPriority="low"
                       className="h-7 w-auto max-w-[7rem] object-contain"
                     />
                   </BrandLogoLink>

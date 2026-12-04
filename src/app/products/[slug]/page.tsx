@@ -32,7 +32,6 @@ import { getProductBySlug, getProductsBySlugs, getRelatedProducts } from "@/lib/
 import { effectivePriceMinor } from "@/lib/money";
 import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { productDescription, productTitle } from "@/lib/seo-copy";
-import { hreflangFor } from "@/lib/hreflang";
 import { brandHubPath } from "@/lib/brand-hubs";
 import { LastUpdated, ProductPriceAnswer, VariantPriceTable } from "@/components/catalogue/price-answer";
 import { answerFor } from "@/lib/content/answers";
@@ -139,7 +138,6 @@ export async function generateMetadata({
           kind,
         }),
     path: `/products/${product.slug}`,
-    languages: hreflangFor(`/products/${product.slug}`),
     keywords: [...product.keywords, product.brand.name, product.name],
   });
 }
