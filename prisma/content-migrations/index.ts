@@ -30,6 +30,7 @@ import { resellerHubs } from "./2026-12-reseller-hubs";
 import { rankingLinks } from "./2026-12-ranking-links";
 import { consolidatePricePages } from "./2026-12-consolidate-price-pages";
 import { gbpProfileLink } from "./2026-12-gbp-profile-link";
+import { m365PlanArticleTitles } from "./2026-12-m365-plan-article-titles";
 import { rejectedBlogPosts } from "./2026-11-rejected-blog-posts";
 import { footerQuoteAndSolutionLinks } from "./2026-11-footer-quote-and-solution-links";
 import { popularLinkCleanUrl } from "./2026-11-popular-link-clean-url";
@@ -294,6 +295,8 @@ export const contentMigrations: ContentMigration[] = [
   consolidatePricePages,
   /* The Google Business Profile in sameAs. */
   gbpProfileLink,
+  /* The three plan articles as guides, so the product pages own the price searches. */
+  m365PlanArticleTitles,
 ];
 
 export type { ContentMigration };
