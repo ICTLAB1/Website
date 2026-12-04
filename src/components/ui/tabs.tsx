@@ -46,9 +46,9 @@ export function Tabs({ items, className }: { items: TabItem[]; className?: strin
                   if (event.key === "End") { event.preventDefault(); const last = items[items.length - 1]; if (last) setActive(last.id); }
                 }}
                 className={cn(
-                  "-mb-px border-b-2 px-4 py-3 text-sm font-medium transition-colors",
+                  "-mb-px border-b-[3px] px-5 py-3.5 text-[15px] font-semibold transition-colors",
                   selected
-                    ? "border-accent-700 text-graphite-900"
+                    ? "border-shop-blue-700 text-shop-blue-700"
                     : "border-transparent text-ink-500 hover:border-line-strong hover:text-graphite-800",
                 )}
               >

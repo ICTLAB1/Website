@@ -20,12 +20,24 @@ export async function Footer() {
 
   return (
     <>
-    <footer className="mt-20 border-t border-graphite-800 bg-graphite-900 text-graphite-200">
+    <footer className="mt-20 bg-shop-blue-700 text-white/90">
+      {/* A call to get in touch, above the columns, as a shop footer has. */}
+      <div className="bg-shop-blue-600">
+        <div className="container-page flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-label font-semibold uppercase tracking-[0.14em] text-white/80">Buy software online, or get in touch</p>
+            <p className="mt-1 text-[1.4rem] font-bold leading-snug text-white sm:text-[1.75rem]">Empowering companies to digitally transform.</p>
+          </div>
+          <Link href="/contact" className="inline-flex h-12 shrink-0 items-center justify-center rounded-(--radius-md) bg-white px-8 text-[15px] font-semibold text-shop-blue-700 hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            Contact us
+          </Link>
+        </div>
+      </div>
       <div className="container-page py-14">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))]">
           <div className="max-w-sm">
             <Logo name={config.tradingName} onDark withStrapline className="h-auto" />
-            <p className="mt-5 text-meta leading-relaxed text-graphite-300">
+            <p className="mt-5 text-meta leading-relaxed text-white/80">
               Enterprise software licensing, IT hardware, cloud and IT solutions. Software
               publishers and hardware manufacturers consolidated into a single procurement relationship.
             </p>
@@ -33,7 +45,7 @@ export async function Footer() {
             <dl className="mt-6 space-y-2 text-meta">
               {config.phone.sales ? (
                 <div className="flex gap-2">
-                  <dt className="text-graphite-400">Sales</dt>
+                  <dt className="text-white/70">Sales</dt>
                   <dd>
                     <a href={`tel:${config.phone.sales.replace(/\s/g, "")}`} className="hover:text-white hover:underline">
                       {config.phone.sales}
@@ -43,7 +55,7 @@ export async function Footer() {
               ) : null}
               {config.email.sales ? (
                 <div className="flex gap-2">
-                  <dt className="text-graphite-400">Email</dt>
+                  <dt className="text-white/70">Email</dt>
                   <dd>
                     <a href={`mailto:${config.email.sales}`} className="hover:text-white hover:underline">
                       {config.email.sales}
@@ -64,13 +76,13 @@ export async function Footer() {
               {config.formattedAddress ? (
                 <div className="flex gap-2">
                   {/* Named by country only once there is a second office. */}
-                  <dt className="shrink-0 text-graphite-400">
+                  <dt className="shrink-0 text-white/70">
                     {config.secondaryEntity ? "India" : "Office"}
                   </dt>
-                  <dd className="text-graphite-300">
+                  <dd className="text-white/80">
                     {config.formattedAddress}
                     {config.primaryRegistrations.length > 0 ? (
-                      <span className="mt-1 block font-mono text-label text-graphite-400">
+                      <span className="mt-1 block font-mono text-label text-white/70">
                         {config.primaryRegistrations
                           .map((entry) => `${entry.label} ${entry.value}`)
                           .join(" · ")}
@@ -81,8 +93,8 @@ export async function Footer() {
               ) : null}
               {config.secondaryEntity ? (
                 <div className="flex gap-2">
-                  <dt className="shrink-0 text-graphite-400">UAE</dt>
-                  <dd className="text-graphite-300">
+                  <dt className="shrink-0 text-white/70">UAE</dt>
+                  <dd className="text-white/80">
                     <span className="whitespace-pre-line">{config.secondaryEntity.address}</span>
                     {config.secondaryEntity.phone ? (
                       <>
@@ -104,7 +116,7 @@ export async function Footer() {
                       they are — so each prints only when both halves are set.
                     */}
                     {config.secondaryEntity.registrations.length > 0 ? (
-                      <span className="mt-1 block font-mono text-label text-graphite-400">
+                      <span className="mt-1 block font-mono text-label text-white/70">
                         {config.secondaryEntity.registrations
                           .map((entry) => `${entry.label} ${entry.value}`)
                           .join(" · ")}
@@ -147,7 +159,7 @@ export async function Footer() {
                           visitor came from is nobody else's business.
                         */
                         rel="me noopener noreferrer"
-                        className="inline-flex h-8 items-center rounded-(--radius-md) border border-graphite-700 px-3 text-meta text-graphite-200 transition-colors hover:border-graphite-400 hover:text-white"
+                        className="inline-flex h-8 items-center rounded-(--radius-md) border border-white/30 px-3 text-meta text-white/90 transition-colors hover:border-white/70 hover:text-white"
                       >
                         {link.name}
                       </a>
@@ -173,7 +185,7 @@ export async function Footer() {
               <ul className="mt-4 space-y-2.5">
                 {column.links.filter((link) => link.href !== "/clients" || hasClientLogos).map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} rel={facetRel(link.href)} className="text-meta text-graphite-300 hover:text-white hover:underline">
+                    <Link href={link.href} rel={facetRel(link.href)} className="text-meta text-white/80 hover:text-white hover:underline">
                       {link.label}
                     </Link>
                   </li>
@@ -196,13 +208,13 @@ export async function Footer() {
       */}
       <CertificationStrip />
 
-      <div className="border-t border-graphite-800">
-        <div className="container-page flex flex-col gap-3 py-5 text-label text-graphite-400 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-white/15">
+        <div className="container-page flex flex-col gap-3 py-5 text-label text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p>
               &copy; {year} {config.entityName}. All rights reserved.
             </p>
-            <p className="mt-2 flex items-center gap-1 text-graphite-300">
+            <p className="mt-2 flex items-center gap-1 text-white/80">
               <span>Region:</span>
               <Link href="/" hrefLang="en-IN" lang="en-IN" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
                 India
@@ -226,7 +238,7 @@ export async function Footer() {
             reader to infer what kind of relationship it is, next to sixty
             manufacturers' marks, is what it exists to prevent.
           */}
-          <p className="max-w-2xl text-graphite-300">
+          <p className="max-w-2xl text-white/80">
             Third-party product names, logos and trademarks are the property of their
             respective owners and are used here only to identify the software and
             hardware supplied. Where we describe a partner relationship, that

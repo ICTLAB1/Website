@@ -18,16 +18,16 @@ export async function CertificationStrip() {
   if (certifications.length === 0) return null;
 
   return (
-    <div className="border-t border-graphite-800">
+    <div className="border-t border-white/15">
       <div className="container-page flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
-        <p className="text-label font-semibold uppercase tracking-[0.12em] text-graphite-400">
+        <p className="text-label font-semibold uppercase tracking-[0.12em] text-white/70">
           Certified and registered
         </p>
         <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {certifications.map((certification) => (
             <li
               key={certification.id}
-              className="flex items-baseline gap-2 rounded-(--radius-md) border border-graphite-700 bg-graphite-800 px-3 py-1.5"
+              className="flex items-baseline gap-2 rounded-(--radius-md) border border-white/30 bg-white/10 px-3 py-1.5"
             >
               {/*
                 The standard alone. The certificate number was here too — the

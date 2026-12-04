@@ -352,7 +352,40 @@ export default async function BrandPage({ params }: PageProps) {
       {/* Microsoft, Adobe and Autodesk: every product with its price, right under the opening banner. */}
       <BrandShelf slug={brand.slug} />
 
-      <div className="container-page">
+      <div className="container-page lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
+        {categories.length > 0 ? (
+          <aside aria-label={`${brand.name} categories`} className="pt-8 lg:sticky lg:top-40 lg:self-start">
+            <div className="rounded-(--radius-lg) border border-line bg-white p-5">
+              <h2 className="text-[15px] font-bold text-graphite-900">Categories</h2>
+              <ul className="mt-3 space-y-1">
+                {categories.map((category) => (
+                  <li key={category.slug}>
+                    <Link
+                      href={`/products?brand=${brand.slug}&category=${category.slug}`}
+                      rel="nofollow"
+                      className="flex items-center justify-between gap-2 rounded-(--radius-md) px-2 py-1.5 text-[14px] text-ink-700 hover:bg-surface-muted hover:text-shop-blue-700"
+                    >
+                      <span>{category.name}</span>
+                      <span className="text-label text-ink-500">{category.count}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href={`/products?brand=${brand.slug}`} rel="nofollow" className="mt-3 inline-block text-[13px] font-semibold text-shop-blue-700 underline underline-offset-2">
+                All {brand.name} products
+              </Link>
+            </div>
+            <div className="mt-4 rounded-(--radius-lg) border border-line bg-white p-5 text-[13px] text-ink-600">
+              <p className="font-semibold text-graphite-900">Buying with us</p>
+              <ul className="mt-2 space-y-1.5">
+                <li>✓ GST invoice with every order</li>
+                <li>✓ One quotation, one purchase order</li>
+                <li>✓ Help with setup and renewals</li>
+              </ul>
+            </div>
+          </aside>
+        ) : null}
+        <div className="min-w-0">
         {guide ? (
           <BrandGuideSections
             guide={guide}
@@ -425,41 +458,6 @@ export default async function BrandPage({ params }: PageProps) {
                 </ButtonLink>
               </div>
             </div>
-          </section>
-        ) : null}
-
-        {categories.length > 0 ? (
-          <section className="border-t border-line py-14">
-            <SectionHeader
-              title={`${brand.name} product categories`}
-              description="Where this brand's products sit in the catalogue."
-              as="h2"
-            />
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {categories.map((category) => (
-                <li key={category.slug}>
-                  <Link
-                    href={`/products?brand=${brand.slug}&category=${category.slug}`}
-                    // One of the brand × category pairs that multiplied into the
-                    // filter-URL flood; visitors follow it, crawlers need not.
-                    rel="nofollow"
-                    className="group flex h-full flex-col rounded-(--radius-lg) border border-line bg-white p-5 transition-colors hover:border-graphite-300"
-                  >
-                    <span className="text-[15px] font-semibold text-graphite-900 group-hover:text-accent-700">
-                      {category.name}
-                    </span>
-                    {category.summary ? (
-                      <span className="mt-1.5 text-[13px] leading-relaxed text-ink-600">
-                        {category.summary}
-                      </span>
-                    ) : null}
-                    <span className="mt-4 text-[12px] font-medium text-ink-500">
-                      {category.count} {category.count === 1 ? "product" : "products"}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </section>
         ) : null}
 
@@ -574,6 +572,7 @@ export default async function BrandPage({ params }: PageProps) {
             </ButtonLink>
           </div>
         </section>
+        </div>
       </div>
 
       <JsonLd
