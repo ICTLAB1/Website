@@ -1,0 +1,78 @@
+import { describe, expect, it } from "vitest";
+
+import { replacePriceTables } from "../prisma/content-migrations/2026-12-consolidate-price-pages";
+import { PRODUCT_GUIDES } from "@/lib/content/guides";
+
+const SENTENCE = "See the [AutoCAD price in India](/products/autocad) page.";
+
+describe("replacePriceTables", () => {
+  const body = [
+    "Intro paragraph.",
+    "",
+    "| Plan | Price (excl. GST) |",
+    "| --- | --- |",
+    "| AutoCAD | {{price:autocad}} |",
+    "",
+    "A table with no price stays.",
+    "",
+    "| A | B |",
+    "| --- | --- |",
+    "| 1 | 2 |",
+  ].join("\n");
+
+  it("swaps a table that carries a price token for one sentence, and leaves other tables", () => {
+    const out = replacePriceTables(body, SENTENCE)!;
+    expect(out).toContain(`**${SENTENCE}**`);
+    expect(out).not.toContain("{{price:autocad}}");
+    expect(out).toContain("| A | B |");
+    expect(out).toContain("Intro paragraph.");
+  });
+
+  it("does nothing when run twice, or when there is no price table", () => {
+    const once = replacePriceTables(body, SENTENCE)!;
+    expect(replacePriceTables(once, SENTENCE)).toBeNull();
+    expect(replacePriceTables("No tables here.", SENTENCE)).toBeNull();
+  });
+});
+
+const PRICE_PAGES = ["autocad", "autocad-lt", "revit", "microsoft-365-business-basic", "microsoft-365-business-standard", "microsoft-365-personal"];
+
+describe("the six price-search product pages", () => {
+  it.each(PRICE_PAGES)("%s: price title, 'price in India' H1, six FAQs, only its own", (slug) => {
+    const guide = PRODUCT_GUIDES[slug]!;
+    expect(guide.seoTitle).toMatch(/Price in India 2026/);
+    expect(guide.seoTitle!.length).toBeLessThanOrEqual(60);
+    expect(guide.h1).toMatch(/price in India$/);
+    expect(guide.faqs).toHaveLength(6);
+    expect(guide.ownFaqsOnly).toBe(true);
+    expect(guide.faqs.map((faq) => faq.question)).toContain("Can I pay monthly?");
+    expect(guide.faqs.map((faq) => faq.question.toLowerCase()).some((q) => q.includes("gst invoice"))).toBe(true);
+  });
+
+  it("opens the priced pages with the yearly price, the monthly price and the GST-inclusive price", () => {
+    for (const slug of PRICE_PAGES.filter((s) => s !== "microsoft-365-personal")) {
+      const opening = PRODUCT_GUIDES[slug]!.intro.split("\n\n")[0]!;
+      expect(opening, slug).toContain(`{{annual:${slug}}}`);
+      expect(opening, slug).toContain(`{{gst:${slug}}}`);
+    }
+  });
+
+  it("gives Personal no price at all: it says price on request", () => {
+    const guide = PRODUCT_GUIDES["microsoft-365-personal"]!;
+    expect(JSON.stringify(guide)).not.toMatch(/\{\{(price|gst|annual):/);
+    expect(guide.intro).toMatch(/priced on request/i);
+  });
+
+  it("asks the questions people search for", () => {
+    const questions = (slug: string) => PRODUCT_GUIDES[slug]!.faqs.map((faq) => faq.question);
+    expect(questions("autocad")).toEqual(expect.arrayContaining(["Is AutoCAD free?", "Can I buy AutoCAD for lifetime?", "What is the difference between AutoCAD and AutoCAD LT?"]));
+    expect(questions("microsoft-365-business-basic")).toContain("How much does Microsoft 365 cost per user in India?");
+  });
+
+  it("has no two of the six sharing a title, description or H1", () => {
+    for (const key of ["seoTitle", "seoDescription", "h1"] as const) {
+      const values = PRICE_PAGES.map((slug) => PRODUCT_GUIDES[slug]![key]);
+      expect(new Set(values).size).toBe(values.length);
+    }
+  });
+});

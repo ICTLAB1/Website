@@ -28,6 +28,8 @@ import { constructionCloudGuideTitle } from "./2026-12-construction-cloud-guide-
 import { mergeWhatIsMicrosoft365 } from "./2026-12-merge-what-is-microsoft-365";
 import { resellerHubs } from "./2026-12-reseller-hubs";
 import { rankingLinks } from "./2026-12-ranking-links";
+import { consolidatePricePages } from "./2026-12-consolidate-price-pages";
+import { gbpProfileLink } from "./2026-12-gbp-profile-link";
 import { rejectedBlogPosts } from "./2026-11-rejected-blog-posts";
 import { footerQuoteAndSolutionLinks } from "./2026-11-footer-quote-and-solution-links";
 import { popularLinkCleanUrl } from "./2026-11-popular-link-clean-url";
@@ -288,6 +290,10 @@ export const contentMigrations: ContentMigration[] = [
   resellerHubs,
   /* Home block, Delhi links and Trustpilot; after the migrations that made the pages they link. */
   rankingLinks,
+  /* One page per price search: tables to the product pages, price anchors on the hubs. */
+  consolidatePricePages,
+  /* The Google Business Profile in sameAs. */
+  gbpProfileLink,
 ];
 
 export type { ContentMigration };

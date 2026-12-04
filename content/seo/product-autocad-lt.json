@@ -1,10 +1,10 @@
 {
  "slug": "autocad-lt",
  "displayName": "AutoCAD LT",
- "seoTitle": "AutoCAD LT Software – Buy Licence in India | TechZoid",
- "seoDescription": "AutoCAD LT software for 2D drafting and documentation. See the annual licence price in India, who it suits and how it differs from AutoCAD, with a GST invoice.",
- "h1": "AutoCAD LT Software",
- "subheading": "Price and licence options in India, with a GST invoice",
+ "seoTitle": "AutoCAD LT Price in India 2026 – Genuine Licence | TechZoid",
+ "seoDescription": "AutoCAD LT price in India: yearly and monthly cost per user excluding and including 18% GST, what the 2D subscription includes and how to get a quote.",
+ "h1": "AutoCAD LT price in India",
+ "subheading": "Yearly and monthly price per user, excluding and including GST",
  "whatIs": "AutoCAD LT is Autodesk's 2D drafting software. You use it to draw, dimension and annotate plans, sections, details and layouts, and to save them as DWG files, the drawing format most architects, engineers and contractors exchange.\n\nIt is the lighter, lower-cost sibling of full AutoCAD. It covers drafting and documentation, and leaves out 3D modelling, the industry toolsets and automation, which full AutoCAD adds. If your team produces and marks up 2D drawings all day, LT is usually the product to look at first.",
  "features": [
   "2D drafting, dimensioning and annotation",
@@ -14,7 +14,7 @@
   "Named-user annual subscription",
   "Does not include 3D modelling or industry toolsets"
  ],
- "intro": "AutoCAD LT is Autodesk's 2D drafting and documentation software. It is aimed at architecture and interior studios, civil and MEP drawing offices, and contractors whose work is plans, sections, details and layouts rather than 3D modelling.\n\nThe annual subscription is currently {{price:autocad-lt}} per user per year excluding GST, or {{gst:autocad-lt}} including 18% GST. Website prices are indicative; a written quotation fixes the figure.",
+ "intro": "AutoCAD LT costs {{annual:autocad-lt}} in India, excluding GST, or {{gst:autocad-lt}} per year including 18% GST. That is the 1-year named-user subscription for 2D drafting and documentation, without 3D modelling or the industry toolsets. Prices are indicative; a written quotation fixes the figure.\n\nAutoCAD LT is Autodesk's 2D drafting and documentation software. It is aimed at architecture and interior studios, civil and MEP drawing offices, and contractors whose work is plans, sections, details and layouts rather than 3D modelling.",
  "included": "Our catalogue describes AutoCAD LT as cost-effective 2D CAD software for drafting, drawing and documentation. In practical terms a subscription gives one named person:\n\n- 2D drafting, dimensioning and annotation in the familiar AutoCAD environment\n- Drawing and documentation output for plans, details and layouts\n- DWG-based work, so files can be exchanged with consultants who use AutoCAD\n- A one-year annual commitment, billed yearly, assigned to a named user\n\nWe do not list a feature-by-feature sheet for LT in our catalogue, so ask us for the current Autodesk feature comparison if a specific command or file format matters to you.",
  "whoFor": "**A good fit:**\n\n- A two-to-ten person architectural or interior studio that issues drawings but models in another tool\n- A structural detailing or MEP drawing office producing 2D shop and installation drawings\n- A site engineer or planner who needs to open, edit and plot drawings without a full design licence\n- An institution or training centre teaching 2D drafting fundamentals\n\n**Probably not:**\n\n- Anyone who builds 3D solid or surface models inside the drawing\n- Teams that rely on the industry toolsets (Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D, Raster Design)\n- Offices that automate drawing production through customisation and scripting\n\nA useful test: list what each person did in the software last month. If it was all 2D, LT is a serious candidate.",
  "vs": {
@@ -64,28 +64,28 @@
  "sysreq": "- Windows is the usual platform for an office drafting seat; confirm macOS availability for LT before planning Mac hardware\n- A modern business-class PC with an SSD is comfortable for 2D work, since LT is lighter than 3D or BIM products\n- A single named user may install on several machines but sign in on one at a time\n- Confirm current system requirements on Autodesk's published page before buying hardware, as they change between releases",
  "faqs": [
   {
+   "question": "How much does AutoCAD LT cost in India?",
+   "answer": "AutoCAD LT costs {{annual:autocad-lt}} excluding GST, or {{gst:autocad-lt}} per year including 18% GST. Full AutoCAD is {{annual:autocad}}. Prices are indicative until a written quotation fixes them."
+  },
+  {
+   "question": "What is the difference between AutoCAD and AutoCAD LT?",
+   "answer": "LT covers 2D drafting and documentation. Full AutoCAD adds 3D modelling, the seven industry toolsets and automation or customisation. Both produce DWG files. The comparison table above sets them side by side."
+  },
+  {
    "question": "Is AutoCAD LT enough for architectural working drawings?",
    "answer": "Yes, if the drawings are produced in 2D: plans, sections, elevations, door and window schedules drawn as tables, and details. It does not include the Architecture toolset or 3D modelling that full AutoCAD has, so a team that wants wall and door objects or 3D massing inside the drawing should look at AutoCAD or a BIM tool."
   },
   {
-   "question": "Can LT users and AutoCAD users exchange drawings?",
-   "answer": "Both work with DWG, so a consultant on full AutoCAD can send you drawings and you can return yours. The practical care is around content that exists only in full AutoCAD, such as 3D objects or toolset objects. Agree a file standard with your consultants and test with one live project before standardising."
+   "question": "Can I buy AutoCAD LT for lifetime?",
+   "answer": "No. Autodesk no longer sells new perpetual (lifetime) licences. AutoCAD LT is sold as a named-user subscription."
   },
   {
-   "question": "We have old AutoCAD LT licences. Does our renewal change?",
-   "answer": "Do not assume a like-for-like renewal. Autodesk has changed its product lines more than once, and older entitlements sometimes map differently from what buyers expect. Send us your serial or contract details and we will confirm what the current LT subscription is and how it compares before you pay."
+   "question": "Can I pay monthly?",
+   "answer": "The price in our catalogue is for the 1-year subscription, billed yearly. The monthly figure on this page is that annual price divided by 12, for comparison. If you want a monthly or 3-year term, ask for a written quotation."
   },
   {
-   "question": "Can two draftsmen share one LT subscription on alternate shifts?",
-   "answer": "No. Named-user means one person per subscription, and sharing breaches Autodesk's terms. A subscription can be reassigned when someone genuinely leaves, but not rotated through a team. Shift working needs a seat per person, or Flex if the use is occasional and the product is eligible."
-  },
-  {
-   "question": "Should a studio start with LT and upgrade later?",
-   "answer": "It is a sound approach for a small practice. Start with LT for drafting seats, watch for recurring requests such as 3D views or toolset objects, and move only those people to full AutoCAD at renewal. Seats follow people, so the upgrade can be targeted instead of applied to the whole office."
-  },
-  {
-   "question": "Is LT the right choice if we plan to move to BIM?",
-   "answer": "LT keeps 2D documentation running while you build BIM skills. When the move comes, a bundle of Autodesk's LT drafting and BIM tools may suit a small studio better; see the [AutoCAD Revit LT Suite](/products/autocad-revit-lt-suite). Plan template and training time, not just licences."
+   "question": "Do I get a GST invoice?",
+   "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
   }
  ],
  "related": [
@@ -98,5 +98,6 @@
   "macOS availability of AutoCAD LT is not in site facts; page tells reader to confirm.",
   "Whether AutoCAD LT is eligible for Autodesk Flex is not in site facts; text says it is checked case by case.",
   "Statement that LT reads and writes DWG files (general knowledge)."
- ]
+ ],
+ "ownFaqsOnly": true
 }

@@ -1,10 +1,10 @@
 {
  "slug": "autocad",
  "displayName": "AutoCAD",
- "seoTitle": "AutoCAD Software – Buy Licence in India | TechZoid",
- "seoDescription": "AutoCAD software for 2D drafting and 3D design. See the annual licence price in India, what is included and how it differs from AutoCAD LT, with a GST invoice.",
- "h1": "AutoCAD Software",
- "subheading": "Price and licence options in India, with a GST invoice",
+ "seoTitle": "AutoCAD Price in India 2026 – Buy Genuine Licence | TechZoid",
+ "seoDescription": "AutoCAD price in India: yearly and monthly cost per user excluding and including 18% GST, what the subscription includes and how to get a written quote.",
+ "h1": "AutoCAD price in India",
+ "subheading": "Yearly and monthly price per user, excluding and including GST",
  "whatIs": "AutoCAD is Autodesk's computer-aided design (CAD) software. Engineers, architects, designers and draughtspeople use it to draw plans, sections, details and layouts, and to save them as DWG files, the drawing format most of the building and engineering industry exchanges.\n\nFull AutoCAD does 2D drafting and also 3D design. It adds industry toolsets for architecture, mechanical, electrical, MEP, mapping, plant design and raster images, and it can be customised and automated for repeat production work. AutoCAD LT is the lighter 2D-only product.",
  "features": [
   "2D drafting, dimensioning and annotation",
@@ -14,7 +14,7 @@
   "DWG files for exchange with consultants and contractors",
   "Named-user annual subscription"
  ],
- "intro": "AutoCAD is Autodesk's CAD software for 2D drafting and 3D design. It is bought by architecture, engineering and design firms, and by drawing offices that need the industry toolsets or automation as well as plain drafting.\n\nThe annual subscription is currently {{price:autocad}} per user per year excluding GST, or {{gst:autocad}} including 18% GST. Website prices are indicative; a written quotation fixes the figure.",
+ "intro": "AutoCAD costs {{annual:autocad}} in India, excluding GST, or {{gst:autocad}} per year including 18% GST. That is the 1-year named-user subscription, with 2D drafting, 3D modelling, the seven industry toolsets and the web and mobile apps. Prices are indicative; a written quotation fixes the figure.\n\nAutoCAD is Autodesk's CAD software for 2D drafting and 3D design. It is bought by architecture, engineering and design firms, and by drawing offices that need the industry toolsets or automation as well as plain drafting.",
  "included": "Our catalogue describes AutoCAD as the full Autodesk CAD product. In practical terms a subscription gives one named person:\n\n- 2D drafting, dimensioning and annotation\n- 3D modelling and design\n- The seven industry toolsets: Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D and Raster Design\n- Customisation and automation for production workflows\n- A one-year annual commitment, billed yearly, assigned to a named user\n\nWe do not list a command-by-command sheet in our catalogue, so ask us for the current Autodesk feature list if a specific tool or file format matters to you.",
  "whoFor": "**A good fit:**\n\n- Multi-discipline design and engineering firms that draw in 2D and also model in 3D\n- Teams that use the Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D or Raster Design toolsets\n- Drawing offices that automate repeat drawing production through customisation\n- The one or two seats in a drafting office that need more than LT offers\n\n**Probably not:**\n\n- A drafting office whose work is entirely 2D plans, sections and details; look at [AutoCAD LT](/products/autocad-lt)\n- Teams that have moved to model-based design and need building models rather than drawings; look at [Revit](/products/revit)\n\nA useful test: list what each person did in the software last month. If it included 3D, a toolset or automation, they need full AutoCAD.",
  "vs": {
@@ -64,36 +64,28 @@
  "sysreq": "- Windows is the usual platform for an office drafting seat; confirm macOS availability and the toolsets you need before planning hardware\n- 3D work and large drawings need more memory and a better graphics card than plain 2D drafting\n- A single named user may install on several machines but sign in on one at a time\n- Confirm current system requirements on Autodesk's published page before buying hardware, as they change between releases",
  "faqs": [
   {
+   "question": "How much does AutoCAD cost in India?",
+   "answer": "AutoCAD costs {{annual:autocad}} excluding GST, or {{gst:autocad}} per year including 18% GST. AutoCAD LT, the 2D version, is {{annual:autocad-lt}}. Prices are indicative until a written quotation fixes them."
+  },
+  {
+   "question": "Is AutoCAD free?",
+   "answer": "No. AutoCAD is a paid subscription. Autodesk offers a free trial, and free educational access to eligible students and educators, but a business needs a commercial subscription."
+  },
+  {
+   "question": "Can I buy AutoCAD for lifetime?",
+   "answer": "No. Autodesk no longer sells new perpetual (lifetime) AutoCAD licences. AutoCAD is sold as a named-user subscription, and the seat can be reassigned to another person when someone leaves."
+  },
+  {
    "question": "What is the difference between AutoCAD and AutoCAD LT?",
    "answer": "LT covers 2D drafting and documentation. Full AutoCAD adds 3D modelling, the seven industry toolsets and automation or customisation. Both produce DWG files. The comparison table above sets them side by side, with the annual price of each."
   },
   {
-   "question": "What are the industry toolsets?",
-   "answer": "They are specialised sets of tools included in the AutoCAD subscription: Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D and Raster Design. A team uses the one or two that match its discipline; nobody needs all seven."
+   "question": "Can I pay monthly?",
+   "answer": "The price in our catalogue is for the 1-year subscription, billed yearly. The monthly figure on this page is that annual price divided by 12, for comparison. If you want a monthly or 3-year term, ask for a written quotation."
   },
   {
-   "question": "Can I buy AutoCAD for one person?",
-   "answer": "Yes. The subscription is per named user, so you can buy one seat or several. Each seat is assigned to a single person and cannot be shared between people."
-  },
-  {
-   "question": "Is the price shown on the page final?",
-   "answer": "No, website prices are indicative. A written quotation fixes the figure, and the invoice carries 18% GST, which a GST-registered business can usually claim as input credit."
-  },
-  {
-   "question": "Can AutoCAD users exchange drawings with LT users?",
-   "answer": "Yes, both work with DWG. Take care with content that exists only in full AutoCAD, such as 3D objects or toolset objects. Agree a file standard with your consultants and test with one live project first."
-  },
-  {
-   "question": "Should we use AutoCAD or Revit?",
-   "answer": "AutoCAD works from drawings made of lines and objects. Revit builds a building model from which drawings, schedules and quantities are produced. Many offices keep AutoCAD for details and existing DWG files while moving design work to Revit. See [Revit](/products/revit) and our [BIM software guide](/bim-software)."
-  },
-  {
-   "question": "Can two people share one AutoCAD subscription?",
-   "answer": "No. Named-user means one person per subscription, and sharing breaches Autodesk's terms. A seat can be reassigned when someone genuinely leaves. Shift working needs a seat per person, or Flex if the use is occasional and the product is eligible."
-  },
-  {
-   "question": "Do you supply AutoCAD with a GST invoice?",
-   "answer": "Yes. TechZoid issues a GST invoice on every order, and we can send a written quotation first. Ask through the [enquiry form](/enquiry)."
+   "question": "Do I get a GST invoice?",
+   "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
   }
  ],
  "related": [
@@ -108,5 +100,6 @@
   "The list of seven industry toolsets is taken from the existing AutoCAD LT page; confirm it against Autodesk's current offer.",
   "Link /bim-software assumed to exist as the BIM category page (category-bim-software.json); confirm the route.",
   "Hardware guidance for 3D work is general, not a stated Autodesk requirement."
- ]
+ ],
+ "ownFaqsOnly": true
 }

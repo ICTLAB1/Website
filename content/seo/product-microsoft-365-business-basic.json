@@ -1,10 +1,10 @@
 {
  "slug": "microsoft-365-business-basic",
  "displayName": "Microsoft 365 Business Basic",
- "seoTitle": "Microsoft 365 Basic – Price & Licence in India | TechZoid",
- "seoDescription": "Microsoft 365 Business Basic: business email, Teams and 1 TB OneDrive per user. See the annual licence price in India, with a GST invoice or written quotation.",
- "h1": "Microsoft 365 Business Basic",
- "subheading": "Price and licence options in India, with a GST invoice",
+ "seoTitle": "Microsoft 365 Basic Price in India 2026 | TechZoid",
+ "seoDescription": "Microsoft 365 Business Basic price in India: yearly and monthly cost per user excluding and including 18% GST, what is included and how to get a quote.",
+ "h1": "Microsoft 365 Business Basic price in India",
+ "subheading": "Yearly and monthly price per user, excluding and including GST",
  "whatIs": "Microsoft 365 Business Basic is Microsoft's entry business plan. It gives each person a business email address on your own domain, Microsoft Teams for chat and meetings, SharePoint for shared files and 1 TB of OneDrive storage.\n\nStaff use Word, Excel, PowerPoint and Outlook through the web and mobile apps. The installed desktop versions of those apps are not included; they start at Business Standard. Basic suits organisations of up to 300 seats whose people mainly need email, meetings and shared files.",
  "features": [
   "Business email on your own domain, with a 50 GB mailbox",
@@ -15,7 +15,7 @@
   "Administration through the Microsoft 365 admin centre",
   "Up to 300 seats per tenant"
  ],
- "intro": "Microsoft 365 Business Basic is the entry business plan: email on your own domain, Teams, SharePoint, 1 TB of OneDrive per user and the web and mobile Office apps. It does not include the installed desktop Office apps. It suits organisations of up to 300 seats whose staff mainly need email, meetings and shared files.\n\nThe annual commitment, billed yearly, is {{price:microsoft-365-business-basic}} per user excluding GST, or {{gst:microsoft-365-business-basic}} including 18% GST. Website prices are indicative; a written quotation fixes the figure.",
+ "intro": "Microsoft 365 Business Basic costs {{annual:microsoft-365-business-basic}} in India, excluding GST, or {{gst:microsoft-365-business-basic}} per year including 18% GST, on an annual commitment billed yearly. That includes email on your own domain, Teams, SharePoint, 1 TB of OneDrive per user and the web and mobile Office apps, without the installed desktop apps. Prices are indicative; a written quotation fixes the figure.\n\nMicrosoft 365 Business Basic is the entry business plan: email on your own domain, Teams, SharePoint, 1 TB of OneDrive per user and the web and mobile Office apps. It does not include the installed desktop Office apps. It suits organisations of up to 300 seats whose staff mainly need email, meetings and shared files.",
  "included": "Business Basic gives each licensed person:\n\n- Business email on your own domain, with a 50 GB mailbox\n- Teams meetings, chat and shared channels\n- 1 TB of OneDrive storage\n- SharePoint team sites and shared libraries\n- Web and mobile versions of Word, Excel, PowerPoint and Outlook\n- Administration through the Microsoft 365 admin centre\n\nThe installed desktop Office apps are not included, and neither are the device-management and security features of Business Premium. Our [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium) sets all three side by side.",
  "whoFor": "**A good fit:**\n\n- Frontline, field and shop-floor staff who read mail, join Teams calls and open the occasional document\n- Branch or warehouse users who share devices\n- Companies that already own desktop Office another way, for example volume licences, and only want email, Teams and storage\n- Part-time or seasonal staff you add and remove as demand changes\n\n**Probably not:**\n\n- Anyone who works in large Excel workbooks all day; the web version does not do everything the desktop app does\n- People who need to work offline in Word, Excel or PowerPoint\n- Staff on personal phones handling confidential data, where device management and protection matter; look at Business Premium\n\nIf someone complains about the web apps within the first week, they were not a Basic user.",
  "vs": {
@@ -66,36 +66,28 @@
  "sysreq": "- The web apps run in a current browser on Windows, macOS or ChromeOS, so Basic works on devices that could not run the desktop apps\n- Mobile apps are available for phones and tablets\n- The installed desktop Office apps are not part of Basic\n- Confirm current requirements on Microsoft's published pages before planning devices, as they change over time",
  "faqs": [
   {
+   "question": "How much does Microsoft 365 cost per user in India?",
+   "answer": "Microsoft 365 Business Basic costs {{annual:microsoft-365-business-basic}} excluding GST, or {{gst:microsoft-365-business-basic}} per user per year including 18% GST. Business Standard, which adds the installed desktop apps, is {{annual:microsoft-365-business-standard}}. Prices are indicative until a written quotation fixes them."
+  },
+  {
+   "question": "Can I pay monthly?",
+   "answer": "The price in our catalogue is for the annual commitment, billed yearly, and the monthly figure on this page is that price divided by 12 for comparison. Basic is also sold on a monthly term at a higher rate; ask for a written quotation to compare the two."
+  },
+  {
+   "question": "Do I get a GST invoice?",
+   "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
+  },
+  {
    "question": "Does Microsoft 365 Business Basic include the Office apps?",
    "answer": "It includes the web and mobile versions of Word, Excel, PowerPoint and Outlook. It does not include the installed desktop versions. Those come with Business Standard and Business Premium."
-  },
-  {
-   "question": "Do I get business email with Business Basic?",
-   "answer": "Yes. Each user gets a mailbox on your own domain, with a 50 GB mailbox, along with Teams, SharePoint and 1 TB of OneDrive."
-  },
-  {
-   "question": "How much does Microsoft 365 Business Basic cost in India?",
-   "answer": "The annual price per user is in the table at the top of this page, excluding GST and including 18% GST. It is indicative until a written quotation fixes it."
   },
   {
    "question": "Can I mix Basic and Standard in one organisation?",
    "answer": "Yes. Licences are assigned per user, so one tenant can hold several plans. Many organisations give Basic to frontline staff and Standard to office staff."
   },
   {
-   "question": "How many users can Business Basic have?",
-   "answer": "The Business plans share a limit of 300 seats in one tenant, counted across Basic, Standard and Premium together. Above that you need an Enterprise plan."
-  },
-  {
    "question": "Is Business Basic enough for a small company?",
    "answer": "It can be, if people mainly use email, Teams and shared files. If anyone works in large spreadsheets or needs to work offline, give those people Standard instead. See the [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium)."
-  },
-  {
-   "question": "Does Basic include device management or advanced security?",
-   "answer": "No. Intune device management, conditional access, Defender for Office 365 and information protection labelling are part of [Business Premium](/products/microsoft-365-business-premium)."
-  },
-  {
-   "question": "Do you supply it with a GST invoice?",
-   "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We can also help with setup and migration; see [Microsoft 365 services](/services/microsoft-365)."
   }
  ],
  "related": [
@@ -109,5 +101,6 @@
   "Platform and browser support wording is general, not a stated Microsoft requirement.",
   "Whether a plan can be switched mid-term depends on the agreement; text keeps this generic.",
   "Links /services/microsoft-365 and /blog/microsoft-365-licensing-guide-for-indian-businesses assumed valid (both used elsewhere in the repo)."
- ]
+ ],
+ "ownFaqsOnly": true
 }
