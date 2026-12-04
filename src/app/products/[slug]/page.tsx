@@ -52,6 +52,7 @@ import { CustomerSay } from "@/components/reviews/customer-say";
 import { getSiteConfig } from "@/lib/site-config";
 import { QuickEnquiry } from "@/components/enquiry/quick-enquiry";
 import { AutoCadPicker } from "@/components/marketing/pickers";
+import { PlansTab } from "@/components/catalogue/plans-tab";
 import { PriceTrustStrip } from "@/components/pricing/price-trust-strip";
 import { getDisplayCurrency } from "@/lib/display-currency";
 
@@ -784,7 +785,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               items={[
                 {
                   id: "overview",
-                  label: "Overview",
+                  label: "Description",
                   content: (
                     <div className="prose-content max-w-3xl text-[15px]">
                       {product.description
@@ -799,6 +800,26 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     </div>
                   ),
                 },
+                ...(!hardware && hasRealPrice
+                  ? [
+                      {
+                        id: "plans",
+                        label: "Plans & pricing",
+                        content: (
+                          <PlansTab
+                            productName={guide?.displayName ?? product.name}
+                            plans={product.variants.map((variant) => ({
+                              name: variant.name,
+                              termMonths: variant.termMonths,
+                              listPriceMinor: variant.listPriceMinor,
+                              salePriceMinor: variant.salePriceMinor,
+                              gstRatePercent: variant.gstRatePercent,
+                            }))}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
                 {
                   id: "features",
                   // The same list under the heading a hardware buyer is

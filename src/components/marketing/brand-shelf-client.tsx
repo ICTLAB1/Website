@@ -56,52 +56,57 @@ export function BrandShelfClient({
 
   const shownGroups = groups.filter((group) => visible.some((product) => product.group === group.key));
 
-  const chip = (selected: boolean) =>
-    `inline-flex min-h-11 items-center rounded-full border px-4 text-[14px] font-medium transition-colors ${
-      selected ? "border-transparent text-white" : "border-line bg-white text-graphite-900 hover:border-graphite-300"
+  const row = (selected: boolean) =>
+    `flex min-h-10 shrink-0 items-center justify-between gap-3 rounded-(--radius-md) px-3 text-left text-[14px] font-medium transition-colors ${
+      selected ? "bg-shop-blue-700 text-white" : "text-ink-700 hover:bg-surface-muted hover:text-shop-blue-700"
     }`;
 
   return (
-    <div>
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div role="group" aria-label={`${brandName} product families`} className="flex flex-1 flex-wrap gap-2">
-          <button
-            type="button"
-            aria-pressed={active === "all"}
-            onClick={() => setActive("all")}
-            className={chip(active === "all")}
-            style={active === "all" ? { backgroundColor: accent } : undefined}
-          >
-            All <span className="ml-1.5 font-semibold">{products.length}</span>
-          </button>
-          {groups
-            .filter((group) => counts.has(group.key))
-            .map((group) => (
-              <button
-                key={group.key}
-                type="button"
-                aria-pressed={active === group.key}
-                onClick={() => setActive(group.key)}
-                className={chip(active === group.key)}
-                style={active === group.key ? { backgroundColor: accent } : undefined}
-              >
-                {group.name} <span className="ml-1.5 font-semibold">{counts.get(group.key)}</span>
-              </button>
-            ))}
+    <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-8">
+      {/* The filters, as a sidebar the way a shop has them: search, then the product families with counts. */}
+      <aside aria-label={`Filter ${brandName} products`} className="lg:sticky lg:top-40">
+        <div className="rounded-(--radius-lg) border border-line bg-white p-4">
+          <label className="block">
+            <span className="sr-only">Search {brandName} products</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={`Search ${brandName} products`}
+              className="min-h-11 w-full rounded-(--radius-md) border border-line bg-white px-3 text-[14px] text-graphite-900 placeholder:text-ink-500 focus:border-shop-blue-600 focus:outline-none"
+            />
+          </label>
+          <h3 className="mt-4 text-[14px] font-bold text-graphite-900">Categories</h3>
+          <div role="group" aria-label={`${brandName} product families`} className="mt-2 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible">
+            <button
+              type="button"
+              aria-pressed={active === "all"}
+              onClick={() => setActive("all")}
+              className={row(active === "all")}
+            >
+              <span>All</span>
+              <span className="text-label opacity-90">{products.length}</span>
+            </button>
+            {groups
+              .filter((group) => counts.has(group.key))
+              .map((group) => (
+                <button
+                  key={group.key}
+                  type="button"
+                  aria-pressed={active === group.key}
+                  onClick={() => setActive(group.key)}
+                  className={row(active === group.key)}
+                >
+                  <span>{group.name}</span>
+                  <span className="text-label opacity-90">{counts.get(group.key)}</span>
+                </button>
+              ))}
+          </div>
         </div>
-        <label className="block lg:w-80 lg:shrink-0">
-          <span className="sr-only">Search {brandName} products</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={`Search ${brandName} products`}
-            className="min-h-11 w-full rounded-(--radius-md) border border-line bg-white px-4 text-[15px] text-graphite-900 placeholder:text-ink-500 focus:border-accent-700 focus:outline-none"
-          />
-        </label>
-      </div>
+      </aside>
 
-      <p className="mt-3 text-[14px] text-ink-600" aria-live="polite">
+      <div className="mt-6 min-w-0 lg:mt-0">
+      <p className="text-[14px] text-ink-600" aria-live="polite">
         Showing {visible.length} of {products.length} products. Prices are per user unless stated, indicative and exclude GST.
       </p>
 
@@ -127,7 +132,7 @@ export function BrandShelfClient({
                     <p className="text-[14px] text-ink-600">{group.blurb}</p>
                   </div>
                 </div>
-                <ul className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                <ul className="mt-5 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
                   {items.map((product) => (
                     <li key={product.slug} className="flex flex-col rounded-(--radius-lg) border border-line bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
                       <Link href={`/products/${product.slug}`} className="text-[16px] font-semibold text-graphite-900 hover:text-accent-700">
@@ -181,6 +186,7 @@ export function BrandShelfClient({
           })}
         </div>
       )}
+      </div>
     </div>
   );
 }
