@@ -51,7 +51,7 @@
  "sysreq": "- Windows 11 and Windows 10, 64-bit only\n- A GPU with 4 GB VRAM or more is recommended\n- 32 GB RAM is recommended for large scenes\n- Fast SSD storage and a strong processor help with scene loading and simulation, though rendering performance depends on the renderer you use\n- Confirm current requirements on Autodesk's published page before buying hardware",
  "faqs": [
   {
-   "question": "How is 3ds Max licensed for large teams?",
+   "question": "How is 3ds Max (also searched as 3D Max or 3D Studio Max) licensed for large teams?",
    "answer": "3ds Max is licensed per named user: a subscription belongs to one person and can be reassigned when they leave. Each named user can install on several machines and sign in on one at a time. A large team counts seats by person, not by workstation. The annual price is {{annual:3ds-max}} excluding GST; send us the team size and we quote the seats together."
   },
   {

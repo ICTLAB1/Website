@@ -56,6 +56,10 @@
    "answer": "If the hardware meets the Windows 11 requirements, including TPM 2.0 and Secure Boot, the machine can move to Windows 11 and then to Pro. Windows 10 reached end of support in October 2025, so unsupported machines are a security concern. Check each model with the PC Health Check tool."
   },
   {
+   "question": "What does Windows 10 cost now, and should we still buy it?",
+   "answer": "Windows 10 reached end of support on 14 October 2025, according to Microsoft: it no longer receives security updates unless a PC is enrolled in the paid Extended Security Updates programme, and Microsoft recommends moving to Windows 11. We therefore point buyers to Windows 11 Pro, whose Upgrade licence is {{price:windows-11-pro-upgrade}} per device excluding GST. If a PC cannot run Windows 11, plan to replace it."
+  },
+  {
    "question": "What is the Windows 11 Pro upgrade price in India?",
    "answer": "The website price of the Upgrade is {{price:windows-11-pro-upgrade}} excluding GST, or {{gst:windows-11-pro-upgrade}} with 18% GST, per device. A written quotation fixes it. The Full licence is quoted separately, because it depends on the channel and quantity."
   },

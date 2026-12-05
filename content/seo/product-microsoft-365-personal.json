@@ -52,8 +52,12 @@
  "sysreq": "- A supported version of Windows or macOS for the desktop apps; check Microsoft's current list before buying\n- An internet connection to sign in, activate and keep the subscription valid\n- Enough free disk space for the apps, which is modest on any current business or home PC\n- A Microsoft account for the person who will own the subscription\n- Mobile and web access depends on the device and browser; confirm on Microsoft's published requirements page",
  "faqs": [
   {
-   "question": "Why does this page not show a price?",
-   "answer": "There is no catalogue price for this product, so the price is given on a written quotation, with a GST invoice. Send the [enquiry form](/enquiry) and we reply in writing."
+   "question": "How much does Microsoft 365 Personal cost in India?",
+   "answer": "We do not list a catalogue price for Microsoft 365 Personal, so the price is given on a written quotation with a GST invoice: contact us for current pricing using the quote button. It is a home plan for one person, and a company should buy a [Business plan](/microsoft-365) instead."
+  },
+  {
+   "question": "Is Office 365 a lifetime purchase or a subscription?",
+   "answer": "Microsoft 365, the successor to Office 365, is a subscription: it stays active while it is renewed. If you want to pay once and keep the apps, the one-time option is Office, for example [Office Home 2024](/products/microsoft-office-home-2024), which covers a single device and does not receive new features. For a team, see [Microsoft Office LTSC](/microsoft-office)."
   },
   {
    "question": "What is the difference between Microsoft 365 Personal and Family?",
@@ -62,10 +66,6 @@
   {
    "question": "Does Microsoft 365 Personal include the desktop Office apps?",
    "answer": "Yes. It includes the desktop Office apps for one person (Word, Excel, PowerPoint and Outlook), with mobile versions for a phone or tablet, plus cloud storage and connected benefits. Microsoft updates the AI and storage benefits of its home plans from time to time, so ask us for the current list."
-  },
-  {
-   "question": "Can a company buy Microsoft 365 Personal for staff?",
-   "answer": "No. It is a home plan and is not licensed for business use. A company should use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium)."
   },
   {
    "question": "Can I pay monthly?",

@@ -74,8 +74,8 @@
    "answer": "The annual named-user subscription is {{price:adobe-acrobat-pro-teams}} excluding GST, or {{gst:adobe-acrobat-pro-teams}} with 18% GST. The website price is indicative, and a written quotation fixes it."
   },
   {
-   "question": "Can Pro compare two versions of a contract?",
-   "answer": "Yes. Document comparison lists text and layout differences between two PDFs, which helps with contract and tender revisions. It works best when both files have real text; scans need OCR first."
+   "question": "Is Acrobat Pro the PDF editor to buy, and does it include a digital signature?",
+   "answer": "Acrobat Pro edits PDFs, compares two versions of a document, turns scans into searchable text with OCR, and redacts content. It includes signature requests with a fair-use allowance; regulated or high-volume signing is served by Adobe Acrobat Sign, which is licensed separately. Comparison works best when both files have real text; scans need OCR first. The annual seat is {{annual:adobe-acrobat-pro-teams}} excluding GST."
   },
   {
    "question": "Does Pro include unlimited e-signatures?",

@@ -2,8 +2,8 @@
  "slug": "adobe-illustrator-teams",
  "displayName": "Adobe Illustrator for Teams",
  "seoName": "Adobe Illustrator",
- "seoTitle": "Adobe Illustrator Software – Buy Licence in India | TechZoid",
- "seoDescription": "Adobe Illustrator software for logos, icons and vector artwork. See the Teams licence price in India, with a GST invoice or written quotation from TechZoid.",
+ "seoTitle": "Adobe Illustrator Price India – Subscription | TechZoid",
+ "seoDescription": "Adobe Illustrator price in India: annual subscription per named user excl. GST, what is included, and how to buy for a design team. GST invoice, same-day quote.",
  "h1": "Adobe Illustrator Software",
  "subheading": "Price and licence options in India, with a GST invoice",
  "whatIs": "Adobe Illustrator is a vector graphics application. You draw with paths and shapes instead of pixels, so logos, icons, packaging artwork and signage stay sharp at any size, from a visiting card to a hoarding.\n\nIt is the standard tool for logos and brand artwork, and it sits beside Photoshop (photo and pixel editing) and InDesign (page layout) in the Adobe range. The Teams edition is the business version, with an admin console and seats you can reassign between people.",
@@ -63,6 +63,10 @@
   {
    "question": "What is the Adobe Illustrator price in India for a business?",
    "answer": "The annual single-user Teams subscription is {{price:adobe-illustrator-teams}} excluding GST, or {{gst:adobe-illustrator-teams}} with 18% GST. A written quotation fixes the price, and the website figure is indicative."
+  },
+  {
+   "question": "How much is an Adobe Illustrator subscription, and is it monthly or yearly?",
+   "answer": "Illustrator for Teams is sold here as an annual subscription at {{annual:adobe-illustrator-teams}} per named user excluding GST. Monthly billing and other terms can be quoted on request. If the person also needs Photoshop or other Adobe applications, compare it with [Creative Cloud All Apps](/products/adobe-creative-cloud-all-apps-teams)."
   },
   {
    "question": "Is Illustrator included in Creative Cloud All Apps?",

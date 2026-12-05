@@ -2,8 +2,8 @@
  "slug": "adobe-creative-cloud-all-apps-teams",
  "displayName": "Adobe Creative Cloud All Apps for Teams",
  "seoName": "Adobe Creative Cloud for Teams",
- "seoTitle": "Adobe Creative Cloud – Price & Licence in India | TechZoid",
- "seoDescription": "Adobe Creative Cloud software with all apps for teams. See the annual Teams licence price in India, with a GST invoice or written quotation from TechZoid.",
+ "seoTitle": "Adobe Creative Cloud Price India – Subscription | TechZoid",
+ "seoDescription": "Adobe Creative Cloud subscription for teams in India: annual price per seat excl. GST, how the membership and plans work, GST invoice and same-day quote.",
  "h1": "Adobe Creative Cloud Software",
  "subheading": "Price and licence options in India, with a GST invoice",
  "whatIs": "Adobe Creative Cloud is Adobe's subscription for its creative applications, including Photoshop for images, Illustrator for vector artwork, InDesign for page layout, Premiere Pro and After Effects for video, Lightroom for photographs and Acrobat Pro for PDFs.\n\nThe All Apps plan gives each person the full set. The Teams edition is the business version: an admin console, seats you can reassign when staff change and one renewal date, instead of separate individual subscriptions for each person.",
@@ -65,6 +65,14 @@
    "answer": "The annual All Apps subscription, billed yearly, is {{price:adobe-creative-cloud-all-apps-teams}} per user excluding GST, or {{gst:adobe-creative-cloud-all-apps-teams}} with 18% GST. Billing monthly under an annual commitment is also available. A written quotation fixes the price."
   },
   {
+   "question": "How does an Adobe Creative Cloud subscription or membership work for a business?",
+   "answer": "Creative Cloud for Teams is an annual named-user subscription: the administrator assigns a seat to one person by email and can reassign it when they leave. The All Apps seat is {{annual:adobe-creative-cloud-all-apps-teams}} excluding GST. Monthly billing and other terms can be quoted on request. Our team sets up the seat assignments after purchase."
+  },
+  {
+   "question": "Which Adobe Creative Cloud subscription plans can a business buy?",
+   "answer": "For teams there are two seat types: [All Apps](/products/adobe-creative-cloud-all-apps-teams), which includes the full set of Creative Cloud applications, and [Single App](/products/adobe-creative-cloud-single-app-teams), for people who need one application. Larger organisations that need federated sign-in look at [Creative Cloud for Enterprise](/products/adobe-creative-cloud-enterprise). Tell us who needs which tools and we will compare the seats."
+  },
+  {
    "question": "Does All Apps include Acrobat Pro?",
    "answer": "Yes. Do not buy a separate Acrobat seat for a person who holds All Apps. Check each user before ordering, because paying for both is a frequent double purchase."
   },
@@ -75,10 +83,6 @@
   {
    "question": "Can a seat move to a new employee?",
    "answer": "Yes. Seats are assigned in the Admin Console and can be unassigned and reassigned when someone leaves, which is the main operational reason for choosing Teams."
-  },
-  {
-   "question": "Do the plans include Adobe Stock images?",
-   "answer": "Stock integrates with the applications, but stock assets themselves are licensed separately; see [Adobe Stock](/products/adobe-stock-10-assets). Tell us the volume of assets you use when you enquire."
   },
   {
    "question": "When should we move to Enterprise?",
