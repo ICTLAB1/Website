@@ -9,7 +9,20 @@ import { useRef, type ReactNode } from "react";
  * and the keyboard (it is focusable) all work without the buttons; the buttons
  * are a convenience for a mouse. Hidden scrollbar, but never hidden overflow.
  */
-export function Shelf({ id, title, action, children }: { id: string; title: string; action?: ReactNode; children: ReactNode }) {
+export function Shelf({
+  id,
+  title,
+  action,
+  children,
+  contained = true,
+}: {
+  id: string;
+  title: string;
+  action?: ReactNode;
+  children: ReactNode;
+  /** False where the caller is already inside the page container. */
+  contained?: boolean;
+}) {
   const row = useRef<HTMLDivElement>(null);
   const move = (direction: 1 | -1) => {
     const el = row.current;
@@ -18,7 +31,7 @@ export function Shelf({ id, title, action, children }: { id: string; title: stri
   };
   const arrow = "inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-strong bg-white text-graphite-900 hover:border-shop-blue-600 hover:text-shop-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shop-blue-600";
   return (
-    <section aria-labelledby={id} className="container-page py-6 lg:py-8">
+    <section aria-labelledby={id} className={contained ? "container-page py-6 lg:py-8" : "py-2"}>
       <div className="mb-4 flex items-center justify-between gap-4">
         <h2 id={id} className="text-[1.35rem] font-bold text-graphite-900">
           {title}

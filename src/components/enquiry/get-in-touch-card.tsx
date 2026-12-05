@@ -37,7 +37,10 @@ export function GetInTouchCard({
   source,
   phone,
   email,
+  quantityLabel = "No. of users",
 }: {
+  /** What the last field counts: people for software and services, units for hardware. */
+  quantityLabel?: string;
   subject: string;
   source: string;
   phone?: string | null;
@@ -77,7 +80,7 @@ export function GetInTouchCard({
           <Field label="Company name" name="companyName" required>
             <Input required maxLength={160} autoComplete="organization" />
           </Field>
-          <Field label="No. of users" name="lines.0.quantity" required>
+          <Field label={quantityLabel} name="lines.0.quantity" required>
             <Input type="number" required min={1} max={100000} inputMode="numeric" autoComplete="off" />
           </Field>
         </div>

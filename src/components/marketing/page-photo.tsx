@@ -58,15 +58,25 @@ export function PhotoBackdrop({
 export function PhotoHeader({
   photo,
   children,
+  aside,
 }: {
   photo: SitePhoto;
   children: React.ReactNode;
+  /** Something to sit on the right of the opening, such as an enquiry card. Large screens only share the row; on a phone it follows the text. */
+  aside?: React.ReactNode;
 }) {
   return (
     <section className="relative isolate overflow-hidden border-y border-graphite-800 bg-graphite-900">
       <PhotoBackdrop photo={photo} />
-      <div className="container-page relative py-12 lg:py-14">
+      <div
+        className={
+          aside
+            ? "container-page relative grid gap-8 py-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:py-14"
+            : "container-page relative py-12 lg:py-14"
+        }
+      >
         <header className="max-w-3xl lg:max-w-2xl">{children}</header>
+        {aside}
       </div>
     </section>
   );
