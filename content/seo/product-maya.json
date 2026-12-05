@@ -51,6 +51,10 @@
  "sysreq": "- Windows 11 and Windows 10, 64-bit; macOS; and supported Linux distributions\n- 32 GB RAM is recommended\n- A professional GPU with 8 GB VRAM or more\n- Simulation and rendering are demanding, so storage and processor performance matter alongside the GPU\n- Confirm current requirements, including supported Linux distributions, on Autodesk's published page before buying hardware",
  "faqs": [
   {
+   "question": "How is Maya licensed for animation studios and large teams?",
+   "answer": "Maya is licensed per named user: one subscription per artist, reassignable when someone leaves. A named user may install on several machines and sign in on one at a time. Pooled network licences are no longer how Autodesk sells, so a studio counts seats by person. The annual price is {{annual:maya}} excluding GST; send us your headcount by role and we quote the seats together."
+  },
+  {
    "question": "Does the Maya subscription include a renderer?",
    "answer": "Yes. Arnold is included with the subscription and covers interactive rendering on the artist's machine. Large batch rendering across a farm needs render node licensing, which is a separate purchase. We quote it together with the seats so your budget includes both."
   },
@@ -86,5 +90,7 @@
   "Maya's focus on character work vs 3ds Max focus on visualisation (general positioning).",
   "Render-node licensing being a separate purchase comes from the site's Maya page.",
   "Media & Entertainment Collection mentioned only as an option to quote."
- ]
+ ],
+ "seoTitle": "Maya License for Studios – India Price 2026 | TechZoid",
+ "seoDescription": "Maya licensing for animation studios in India: named-user price excl. GST, how to count seats for a team, and a same-day quote with a GST invoice from Delhi."
 }

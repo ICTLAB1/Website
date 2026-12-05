@@ -1,8 +1,8 @@
 {
  "slug": "microsoft-365-business-standard",
  "displayName": "Microsoft 365 Business Standard",
- "seoTitle": "Microsoft 365 Standard Price in India 2026 | TechZoid",
- "seoDescription": "Microsoft 365 Business Standard price in India: yearly and monthly cost per user excluding and including 18% GST, what is included and how to get a quote.",
+ "seoTitle": "Office 365 Business Standard Price in India 2026 | TechZoid",
+ "seoDescription": "Office 365 Business Standard is now Microsoft 365 Business Standard. Price per user in India excl. GST, what's included, and a same-day quote with GST invoice.",
  "h1": "Microsoft 365 Business Standard price in India",
  "subheading": "Yearly and monthly price per user, excluding and including GST",
  "whatIs": "Microsoft 365 Business Standard is the plan most offices choose. It gives each person the installed desktop versions of Word, Excel, PowerPoint and Outlook, plus business email on your own domain, Teams, SharePoint and 1 TB of OneDrive.\n\nIt is the same service as Business Basic with the desktop apps added, so people can work offline and use the full versions of the Office apps. It does not include the device-management and security features that Business Premium adds. It suits organisations of up to 300 seats.",
@@ -15,7 +15,7 @@
   "Web and mobile versions of the Office apps",
   "Up to 300 seats per tenant"
  ],
- "intro": "Microsoft 365 Business Standard costs {{annual:microsoft-365-business-standard}} in India, excluding GST, or {{gst:microsoft-365-business-standard}} per year including 18% GST, on an annual commitment billed yearly. That adds the installed desktop Word, Excel, PowerPoint and Outlook to business email, Teams, SharePoint and 1 TB of OneDrive per user. Prices are indicative; a written quotation fixes the figure.\n\nMicrosoft 365 Business Standard adds the installed desktop Office apps to business email, Teams, SharePoint and 1 TB of OneDrive per user. It is the usual choice for office staff in finance, sales, HR, operations and administration, in organisations of up to 300 seats.",
+ "intro": "Microsoft 365 Business Standard costs {{annual:microsoft-365-business-standard}} in India, excluding GST, or {{gst:microsoft-365-business-standard}} per year including 18% GST, on an annual commitment billed yearly. That adds the installed desktop Word, Excel, PowerPoint and Outlook to business email, Teams, SharePoint and 1 TB of OneDrive per user. Prices are indicative; a written quotation fixes the figure.\n\nMicrosoft 365 Business Standard adds the installed desktop Office apps to business email, Teams, SharePoint and 1 TB of OneDrive per user. It is the usual choice for office staff in finance, sales, HR, operations and administration, in organisations of up to 300 seats.\n\nMicrosoft previously sold this plan as Office 365 Business Premium, which is why searches for “Office 365 Business Standard” and “M365 Business Standard” land on this page. Microsoft's plan documentation lists Microsoft 365 Business Standard as formerly Office 365 Business Premium.",
  "included": "Business Standard gives each licensed person:\n\n- Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones\n- Business email on your own domain, with a 50 GB mailbox\n- Teams meetings, chat and shared channels\n- 1 TB of OneDrive storage\n- SharePoint team sites and shared libraries\n- Web and mobile versions of the Office apps\n- Administration through the Microsoft 365 admin centre\n\nIt does not include Intune device management, conditional access, Defender for Office 365 or information protection labelling. Those are in Business Premium. Our [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium) shows all three together.",
  "whoFor": "**A good fit:**\n\n- Office-based staff in finance, sales, HR, operations and administration\n- Anyone who exchanges tender documents, bids and financial models in prescribed formats with larger companies or government departments\n- Consultants and professionals who work offline at client sites or while travelling\n- Small firms that want one plan for nearly everyone\n\n**Probably not:**\n\n- Frontline staff who only need email and Teams; [Business Basic](/products/microsoft-365-business-basic) costs less\n- People on personal phones, finance approvers and anyone handling client confidential data, where device management and protection matter; look at Business Premium\n\nIf you are unsure which plan to start with, Standard is the safe middle.",
  "vs": {
@@ -83,12 +83,12 @@
    "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
   },
   {
-   "question": "What is the difference between Business Basic and Business Standard?",
-   "answer": "Standard adds the installed desktop versions of Word, Excel, PowerPoint and Outlook. Basic has the web and mobile versions only. Email, Teams, SharePoint and 1 TB of OneDrive are the same."
+   "question": "Is Office 365 Business Standard the same as Microsoft 365 Business Standard?",
+   "answer": "Yes, in practice. Microsoft sells the plan as Microsoft 365 Business Standard, and its plan documentation describes it as formerly Office 365 Business Premium. People still search for “Office 365 Business Standard” or “M365 Business Standard”, and this is the plan they are looking for: desktop Office apps, business email and Teams for organisations of up to 300 seats. Check the plan name on your quotation."
   },
   {
-   "question": "How many devices can a Business Standard user install Office on?",
-   "answer": "Microsoft's business comparison generally lets each licensed user install the apps on up to five PCs or Macs, five tablets and five phones. The licence belongs to the user: it is not a licence for five different people."
+   "question": "What is the difference between Business Basic and Business Standard?",
+   "answer": "Standard adds the installed desktop versions of Word, Excel, PowerPoint and Outlook. Basic has the web and mobile versions only. Email, Teams, SharePoint and 1 TB of OneDrive are the same."
   },
   {
    "question": "What is the difference between Business Standard and Business Premium?",

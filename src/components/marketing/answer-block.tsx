@@ -17,7 +17,7 @@ import { resolvePriceTokens } from "@/lib/price-tokens";
  * written here — it is the brand's current published partner designation where the site
  * holds one, and "<Brand> reseller" where it does not.
  */
-const NAMES = { autodesk: "Autodesk", microsoft: "Microsoft", zoho: "Zoho" } as const;
+const NAMES = { adobe: "Adobe", autodesk: "Autodesk", microsoft: "Microsoft", zoho: "Zoho" } as const;
 
 export async function AnswerBlock({ path, inline = false }: { path: string; inline?: boolean }) {
   const entry = answerFor(path);

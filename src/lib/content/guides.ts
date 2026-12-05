@@ -89,7 +89,7 @@ export const BRAND_GUIDES: Record<string, BrandGuide> = BRAND_GUIDE_DATA;
 export const CATEGORY_GUIDES: Record<string, CategoryGuide> = CATEGORY_GUIDE_DATA;
 
 /** The date the guides were last revised, shown on them and used as their sitemap lastmod. */
-export const GUIDES_UPDATED = "2026-12-04";
+export const GUIDES_UPDATED = "2026-12-05";
 
 /**
  * Where a product that is listed on several buying guides is linked from: CAD first,

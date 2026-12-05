@@ -2,8 +2,8 @@
  "slug": "adobe-acrobat-pro-teams",
  "displayName": "Adobe Acrobat Pro for Teams",
  "seoName": "Adobe Acrobat Pro",
- "seoTitle": "Adobe Acrobat Pro – Price & Licence in India | TechZoid",
- "seoDescription": "Adobe Acrobat Pro for editing, signing and securing PDFs. See the annual Teams licence price in India, with a GST invoice or written quotation from TechZoid.",
+ "seoTitle": "Acrobat Pro for Teams – India Price & Renewal | TechZoid",
+ "seoDescription": "Adobe Acrobat Pro for Teams in India: annual named-user price excl. GST and what to check before renewing PDF software. Same-day quote with a GST invoice.",
  "h1": "Adobe Acrobat Pro",
  "subheading": "Price and licence options in India, with a GST invoice",
  "whatIs": "Adobe Acrobat Pro is the full version of Adobe's PDF software. It lets you create PDFs, edit their text and images, combine and split files, fill and sign forms, protect documents with passwords and redact sensitive information.\n\nThe free Acrobat Reader only opens and annotates PDFs. Pro is for people who work on PDF documents, such as contracts, tender files and forms, rather than only reading them. The Teams edition adds an admin console and seats you can reassign between people.",
@@ -64,6 +64,10 @@
   {
    "question": "Is covering text with a black box the same as redaction?",
    "answer": "No. A box drawn over text leaves the text underneath, which can often be copied. Proper redaction removes the content from the file. That is the reason legal and HR teams buy Pro. Always check the saved file before sending it outside."
+  },
+  {
+   "question": "What should businesses check before renewing PDF software?",
+   "answer": "Check five things: how many seats are assigned against how many you pay for, and whether leavers' seats have been reassigned by the administrator; whether staff need Pro features such as redaction and comparison; whether your e-signature volume fits the allowance included with Pro; the common renewal date, since seats added mid-term are prorated to it; and the term and billing you want. Send us your seat list and renewal date and we will review it."
   },
   {
    "question": "What is the Adobe Acrobat Pro price in India?",

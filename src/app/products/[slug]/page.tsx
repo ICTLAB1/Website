@@ -38,6 +38,7 @@ import { ConsumerPlanSections } from "@/components/catalogue/consumer-plan-secti
 import { DirectAnswer, QuickFacts } from "@/components/catalogue/quick-facts";
 import { LastUpdated, ProductPriceAnswer, VariantPriceTable } from "@/components/catalogue/price-answer";
 import { answerFor } from "@/lib/content/answers";
+import { resolvePriceTokens } from "@/lib/price-tokens";
 import { categoryPageFor, GUIDES_UPDATED, PRODUCT_GUIDES } from "@/lib/content/guides";
 import { GuidePriceBlock, ProductGuideIntro, ProductGuideSections, ProductGuideWhatIs, resolveProductGuide } from "@/components/catalogue/product-guide";
 import { currentCertifications } from "@/lib/queries/certifications";
@@ -83,6 +84,12 @@ type PageProps = { params: Promise<{ slug: string }> };
  */
 const PRODUCT_TITLE_OVERRIDES: Record<string, string> = {
   "autodesk-construction-cloud": "Autodesk Construction Cloud – Price & Licence | TechZoid",
+  "windows-server-2025-standard": "Windows Server 2025 Price in India – Standard | TechZoid",
+  "windows-server-2025-datacenter": "Windows Server 2025 Price in India – Datacenter | TechZoid",
+  "visio-plan-1": "Visio Plan 1 vs Plan 2 – Price & Features India | TechZoid",
+  "visio-plan-2": "Visio Plan 2 vs Plan 1 – Price & Features India | TechZoid",
+  "autodesk-arnold": "Arnold Rendering License Options – India | TechZoid",
+  "autodesk-advance-steel": "Advance Steel License – Price in India | TechZoid",
 };
 
 export async function generateMetadata({
@@ -131,7 +138,7 @@ export async function generateMetadata({
      * composed from the product's name and its own sentence — see
      * `productDescription`. It never states a feature the record does not.
      */
-    finalDescription: Boolean(PRODUCT_GUIDES[product.slug]?.seoDescription),
+    finalDescription: Boolean(PRODUCT_GUIDES[product.slug]?.seoDescription) || Boolean(PRODUCT_TITLE_OVERRIDES[product.slug] && product.seoDescription?.trim()),
     description: PRODUCT_GUIDES[product.slug]?.seoDescription
       ? PRODUCT_GUIDES[product.slug]!.seoDescription!
       : product.seoDescription?.trim()
@@ -306,6 +313,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
         ),
       ]
     : baseFaqs;
+  // A product's own FAQ rows may carry `{{price:slug}}` tokens, so a figure in an answer is the catalogue's.
+  const resolvedAnswers = await resolvePriceTokens(faqs.map((faq) => faq.answer));
+  const shownFaqs = faqs.map((faq, index) => ({ ...faq, answer: resolvedAnswers[index] ?? faq.answer }));
 
   /*
    * Asked of the same resolver the picture uses, so the notice appears exactly
@@ -624,7 +634,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           {guide?.subheading ? (
             <p className="mt-2 max-w-2xl text-lead font-medium text-ink-600">{guide.subheading}</p>
           ) : null}
-          {(hasRealPrice || guide?.whatIs) && !hardware ? <LastUpdated date={lastUpdated} /> : null}
+          {(hasRealPrice || guide?.whatIs || answerFor(`/products/${product.slug}`)) && !hardware ? <LastUpdated date={lastUpdated} /> : null}
 
           {hardware ? (
             <p className="mt-2 text-lead font-medium text-ink-600">
@@ -646,10 +656,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
           {guide?.whatIs && !hardware ? (
             <>
+              <AnswerBlock path={`/products/${product.slug}`} inline />
               <ProductGuideIntro guide={guide} />
               <ProductGuideWhatIs guide={guide} />
               <GuidePriceBlock variants={product.variants} productName={guide.displayName} />
-              <AnswerBlock path={`/products/${product.slug}`} inline />
             </>
           ) : (
             <>
@@ -1171,7 +1181,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           />
           <FaqList
             url={absoluteUrl(`/products/${product.slug}`)}
-            items={faqs.map((faq) => ({
+            items={shownFaqs.map((faq) => ({
               question: faq.question,
               answer: faq.answer,
             }))}
@@ -1237,7 +1247,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       */}
       {productSchema.offers ? <JsonLd data={productSchema} /> : null}
       {/* When this page was last changed, in the schema as well as on the page. */}
-      {(hasRealPrice || guide?.whatIs) && !hardware ? (
+      {(hasRealPrice || guide?.whatIs || answerFor(`/products/${product.slug}`)) && !hardware ? (
         <JsonLd
           data={{
             "@context": "https://schema.org",

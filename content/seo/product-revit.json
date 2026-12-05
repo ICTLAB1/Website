@@ -1,8 +1,8 @@
 {
  "slug": "revit",
  "displayName": "Revit",
- "seoTitle": "Revit Price in India 2026 – Buy Genuine Licence | TechZoid",
- "seoDescription": "Revit price in India: yearly and monthly cost per user excluding and including 18% GST, what the BIM subscription includes and how to get a written quote.",
+ "seoTitle": "Revit License Price in India 2026 | TechZoid",
+ "seoDescription": "Revit license and pricing in India: yearly and monthly cost per named user excl. and incl. 18% GST, how the BIM subscription works, and a same-day quote.",
  "h1": "Revit price in India",
  "subheading": "Yearly and monthly price per user, excluding and including GST",
  "whatIs": "Revit is Autodesk's building information modelling (BIM) software. Instead of drawing lines, you build a model of walls, floors, columns, ducts and doors as objects that carry real information such as type, size and level.\n\nPlans, sections, elevations, schedules and quantities are all views of that one model, so a change made once updates everywhere. Architects, structural engineers and MEP consultants use it to design and document buildings and to coordinate between disciplines.",
@@ -72,12 +72,12 @@
    "answer": "No. Revit is a paid subscription. Autodesk offers a free trial, and free educational access to eligible students and educators, but a business needs a commercial subscription."
   },
   {
-   "question": "What is the difference between Revit and Revit LT?",
-   "answer": "Revit LT is the simplified 3D BIM tool for architectural design and documentation, while Revit is the full application with multi-discipline modelling and features such as worksharing. For a small architectural office the LT route can be enough. Ask us for the current Autodesk feature comparison before committing to the larger subscription."
+   "question": "How does a Revit license work, and can two people share one?",
+   "answer": "Revit is licensed per named user: the subscription belongs to one person, cannot be shared, and can be reassigned when they leave. Each named user may install on several machines and sign in on one at a time. The annual price is {{annual:revit}} excluding GST. For a team, send us the number of modellers and we quote the seats together."
   },
   {
-   "question": "Can we run Revit on a MacBook?",
-   "answer": "Not natively. There is no macOS release, so Mac users normally run Windows on a separate partition or a dedicated Windows machine. Check how your team's hardware is configured before you order licences, because model performance depends on RAM and SSD speed and a thin laptop will struggle on a large project."
+   "question": "What is the difference between Revit and Revit LT?",
+   "answer": "Revit LT is the simplified 3D BIM tool for architectural design and documentation, while Revit is the full application with multi-discipline modelling and features such as worksharing. For a small architectural office the LT route can be enough. Ask us for the current Autodesk feature comparison before committing to the larger subscription."
   },
   {
    "question": "Can I pay monthly?",

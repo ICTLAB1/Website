@@ -55,6 +55,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- Windows 11 and Windows 10, 64-bit only\n- A GPU with 4 GB VRAM or more is recommended\n- 32 GB RAM is recommended for large scenes\n- Fast SSD storage and a strong processor help with scene loading and simulation, though rendering performance depends on the renderer you use\n- Confirm current requirements on Autodesk's published page before buying hardware",
     "faqs": [
       {
+        "question": "How is 3ds Max licensed for large teams?",
+        "answer": "3ds Max is licensed per named user: a subscription belongs to one person and can be reassigned when they leave. Each named user can install on several machines and sign in on one at a time. A large team counts seats by person, not by workstation. The annual price is {{annual:3ds-max}} excluding GST; send us the team size and we quote the seats together."
+      },
+      {
         "question": "Can 3ds Max open our Revit files directly?",
         "answer": "The catalogue lists interoperability with Revit, AutoCAD and Inventor files, which is why architectural practices license it alongside those tools. Expect some clean-up of materials and geometry after import. Ask your visualisation lead to test a typical project file before you commit to a workflow."
       },
@@ -83,14 +87,16 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "maya",
       "autodesk-media-entertainment-collection",
       "revit"
-    ]
+    ],
+    "seoTitle": "3ds Max Licensing for Large Teams – India | TechZoid",
+    "seoDescription": "3ds Max licensing for large teams in India: named-user price excl. GST, how studios count seats, and a same-day quote with a GST invoice from our Delhi team."
   },
   "adobe-acrobat-pro-teams": {
     "slug": "adobe-acrobat-pro-teams",
     "displayName": "Adobe Acrobat Pro for Teams",
     "seoName": "Adobe Acrobat Pro",
-    "seoTitle": "Adobe Acrobat Pro – Price & Licence in India | TechZoid",
-    "seoDescription": "Adobe Acrobat Pro for editing, signing and securing PDFs. See the annual Teams licence price in India, with a GST invoice or written quotation from TechZoid.",
+    "seoTitle": "Acrobat Pro for Teams – India Price & Renewal | TechZoid",
+    "seoDescription": "Adobe Acrobat Pro for Teams in India: annual named-user price excl. GST and what to check before renewing PDF software. Same-day quote with a GST invoice.",
     "h1": "Adobe Acrobat Pro",
     "subheading": "Price and licence options in India, with a GST invoice",
     "whatIs": "Adobe Acrobat Pro is the full version of Adobe's PDF software. It lets you create PDFs, edit their text and images, combine and split files, fill and sign forms, protect documents with passwords and redact sensitive information.\n\nThe free Acrobat Reader only opens and annotates PDFs. Pro is for people who work on PDF documents, such as contracts, tender files and forms, rather than only reading them. The Teams edition adds an admin console and seats you can reassign between people.",
@@ -151,6 +157,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Is covering text with a black box the same as redaction?",
         "answer": "No. A box drawn over text leaves the text underneath, which can often be copied. Proper redaction removes the content from the file. That is the reason legal and HR teams buy Pro. Always check the saved file before sending it outside."
+      },
+      {
+        "question": "What should businesses check before renewing PDF software?",
+        "answer": "Check five things: how many seats are assigned against how many you pay for, and whether leavers' seats have been reassigned by the administrator; whether staff need Pro features such as redaction and comparison; whether your e-signature volume fits the allowance included with Pro; the common renewal date, since seats added mid-term are prorated to it; and the term and billing you want. Send us your seat list and renewal date and we will review it."
       },
       {
         "question": "What is the Adobe Acrobat Pro price in India?",
@@ -617,16 +627,20 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "The annual single-user subscription is {{price:aec-collection}} excluding GST, or {{gst:aec-collection}} with 18% GST. The website figure is indicative, and a written quotation fixes the price. Send us who uses which product and we will compare the collection against individual subscriptions. Ask us if you want it checked against your own team before you order."
       },
       {
+        "question": "Is the AEC Collection considered expensive?",
+        "answer": "It depends on how many of its products each person uses. On our catalogue prices the collection is {{annual:aec-collection}} per user excluding GST, while Revit alone is {{annual:revit}}, AutoCAD {{annual:autocad}} and Civil 3D {{annual:autodesk-civil-3d}}. For someone who needs all three, the collection is the lower figure; for someone who only models in Revit, a single product costs less than the collection."
+      },
+      {
+        "question": "What subscription options does the AEC Collection have?",
+        "answer": "Our catalogue lists the collection as an annual named-user subscription at {{annual:aec-collection}} excluding GST. If you need a different term or a team quantity, ask for a written quotation and we will confirm what is available for your order. A seat belongs to one person and can be reassigned when they leave."
+      },
+      {
         "question": "At what point does the collection make sense over single products?",
         "answer": "Our site's rule of thumb: at two products per user it is roughly break-even, and at three or more, or where occasional access to extra tools is needed, the collection tends to win. One product per user usually favours standalone subscriptions. We run the comparison on your actual usage."
       },
       {
         "question": "Does the AEC Collection include Navisworks?",
         "answer": "Yes. Navisworks Manage is listed in the collection for clash detection and coordination, and for many firms this is the single product that justifies it. Coordination problems found in the model are easier to resolve than those found on site. Ask us if you want it checked against your own team before you order."
-      },
-      {
-        "question": "Can I use every product on one Mac?",
-        "answer": "No. The catalogue notes that several products in the collection are Windows-only, and the collection lists Windows 11 and Windows 10 as supported systems. A team on Macs would need Windows workstations or virtual desktops. Check this before assigning seats. Ask us if you want it checked against your own team before you order."
       },
       {
         "question": "Can the collection seat be moved to another employee?",
@@ -641,7 +655,9 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "revit",
       "autodesk-civil-3d",
       "autocad"
-    ]
+    ],
+    "seoTitle": "AEC Collection Pricing & Subscription India | TechZoid",
+    "seoDescription": "AEC Collection pricing in India: price per user excl. GST, what's included and whether it beats buying Revit and AutoCAD apart. Same-day quote, GST invoice."
   },
   "autocad-lt": {
     "slug": "autocad-lt",
@@ -973,6 +989,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "The annual single-user subscription is {{price:autodesk-civil-3d}} excluding GST, or {{gst:autodesk-civil-3d}} with 18% GST. The website figure is indicative, and the written quotation fixes the price. Ask for a quotation if you also want multi-year terms or a comparison with the AEC Collection."
       },
       {
+        "question": "How does a Civil 3D license work for an engineering team?",
+        "answer": "Civil 3D is licensed per named user: one subscription, one person, reassignable when someone leaves. A named user may install on several machines and sign in on one at a time. The annual price is {{annual:autodesk-civil-3d}} excluding GST. For a team, tell us how many engineers need it and we quote the seats together, with a GST invoice."
+      },
+      {
         "question": "Can Civil 3D run on a Mac?",
         "answer": "No. The catalogue lists Civil 3D as Windows 11 and Windows 10, 64-bit only. A team with Mac laptops would need a Windows workstation, a virtual desktop or a separate Windows machine for civil design. Plan this before ordering seats so engineers are not left with a licence they cannot install."
       },
@@ -997,7 +1017,9 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "autocad",
       "revit",
       "aec-collection"
-    ]
+    ],
+    "seoTitle": "Civil 3D License – Price & Subscription India | TechZoid",
+    "seoDescription": "Civil 3D license in India: annual named-user price excl. GST, how the licence works for a team, and a same-day quote with a GST invoice from our Delhi team."
   },
   "autodesk-inventor": {
     "slug": "autodesk-inventor",
@@ -1384,6 +1406,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- Windows 11 and Windows 10, 64-bit; macOS; and supported Linux distributions\n- 32 GB RAM is recommended\n- A professional GPU with 8 GB VRAM or more\n- Simulation and rendering are demanding, so storage and processor performance matter alongside the GPU\n- Confirm current requirements, including supported Linux distributions, on Autodesk's published page before buying hardware",
     "faqs": [
       {
+        "question": "How is Maya licensed for animation studios and large teams?",
+        "answer": "Maya is licensed per named user: one subscription per artist, reassignable when someone leaves. A named user may install on several machines and sign in on one at a time. Pooled network licences are no longer how Autodesk sells, so a studio counts seats by person. The annual price is {{annual:maya}} excluding GST; send us your headcount by role and we quote the seats together."
+      },
+      {
         "question": "Does the Maya subscription include a renderer?",
         "answer": "Yes. Arnold is included with the subscription and covers interactive rendering on the artist's machine. Large batch rendering across a farm needs render node licensing, which is a separate purchase. We quote it together with the seats so your budget includes both."
       },
@@ -1412,7 +1438,9 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "3ds-max",
       "autodesk-arnold",
       "autodesk-media-entertainment-collection"
-    ]
+    ],
+    "seoTitle": "Maya License for Studios – India Price 2026 | TechZoid",
+    "seoDescription": "Maya licensing for animation studios in India: named-user price excl. GST, how to count seats for a team, and a same-day quote with a GST invoice from Delhi."
   },
   "microsoft-365-business-basic": {
     "slug": "microsoft-365-business-basic",
@@ -1625,8 +1653,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "microsoft-365-business-standard": {
     "slug": "microsoft-365-business-standard",
     "displayName": "Microsoft 365 Business Standard",
-    "seoTitle": "Microsoft 365 Standard Price in India 2026 | TechZoid",
-    "seoDescription": "Microsoft 365 Business Standard price in India: yearly and monthly cost per user excluding and including 18% GST, what is included and how to get a quote.",
+    "seoTitle": "Office 365 Business Standard Price in India 2026 | TechZoid",
+    "seoDescription": "Office 365 Business Standard is now Microsoft 365 Business Standard. Price per user in India excl. GST, what's included, and a same-day quote with GST invoice.",
     "h1": "Microsoft 365 Business Standard price in India",
     "subheading": "Yearly and monthly price per user, excluding and including GST",
     "whatIs": "Microsoft 365 Business Standard is the plan most offices choose. It gives each person the installed desktop versions of Word, Excel, PowerPoint and Outlook, plus business email on your own domain, Teams, SharePoint and 1 TB of OneDrive.\n\nIt is the same service as Business Basic with the desktop apps added, so people can work offline and use the full versions of the Office apps. It does not include the device-management and security features that Business Premium adds. It suits organisations of up to 300 seats.",
@@ -1639,7 +1667,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "Web and mobile versions of the Office apps",
       "Up to 300 seats per tenant"
     ],
-    "intro": "Microsoft 365 Business Standard costs {{annual:microsoft-365-business-standard}} in India, excluding GST, or {{gst:microsoft-365-business-standard}} per year including 18% GST, on an annual commitment billed yearly. That adds the installed desktop Word, Excel, PowerPoint and Outlook to business email, Teams, SharePoint and 1 TB of OneDrive per user. Prices are indicative; a written quotation fixes the figure.\n\nMicrosoft 365 Business Standard adds the installed desktop Office apps to business email, Teams, SharePoint and 1 TB of OneDrive per user. It is the usual choice for office staff in finance, sales, HR, operations and administration, in organisations of up to 300 seats.",
+    "intro": "Microsoft 365 Business Standard costs {{annual:microsoft-365-business-standard}} in India, excluding GST, or {{gst:microsoft-365-business-standard}} per year including 18% GST, on an annual commitment billed yearly. That adds the installed desktop Word, Excel, PowerPoint and Outlook to business email, Teams, SharePoint and 1 TB of OneDrive per user. Prices are indicative; a written quotation fixes the figure.\n\nMicrosoft 365 Business Standard adds the installed desktop Office apps to business email, Teams, SharePoint and 1 TB of OneDrive per user. It is the usual choice for office staff in finance, sales, HR, operations and administration, in organisations of up to 300 seats.\n\nMicrosoft previously sold this plan as Office 365 Business Premium, which is why searches for “Office 365 Business Standard” and “M365 Business Standard” land on this page. Microsoft's plan documentation lists Microsoft 365 Business Standard as formerly Office 365 Business Premium.",
     "included": "Business Standard gives each licensed person:\n\n- Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones\n- Business email on your own domain, with a 50 GB mailbox\n- Teams meetings, chat and shared channels\n- 1 TB of OneDrive storage\n- SharePoint team sites and shared libraries\n- Web and mobile versions of the Office apps\n- Administration through the Microsoft 365 admin centre\n\nIt does not include Intune device management, conditional access, Defender for Office 365 or information protection labelling. Those are in Business Premium. Our [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium) shows all three together.",
     "whoFor": "**A good fit:**\n\n- Office-based staff in finance, sales, HR, operations and administration\n- Anyone who exchanges tender documents, bids and financial models in prescribed formats with larger companies or government departments\n- Consultants and professionals who work offline at client sites or while travelling\n- Small firms that want one plan for nearly everyone\n\n**Probably not:**\n\n- Frontline staff who only need email and Teams; [Business Basic](/products/microsoft-365-business-basic) costs less\n- People on personal phones, finance approvers and anyone handling client confidential data, where device management and protection matter; look at Business Premium\n\nIf you are unsure which plan to start with, Standard is the safe middle.",
     "vs": {
@@ -1707,12 +1735,12 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
       },
       {
-        "question": "What is the difference between Business Basic and Business Standard?",
-        "answer": "Standard adds the installed desktop versions of Word, Excel, PowerPoint and Outlook. Basic has the web and mobile versions only. Email, Teams, SharePoint and 1 TB of OneDrive are the same."
+        "question": "Is Office 365 Business Standard the same as Microsoft 365 Business Standard?",
+        "answer": "Yes, in practice. Microsoft sells the plan as Microsoft 365 Business Standard, and its plan documentation describes it as formerly Office 365 Business Premium. People still search for “Office 365 Business Standard” or “M365 Business Standard”, and this is the plan they are looking for: desktop Office apps, business email and Teams for organisations of up to 300 seats. Check the plan name on your quotation."
       },
       {
-        "question": "How many devices can a Business Standard user install Office on?",
-        "answer": "Microsoft's business comparison generally lets each licensed user install the apps on up to five PCs or Macs, five tablets and five phones. The licence belongs to the user: it is not a licence for five different people."
+        "question": "What is the difference between Business Basic and Business Standard?",
+        "answer": "Standard adds the installed desktop versions of Word, Excel, PowerPoint and Outlook. Basic has the web and mobile versions only. Email, Teams, SharePoint and 1 TB of OneDrive are the same."
       },
       {
         "question": "What is the difference between Business Standard and Business Premium?",
@@ -2515,8 +2543,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "revit": {
     "slug": "revit",
     "displayName": "Revit",
-    "seoTitle": "Revit Price in India 2026 – Buy Genuine Licence | TechZoid",
-    "seoDescription": "Revit price in India: yearly and monthly cost per user excluding and including 18% GST, what the BIM subscription includes and how to get a written quote.",
+    "seoTitle": "Revit License Price in India 2026 | TechZoid",
+    "seoDescription": "Revit license and pricing in India: yearly and monthly cost per named user excl. and incl. 18% GST, how the BIM subscription works, and a same-day quote.",
     "h1": "Revit price in India",
     "subheading": "Yearly and monthly price per user, excluding and including GST",
     "whatIs": "Revit is Autodesk's building information modelling (BIM) software. Instead of drawing lines, you build a model of walls, floors, columns, ducts and doors as objects that carry real information such as type, size and level.\n\nPlans, sections, elevations, schedules and quantities are all views of that one model, so a change made once updates everywhere. Architects, structural engineers and MEP consultants use it to design and document buildings and to coordinate between disciplines.",
@@ -2586,12 +2614,12 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "No. Revit is a paid subscription. Autodesk offers a free trial, and free educational access to eligible students and educators, but a business needs a commercial subscription."
       },
       {
-        "question": "What is the difference between Revit and Revit LT?",
-        "answer": "Revit LT is the simplified 3D BIM tool for architectural design and documentation, while Revit is the full application with multi-discipline modelling and features such as worksharing. For a small architectural office the LT route can be enough. Ask us for the current Autodesk feature comparison before committing to the larger subscription."
+        "question": "How does a Revit license work, and can two people share one?",
+        "answer": "Revit is licensed per named user: the subscription belongs to one person, cannot be shared, and can be reassigned when they leave. Each named user may install on several machines and sign in on one at a time. The annual price is {{annual:revit}} excluding GST. For a team, send us the number of modellers and we quote the seats together."
       },
       {
-        "question": "Can we run Revit on a MacBook?",
-        "answer": "Not natively. There is no macOS release, so Mac users normally run Windows on a separate partition or a dedicated Windows machine. Check how your team's hardware is configured before you order licences, because model performance depends on RAM and SSD speed and a thin laptop will struggle on a large project."
+        "question": "What is the difference between Revit and Revit LT?",
+        "answer": "Revit LT is the simplified 3D BIM tool for architectural design and documentation, while Revit is the full application with multi-discipline modelling and features such as worksharing. For a small architectural office the LT route can be enough. Ask us for the current Autodesk feature comparison before committing to the larger subscription."
       },
       {
         "question": "Can I pay monthly?",
@@ -2659,6 +2687,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- Processor: 1 GHz or faster with at least two cores, 64-bit, on Microsoft's list of supported processors\n- Memory and storage: at least 4 GB of RAM and 64 GB of storage\n- Firmware: UEFI with Secure Boot capability\n- Security chip: Trusted Platform Module (TPM) 2.0 is required, and many older PCs lack it or have it switched off in firmware\n- Graphics: DirectX 12 compatible\n- Run Microsoft's PC Health Check before ordering, and confirm current requirements on Microsoft's published page",
     "faqs": [
       {
+        "question": "How much does it cost to upgrade Windows 11 Home to Pro in India?",
+        "answer": "The Upgrade licence is {{price:windows-11-pro-upgrade}} per device excluding GST, or {{gst:windows-11-pro-upgrade}} with 18% GST; a written quotation fixes the price. Microsoft says the Windows edition must match the licence, and that installing Pro on a device that had Home needs a valid Windows 11 Pro product key or digital licence. We supply the Upgrade for each device with a GST invoice."
+      },
+      {
         "question": "Can I upgrade a Windows 10 Home machine to Windows 11 Pro?",
         "answer": "If the hardware meets the Windows 11 requirements, including TPM 2.0 and Secure Boot, the machine can move to Windows 11 and then to Pro. Windows 10 reached end of support in October 2025, so unsupported machines are a security concern. Check each model with the PC Health Check tool."
       },
@@ -2684,6 +2716,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "microsoft-365-business-standard",
       "microsoft-365-e3",
       "windows-server-2025-standard"
-    ]
+    ],
+    "seoTitle": "Windows 11 Home to Pro Upgrade Cost India | TechZoid",
+    "seoDescription": "Windows 11 Home to Pro upgrade cost in India: the Upgrade price per device excl. GST, how the licence works, and a same-day GST-invoice quote for your fleet."
   }
 };

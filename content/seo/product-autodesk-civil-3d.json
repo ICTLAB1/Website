@@ -55,6 +55,10 @@
    "answer": "The annual single-user subscription is {{price:autodesk-civil-3d}} excluding GST, or {{gst:autodesk-civil-3d}} with 18% GST. The website figure is indicative, and the written quotation fixes the price. Ask for a quotation if you also want multi-year terms or a comparison with the AEC Collection."
   },
   {
+   "question": "How does a Civil 3D license work for an engineering team?",
+   "answer": "Civil 3D is licensed per named user: one subscription, one person, reassignable when someone leaves. A named user may install on several machines and sign in on one at a time. The annual price is {{annual:autodesk-civil-3d}} excluding GST. For a team, tell us how many engineers need it and we quote the seats together, with a GST invoice."
+  },
+  {
    "question": "Can Civil 3D run on a Mac?",
    "answer": "No. The catalogue lists Civil 3D as Windows 11 and Windows 10, 64-bit only. A team with Mac laptops would need a Windows workstation, a virtual desktop or a separate Windows machine for civil design. Plan this before ordering seats so engineers are not left with a licence they cannot install."
   },
@@ -85,5 +89,7 @@
   "Statement that AutoCAD has a Mac release with a different feature set (from catalogue AutoCAD compatibility, so low risk)",
   "Claim that Civil 3D is used by Indian highway/irrigation/township/survey firms (general market description)",
   "Claim that file formats supported for survey and point clouds vary by release (general)"
- ]
+ ],
+ "seoTitle": "Civil 3D License – Price & Subscription India | TechZoid",
+ "seoDescription": "Civil 3D license in India: annual named-user price excl. GST, how the licence works for a team, and a same-day quote with a GST invoice from our Delhi team."
 }
