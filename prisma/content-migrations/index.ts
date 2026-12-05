@@ -108,6 +108,7 @@ import { adobePriceList } from "./2026-10-adobe-price-list";
 import { autodeskPriceList } from "./2026-10-autodesk-price-list";
 import { microsoftPriceList } from "./2026-10-microsoft-price-list";
 import { dtpPriceList } from "./2026-10-dtp-price-list";
+import { productTiles } from "./2026-12-product-tiles";
 import { adobeProductIcons } from "./2026-10-adobe-product-icons";
 import { microsoftComparisonTables } from "./2026-10-microsoft-comparison-tables";
 import { adobeWithdrawImported } from "./2026-10-adobe-withdraw-imported";
@@ -297,6 +298,8 @@ export const contentMigrations: ContentMigration[] = [
   gbpProfileLink,
   /* The three plan articles as guides, so the product pages own the price searches. */
   m365PlanArticleTitles,
+  /* Own tile for each Microsoft, Adobe and Autodesk product still on a shared placeholder; after the icon migrations. */
+  productTiles,
 ];
 
 export type { ContentMigration };
