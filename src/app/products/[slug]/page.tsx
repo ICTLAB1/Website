@@ -34,6 +34,7 @@ import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { productDescription, productTitle } from "@/lib/seo-copy";
 import { hreflangFor } from "@/lib/hreflang";
 import { brandHubPath } from "@/lib/brand-hubs";
+import { ConsumerPlanSections } from "@/components/catalogue/consumer-plan-sections";
 import { DirectAnswer, QuickFacts } from "@/components/catalogue/quick-facts";
 import { LastUpdated, ProductPriceAnswer, VariantPriceTable } from "@/components/catalogue/price-answer";
 import { answerFor } from "@/lib/content/answers";
@@ -794,6 +795,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
               </div>
             </div>
           )}
+
+          {product.slug === "microsoft-365-family" ? <ConsumerPlanSections name={guide?.displayName ?? product.name} /> : null}
 
           <div className="mt-10">
             <Tabs

@@ -1734,8 +1734,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "microsoft-365-family": {
     "slug": "microsoft-365-family",
     "displayName": "Microsoft 365 Family",
-    "intro": "Microsoft 365 Family is Microsoft's subscription for a household. One subscription covers up to six people, each with their own sign-in and their own cloud storage, using the desktop Office apps on their own devices. It is meant for people living together at home, not for colleagues and not for a business.\n\nBecause we list no price in the catalogue for this product, the site shows \"Price on enquiry\". The price is given on a written quotation: send a request through the [enquiry form](/enquiry), say how many people will use it, and we reply in writing. If only one person needs the apps, compare [Microsoft 365 Personal](/products/microsoft-365-personal).",
-    "included": "Per Microsoft's current plan description, Microsoft 365 Family gives a household:\n\n- The desktop Office apps: Word, Excel, PowerPoint and Outlook\n- 1 TB of OneDrive cloud storage for each person\n- Up to 6 users on one subscription, each with their own Microsoft account\n- Use across each person's devices, such as a PC, Mac, phone and tablet\n- Updates while the subscription is active\n\nIt does not give you business email on your own domain, an admin console or central control of company data. Those come with the Business plans. Microsoft changes app lists, allowances and sharing rules from time to time, so we confirm the current description when we quote.",
+    "intro": "Microsoft 365 Family is Microsoft's subscription for a household. One subscription covers up to six people, each with their own sign-in sharing 2 TB of cloud storage, using the desktop Office apps on their own devices. It is meant for people living together at home, not for colleagues and not for a business.\n\nBecause we list no price in the catalogue for this product, the site shows \"Price on enquiry\". The price is given on a written quotation: send a request through the [enquiry form](/enquiry), say how many people will use it, and we reply in writing. If only one person needs the apps, compare [Microsoft 365 Personal](/products/microsoft-365-personal).",
+    "included": "Per Microsoft's current plan description, Microsoft 365 Family gives a household:\n\n- The desktop Office apps: Word, Excel, PowerPoint and Outlook\n- 2 TB of OneDrive cloud storage shared across the household\n- Up to 6 users on one subscription, each with their own Microsoft account\n- Use across each person's devices, such as a PC, Mac, phone and tablet\n- Updates while the subscription is active\n\nIt does not give you business email on your own domain, an admin console or central control of company data. Those come with the Business plans. Microsoft changes app lists, allowances and sharing rules from time to time, so we confirm the current description when we quote.",
     "whoFor": "**A good fit:**\n\n- A family where parents and children each need Word, Excel and PowerPoint for school and home use\n- A household that wants separate cloud storage for each member under one subscription\n- People who would otherwise buy several individual subscriptions for the same home\n- A family that prefers continuous updates over buying a one-time edition per computer\n\n**Probably not:**\n\n- An office, shop, clinic, firm or school, even a very small one, buying for staff\n- A group of unrelated people sharing a subscription to save money\n- A business owner who intends to cover employees under a family plan\n- One person living alone, where Personal is the plain fit\n\nIf the people using the software are doing an organisation's work, that organisation needs its own business licences, whatever the head count.",
     "vs": {
       "alternative": "Microsoft 365 Personal",
@@ -1749,7 +1749,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         },
         {
           "label": "Cloud storage",
-          "thisProduct": "1 TB OneDrive per person",
+          "thisProduct": "2 TB OneDrive, shared",
           "alternative": "1 TB OneDrive for that person"
         },
         {
@@ -1786,7 +1786,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "faqs": [
       {
         "question": "What is the difference between Microsoft 365 Family and Personal?",
-        "answer": "Family covers up to six people, each with their own sign-in and 1 TB of OneDrive storage, per Microsoft's current plan description. [Personal](/products/microsoft-365-personal) covers one person. The apps are the same. See the comparison table above."
+        "answer": "Family covers up to six people, each with their own sign-in and 2 TB of shared OneDrive storage, per Microsoft's current plan description. [Personal](/products/microsoft-365-personal) covers one person. The apps are the same. See the comparison table above."
       },
       {
         "question": "How many people can use Microsoft 365 Family?",
@@ -1816,14 +1816,14 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "microsoft-365-business-standard"
     ],
     "seoTitle": "Microsoft 365 Family Subscription India | TechZoid",
-    "seoDescription": "Buy Microsoft 365 Family in India: Word, Excel, PowerPoint and Outlook with 1 TB OneDrive each for up to six people at home. Price on written quotation.",
+    "seoDescription": "Buy Microsoft 365 Family in India: Word, Excel, PowerPoint and Outlook with 2 TB shared OneDrive for up to six people at home. Price on written quotation.",
     "h1": "Microsoft 365 Family",
-    "subheading": "A home subscription for up to six people, with Office apps and 1 TB of OneDrive each, quoted in writing for buyers in India.",
-    "whatIs": "Microsoft 365 Family is Microsoft's subscription for a household. One subscription covers up to six people, each signing in with their own Microsoft account, so parents and children can all use Office without buying separate copies.\n\nPer Microsoft's current plan description it includes the desktop Office apps (Word, Excel, PowerPoint and Outlook) and 1 TB of OneDrive cloud storage for each person. Each person uses it across their own PC, Mac, phone and tablet.\n\nIt is a home plan. It is not the same as the Microsoft 365 Business plans that companies buy, and it is not licensed for business use.",
+    "subheading": "A home subscription for up to six people, with Office apps and 2 TB of shared OneDrive, quoted in writing for buyers in India.",
+    "whatIs": "Microsoft 365 Family is Microsoft's subscription for a household. One subscription covers up to six people, each signing in with their own Microsoft account, so parents and children can all use Office without buying separate copies.\n\nPer Microsoft's current plan description it includes the desktop Office apps (Word, Excel, PowerPoint and Outlook) and 2 TB of OneDrive cloud storage shared across the household. Each person uses it across their own PC, Mac, phone and tablet.\n\nIt is a home plan. It is not the same as the Microsoft 365 Business plans that companies buy, and it is not licensed for business use.",
     "features": [
       "Desktop Word, Excel, PowerPoint and Outlook, per Microsoft's current plan description",
       "Up to 6 users under one subscription",
-      "1 TB of OneDrive cloud storage for each person",
+      "2 TB of OneDrive cloud storage shared across the household",
       "Each person signs in with their own Microsoft account",
       "Use across each person's PC, Mac, phone and tablet",
       "Home use only: not licensed for business use",

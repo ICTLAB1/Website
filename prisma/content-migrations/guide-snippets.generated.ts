@@ -115,11 +115,11 @@ export const GUIDE_SNIPPETS: Record<string, { whatIs: string; features: string[]
     ]
   },
   "microsoft-365-family": {
-    "whatIs": "Microsoft 365 Family is Microsoft's subscription for a household. One subscription covers up to six people, each signing in with their own Microsoft account, so parents and children can all use Office without buying separate copies.\n\nPer Microsoft's current plan description it includes the desktop Office apps (Word, Excel, PowerPoint and Outlook) and 1 TB of OneDrive cloud storage for each person. Each person uses it across their own PC, Mac, phone and tablet.\n\nIt is a home plan. It is not the same as the Microsoft 365 Business plans that companies buy, and it is not licensed for business use.",
+    "whatIs": "Microsoft 365 Family is Microsoft's subscription for a household. One subscription covers up to six people, each signing in with their own Microsoft account, so parents and children can all use Office without buying separate copies.\n\nPer Microsoft's current plan description it includes the desktop Office apps (Word, Excel, PowerPoint and Outlook) and 2 TB of OneDrive cloud storage shared across the household. Each person uses it across their own PC, Mac, phone and tablet.\n\nIt is a home plan. It is not the same as the Microsoft 365 Business plans that companies buy, and it is not licensed for business use.",
     "features": [
       "Desktop Word, Excel, PowerPoint and Outlook, per Microsoft's current plan description",
       "Up to 6 users under one subscription",
-      "1 TB of OneDrive cloud storage for each person",
+      "2 TB of OneDrive cloud storage shared across the household",
       "Each person signs in with their own Microsoft account",
       "Use across each person's PC, Mac, phone and tablet",
       "Home use only: not licensed for business use",
