@@ -23,6 +23,7 @@ import { productListSelect } from "@/lib/queries/catalogue";
 import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import { BrandShelf, hasBrandShelf } from "@/components/marketing/brand-shelf";
+import { AnswerBlock } from "@/components/marketing/answer-block";
 import { BrandGuideSections } from "@/components/marketing/brand-guide";
 import { currentCertifications } from "@/lib/queries/certifications";
 import { BRAND_GUIDES } from "@/lib/content/guides";
@@ -110,7 +111,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const guide = BRAND_GUIDES[brand.slug];
   if (guide) {
     return buildMetadata({
-      title: `${brand.name} Reseller in India – Price & Buy | TechZoid`,
+      title: guide.seoTitle ?? `${brand.name} Reseller in India – Price & Buy | TechZoid`,
       absoluteTitle: true,
       description: guide.description,
       path: `/brands/${brand.slug}`,
@@ -386,6 +387,7 @@ export default async function BrandPage({ params }: PageProps) {
           </aside>
         ) : null}
         <div className="min-w-0">
+        {guide ? <AnswerBlock path={`/brands/${brand.slug}`} inline /> : null}
         {guide ? (
           <BrandGuideSections
             guide={guide}

@@ -1,7 +1,7 @@
 {
  "slug": "hp",
  "displayName": "HP",
- "description": "HP business desktops, workstations and notebooks for Indian offices from an HP reseller. Quoted to configuration, GST invoice on every order. Get a quote.",
+ "description": "HP business desktops, workstations and notebooks for Indian offices from an HP reseller. Quoted to configuration. GST invoice supplied. Get a quote today.",
  "intro": "HP is the brand most Indian offices already have somewhere in the building. Its business range covers entry notebooks for everyday staff, compact and tower desktops for fixed desks, all-in-one machines for reception and counters, and Z-series workstations for design and engineering. Few other manufacturers let you cover that many roles with one family of machines, one set of drivers and one support relationship.\n\nUnlike some of the brands on this site, HP has real listings in the TechZoid catalogue. You can browse the Pro and Elite desktops, the ProOne all-in-one, the Z workstations and the HP 240, 245, 250 and 255 business notebooks, and read the specification on each page. What you will not find is a price. All HP hardware is quoted to configuration and quantity, because memory, storage, operating system and warranty change the figure and because a fleet order is priced differently from a single unit.\n\nIn practice that means the catalogue pages work as a shortlist. Pick the models that fit, note the variations you want, and send them to us. We come back with a written quotation, and that document fixes the price. Every order carries a GST invoice, which GST-registered buyers can usually claim as input credit.\n\nTechZoid is an HP reseller, nothing grander than that, and we are straightforward about what it means: we quote and supply, we help you put the specification together, and we can include Microsoft licensing on the same document. Offices in government and education tend to use the desktops and the 250 and 255 notebooks; design studios and engineering teams look at the Z range. If you are weighing HP against another make for a tender, see our [business laptops](/business-laptops) page and the [Lenovo](/brands/lenovo) and [Acer](/brands/acer) hubs.",
  "lines": [
   {
@@ -45,8 +45,8 @@
    "answer": "Yes. Every TechZoid order carries a GST invoice. GST-registered buyers can usually claim input credit; check your own treatment with your accountant."
   },
   {
-   "question": "Can I order HP desktops with FreeDOS?",
-   "answer": "You can ask for FreeDOS in the enquiry, which suits teams that image machines from a licensed Windows build. Make sure you hold enough Windows licences, or ask us to quote them with the hardware."
+   "question": "Which HP laptop is best for business, and what does HP's corporate range cover?",
+   "answer": "There is no single best model: choose by workload, weight and warranty. The HP models we quote include notebooks such as the HP 250R, 255, 240R and 245 G10, plus business desktops and workstations. See our [business laptops guide](/business-laptops) and ask for the configuration you need."
   },
   {
    "question": "What is the difference between the Pro and Elite desktops?",
@@ -77,6 +77,14 @@
   {
    "href": "/services/it-procurement",
    "label": "IT procurement service"
+  },
+  {
+   "href": "/blog/business-laptop-buying-guide-india",
+   "label": "How to choose business laptops"
+  },
+  {
+   "href": "/enterprise-it-hardware",
+   "label": "Servers and workstations"
   }
  ],
  "needsVerification": [
@@ -84,5 +92,6 @@
   "Confirm the Pro SFF 280 G9 slug and listing exist if it is linked later; only existing slugs are linked now",
   "Confirm onsite warranty coverage and staged delivery are offered by TechZoid for HP",
   "Confirm the Elite and ProDesk 2 positioning descriptions match the listings"
- ]
+ ],
+ "seoTitle": "HP Reseller India – Business Laptops, Desktops | TechZoid"
 }

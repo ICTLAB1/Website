@@ -1,7 +1,7 @@
 {
  "slug": "lenovo",
  "displayName": "Lenovo",
- "description": "Lenovo ThinkPad, ThinkCentre and ThinkStation for Indian offices from a Lenovo reseller. Quoted to configuration, GST invoice on every order. Request a quote.",
+ "description": "Lenovo ThinkBook, ThinkPad, ThinkCentre and ThinkStation for Indian offices from a Lenovo reseller. Quoted to configuration. GST invoice. Get a quote today.",
  "intro": "Lenovo is one of the largest PC makers in the world, and in business IT it is best known for the ThinkPad notebook, the ThinkCentre desktop and the ThinkStation workstation. Those three names are what most Indian IT heads mean when they say \"Lenovo\" in a purchase discussion: machines that are specified for a fleet, imaged once and expected to run for several years without much attention.\n\nThe buyers we see asking for Lenovo in India are fairly consistent. Banks, insurers and professional-services firms standardise on ThinkPad for staff who travel. Government departments and public-sector units buy ThinkCentre desktops by the hundred for offices and labs. Engineering colleges and design studios ask for ThinkStation when a workstation has to run CAD, simulation or rendering. Smaller companies usually start with one or two ThinkPad models and grow the fleet from there.\n\nTechZoid is a Lenovo reseller, and we supply it the way we supply the rest of our hardware: by quotation. We do not hold Lenovo machines in the catalogue on this website, so there is no stock to promise and no price to show. You send us the quantity and the configuration you want, we obtain a written quotation, and the price on that document is the price. Every order carries a GST invoice, which GST-registered buyers can usually claim as input credit.\n\nBecause we also supply Microsoft licensing, the operating system, Microsoft 365 and any backup software can sit on the same quotation as the hardware. That is useful when a purchase order has to be raised once, and when the person receiving the machines wants one supplier to ask about activation. If you are comparing brands for the same tender, our [business laptops](/business-laptops) page and the [HP](/brands/hp) and [Acer](/brands/acer) hubs cover the alternatives.",
  "lines": [
   {
@@ -41,8 +41,8 @@
    "answer": "Every TechZoid order carries a GST invoice. GST-registered buyers can usually claim the input credit, though you should confirm treatment with your own accountant."
   },
   {
-   "question": "Should I buy ThinkPad or ThinkCentre?",
-   "answer": "Choose by how the person works. ThinkPad suits people who move between locations; ThinkCentre suits fixed desks and is usually simpler to maintain across a branch network. Many offices buy both and keep one standard for each role."
+   "question": "Should I buy ThinkPad, ThinkBook or ThinkCentre?",
+   "answer": "Choose by how the person works. ThinkPad and ThinkBook are laptops for people who move between locations, with ThinkBook aimed at small and growing companies; ThinkCentre suits fixed desks and ThinkStation heavier workstation work. Tell us the model you want, such as ThinkBook 14, and we quote to configuration."
   },
   {
    "question": "Can Windows 11 Pro and Microsoft 365 be on the same quotation?",
@@ -73,11 +73,16 @@
   {
    "href": "/services/it-procurement",
    "label": "IT procurement service"
+  },
+  {
+   "href": "/blog/business-laptop-buying-guide-india",
+   "label": "How to choose business laptops"
   }
  ],
  "needsVerification": [
   "Confirm TechZoid quotes each listed product line",
   "ThinkBook, ThinkVision and ThinkStation naming and tiering are current",
   "Confirm onsite warranty coverage and staged invoicing are offered by TechZoid for Lenovo"
- ]
+ ],
+ "seoTitle": "Lenovo Reseller India – ThinkBook, ThinkPad | TechZoid"
 }

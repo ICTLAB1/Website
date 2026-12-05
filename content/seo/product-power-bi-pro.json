@@ -70,6 +70,10 @@
   {
    "question": "Does Pro let us keep data on-premises?",
    "answer": "Power BI Pro publishes to Microsoft's cloud service. Data can be refreshed from on-premises sources through a gateway, but the published dataset is held in the service. If your policy forbids that, discuss it with us before purchase."
+  },
+  {
+   "question": "What is Power BI Pro, and how is it different from Power BI Desktop?",
+   "answer": "Power BI Pro is a per-user licence for publishing, sharing and collaborating on reports in the Power BI service. Power BI Desktop is the free application for building reports on a PC. People who author and share reports usually need Pro; the price is shown above, excluding GST."
   }
  ],
  "related": [

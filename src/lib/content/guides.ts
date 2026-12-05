@@ -75,6 +75,8 @@ export type CategoryGuide = {
 export type BrandGuide = {
   slug: string;
   displayName: string;
+  /** A complete page title, used as written where the standard "<Brand> Reseller in India" pattern would not match the searches. */
+  seoTitle?: string;
   description: string;
   intro: string;
   lines: Array<{ name: string; use: string }>;

@@ -30,6 +30,8 @@ import { resellerHubs } from "./2026-12-reseller-hubs";
 import { homeResourcesCarousel } from "./2026-12-home-resources-carousel";
 import { pageOneLift } from "./2026-12-page-one-lift";
 import { googleWorkspaceAndSeqrite } from "./2026-12-google-workspace-and-seqrite";
+import { remainingTargetPages } from "./2026-12-remaining-target-pages";
+import { microsoftFaqCorrections } from "./2026-12-microsoft-faq-corrections";
 import { competitorGuides } from "./2026-12-competitor-guides";
 import { competitorKeywordPages } from "./2026-12-competitor-keyword-pages";
 import { rankingLinks } from "./2026-12-ranking-links";
@@ -315,6 +317,8 @@ export const contentMigrations: ContentMigration[] = [
   competitorKeywordPages,
   competitorGuides,
   googleWorkspaceAndSeqrite,
+  remainingTargetPages,
+  microsoftFaqCorrections,
 ];
 
 export type { ContentMigration };

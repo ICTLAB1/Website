@@ -35,9 +35,9 @@ export const PLANS_UPDATED = "2026-11-25";
 export const PLANS_PAGES: Record<string, PlansPage> = {
   "microsoft-365-business-plans-and-pricing": {
     slug: "microsoft-365-business-plans-and-pricing",
-    title: "Microsoft 365 Business Plans and Pricing in India | TechZoid",
+    title: "Microsoft 365 Business Plans & Pricing India | TechZoid",
     description:
-      "Compare Microsoft 365 Business Basic, Standard and Premium plans for up to 300 users, with prices excluding GST and a GST invoice. Get a quote today.",
+      "Microsoft 365 business plans in India: Basic, Standard and Premium for up to 300 users, with prices excl. GST. GST invoice supplied. Get a quote today.",
     h1: "Microsoft 365 Business Plans and Pricing",
     breadcrumb: "Microsoft 365 business plans",
     intro:
@@ -95,6 +95,7 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
         answer:
           "Ask for a written quotation, or use Buy now where a plan offers it. We accept orders against your purchase order, and we help with activation and with assigning seats.",
       },
+      { question: "What is the difference between Microsoft Office 365 business plans and Microsoft 365?", answer: "Microsoft renamed its business plans Microsoft 365 in 2020, so the business plans on this page are the successors to the Office 365 business plans. They add device management and security options on top of the Office apps and online services. Compare Basic, Standard and Premium above." },
     ],
     related: [
       { href: "/microsoft-365", label: "Microsoft 365: plans compared in detail" },
@@ -105,9 +106,9 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
   },
   "microsoft-365-enterprise-plans-and-pricing": {
     slug: "microsoft-365-enterprise-plans-and-pricing",
-    title: "Microsoft 365 Enterprise Plans and Pricing in India | TechZoid",
+    title: "Microsoft 365 Enterprise Plans & Pricing India | TechZoid",
     description:
-      "Compare Microsoft 365 E3, E5 and E7, Office 365 E1, E3 and E5, and frontline plans, with prices excluding GST and a GST invoice. Get a quote today.",
+      "Microsoft 365 Enterprise plans in India: E3, E5 and F3 compared for organisations above 300 users. GST invoice supplied. Get a quote today for your seats.",
     h1: "Microsoft 365 Enterprise Plans and Pricing",
     breadcrumb: "Microsoft 365 enterprise plans",
     intro:
@@ -165,6 +166,7 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
         answer:
           "Every order is invoiced with 18% GST, usually claimable as input credit by GST-registered buyers. Ask for a written quotation, and we accept orders against your purchase order.",
       },
+      { question: "Which Microsoft 365 Enterprise plan should a large company choose?", answer: "Companies above the Business plan limit of 300 users choose between E3 and E5, with F3 for frontline workers. E5 adds the extra security and analytics that Microsoft lists for it over E3. Compare the plans above and ask us to quote the mix your teams need." },
     ],
     related: [
       { href: "/microsoft-365", label: "Microsoft 365: plans compared in detail" },

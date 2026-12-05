@@ -737,7 +737,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- Windows is the usual platform for an office drafting seat; confirm macOS availability for LT before planning Mac hardware\n- A modern business-class PC with an SSD is comfortable for 2D work, since LT is lighter than 3D or BIM products\n- A single named user may install on several machines but sign in on one at a time\n- Confirm current system requirements on Autodesk's published page before buying hardware, as they change between releases",
     "faqs": [
       {
-        "question": "How much does AutoCAD LT cost in India?",
+        "question": "How much does AutoCAD LT software cost in India?",
         "answer": "AutoCAD LT costs {{annual:autocad-lt}} excluding GST, or {{gst:autocad-lt}} per year including 18% GST. Full AutoCAD is {{annual:autocad}}. Prices are indicative until a written quotation fixes them."
       },
       {
@@ -912,7 +912,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- Windows is the usual platform for an office drafting seat; confirm macOS availability and the toolsets you need before planning hardware\n- 3D work and large drawings need more memory and a better graphics card than plain 2D drafting\n- A single named user may install on several machines but sign in on one at a time\n- Confirm current system requirements on Autodesk's published page before buying hardware, as they change between releases",
     "faqs": [
       {
-        "question": "How much does AutoCAD cost in India?",
+        "question": "How much does AutoCAD software cost in India?",
         "answer": "AutoCAD costs {{annual:autocad}} excluding GST, or {{gst:autocad}} per year including 18% GST. AutoCAD LT, the 2D version, is {{annual:autocad-lt}}. Prices are indicative until a written quotation fixes them."
       },
       {
@@ -940,7 +940,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "autocad-lt",
       "revit",
       "aec-collection",
-      "autocad-revit-lt-suite"
+      "autocad-revit-lt-suite",
+      "autodesk-civil-3d"
     ],
     "ownFaqsOnly": true
   },
@@ -997,7 +998,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- Operating system: Windows 11 or Windows 10, 64-bit only. There is no Mac version.\n- Memory: 32 GB RAM is recommended for large corridors\n- Graphics: a DirectX 12 capable GPU\n- Large survey, point cloud and corridor models reward fast storage and a strong processor, though we do not quote specific figures here\n- Autodesk publishes its current system requirements per release. Confirm them on Autodesk's published page before you order hardware, because a subscription is only useful on a machine that runs it well.",
     "faqs": [
       {
-        "question": "What is the Civil 3D price in India for one user?",
+        "question": "What is the Civil 3D (3D civil AutoCAD) price in India for one user?",
         "answer": "The annual single-user subscription is {{price:autodesk-civil-3d}} excluding GST, or {{gst:autodesk-civil-3d}} with 18% GST. The website figure is indicative, and the written quotation fixes the price. Ask for a quotation if you also want multi-year terms or a comparison with the AEC Collection."
       },
       {
@@ -1108,6 +1109,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "What happens when an Inventor user leaves the company?",
         "answer": "The subscription is assigned to a named user, but it can be unassigned and given to another person. It is not a perpetual licence for a machine. Add seat reclamation to your exit checklist, and ask us if you need help reassigning."
+      },
+      {
+        "question": "Is Autodesk AutoCAD Inventor the same as AutoCAD?",
+        "answer": "No. Inventor is a separate Autodesk product for 3D mechanical design, while AutoCAD is Autodesk's tool for 2D drafting and general 3D. People who search for \"AutoCAD Inventor\" usually want Inventor. See [AutoCAD](/products/autocad) if you need 2D drafting."
       }
     ],
     "related": [
@@ -2131,7 +2136,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
       },
       {
-        "question": "Is Office 365 Business Standard the same as Microsoft 365 Business Standard?",
+        "question": "Is Office 365 Business Standard (Business Std) the same as Microsoft 365 Business Standard?",
         "answer": "Yes, in practice. Microsoft sells the plan as Microsoft 365 Business Standard, and its plan documentation describes it as formerly Office 365 Business Premium. People still search for “Office 365 Business Standard” or “M365 Business Standard”, and this is the plan they are looking for: desktop Office apps, business email and Teams for organisations of up to 300 seats. Check the plan name on your quotation."
       },
       {
@@ -2927,6 +2932,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Does Pro let us keep data on-premises?",
         "answer": "Power BI Pro publishes to Microsoft's cloud service. Data can be refreshed from on-premises sources through a gateway, but the published dataset is held in the service. If your policy forbids that, discuss it with us before purchase."
+      },
+      {
+        "question": "What is Power BI Pro, and how is it different from Power BI Desktop?",
+        "answer": "Power BI Pro is a per-user licence for publishing, sharing and collaborating on reports in the Power BI service. Power BI Desktop is the free application for building reports on a PC. People who author and share reports usually need Pro; the price is shown above, excluding GST."
       }
     ],
     "related": [
@@ -3002,7 +3011,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- Windows 11 or Windows 10, 64-bit only; there is no macOS release\n- 16 GB RAM is the minimum; 32 GB or more for large models, which is the single biggest performance factor\n- A DirectX 11 capable GPU with 4 GB VRAM or more; a top-tier card is rarely where the budget should go\n- SSD storage strongly recommended for local models and caches\n- Single-thread processor speed matters more than core count for most work\n- Confirm current requirements on Autodesk's published page before buying hardware",
     "faqs": [
       {
-        "question": "How much does Revit cost in India?",
+        "question": "How much does Revit software cost in India?",
         "answer": "Revit costs {{annual:revit}} excluding GST, or {{gst:revit}} per year including 18% GST, for one named user. Prices are indicative until a written quotation fixes them."
       },
       {
@@ -3029,14 +3038,15 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "related": [
       "autodesk-revit-lt",
       "aec-collection",
-      "autocad"
+      "autocad",
+      "autodesk-navisworks-simulate"
     ],
     "ownFaqsOnly": true
   },
   "seqrite-endpoint-security": {
     "slug": "seqrite-endpoint-security",
     "displayName": "Seqrite Endpoint Security",
-    "seoTitle": "Seqrite Antivirus & Endpoint Security – Quote | TechZoid",
+    "seoTitle": "Seqrite Antivirus India – Endpoint Security | TechZoid",
     "seoDescription": "Seqrite endpoint security in India: Endpoint Protection, Cloud and EDR and who each suits. Quoted on request. GST invoice supplied. Get a quote today.",
     "h1": "Seqrite Endpoint Security",
     "subheading": "Quoted on request, with a GST invoice",

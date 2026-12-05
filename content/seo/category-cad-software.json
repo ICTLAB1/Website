@@ -210,6 +210,18 @@
   {
    "href": "/blog/autodesk-aec-collection-explained",
    "label": "The AEC Collection explained"
+  },
+  {
+   "href": "/fusion-360",
+   "label": "Autodesk Fusion for product design"
+  },
+  {
+   "href": "/products/autodesk-civil-3d",
+   "label": "Civil 3D for roads and land development"
+  },
+  {
+   "href": "/blog/what-is-cad-software-types-and-uses-india",
+   "label": "What CAD software is and who uses which type"
   }
  ],
  "needsVerification": [

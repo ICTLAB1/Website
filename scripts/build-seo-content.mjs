@@ -32,8 +32,8 @@ const CATEGORY_META = {
     description: "CAD software in India: what it is and how to pick AutoCAD, LT, Revit or Fusion, with prices excl. GST. Supplied with a GST invoice. Get a quote today.",
   },
   "bim-software": {
-    title: "BIM Software in India – Revit & AEC Collection | TechZoid",
-    description: "BIM software in India: compare Revit, Revit LT, the AEC Collection and Navisworks, with prices excluding GST and how to choose. GST invoice. Get a quote today.",
+    title: "BIM Software India – Revit, AEC Collection | TechZoid",
+    description: "BIM software for architects in India: Revit, Revit LT, the AEC Collection and Navisworks compared, with prices excl. GST. GST invoice. Get a quote today.",
   },
   "pdf-software": {
     title: "PDF Software in India – Adobe Acrobat Pro & Standard | Price & Buying Guide",
@@ -52,8 +52,8 @@ const CATEGORY_META = {
     description: "Web application firewall for Indian businesses: how a WAF works, WAF vs network firewall, and Fortinet FortiWeb quoted with a GST invoice. Get a quote.",
   },
   "email-security": {
-    title: "Email Security in India – FortiMail & Defender for Office 365 | Quote & Guide",
-    description: "Email security for Indian businesses: Fortinet FortiMail and Microsoft Defender for Office 365 compared, quoted per mailbox with a GST invoice. Get a quote.",
+    title: "Email Security India – Secure Business Email | TechZoid",
+    description: "Email security for Indian businesses: FortiMail and Defender for Office 365 compared for secure business email. GST invoice supplied. Get a quote today.",
   },
   "zero-trust-network-access": {
     title: "Zero Trust Network Access (ZTNA) in India – Identity & Secure Remote Access | Guide",
@@ -68,20 +68,20 @@ const CATEGORY_META = {
     description: "Business laptops in India: HP notebooks listed, Lenovo and Acer on request, quoted to your configuration. Supplied with a GST invoice. Get a quote today.",
   },
   "backup-software": {
-    title: "Backup Software in India – Acronis & Microsoft 365 Backup | Quote & Guide",
-    description: "Backup software for Indian businesses: how to choose, what to protect and how Acronis is quoted, with a GST invoice from TechZoid. Get a quote today.",
+    title: "Backup Software India – Acronis, Microsoft 365 | TechZoid",
+    description: "Backup software for Indian businesses: how to choose, what to protect, and how Acronis is quoted by TechZoid. GST invoice supplied. Get a quote today.",
   },
   "antivirus-endpoint-security": {
-    title: "Antivirus & Endpoint Security in India – Kaspersky & Sophos | Quote & Guide",
-    description: "Antivirus and endpoint security for Indian businesses: Kaspersky and Sophos compared, quoted per device with a GST invoice from TechZoid. Get a quote today.",
+    title: "Antivirus & Endpoint Security India – Seqrite | TechZoid",
+    description: "Business antivirus and endpoint security in India: Seqrite, Kaspersky and Sophos compared, quoted per device. GST invoice supplied. Get a quote today.",
   },
   "video-editing-software": {
     title: "Video Editing Software India – Premiere Pro | TechZoid",
     description: "Video editing software for business in India: Premiere Pro, After Effects and Creative Cloud compared by role. Supplied with a GST invoice. Get a quote today.",
   },
   "architecture-software": {
-    title: "Architecture Software in India – Revit & AutoCAD | TechZoid",
-    description: "Architecture software in India: compare Revit, AutoCAD, SketchUp and the AEC Collection by BIM, 2D or visualisation use. Prices excl. GST. Get a quote today.",
+    title: "Architecture Software India – Revit, AutoCAD | TechZoid",
+    description: "Architecture software in India: Revit, AutoCAD, SketchUp and the AEC Collection compared for architects and interior designers. GST invoice. Get a quote today.",
   },
 };
 

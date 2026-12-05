@@ -1,3 +1,4 @@
+import { AnswerBlock } from "@/components/marketing/answer-block";
 import { RelatedGuides } from "@/components/marketing/related-guides";
 import Link from "next/link";
 
@@ -136,6 +137,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
             Last updated <time dateTime={PLANS_UPDATED}>{formatDate(new Date(PLANS_UPDATED))}</time>
           </p>
           <p className="mt-5 text-[18.5px] leading-relaxed text-ink-700">{page.intro}</p>
+          <AnswerBlock path={`/${page.slug}`} inline />
           <div className="mt-6 flex flex-wrap gap-3">
             <ButtonLink href="/enquiry">Get a quotation</ButtonLink>
             <ButtonLink href={page.related[0]?.href ?? "/products"} variant="outline">

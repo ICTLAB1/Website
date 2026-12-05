@@ -64,6 +64,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "Can you quote Kaspersky and Sophos together for comparison?",
         "answer": "Yes. Send your device counts and feature needs through the enquiry page and we will set out both on written quotations, with a GST invoice and acceptance of your purchase order."
+      },
+      {
+        "question": "Do you sell Seqrite antivirus?",
+        "answer": "Yes. We quote [Seqrite endpoint security](/products/seqrite-endpoint-security), including cloud-managed and EDR options, by device count and term, with a GST invoice. We do not provide Quick Heal or Seqrite consumer support or downloads."
       }
     ],
     "related": [
@@ -94,10 +98,22 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/data-loss-prevention",
         "label": "Data loss prevention in India"
+      },
+      {
+        "href": "/products/seqrite-endpoint-security",
+        "label": "Seqrite endpoint security"
+      },
+      {
+        "href": "/brands/sophos",
+        "label": "Sophos Intercept X"
+      },
+      {
+        "href": "/brands/kaspersky",
+        "label": "Kaspersky endpoint security"
       }
     ],
-    "title": "Antivirus & Endpoint Security in India – Kaspersky & Sophos | Quote & Guide",
-    "description": "Antivirus and endpoint security for Indian businesses: Kaspersky and Sophos compared, quoted per device with a GST invoice from TechZoid. Get a quote today.",
+    "title": "Antivirus & Endpoint Security India – Seqrite | TechZoid",
+    "description": "Business antivirus and endpoint security in India: Seqrite, Kaspersky and Sophos compared, quoted per device. GST invoice supplied. Get a quote today.",
     "brands": [
       "kaspersky",
       "sophos"
@@ -199,6 +215,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "What do I need to buy architecture software for my practice?",
         "answer": "Request a written quotation through the enquiry page. You can then order against a purchase order, and we issue a GST invoice. Tell us how many named users you need and which tools each person will use."
+      },
+      {
+        "question": "What is architecture software?",
+        "answer": "It is software architects use to design and document buildings: 2D drafting such as AutoCAD, BIM such as Revit and 3D modelling and visualisation such as SketchUp. Many firms use two or three together. This page compares them by the work you do."
+      },
+      {
+        "question": "Which software is best for interior design?",
+        "answer": "Interior designers usually combine 2D drafting, 3D modelling and rendering. [SketchUp](/brands/sketchup) is a common choice for modelling, with [AutoCAD](/products/autocad) or [Revit](/products/revit) for drawings. Pick by whether your clients need drawings, models or images."
       }
     ],
     "related": [
@@ -225,10 +249,22 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/autocad-vs-autocad-lt",
         "label": "AutoCAD vs AutoCAD LT"
+      },
+      {
+        "href": "/revit",
+        "label": "Revit software price and licence"
+      },
+      {
+        "href": "/products/autocad",
+        "label": "AutoCAD for architectural drafting"
+      },
+      {
+        "href": "/brands/sketchup",
+        "label": "SketchUp licences"
       }
     ],
-    "title": "Architecture Software in India – Revit & AutoCAD | TechZoid",
-    "description": "Architecture software in India: compare Revit, AutoCAD, SketchUp and the AEC Collection by BIM, 2D or visualisation use. Prices excl. GST. Get a quote today."
+    "title": "Architecture Software India – Revit, AutoCAD | TechZoid",
+    "description": "Architecture software in India: Revit, AutoCAD, SketchUp and the AEC Collection compared for architects and interior designers. GST invoice. Get a quote today."
   },
   "backup-software": {
     "slug": "backup-software",
@@ -311,10 +347,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/perpetual-versus-subscription-software-licensing",
         "label": "Perpetual versus subscription software licensing"
+      },
+      {
+        "href": "/brands/acronis",
+        "label": "Acronis backup and cyber protection"
       }
     ],
-    "title": "Backup Software in India – Acronis & Microsoft 365 Backup | Quote & Guide",
-    "description": "Backup software for Indian businesses: how to choose, what to protect and how Acronis is quoted, with a GST invoice from TechZoid. Get a quote today.",
+    "title": "Backup Software India – Acronis, Microsoft 365 | TechZoid",
+    "description": "Backup software for Indian businesses: how to choose, what to protect, and how Acronis is quoted by TechZoid. GST invoice supplied. Get a quote today.",
     "brands": [
       "acronis"
     ]
@@ -449,6 +489,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "What documents do I need to buy BIM software for my company?",
         "answer": "Ask for a written quotation, which fixes the price. You can order against a purchase order and we issue a GST invoice at 18% GST. We help with activation and with assigning each seat to a named user. Priced-on-request products always need a quotation first."
+      },
+      {
+        "question": "What is BIM architecture software?",
+        "answer": "BIM, or building information modelling, software builds a building as a model of real objects, such as walls and beams, each carrying data. Plans, sections and schedules are generated from the model. [Revit](/products/revit) is the best-known BIM tool for architects."
       }
     ],
     "related": [
@@ -479,10 +523,18 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/autocad-subscription-versus-the-alternatives",
         "label": "AutoCAD subscription versus the alternatives"
+      },
+      {
+        "href": "/aec-collection",
+        "label": "Autodesk AEC Collection pricing"
+      },
+      {
+        "href": "/products/autodesk-navisworks-simulate",
+        "label": "Navisworks for model review"
       }
     ],
-    "title": "BIM Software in India – Revit & AEC Collection | TechZoid",
-    "description": "BIM software in India: compare Revit, Revit LT, the AEC Collection and Navisworks, with prices excluding GST and how to choose. GST invoice. Get a quote today."
+    "title": "BIM Software India – Revit, AEC Collection | TechZoid",
+    "description": "BIM software for architects in India: Revit, Revit LT, the AEC Collection and Navisworks compared, with prices excl. GST. GST invoice. Get a quote today."
   },
   "business-email": {
     "slug": "business-email",
@@ -642,6 +694,18 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/microsoft-365-business-plans-and-pricing",
         "label": "Microsoft 365 business plans and pricing"
+      },
+      {
+        "href": "/blog/what-is-business-email-hosting-india",
+        "label": "What business email hosting is and how to choose"
+      },
+      {
+        "href": "/zoho-mail",
+        "label": "Zoho Mail for business"
+      },
+      {
+        "href": "/products/google-workspace-business-starter",
+        "label": "Google Workspace Business Starter"
       }
     ],
     "title": "Business Email Hosting India – Microsoft, Zoho | TechZoid",
@@ -753,6 +817,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/microsoft-365-business-premium-security-you-already-own",
         "label": "The security you already own in Microsoft 365 Business Premium"
+      },
+      {
+        "href": "/brands/lenovo",
+        "label": "Lenovo ThinkBook and ThinkPad quotations"
+      },
+      {
+        "href": "/blog/business-laptop-buying-guide-india",
+        "label": "How to choose business laptops: a buying guide"
       }
     ],
     "title": "Business Laptops India – HP, Lenovo & Acer | TechZoid",
@@ -975,6 +1047,18 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/autodesk-aec-collection-explained",
         "label": "The AEC Collection explained"
+      },
+      {
+        "href": "/fusion-360",
+        "label": "Autodesk Fusion for product design"
+      },
+      {
+        "href": "/products/autodesk-civil-3d",
+        "label": "Civil 3D for roads and land development"
+      },
+      {
+        "href": "/blog/what-is-cad-software-types-and-uses-india",
+        "label": "What CAD software is and who uses which type"
       }
     ],
     "title": "CAD Software India – AutoCAD, Revit, Fusion | TechZoid",
@@ -1331,6 +1415,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "Can you quote it with Microsoft 365 licences?",
         "answer": "Yes. We quote email security together with Microsoft 365 licences and the rest of your requirement on one purchase order, with a GST invoice."
+      },
+      {
+        "question": "What is a secure email account for a business?",
+        "answer": "It is a business mailbox on your own domain with protection against phishing, spam and spoofing, enforced multi-factor sign-in and, where needed, encryption. Plain free email lacks most of these controls. See our [business email guide](/business-email)."
       }
     ],
     "related": [
@@ -1357,10 +1445,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/business-email",
         "label": "Business email in India: Microsoft 365 vs Google Workspace vs Zoho Mail"
+      },
+      {
+        "href": "/google-workspace",
+        "label": "Google Workspace plans"
       }
     ],
-    "title": "Email Security in India – FortiMail & Defender for Office 365 | Quote & Guide",
-    "description": "Email security for Indian businesses: Fortinet FortiMail and Microsoft Defender for Office 365 compared, quoted per mailbox with a GST invoice. Get a quote.",
+    "title": "Email Security India – Secure Business Email | TechZoid",
+    "description": "Email security for Indian businesses: FortiMail and Defender for Office 365 compared for secure business email. GST invoice supplied. Get a quote today.",
     "brands": [
       "fortinet",
       "microsoft"
@@ -1509,6 +1601,26 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/zero-trust-network-access",
         "label": "Zero trust network access"
+      },
+      {
+        "href": "/brands/fortinet",
+        "label": "Fortinet FortiGate firewalls"
+      },
+      {
+        "href": "/brands/sonicwall",
+        "label": "SonicWall TZ and NSa firewalls"
+      },
+      {
+        "href": "/brands/sophos",
+        "label": "Sophos firewall and Intercept X"
+      },
+      {
+        "href": "/brands/cisco",
+        "label": "Cisco Meraki and Secure Firewall"
+      },
+      {
+        "href": "/blog/how-to-choose-business-firewall-hardware-india",
+        "label": "Choosing firewall hardware, step by step"
       }
     ],
     "title": "Firewall Hardware India – Fortinet, Sophos | TechZoid",
@@ -1779,6 +1891,18 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/hidden-cost-of-unused-software-licences",
         "label": "The hidden cost of unused software licences"
+      },
+      {
+        "href": "/blog/best-video-editing-software-for-business-india",
+        "label": "Choosing video editing software for a company"
+      },
+      {
+        "href": "/products/adobe-premiere-pro-teams",
+        "label": "Premiere Pro for Teams"
+      },
+      {
+        "href": "/products/adobe-after-effects-teams",
+        "label": "After Effects for Teams"
       }
     ],
     "title": "Video Editing Software India – Premiere Pro | TechZoid",

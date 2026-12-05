@@ -60,6 +60,10 @@
   {
    "question": "Can you quote Kaspersky and Sophos together for comparison?",
    "answer": "Yes. Send your device counts and feature needs through the enquiry page and we will set out both on written quotations, with a GST invoice and acceptance of your purchase order."
+  },
+  {
+   "question": "Do you sell Seqrite antivirus?",
+   "answer": "Yes. We quote [Seqrite endpoint security](/products/seqrite-endpoint-security), including cloud-managed and EDR options, by device count and term, with a GST invoice. We do not provide Quick Heal or Seqrite consumer support or downloads."
   }
  ],
  "related": [
@@ -90,6 +94,18 @@
   {
    "href": "/data-loss-prevention",
    "label": "Data loss prevention in India"
+  },
+  {
+   "href": "/products/seqrite-endpoint-security",
+   "label": "Seqrite endpoint security"
+  },
+  {
+   "href": "/brands/sophos",
+   "label": "Sophos Intercept X"
+  },
+  {
+   "href": "/brands/kaspersky",
+   "label": "Kaspersky endpoint security"
   }
  ],
  "needsVerification": [

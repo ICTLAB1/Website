@@ -153,7 +153,7 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
   "cisco": {
     "slug": "cisco",
     "displayName": "Cisco",
-    "description": "Cisco reseller in India for Meraki, Secure Firewall, Catalyst switching and Duo, with a GST invoice. Send your network details for a written quotation.",
+    "description": "Cisco reseller in India for Meraki, Secure Firewall, Catalyst switches and Duo, with a GST invoice. Send network details. Get a quote today from TechZoid.",
     "intro": "Cisco is the name most people associate with enterprise networking: routers, switches, wireless, and a security portfolio that now covers firewalls, identity and cloud security. Its range is wide, so the first job when buying is to be clear which part of it you are actually after. Many Indian buyers fall into two camps. One wants simple, cloud-managed networking, usually through Meraki, where switches, Wi-Fi and security appliances are administered from a web dashboard. The other runs a larger campus or data centre and wants Catalyst switching and Secure Firewall with traditional management.\n\nTypical buyers include banks and NBFCs, hospitals, universities, large manufacturers, IT and BPO companies, and government departments, all of which already have Cisco skills in their teams or among their network partners. Retail and hospitality chains also value Meraki for managing many small sites without sending engineers to each one.\n\nTechZoid is a Cisco reseller. The Cisco hardware series listed on this site carry no price and nothing here implies stock. Every requirement is quoted, because Cisco purchases depend on exact part numbers, licence terms and support level. We prepare a written quotation that fixes the price, invoiced with GST. Browse our [firewall and network security](/firewall-security) range, or go straight to the [enquiry form](/enquiry).",
     "lines": [
       {
@@ -185,7 +185,7 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
     "buying": "Cisco purchases combine hardware, software licences and support, and the combination differs by product family. Meraki is licensed per device for a term, and the licence is required for the hardware to operate, so renewals must be tracked carefully. Catalyst and Secure Firewall hardware is a one-time purchase, with software subscriptions and support contracts added on top for terms that Cisco offers in several lengths. Cisco has moved many products to subscription and smart licensing, with licences held in a customer account, so the account must be set up against your organisation.\n\nBecause part numbers matter, a Cisco quotation is built from a bill of materials, and a small error in a part number can mean a missing licence or a wrong transceiver. This is why we ask you to share as much as possible and why we confirm the bill of materials with you before ordering.\n\nPlease send:\n\n- A network diagram or at least the number of sites, floors and closets\n- User and device counts, and wired port requirements\n- Wi-Fi coverage areas and expected user density\n- Internet speeds and redundancy needs\n- Existing Cisco hardware, with model numbers, and any support contract\n- Whether you want Meraki or traditional management\n- Licence and support term required\n\nWe give a written quotation, and it fixes the price. Every order carries a GST invoice, GST-registered buyers can usually claim input credit, and we can work to your purchase order. Cabling and configuration are not part of a quotation unless stated. For design and deployment support, talk to our [cybersecurity](/services/cybersecurity) and [managed IT services](/managed-it-services) teams.",
     "faqs": [
       {
-        "question": "What is the price of Cisco networking equipment in India?",
+        "question": "What is the price of Cisco switches, firewalls and networking equipment in India?",
         "answer": "Cisco pricing depends on the part numbers, licences and support level, so TechZoid does not show Cisco prices on this site. Send your requirement or bill of materials, and we will send a written quotation. That quotation fixes the price, and we invoice with GST."
       },
       {
@@ -229,13 +229,18 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
       {
         "href": "/services/cybersecurity",
         "label": "Cybersecurity services"
+      },
+      {
+        "href": "/enterprise-it-hardware",
+        "label": "Servers and network equipment"
       }
-    ]
+    ],
+    "seoTitle": "Cisco Switches India – Meraki, Firewall Reseller | TechZoid"
   },
   "dell": {
     "slug": "dell",
     "displayName": "Dell",
-    "description": "Dell PowerEdge servers, PowerStore storage and Precision workstations for Indian offices from a Dell reseller. GST invoice on every order. Request a quote.",
+    "description": "Dell PowerEdge servers, PowerStore storage and Precision workstations for Indian offices from a Dell reseller. GST invoice supplied. Get a quote today.",
     "intro": "Dell is the name most Indian IT heads reach for first when a server room needs new hardware. Its enterprise range is built around PowerEdge servers in rack and tower form, PowerStore for shared storage, and Precision workstations for design and engineering. Between them they cover the file server in a branch office, the virtualisation cluster in a head office and the workstation under an engineer's desk.\n\nThe TechZoid catalogue carries real Dell listings: eight PowerEdge rack models, three PowerEdge tower models, PowerStore storage and the Precision workstation. We do not list Dell laptops, desktops or monitors, so this page is about data-centre and workstation hardware only. None of it carries a price on the website. A server is quoted to configuration and quantity, because processors, memory, drive bays, network cards, power supplies and support term all change the figure, and a single displayed number would only mislead.\n\nIn practice the catalogue pages work as a shortlist. Pick the models that fit, note what you want changed, and send it to us. We come back with a written quotation, and that document fixes the price. Every order carries a GST invoice, which GST-registered buyers can usually claim as input credit.\n\nTechZoid is a Dell reseller, and that is all we claim. We quote and supply, we help you put the specification together, and we can include the operating system, virtualisation licensing, database licences and backup on the same quotation, so the purchase order is raised once. If you are comparing Dell against another server maker for the same project, the [HP](/brands/hp) and [HPE](/brands/hpe) hubs and our [IT procurement service](/services/it-procurement) page cover the alternatives and how multi-line purchases are handled.",
     "lines": [
       {
@@ -259,7 +264,7 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
     "buying": "Dell hardware on TechZoid is quoted, never priced on the page. The listings tell you what the server is; the quotation tells you what it costs for your configuration and quantity.\n\n### From catalogue page to quotation\n\n1. Open the listings you are considering, for instance the [PowerEdge R760](/products/dell-poweredge-r760) or the [PowerEdge T360](/products/dell-poweredge-t360).\n2. Send us the models, quantities and any changes to memory, drives, network or support term through the [enquiry form](/enquiry).\n3. We reply with a written quotation. That is the price; nothing on the website is.\n4. You raise a purchase order against the quotation and we invoice with GST.\n\n### Warranty and ProSupport\n\nServers normally come with a manufacturer warranty, and Dell offers higher service levels, including its ProSupport range, as upgrades. The exact term, response commitment and onsite coverage depend on the model, the level chosen at the time of order and the location. Tell us the cities where the hardware will sit, and we will state the support terms in the quotation so they are on record before you commit.\n\n### Operating system, virtualisation and database on one quotation\n\nA server is rarely useful until it is licensed. TechZoid supplies Microsoft licensing, so you can ask for [Windows Server 2025 Standard](/products/windows-server-2025-standard) for physical or lightly virtualised hosts, [Windows Server 2025 Datacenter](/products/windows-server-2025-datacenter) for heavily virtualised hosts, [user CALs](/products/windows-server-cal-user) for the people who connect, and [SQL Server 2022 Standard](/products/sql-server-2022-standard) where a database is needed. Licensing rules depend on core counts, so give us the processor configuration and we will size the licences to the hardware.\n\n### Backup and recovery\n\nA new server needs a recovery plan from day one. Add [backup software](/backup-software) to the same quotation, or read about our [backup and disaster recovery service](/services/backup-disaster-recovery) if you want help designing it.\n\n### Tenders and purchase orders\n\nFor government, university and public-sector tenders, send the specification and the delivery and warranty clauses. We quote against a written specification and issue a GST invoice, so the quotation and invoice can go into your PO file. Staged delivery across locations can be discussed and recorded in the quotation.\n\n### Information that speeds up the quote\n\n- Models from the catalogue, with quantities.\n- Workload, memory, drive capacity and network needs.\n- Operating system, virtualisation and database licences required.\n- Support term and onsite requirements.\n- Delivery locations, and your GST number for the invoice.",
     "faqs": [
       {
-        "question": "Do you list Dell laptops, desktops or monitors?",
+        "question": "Do you sell Dell computers, Latitude laptops, desktops or monitors?",
         "answer": "No. The Dell listings on this website are PowerEdge rack and tower servers, PowerStore storage and the Precision workstation. For laptops see our business laptops page, or send an enquiry for anything else and we will say whether we can quote it."
       },
       {
@@ -303,13 +308,22 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
       {
         "href": "/backup-software",
         "label": "Backup software"
+      },
+      {
+        "href": "/enterprise-it-hardware",
+        "label": "Buying a server for your office"
+      },
+      {
+        "href": "/microsoft-licensing",
+        "label": "Microsoft licensing programmes explained"
       }
-    ]
+    ],
+    "seoTitle": "Dell Reseller India – Servers, Workstations | TechZoid"
   },
   "fortinet": {
     "slug": "fortinet",
     "displayName": "Fortinet",
-    "description": "Fortinet reseller in India: FortiGate firewalls, switches, Wi-Fi and logging, quoted with a GST invoice. Share your sites and users for a written quote.",
+    "description": "Fortinet reseller in India: FortiGate firewalls, switches, Wi-Fi and logging, quoted with a GST invoice. Share your sites and users. Get a quote today.",
     "intro": "Fortinet is best known in business IT for the FortiGate firewall, a single appliance that combines routing, firewalling, VPN, web filtering and intrusion prevention, and for a wider family of products that are meant to be managed together under what Fortinet calls the Security Fabric. Because the same operating system runs across the range, a small branch box and a data-centre firewall are configured in a recognisably similar way, which is why the brand appeals to organisations with many sites.\n\nIn India the typical Fortinet buyer is a multi-branch business: a manufacturer with a head office and several plants, a hospital group, a school or college chain, a logistics company, a bank branch network or a government office that must connect many small locations securely. It is also common with managed service providers who want one platform across customers. Smaller firms with a single office buy it too, usually when they have outgrown the router-plus-antivirus setup.\n\nTechZoid is a Fortinet reseller. The Fortinet hardware listed on this site carries no price; every requirement is quoted, because Fortinet purchases depend on the exact model, the subscription bundle and the support level. You tell us your sites, users and internet links, we prepare a written quotation covering hardware, subscriptions and support, and that quotation fixes the price. Orders are invoiced with GST, and we can put Fortinet on the same purchase order as your other [firewall and network security](/firewall-security) items. If you are still comparing brands, read our [firewall brand comparison](/blog/top-firewall-brands-india-fortinet-sophos-sonicwall-cisco) first, then [request a quotation](/enquiry).",
     "lines": [
       {
@@ -341,7 +355,7 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
     "buying": "Fortinet is bought as hardware plus subscriptions. The appliance is a one-time purchase, and the security features and support run on time-bound contracts, typically for one, three or five years. FortiGuard subscriptions supply threat updates for functions such as intrusion prevention and web filtering, and FortiCare is the support and hardware-replacement entitlement. When a subscription lapses the box continues to route traffic, but the security feeds stop updating, so renewal dates need to be tracked. We can keep that renewal calendar for you through our [licence management](/services/licence-management) service.\n\nFortinet offers its subscriptions both individually and as bundles. A bundle is simpler to buy and renew, while a-la-carte selection can suit a site that needs only a few functions. Longer terms are usually quoted as a single upfront payment, which helps when the budget is approved once. Ask us to quote more than one term so you can compare the options side by side.\n\nTo prepare a quotation we need:\n\n- The number of sites and the number of users or devices at each\n- Internet link speeds, and whether you have more than one provider\n- Whether you need high availability (two units) at any site\n- Existing firewall make and model, if you are replacing one\n- Features you want switched on: VPN, web filtering, sandboxing, email security\n- Whether switches, access points or central logging are also required\n- Preferred subscription term\n\nWe issue a written quotation, and its figures, not any website number, fix the price. On order we raise a GST invoice and can work to your purchase order, including one order that covers Fortinet and other brands. GST-registered buyers can usually claim input credit. For installation and migration, [endpoint management](/services/endpoint-management) and cybersecurity teams at TechZoid can be engaged separately, and the scope would be agreed in writing. Start from the [enquiry form](/enquiry).",
     "faqs": [
       {
-        "question": "How much does a Fortinet firewall cost in India?",
+        "question": "What is the Fortinet firewall price in India?",
         "answer": "There is no single figure because the cost depends on the model, the subscription bundle and the term you choose. TechZoid does not list Fortinet prices on this site. Send us your site count, users and link speeds and we will prepare a written quotation for hardware and subscriptions. That quotation fixes the price."
       },
       {
@@ -385,8 +399,13 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
       {
         "href": "/services/cybersecurity",
         "label": "Cybersecurity services"
+      },
+      {
+        "href": "/blog/how-to-choose-business-firewall-hardware-india",
+        "label": "Choosing firewall hardware"
       }
-    ]
+    ],
+    "seoTitle": "Fortinet Firewall India – FortiGate Reseller | TechZoid"
   },
   "google-workspace": {
     "slug": "google-workspace",
@@ -465,7 +484,7 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
   "hp": {
     "slug": "hp",
     "displayName": "HP",
-    "description": "HP business desktops, workstations and notebooks for Indian offices from an HP reseller. Quoted to configuration, GST invoice on every order. Get a quote.",
+    "description": "HP business desktops, workstations and notebooks for Indian offices from an HP reseller. Quoted to configuration. GST invoice supplied. Get a quote today.",
     "intro": "HP is the brand most Indian offices already have somewhere in the building. Its business range covers entry notebooks for everyday staff, compact and tower desktops for fixed desks, all-in-one machines for reception and counters, and Z-series workstations for design and engineering. Few other manufacturers let you cover that many roles with one family of machines, one set of drivers and one support relationship.\n\nUnlike some of the brands on this site, HP has real listings in the TechZoid catalogue. You can browse the Pro and Elite desktops, the ProOne all-in-one, the Z workstations and the HP 240, 245, 250 and 255 business notebooks, and read the specification on each page. What you will not find is a price. All HP hardware is quoted to configuration and quantity, because memory, storage, operating system and warranty change the figure and because a fleet order is priced differently from a single unit.\n\nIn practice that means the catalogue pages work as a shortlist. Pick the models that fit, note the variations you want, and send them to us. We come back with a written quotation, and that document fixes the price. Every order carries a GST invoice, which GST-registered buyers can usually claim as input credit.\n\nTechZoid is an HP reseller, nothing grander than that, and we are straightforward about what it means: we quote and supply, we help you put the specification together, and we can include Microsoft licensing on the same document. Offices in government and education tend to use the desktops and the 250 and 255 notebooks; design studios and engineering teams look at the Z range. If you are weighing HP against another make for a tender, see our [business laptops](/business-laptops) page and the [Lenovo](/brands/lenovo) and [Acer](/brands/acer) hubs.",
     "lines": [
       {
@@ -509,8 +528,8 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
         "answer": "Yes. Every TechZoid order carries a GST invoice. GST-registered buyers can usually claim input credit; check your own treatment with your accountant."
       },
       {
-        "question": "Can I order HP desktops with FreeDOS?",
-        "answer": "You can ask for FreeDOS in the enquiry, which suits teams that image machines from a licensed Windows build. Make sure you hold enough Windows licences, or ask us to quote them with the hardware."
+        "question": "Which HP laptop is best for business, and what does HP's corporate range cover?",
+        "answer": "There is no single best model: choose by workload, weight and warranty. The HP models we quote include notebooks such as the HP 250R, 255, 240R and 245 G10, plus business desktops and workstations. See our [business laptops guide](/business-laptops) and ask for the configuration you need."
       },
       {
         "question": "What is the difference between the Pro and Elite desktops?",
@@ -541,8 +560,17 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
       {
         "href": "/services/it-procurement",
         "label": "IT procurement service"
+      },
+      {
+        "href": "/blog/business-laptop-buying-guide-india",
+        "label": "How to choose business laptops"
+      },
+      {
+        "href": "/enterprise-it-hardware",
+        "label": "Servers and workstations"
       }
-    ]
+    ],
+    "seoTitle": "HP Reseller India – Business Laptops, Desktops | TechZoid"
   },
   "kaspersky": {
     "slug": "kaspersky",
@@ -625,7 +653,7 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
   "lenovo": {
     "slug": "lenovo",
     "displayName": "Lenovo",
-    "description": "Lenovo ThinkPad, ThinkCentre and ThinkStation for Indian offices from a Lenovo reseller. Quoted to configuration, GST invoice on every order. Request a quote.",
+    "description": "Lenovo ThinkBook, ThinkPad, ThinkCentre and ThinkStation for Indian offices from a Lenovo reseller. Quoted to configuration. GST invoice. Get a quote today.",
     "intro": "Lenovo is one of the largest PC makers in the world, and in business IT it is best known for the ThinkPad notebook, the ThinkCentre desktop and the ThinkStation workstation. Those three names are what most Indian IT heads mean when they say \"Lenovo\" in a purchase discussion: machines that are specified for a fleet, imaged once and expected to run for several years without much attention.\n\nThe buyers we see asking for Lenovo in India are fairly consistent. Banks, insurers and professional-services firms standardise on ThinkPad for staff who travel. Government departments and public-sector units buy ThinkCentre desktops by the hundred for offices and labs. Engineering colleges and design studios ask for ThinkStation when a workstation has to run CAD, simulation or rendering. Smaller companies usually start with one or two ThinkPad models and grow the fleet from there.\n\nTechZoid is a Lenovo reseller, and we supply it the way we supply the rest of our hardware: by quotation. We do not hold Lenovo machines in the catalogue on this website, so there is no stock to promise and no price to show. You send us the quantity and the configuration you want, we obtain a written quotation, and the price on that document is the price. Every order carries a GST invoice, which GST-registered buyers can usually claim as input credit.\n\nBecause we also supply Microsoft licensing, the operating system, Microsoft 365 and any backup software can sit on the same quotation as the hardware. That is useful when a purchase order has to be raised once, and when the person receiving the machines wants one supplier to ask about activation. If you are comparing brands for the same tender, our [business laptops](/business-laptops) page and the [HP](/brands/hp) and [Acer](/brands/acer) hubs cover the alternatives.",
     "lines": [
       {
@@ -665,8 +693,8 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
         "answer": "Every TechZoid order carries a GST invoice. GST-registered buyers can usually claim the input credit, though you should confirm treatment with your own accountant."
       },
       {
-        "question": "Should I buy ThinkPad or ThinkCentre?",
-        "answer": "Choose by how the person works. ThinkPad suits people who move between locations; ThinkCentre suits fixed desks and is usually simpler to maintain across a branch network. Many offices buy both and keep one standard for each role."
+        "question": "Should I buy ThinkPad, ThinkBook or ThinkCentre?",
+        "answer": "Choose by how the person works. ThinkPad and ThinkBook are laptops for people who move between locations, with ThinkBook aimed at small and growing companies; ThinkCentre suits fixed desks and ThinkStation heavier workstation work. Tell us the model you want, such as ThinkBook 14, and we quote to configuration."
       },
       {
         "question": "Can Windows 11 Pro and Microsoft 365 be on the same quotation?",
@@ -697,13 +725,18 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
       {
         "href": "/services/it-procurement",
         "label": "IT procurement service"
+      },
+      {
+        "href": "/blog/business-laptop-buying-guide-india",
+        "label": "How to choose business laptops"
       }
-    ]
+    ],
+    "seoTitle": "Lenovo Reseller India – ThinkBook, ThinkPad | TechZoid"
   },
   "sonicwall": {
     "slug": "sonicwall",
     "displayName": "SonicWall",
-    "description": "SonicWall reseller in India for TZ and NSa firewalls, Capture Client and secure remote access, with GST invoice. Send your site details for a written quote.",
+    "description": "SonicWall reseller in India for TZ and NSa firewalls, Capture Client and secure remote access. GST invoice supplied. Send site details. Get a quote today.",
     "intro": "SonicWall has been making firewalls for a long time, and its range is built around a simple idea: put a capable security appliance in every office, from a five-person branch to a head office, and let the same subscriptions protect all of them. It is well known for the TZ series for small and branch offices, the NSa series for mid-sized networks, and a set of remote-access and endpoint products around them.\n\nBuyers in India are often small and mid-sized organisations: retail chains with shops that need a secure link to head office, CA and law firms, schools, hospitals, hotels and factories with a modest IT team. SonicWall also has a long history with managed service providers, who value that the product is straightforward to deploy at many customer locations. The appeal is a dependable perimeter without a complicated platform to learn.\n\nTechZoid is a SonicWall reseller. The SonicWall hardware families listed on this site carry no price; each requirement is quoted in writing. Tell us the sites and users you need to protect, and we will send a written quotation for the appliance, the security subscriptions and support. The quotation fixes the price, and orders carry a GST invoice. See our wider [firewall and network security](/firewall-security) range, or [send an enquiry](/enquiry) directly.",
     "lines": [
       {
@@ -779,13 +812,18 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
       {
         "href": "/services/cybersecurity",
         "label": "Cybersecurity services"
+      },
+      {
+        "href": "/blog/how-to-choose-business-firewall-hardware-india",
+        "label": "Choosing firewall hardware"
       }
-    ]
+    ],
+    "seoTitle": "SonicWall Firewall India – TZ, NSa Reseller | TechZoid"
   },
   "sophos": {
     "slug": "sophos",
     "displayName": "Sophos",
-    "description": "Sophos reseller in India for firewalls, Intercept X endpoint protection and managed detection, with a GST invoice. Tell us your users and sites for a quote.",
+    "description": "Sophos reseller in India for firewalls, Intercept X endpoint protection and managed detection. GST invoice supplied. Get a quote today for users and sites.",
     "intro": "Sophos is a security brand with two strong halves that are designed to work together: network firewalls and endpoint protection, both managed from a cloud console called Sophos Central. That pairing is the main reason Indian buyers shortlist it. A school, a clinic group, a mid-sized manufacturer or a professional-services firm often has one or two IT staff, and a single web console for the firewall, laptops and servers saves real time compared with running separate tools.\n\nThe kind of organisation that buys Sophos tends to be a small or mid-sized business that wants strong protection without building a security operations team. Some add a managed detection and response service so that Sophos analysts watch alerts around the clock, which helps firms with no night-shift IT cover. Larger organisations use it too, but the sweet spot is the lean IT department.\n\nTechZoid is a Sophos reseller. The Sophos hardware listed on this site (firewalls, access points, switches and remote Ethernet devices) carries no price, and Sophos software such as endpoint protection is quoted on request; every requirement is quoted in writing. We ask how many users, devices and sites you have, then send a written quotation that fixes the price, with a GST invoice on order. Sophos firewalls sit in our [firewall and network security](/firewall-security) range and Sophos endpoint products in [antivirus and endpoint security](/antivirus-endpoint-security). To start, use the [enquiry form](/enquiry).",
     "lines": [
       {
@@ -817,7 +855,7 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
     "buying": "Sophos is sold on subscription. Endpoint, email, MDR and the firewall's security services are licensed for a term, normally one to three years, and renewed afterwards. Firewall hardware, where bought, is a one-time purchase and the firewall's security features are licensed on top. Sophos has offered these as packaged bundles for firewalls as well as individual modules, so ask us to quote both a bundle and a-la-carte version if you are unsure which fits.\n\nEndpoint licences are counted per user or per device, and servers are counted separately. Check how your quotation counts each so that adding a new joiner does not become a surprise. A Sophos Central account holds your licences, so we will help you set up the account against your organisation and activate the seats you have bought. If your licences expire, protection updates stop, so keep a renewal date on file; our [licence management](/services/licence-management) service can track it.\n\nSend us the following for a quotation:\n\n1. Number of users and devices, split between laptops, desktops and servers\n2. Operating systems in use, Windows, macOS or Linux\n3. Number of offices and internet speeds, if a firewall is included\n4. Existing security software you plan to replace\n5. Whether you want MDR, email security or ZTNA\n6. Term required, one year or longer\n\nA written quotation fixes the price, and we invoice with GST. GST-registered buyers can usually claim input credit. We work to purchase orders and can combine Sophos with other brands on one order. If you need help rolling agents out to devices, our [endpoint management](/services/endpoint-management) service can be scoped separately.",
     "faqs": [
       {
-        "question": "What is the price of Sophos in India?",
+        "question": "What is the Sophos firewall price in India?",
         "answer": "It depends on the product, the number of users or devices and the term. We do not publish Sophos prices: the Sophos hardware families are listed on this site without prices, and software such as endpoint protection is quoted on request. Share your headcount, device mix and any firewall needs through the enquiry form and we will send a written quotation, which is the price that applies."
       },
       {
@@ -862,6 +900,7 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
         "href": "/services/endpoint-management",
         "label": "Endpoint management services"
       }
-    ]
+    ],
+    "seoTitle": "Sophos Firewall India – Reseller & Quote | TechZoid"
   }
 };

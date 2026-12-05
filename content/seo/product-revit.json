@@ -64,7 +64,7 @@
  "sysreq": "- Windows 11 or Windows 10, 64-bit only; there is no macOS release\n- 16 GB RAM is the minimum; 32 GB or more for large models, which is the single biggest performance factor\n- A DirectX 11 capable GPU with 4 GB VRAM or more; a top-tier card is rarely where the budget should go\n- SSD storage strongly recommended for local models and caches\n- Single-thread processor speed matters more than core count for most work\n- Confirm current requirements on Autodesk's published page before buying hardware",
  "faqs": [
   {
-   "question": "How much does Revit cost in India?",
+   "question": "How much does Revit software cost in India?",
    "answer": "Revit costs {{annual:revit}} excluding GST, or {{gst:revit}} per year including 18% GST, for one named user. Prices are indicative until a written quotation fixes them."
   },
   {
@@ -91,7 +91,8 @@
  "related": [
   "autodesk-revit-lt",
   "aec-collection",
-  "autocad"
+  "autocad",
+  "autodesk-navisworks-simulate"
  ],
  "needsVerification": [
   "Revit LT described as 'simplified 3D BIM tool' (catalogue); no specific LT-vs-Revit feature differences claimed beyond that.",

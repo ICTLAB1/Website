@@ -51,7 +51,7 @@
  "sysreq": "- Operating system: Windows 11 or Windows 10, 64-bit only. There is no Mac version.\n- Memory: 32 GB RAM is recommended for large corridors\n- Graphics: a DirectX 12 capable GPU\n- Large survey, point cloud and corridor models reward fast storage and a strong processor, though we do not quote specific figures here\n- Autodesk publishes its current system requirements per release. Confirm them on Autodesk's published page before you order hardware, because a subscription is only useful on a machine that runs it well.",
  "faqs": [
   {
-   "question": "What is the Civil 3D price in India for one user?",
+   "question": "What is the Civil 3D (3D civil AutoCAD) price in India for one user?",
    "answer": "The annual single-user subscription is {{price:autodesk-civil-3d}} excluding GST, or {{gst:autodesk-civil-3d}} with 18% GST. The website figure is indicative, and the written quotation fixes the price. Ask for a quotation if you also want multi-year terms or a comparison with the AEC Collection."
   },
   {

@@ -1,7 +1,7 @@
 {
  "slug": "sophos",
  "displayName": "Sophos",
- "description": "Sophos reseller in India for firewalls, Intercept X endpoint protection and managed detection, with a GST invoice. Tell us your users and sites for a quote.",
+ "description": "Sophos reseller in India for firewalls, Intercept X endpoint protection and managed detection. GST invoice supplied. Get a quote today for users and sites.",
  "intro": "Sophos is a security brand with two strong halves that are designed to work together: network firewalls and endpoint protection, both managed from a cloud console called Sophos Central. That pairing is the main reason Indian buyers shortlist it. A school, a clinic group, a mid-sized manufacturer or a professional-services firm often has one or two IT staff, and a single web console for the firewall, laptops and servers saves real time compared with running separate tools.\n\nThe kind of organisation that buys Sophos tends to be a small or mid-sized business that wants strong protection without building a security operations team. Some add a managed detection and response service so that Sophos analysts watch alerts around the clock, which helps firms with no night-shift IT cover. Larger organisations use it too, but the sweet spot is the lean IT department.\n\nTechZoid is a Sophos reseller. The Sophos hardware listed on this site (firewalls, access points, switches and remote Ethernet devices) carries no price, and Sophos software such as endpoint protection is quoted on request; every requirement is quoted in writing. We ask how many users, devices and sites you have, then send a written quotation that fixes the price, with a GST invoice on order. Sophos firewalls sit in our [firewall and network security](/firewall-security) range and Sophos endpoint products in [antivirus and endpoint security](/antivirus-endpoint-security). To start, use the [enquiry form](/enquiry).",
  "lines": [
   {
@@ -33,7 +33,7 @@
  "buying": "Sophos is sold on subscription. Endpoint, email, MDR and the firewall's security services are licensed for a term, normally one to three years, and renewed afterwards. Firewall hardware, where bought, is a one-time purchase and the firewall's security features are licensed on top. Sophos has offered these as packaged bundles for firewalls as well as individual modules, so ask us to quote both a bundle and a-la-carte version if you are unsure which fits.\n\nEndpoint licences are counted per user or per device, and servers are counted separately. Check how your quotation counts each so that adding a new joiner does not become a surprise. A Sophos Central account holds your licences, so we will help you set up the account against your organisation and activate the seats you have bought. If your licences expire, protection updates stop, so keep a renewal date on file; our [licence management](/services/licence-management) service can track it.\n\nSend us the following for a quotation:\n\n1. Number of users and devices, split between laptops, desktops and servers\n2. Operating systems in use, Windows, macOS or Linux\n3. Number of offices and internet speeds, if a firewall is included\n4. Existing security software you plan to replace\n5. Whether you want MDR, email security or ZTNA\n6. Term required, one year or longer\n\nA written quotation fixes the price, and we invoice with GST. GST-registered buyers can usually claim input credit. We work to purchase orders and can combine Sophos with other brands on one order. If you need help rolling agents out to devices, our [endpoint management](/services/endpoint-management) service can be scoped separately.",
  "faqs": [
   {
-   "question": "What is the price of Sophos in India?",
+   "question": "What is the Sophos firewall price in India?",
    "answer": "It depends on the product, the number of users or devices and the term. We do not publish Sophos prices: the Sophos hardware families are listed on this site without prices, and software such as endpoint protection is quoted on request. Share your headcount, device mix and any firewall needs through the enquiry form and we will send a written quotation, which is the price that applies."
   },
   {
@@ -84,5 +84,6 @@
   "Confirm Sophos Central is the single console for firewall and endpoint, and MDR availability in India",
   "Confirm licence terms of 1 to 3 years and bundle availability for firewalls",
   "Four Sophos hardware family pages (XGS Series, APX Series access points, Switch Series, SD-RED) were written from general knowledge because sophos.com could not be read from the build environment. Confirm TechZoid quotes them and that the family names and descriptions are current."
- ]
+ ],
+ "seoTitle": "Sophos Firewall India – Reseller & Quote | TechZoid"
 }

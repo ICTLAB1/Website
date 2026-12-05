@@ -73,6 +73,10 @@
   {
    "question": "What happens when an Inventor user leaves the company?",
    "answer": "The subscription is assigned to a named user, but it can be unassigned and given to another person. It is not a perpetual licence for a machine. Add seat reclamation to your exit checklist, and ask us if you need help reassigning."
+  },
+  {
+   "question": "Is Autodesk AutoCAD Inventor the same as AutoCAD?",
+   "answer": "No. Inventor is a separate Autodesk product for 3D mechanical design, while AutoCAD is Autodesk's tool for 2D drafting and general 3D. People who search for \"AutoCAD Inventor\" usually want Inventor. See [AutoCAD](/products/autocad) if you need 2D drafting."
   }
  ],
  "related": [
