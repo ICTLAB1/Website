@@ -14,6 +14,7 @@ import { M365PlanPicker } from "@/components/marketing/pickers";
 import { leadPageFor } from "@/lib/lead-pages";
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
 import { PartnerShowcase } from "@/components/marketing/partner-showcase";
+import { WhyUsBand } from "@/components/marketing/why-us-band";
 import { HubIndex } from "@/components/marketing/hub-index";
 import { AnswerBlock } from "@/components/marketing/answer-block";
 import { BrandShelf } from "@/components/marketing/brand-shelf";
@@ -154,6 +155,9 @@ export async function CmsPage({ slug }: { slug: string }) {
 
       {/* The company pages that say who the business is and what it is accredited for. */}
       {["about", "enterprise", "microsoft", "adobe", "autodesk"].includes(slug) ? <PartnerShowcase /> : null}
+
+      {/* The reasons to work with us and a number to call, under the company and solution pages. */}
+      {["about", "enterprise"].includes(slug) || slug.startsWith("solutions/") ? <WhyUsBand /> : null}
 
       {/* The three hubs link every product under them and the articles about the same subject. */}
       <HubIndex slug={slug} />
