@@ -4,8 +4,8 @@ import type { ContentMigration } from "./types";
  * Product logos supplied by the business for six Microsoft product families, set over the
  * generic tile from `2026-12-product-tiles`.
  *
- * These are Microsoft product marks, not TechZoid artwork. They are shown on Microsoft
- * products only, as the business supplied them; whether their use is covered by the
+ * These are Microsoft, Adobe and Autodesk product marks, not TechZoid artwork. Each is
+ * shown only on its own brand's products, as the business supplied it; whether their use is covered by the
  * business's Microsoft partner terms is for the business to confirm.
  */
 const LOGOS: Record<string, string[]> = {
@@ -21,6 +21,12 @@ const LOGOS: Record<string, string[]> = {
     "windows-server-rds-cal-device",
     "windows-server-rds-cal-user",
   ],
+  "adobe-indesign": ["adobe-indesign-teams"],
+  autocad: ["autocad"],
+  revit: ["revit"],
+  "autodesk-fusion": ["fusion-360", "autodesk-fusion-for-design", "autodesk-fusion-for-manufacturing", "autodesk-fusion-contributor"],
+  "autodesk-aec-collection": ["aec-collection"],
+  "autodesk-maya": ["maya"],
   "sql-server": ["sql-server-2022-device-cal", "sql-server-2022-enterprise", "sql-server-2022-standard", "sql-server-2022-user-cal"],
 };
 
