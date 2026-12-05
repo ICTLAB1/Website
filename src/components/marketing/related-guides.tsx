@@ -140,7 +140,7 @@ export async function RelatedGuides({ path, slugs: given, heading = "Related gui
       <ul className="mt-4 grid gap-x-8 gap-y-2 md:grid-cols-2">
         {posts.map((post) => (
           <li key={post.slug}>
-            <Link href={`/blog/${post.slug}`} className="inline-block py-1 text-[15px] text-accent-700 underline underline-offset-2 hover:text-accent-800">
+            <Link href={`/blog/${post.slug}`} className="inline-block py-1 text-[16.5px] text-accent-700 underline underline-offset-2 hover:text-accent-800">
               {post.title}
             </Link>
           </li>

@@ -57,12 +57,12 @@ export default async function BuyConfirmedPage({ searchParams }: PageProps) {
 
         {reference ? (
           <div className="mt-6 inline-block rounded-(--radius-lg) border border-line bg-surface-muted px-6 py-4">
-            <p className="text-[12px] uppercase tracking-wide text-ink-500">Your order reference</p>
+            <p className="text-[13.5px] uppercase tracking-wide text-ink-500">Your order reference</p>
             <p className="mt-1 font-mono text-[20px] font-semibold text-graphite-900">{reference}</p>
           </div>
         ) : null}
 
-        <p className="mt-6 text-[15px] leading-relaxed text-ink-600">
+        <p className="mt-6 text-[16.5px] leading-relaxed text-ink-600">
           {paid
             ? "Thank you. Your payment has cleared and your order is confirmed. We have sent a receipt to the email address you gave us."
             : outcome === "awaiting_payment"
@@ -71,8 +71,8 @@ export default async function BuyConfirmedPage({ searchParams }: PageProps) {
         </p>
 
         <div className="mt-8 rounded-(--radius-lg) border border-line bg-white p-6 text-left">
-          <h2 className="text-[15px] font-semibold text-graphite-900">What happens next</h2>
-          <ol className="mt-4 space-y-3 text-[14px] leading-relaxed text-ink-600">
+          <h2 className="text-[16.5px] font-semibold text-graphite-900">What happens next</h2>
+          <ol className="mt-4 space-y-3 text-[16px] leading-relaxed text-ink-600">
             <li className="flex gap-3">
               <span className="font-semibold text-accent-700">1.</span>
               We confirm availability and the licensing terms for your configuration.
@@ -92,7 +92,7 @@ export default async function BuyConfirmedPage({ searchParams }: PageProps) {
         </div>
 
         {config.email.sales ? (
-          <p className="mt-6 text-[14px] text-ink-600">
+          <p className="mt-6 text-[16px] text-ink-600">
             Questions?{" "}
             <a
               href={`mailto:${config.email.sales}`}
@@ -111,7 +111,7 @@ export default async function BuyConfirmedPage({ searchParams }: PageProps) {
           </ButtonLink>
         </div>
 
-        <p className="mt-6 text-[13px] text-ink-500">
+        <p className="mt-6 text-[15px] text-ink-500">
           Ordered without an account?{" "}
           <Link href="/register" className="text-accent-700 underline underline-offset-2">
             Create one

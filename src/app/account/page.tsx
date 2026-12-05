@@ -46,7 +46,7 @@ export default async function AccountOverviewPage({
   return (
     <div className="space-y-10">
       {justVerified ? (
-        <p className="rounded-(--radius-md) border border-success-600/40 bg-success-50 px-4 py-3 text-[14px] text-ink-700">
+        <p className="rounded-(--radius-md) border border-success-600/40 bg-success-50 px-4 py-3 text-[16px] text-ink-700">
           <strong className="text-graphite-900">Your email address is confirmed.</strong> You can
           now request quotations, accept them and place orders.
         </p>
@@ -61,7 +61,7 @@ export default async function AccountOverviewPage({
               href={tile.href}
               className="rounded-(--radius-lg) border border-line bg-white p-5 transition-colors hover:border-graphite-300"
             >
-              <p className="text-[13px] text-ink-500">{tile.label}</p>
+              <p className="text-[15px] text-ink-500">{tile.label}</p>
               <p className="mt-1.5 text-[26px] font-semibold leading-none text-graphite-900 tabular-nums">
                 {tile.value}
               </p>
@@ -74,7 +74,7 @@ export default async function AccountOverviewPage({
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 className="text-[1.15rem]">Recent enquiries</h2>
           {enquiries.length > 0 ? (
-            <Link href="/account/enquiries" className="text-[13px] font-medium text-accent-700 hover:underline">
+            <Link href="/account/enquiries" className="text-[15px] font-medium text-accent-700 hover:underline">
               View all
             </Link>
           ) : null}
@@ -95,10 +95,10 @@ export default async function AccountOverviewPage({
                   className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 hover:bg-surface-muted"
                 >
                   <span>
-                    <span className="block font-mono text-[13px] font-medium text-graphite-900">
+                    <span className="block font-mono text-[15px] font-medium text-graphite-900">
                       {enquiry.reference}
                     </span>
-                    <span className="mt-0.5 block text-[13px] text-ink-500">
+                    <span className="mt-0.5 block text-[15px] text-ink-500">
                       {enquiry._count.items} {enquiry._count.items === 1 ? "product" : "products"} ·{" "}
                       {formatDate(enquiry.createdAt)}
                     </span>
@@ -113,7 +113,7 @@ export default async function AccountOverviewPage({
 
       <section className="rounded-(--radius-lg) border border-line bg-surface-muted p-6">
         <h2 className="text-[1.1rem]">Need something?</h2>
-        <p className="mt-2 text-[14px] leading-relaxed text-ink-600">
+        <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
           Add products to an enquiry for a consolidated quotation, or raise a support ticket if
           something is not working as expected.
         </p>

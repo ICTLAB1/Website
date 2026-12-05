@@ -49,7 +49,7 @@ export function ErrorState({
       <Heading className="text-base font-semibold text-danger-700">{title}</Heading>
       {description ? <p className="mt-2 text-sm text-ink-700">{description}</p> : null}
       {correlationId ? (
-        <p className="mt-3 font-mono text-[12px] text-ink-500">
+        <p className="mt-3 font-mono text-[13.5px] text-ink-500">
           Reference: {correlationId}
         </p>
       ) : null}

@@ -30,7 +30,7 @@ export function PartnerNav() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "block rounded-(--radius-md) px-3.5 py-2 text-[14px] font-medium",
+                  "block rounded-(--radius-md) px-3.5 py-2 text-[16px] font-medium",
                   active ? "bg-graphite-900 text-white" : "text-ink-600 hover:bg-surface-muted",
                 )}
               >

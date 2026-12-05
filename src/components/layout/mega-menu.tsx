@@ -215,7 +215,7 @@ export function MegaMenu({ nav }: { nav: PrimaryNavItem[] }) {
                         {" "}
                         <span
                           aria-hidden="true"
-                          className="ml-0.5 inline-flex min-w-5 items-center justify-center rounded-full bg-accent-700 px-1.5 text-[11px] font-semibold leading-5 text-white"
+                          className="ml-0.5 inline-flex min-w-5 items-center justify-center rounded-full bg-accent-700 px-1.5 text-[12.5px] font-semibold leading-5 text-white"
                         >
                           {item.badge}
                         </span>

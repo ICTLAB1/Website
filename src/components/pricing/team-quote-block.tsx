@@ -25,7 +25,7 @@ export function TeamQuoteBlock({ product }: { product?: string }) {
             <h2 id="team-quote-heading" className="text-[1.25rem] font-bold text-graphite-900">
               Buying for your team?
             </h2>
-            <ul className="mt-3 grid gap-x-8 gap-y-2 text-[15px] text-ink-700 sm:grid-cols-2">
+            <ul className="mt-3 grid gap-x-8 gap-y-2 text-[16.5px] text-ink-700 sm:grid-cols-2">
               {POINTS.map((point) => (
                 <li key={point} className="flex gap-2">
                   <span aria-hidden="true" className="text-accent-700">✓</span>

@@ -21,7 +21,7 @@ export function PlansTab({ productName, plans }: { productName: string; plans: P
   const rows = plans.filter((plan) => effectivePriceMinor(plan.listPriceMinor, plan.salePriceMinor) > 0);
   if (rows.length === 0) {
     return (
-      <div className="max-w-3xl text-[15px] text-ink-700">
+      <div className="max-w-3xl text-[16.5px] text-ink-700">
         <p>{productName} is quoted to your requirement.</p>
         <div className="mt-4">
           <QuoteJumpLink product={productName}>Get a quote</QuoteJumpLink>

@@ -35,31 +35,31 @@ export default async function AccountEnquiryDetailPage({ params }: PageProps) {
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/account/enquiries" className="text-[13px] text-accent-700 hover:underline">
+        <Link href="/account/enquiries" className="text-[15px] text-accent-700 hover:underline">
           &larr; All enquiries
         </Link>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-mono text-[1.35rem] text-graphite-900">{enquiry.reference}</h2>
           <span className="flex items-center gap-2">
             <StatusBadge status={enquiry.status} />
-            <span className="text-[13px] text-ink-600">{RFQ_STATUS_LABELS[enquiry.status]}</span>
+            <span className="text-[15px] text-ink-600">{RFQ_STATUS_LABELS[enquiry.status]}</span>
           </span>
         </div>
-        <p className="mt-1.5 text-[13px] text-ink-500">
+        <p className="mt-1.5 text-[15px] text-ink-500">
           Submitted {formatDate(enquiry.createdAt)}
         </p>
       </div>
 
       {enquiry.documents.length > 0 ? (
         <section>
-          <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Attached</h3>
+          <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">Attached</h3>
           <DocumentList documents={enquiry.documents} />
         </section>
       ) : null}
 
       {enquiry.requirement ? (
         <section>
-          <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">
+          <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">
             {enquiry.kind === "BOQ" ? "What you uploaded" : "What you asked for"}
           </h3>
           <RequirementSummary value={enquiry.requirement} />
@@ -67,7 +67,7 @@ export default async function AccountEnquiryDetailPage({ params }: PageProps) {
       ) : null}
 
       <section className={enquiry.items.length === 0 ? "hidden" : undefined}>
-        <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Products requested</h3>
+        <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">Products requested</h3>
         <TableWrap>
           <Table>
             <thead>
@@ -82,9 +82,9 @@ export default async function AccountEnquiryDetailPage({ params }: PageProps) {
               {enquiry.items.map((item) => (
                 <Tr key={item.sku}>
                   <Td className="font-medium text-graphite-900">{item.productName}</Td>
-                  <Td className="font-mono text-[12px]">{item.sku}</Td>
+                  <Td className="font-mono text-[13.5px]">{item.sku}</Td>
                   <Td className="tabular-nums">{item.quantity}</Td>
-                  <Td className="text-[13px] text-ink-500">{item.note ?? "—"}</Td>
+                  <Td className="text-[15px] text-ink-500">{item.note ?? "—"}</Td>
                 </Tr>
               ))}
             </tbody>
@@ -94,8 +94,8 @@ export default async function AccountEnquiryDetailPage({ params }: PageProps) {
 
       <section className="grid gap-6 sm:grid-cols-2">
         <div className="rounded-(--radius-lg) border border-line bg-white p-5">
-          <h3 className="text-[15px] font-semibold text-graphite-900">Contact provided</h3>
-          <dl className="mt-4 space-y-2.5 text-[13px]">
+          <h3 className="text-[16.5px] font-semibold text-graphite-900">Contact provided</h3>
+          <dl className="mt-4 space-y-2.5 text-[15px]">
             {[
               ["Company", enquiry.companyName],
               ["Contact", enquiry.contactName],
@@ -114,8 +114,8 @@ export default async function AccountEnquiryDetailPage({ params }: PageProps) {
         </div>
 
         <div className="rounded-(--radius-lg) border border-line bg-white p-5">
-          <h3 className="text-[15px] font-semibold text-graphite-900">Requirements</h3>
-          <p className="mt-3 whitespace-pre-wrap text-[13px] leading-relaxed text-ink-600">
+          <h3 className="text-[16.5px] font-semibold text-graphite-900">Requirements</h3>
+          <p className="mt-3 whitespace-pre-wrap text-[15px] leading-relaxed text-ink-600">
             {enquiry.requirements || "No additional requirements were provided."}
           </p>
         </div>
@@ -123,14 +123,14 @@ export default async function AccountEnquiryDetailPage({ params }: PageProps) {
 
       {crmQuotations.length > 0 ? (
         <section>
-          <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Quotations from your account manager</h3>
+          <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">Quotations from your account manager</h3>
           <CrmQuotationsTable quotations={crmQuotations} href={(id) => `/account/quotes/crm/${id}`} />
         </section>
       ) : null}
 
       {enquiry.quotes.length > 0 ? (
         <section>
-          <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Quotations</h3>
+          <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">Quotations</h3>
           <TableWrap>
             <Table>
               <thead>
@@ -147,7 +147,7 @@ export default async function AccountEnquiryDetailPage({ params }: PageProps) {
                     <Td>
                       <Link
                         href={`/account/quotes/${quote.reference}`}
-                        className="font-mono text-[13px] text-accent-700 hover:underline"
+                        className="font-mono text-[15px] text-accent-700 hover:underline"
                       >
                         {quote.reference}
                       </Link>
@@ -165,8 +165,8 @@ export default async function AccountEnquiryDetailPage({ params }: PageProps) {
         </section>
       ) : crmQuotations.length > 0 ? null : (
         <section className="rounded-(--radius-lg) border border-line bg-surface-muted p-5">
-          <h3 className="text-[15px] font-semibold text-graphite-900">Quotation pending</h3>
-          <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+          <h3 className="text-[16.5px] font-semibold text-graphite-900">Quotation pending</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
             Our team is preparing your quotation. It will appear here and be sent to the email
             address on the enquiry.
           </p>

@@ -97,7 +97,7 @@ export async function Header() {
           <div className="flex min-w-0 shrink flex-col items-start">
             <Logo name={config.tradingName} className="-ml-[11px] min-w-0 shrink" />
             {config.tagline ? (
-              <p className="mt-0.5 hidden text-[12px] font-medium leading-none tracking-wide text-ink-600 sm:block">
+              <p className="mt-0.5 hidden text-[13.5px] font-medium leading-none tracking-wide text-ink-600 sm:block">
                 {config.tagline}
               </p>
             ) : null}

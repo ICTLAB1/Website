@@ -37,7 +37,7 @@ export default async function ClientsPage() {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Customers" }]} />
       <header className="max-w-3xl">
         <h1 className="text-3xl leading-tight sm:text-[2.4rem]">Customers we work with</h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-ink-600">
+        <p className="mt-4 text-[18.5px] leading-relaxed text-ink-600">
           These are organisations that buy software licences and IT hardware from TechZoid. Logos are shown with the
           customer&apos;s permission. Orders are raised against a purchase order and invoiced with GST.
         </p>
@@ -59,15 +59,15 @@ export default async function ClientsPage() {
                 className="max-h-24 max-w-full object-contain"
               />
             </div>
-            <p className="mt-3 text-center text-[14px] font-medium text-graphite-900">{logo.name}</p>
-            {logo.sector ? <p className="text-center text-[12px] text-ink-500">{logo.sector}</p> : null}
+            <p className="mt-3 text-center text-[16px] font-medium text-graphite-900">{logo.name}</p>
+            {logo.sector ? <p className="text-center text-[13.5px] text-ink-500">{logo.sector}</p> : null}
           </li>
         ))}
       </ul>
 
       <section className="mt-14 max-w-3xl">
         <h2 className="text-[1.5rem] font-bold text-graphite-900">Buying for your organisation</h2>
-        <p className="mt-3 text-[16px] leading-relaxed text-ink-600">
+        <p className="mt-3 text-[17.5px] leading-relaxed text-ink-600">
           We quote Microsoft, Adobe, Autodesk and Zoho licences and business hardware on one purchase order. See the{" "}
           <Link className="text-accent-700 underline underline-offset-2" href="/price-list">
             price list

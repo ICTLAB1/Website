@@ -29,7 +29,7 @@ export function RegisterForm({ passwordMinLength, next }: { passwordMinLength: n
           <FormError>
             {error}
             {correlationId ? (
-              <span className="mt-1 block font-mono text-[11px]">Reference: {correlationId}</span>
+              <span className="mt-1 block font-mono text-[12.5px]">Reference: {correlationId}</span>
             ) : null}
           </FormError>
         ) : null}
@@ -65,7 +65,7 @@ export function RegisterForm({ passwordMinLength, next }: { passwordMinLength: n
           />
         </Field>
 
-        <p className="text-[12px] leading-relaxed text-ink-500">
+        <p className="text-[13.5px] leading-relaxed text-ink-500">
           By creating an account you agree to our{" "}
           <Link href="/terms" className="text-accent-700 underline">
             terms of service
@@ -81,7 +81,7 @@ export function RegisterForm({ passwordMinLength, next }: { passwordMinLength: n
           {pending ? "Creating account…" : "Create account"}
         </Button>
 
-        <p className="pt-1 text-[13px] text-ink-500">
+        <p className="pt-1 text-[15px] text-ink-500">
           Already have an account?{" "}
           <Link href="/login" className="text-accent-700 underline underline-offset-2">
             Sign in

@@ -200,12 +200,12 @@ export function ProductCard({
   return (
     <article className="card-hover group flex h-full flex-col rounded-(--radius-lg) border border-line bg-white">
       {!hardware && isWideLogo(product.imageUrl) ? (
-        <div className="flex h-20 items-center justify-center border-b border-line px-4">
+        <div className="flex h-32 items-center justify-center border-b border-line p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={product.imageUrl ?? ""}
             alt={`${product.name} logo`}
-            className="tile-img h-14 w-auto max-w-full object-contain"
+            className="tile-img h-full w-full object-contain"
             loading="lazy"
             decoding="async"
           />

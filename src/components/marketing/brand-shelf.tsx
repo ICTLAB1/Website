@@ -195,12 +195,12 @@ export async function BrandShelf({ slug }: { slug: string }) {
             <h2 id="brand-shelf" className="text-[1.9rem] font-bold text-career-navy">
               {hub.title ?? `All ${hub.name} products and prices`}
             </h2>
-            <p className="mt-1 text-[15px] text-ink-600">
+            <p className="mt-1 text-[16.5px] text-ink-600">
               {hub.only ? `The ${hub.name} products we supply in this range, with` : `Every ${hub.name} product we supply, with`} their price from our catalogue. Where there is no price, ask for today&apos;s
               price on a written quotation with a GST invoice.
             </p>
             {hub.lines && !hub.only ? (
-              <p className="mt-3 text-[14px] text-ink-600">
+              <p className="mt-3 text-[16px] text-ink-600">
                 Product guides:{" "}
                 {hub.lines.map((line, index) => (
                   <span key={line.href}>
@@ -218,7 +218,7 @@ export async function BrandShelf({ slug }: { slug: string }) {
               <Link
                 key={plan.href}
                 href={plan.href}
-                className="inline-flex min-h-11 items-center rounded-(--radius-md) bg-accent-700 px-4 text-[14px] font-medium text-white hover:bg-accent-800"
+                className="inline-flex min-h-11 items-center rounded-(--radius-md) bg-accent-700 px-4 text-[16px] font-medium text-white hover:bg-accent-800"
               >
                 {plan.label}
               </Link>

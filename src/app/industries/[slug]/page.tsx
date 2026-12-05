@@ -211,7 +211,7 @@ export default async function IndustryPage({
               {industry.name}
             </h1>
             <p
-              className={`text-[16px] leading-relaxed ${photo ? "text-graphite-100" : "text-ink-600"}`}
+              className={`text-[17.5px] leading-relaxed ${photo ? "text-graphite-100" : "text-ink-600"}`}
             >
               {industry.summary}
             </p>
@@ -347,7 +347,7 @@ export default async function IndustryPage({
           <ul className="mt-4 grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
             {otherIndustries.map((entry) => (
               <li key={entry.slug}>
-                <Link href={`/industries/${entry.slug}`} className="inline-block py-1 text-[15px] text-accent-700 underline underline-offset-2 hover:text-accent-800">
+                <Link href={`/industries/${entry.slug}`} className="inline-block py-1 text-[16.5px] text-accent-700 underline underline-offset-2 hover:text-accent-800">
                   {entry.name}
                 </Link>
               </li>

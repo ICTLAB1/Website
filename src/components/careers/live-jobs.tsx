@@ -20,7 +20,7 @@ export function JobsSection({ careers }: { careers: Careers }) {
   if (careers.state === "empty") {
     return (
       <div className="rounded-[1rem] border border-dashed border-career-navy/25 bg-career-mist p-6 sm:p-8">
-        <p className="text-[16px] leading-relaxed text-career-navy">
+        <p className="text-[17.5px] leading-relaxed text-career-navy">
           No openings right now. Send your resume to{" "}
           <a
             href={`mailto:${HR_EMAIL}`}
@@ -38,7 +38,7 @@ export function JobsSection({ careers }: { careers: Careers }) {
   // jobs, and the portal has them.
   return (
     <div className="rounded-[1rem] border border-career-navy/15 bg-career-mist p-6 sm:p-8">
-      <p className="max-w-2xl text-[16px] leading-relaxed text-career-navy">
+      <p className="max-w-2xl text-[17.5px] leading-relaxed text-career-navy">
         See current openings on our careers portal.
       </p>
       <div className="mt-5">

@@ -45,12 +45,12 @@ export default async function EnquiryPage() {
 
         <header className="mb-10 max-w-3xl">
           <h1 className="text-3xl sm:text-4xl">Your enquiry</h1>
-          <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
+          <p className="mt-4 text-[17.5px] leading-relaxed text-ink-600">
             Add products from any brand to a single enquiry. We return one
             consolidated, itemised quotation covering all of them — which
             becomes one purchase order and one GST invoice.
           </p>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
+          <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
             Not sure which products you need?{" "}
             <Link
               href="/requirement"

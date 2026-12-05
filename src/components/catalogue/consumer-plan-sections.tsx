@@ -58,7 +58,7 @@ export function ConsumerPlanSections({ name }: { name: string }) {
               <div className="flex h-28 items-center justify-center bg-surface-muted text-4xl font-bold text-accent-700">{benefit.mark}</div>
               <div className="p-5">
                 <h3 className="text-[1.1rem] font-semibold text-graphite-900">{benefit.title}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-ink-600">{benefit.text}</p>
+                <p className="mt-1.5 text-[16px] leading-relaxed text-ink-600">{benefit.text}</p>
               </div>
             </div>
           ))}
@@ -69,7 +69,7 @@ export function ConsumerPlanSections({ name }: { name: string }) {
         <h2 id="apps-included" className="text-center text-[1.6rem] font-bold text-graphite-900">Apps included</h2>
         <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-5">
           {APPS.map(([label, mark, colour]) => (
-            <li key={label} className="flex w-20 flex-col items-center gap-2 text-center text-[13px] text-graphite-900">
+            <li key={label} className="flex w-20 flex-col items-center gap-2 text-center text-[15px] text-graphite-900">
               <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-xl text-xl font-bold text-white" style={{ backgroundColor: colour }}>
                 {mark}
               </span>
@@ -85,7 +85,7 @@ export function ConsumerPlanSections({ name }: { name: string }) {
           {SUMMARY.map(([title, text]) => (
             <div key={title}>
               <dt className="font-semibold text-graphite-900">{title}</dt>
-              <dd className="mt-1 text-[15px] leading-relaxed text-ink-600">{text}</dd>
+              <dd className="mt-1 text-[16.5px] leading-relaxed text-ink-600">{text}</dd>
             </div>
           ))}
         </dl>
@@ -100,7 +100,7 @@ export function ConsumerPlanSections({ name }: { name: string }) {
           {REQUIREMENTS.map((entry) => (
             <div key={entry.os}>
               <h3 className="text-[1.1rem] font-semibold text-graphite-900">{entry.os}</h3>
-              <ul className="mt-2 space-y-1.5 text-[14px] text-ink-600">
+              <ul className="mt-2 space-y-1.5 text-[16px] text-ink-600">
                 {entry.lines.map((line) => (
                   <li key={line}>{line}</li>
                 ))}

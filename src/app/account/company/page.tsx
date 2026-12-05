@@ -65,7 +65,7 @@ export default async function AccountCompanyPage() {
   return (
     <div className="max-w-3xl">
       <h2 className="text-[1.15rem]">Company details</h2>
-      <p className="mt-2 text-[14px] leading-relaxed text-ink-600">
+      <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
         These details appear on your quotations and tax invoices. The GSTIN and registered legal
         name must match your GST registration exactly, or input credit can be lost to a
         reconciliation mismatch.
@@ -74,7 +74,7 @@ export default async function AccountCompanyPage() {
       {company ? <CompanyTabs /> : null}
 
       {!mayEdit ? (
-        <p className="mt-6 rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[13px] text-ink-600">
+        <p className="mt-6 rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[15px] text-ink-600">
           Your access is read-only. A company administrator can change these details.
         </p>
       ) : null}
@@ -92,10 +92,10 @@ export default async function AccountCompanyPage() {
       */}
       {mayEdit && lookupAvailable ? (
         <div className="mt-8 rounded-(--radius-lg) border border-line bg-surface-muted p-5">
-          <h2 className="text-[15px] font-semibold text-graphite-900">
+          <h2 className="text-[16.5px] font-semibold text-graphite-900">
             Fill this in from your GSTIN
           </h2>
-          <p className="mt-1 text-[13px] leading-relaxed text-ink-600">
+          <p className="mt-1 text-[15px] leading-relaxed text-ink-600">
             {lookupReturnsDetails
               ? "Enter your GST number and we will bring in the registered name and address the tax authority holds. Nothing already filled in is replaced unless you ask."
               : "Enter your GST number and we will confirm the registration and fill in your state and PAN. This site cannot read the registered address, so the rest is yours to fill in."}
@@ -250,7 +250,7 @@ export default async function AccountCompanyPage() {
       {company ? (
         <section className="mt-14 border-t border-line pt-10">
           <h3 className="text-[1.05rem]">Who we should contact</h3>
-          <p className="mt-2 text-[14px] leading-relaxed text-ink-600">
+          <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
             A contact does not need an account here. Leave a name and address blank to remove that
             contact.
           </p>
@@ -272,7 +272,7 @@ export default async function AccountCompanyPage() {
                     compact
                   >
                     <Fieldset legend={slot.legend}>
-                      <p className="-mt-1 mb-3 text-[13px] text-ink-500">{slot.hint}</p>
+                      <p className="-mt-1 mb-3 text-[15px] text-ink-500">{slot.hint}</p>
                       <Field label="Name" name="name">
                         <Input name="name" defaultValue={contact?.name ?? ""} disabled={!mayEdit} />
                       </Field>

@@ -22,10 +22,10 @@ export default async function PartnerStatement() {
   }));
   return (
     <>
-    <p className="mb-3 text-right text-[13px]"><Link prefetch={false} href="/partner/statement/export" className="font-medium text-accent-700">Download as CSV</Link></p>
+    <p className="mb-3 text-right text-[15px]"><Link prefetch={false} href="/partner/statement/export" className="font-medium text-accent-700">Download as CSV</Link></p>
     <div className="scroll-x rounded-(--radius-lg) border border-line bg-white">
-      <table className="w-full min-w-[640px] text-left text-[14px]">
-        <thead className="border-b border-line text-[12px] uppercase tracking-wide text-ink-500">
+      <table className="w-full min-w-[640px] text-left text-[16px]">
+        <thead className="border-b border-line text-[13.5px] uppercase tracking-wide text-ink-500">
           <tr><th className="px-4 py-3">Date</th><th className="px-4 py-3">Entry</th><th className="px-4 py-3">Reference</th><th className="px-4 py-3 text-right">Amount</th><th className="px-4 py-3 text-right">Balance owed</th></tr>
         </thead>
         <tbody className="divide-y divide-line">

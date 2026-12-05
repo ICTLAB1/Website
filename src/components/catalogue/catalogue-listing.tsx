@@ -146,7 +146,7 @@ export async function CatalogueListing({
           Products
         </h2>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-          <p className="text-[13px] text-ink-600" aria-live="polite">
+          <p className="text-[15px] text-ink-600" aria-live="polite">
             {total === 0 ? (
               "No products match these filters"
             ) : (
@@ -163,7 +163,7 @@ export async function CatalogueListing({
           {/* Sort is a set of links so it works without JavaScript and keeps
               each ordering independently addressable. */}
           <div className="flex min-w-0 max-w-full items-center gap-2">
-            <span className="shrink-0 text-[13px] text-ink-500">Sort</span>
+            <span className="shrink-0 text-[15px] text-ink-500">Sort</span>
             <div className="scroll-x -mx-1 flex min-w-0 gap-1 px-1">
               {SORT_OPTIONS.filter(
                 // A price sort on a listing with no prices orders by nothing
@@ -181,7 +181,7 @@ export async function CatalogueListing({
                       { sort: option.value === "relevance" ? null : option.value },
                       basePath,
                     )}
-                    className={`whitespace-nowrap rounded-(--radius-sm) px-2.5 py-1.5 text-[13px] ${
+                    className={`whitespace-nowrap rounded-(--radius-sm) px-2.5 py-1.5 text-[15px] ${
                       active
                         ? "bg-graphite-900 font-medium text-white"
                         : "text-ink-600 hover:bg-surface-muted"
@@ -202,7 +202,7 @@ export async function CatalogueListing({
                 <Link
                   href={chip.removeHref}
                   rel="nofollow"
-                  className="inline-flex items-center gap-1.5 rounded-(--radius-sm) border border-line-strong bg-white py-1 pl-2.5 pr-2 text-[12px] text-ink-700 hover:border-danger-600 hover:text-danger-700"
+                  className="inline-flex items-center gap-1.5 rounded-(--radius-sm) border border-line-strong bg-white py-1 pl-2.5 pr-2 text-[13.5px] text-ink-700 hover:border-danger-600 hover:text-danger-700"
                 >
                   {chip.label}
                   <span aria-hidden="true" className="text-ink-500">
@@ -216,7 +216,7 @@ export async function CatalogueListing({
         ) : null}
 
         {items.length === 0 && rescues.length > 0 ? (
-          <div className="mb-5 rounded-(--radius-md) border border-line bg-surface-muted p-4 text-[14px] text-ink-700">
+          <div className="mb-5 rounded-(--radius-md) border border-line bg-surface-muted p-4 text-[16px] text-ink-700">
             <p className="font-medium text-graphite-900">These filters cannot all be true together.</p>
             <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
               {rescues.map((entry) => (

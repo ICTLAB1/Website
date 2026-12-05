@@ -38,7 +38,7 @@ export default async function AccountLayout({
           <h1 className="text-2xl font-bold text-white sm:text-[1.9rem]">
             My account
           </h1>
-          <p className="mt-1.5 text-[15px] text-white/90">
+          <p className="mt-1.5 text-[16.5px] text-white/90">
             {user.name}
             {user.companyName ? (
               <>
@@ -60,10 +60,10 @@ export default async function AccountLayout({
       {(await verificationEnforced()) && !user.emailVerified ? (
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-(--radius-lg) border border-warning-600/40 bg-warning-50 px-5 py-4">
           <div className="min-w-0">
-            <p className="text-[14px] font-semibold text-warning-700">
+            <p className="text-[16px] font-semibold text-warning-700">
               Confirm your email address
             </p>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink-700">
+            <p className="mt-1 text-[15px] leading-relaxed text-ink-700">
               We sent a link to {user.email}. Until you open it you can browse
               and use your account, but not submit an enquiry, accept a
               quotation or place an order.

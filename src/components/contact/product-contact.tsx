@@ -91,7 +91,7 @@ export function HeaderContactStrip({ phone, display }: Props) {
   if (!isProductPath(pathname) || (!tel && !wa)) return null;
   return (
     <div className="border-t border-line bg-surface-muted lg:hidden">
-      <ul className="container-page flex h-10 items-center justify-between gap-4 text-[14px]" aria-label="Contact sales">
+      <ul className="container-page flex h-10 items-center justify-between gap-4 text-[16px]" aria-label="Contact sales">
         {tel ? (
           <li>
             <a href={tel} data-product={product} className="inline-flex items-center gap-1.5 font-medium text-accent-700">
@@ -164,7 +164,7 @@ export function MobileContactBar({ phone }: { phone: string | null }) {
         <ul className="mx-auto flex max-w-md gap-2">
           {tel ? (
             <li className="flex-1">
-              <a href={tel} data-product={product} className="flex h-11 items-center justify-center gap-2 rounded-(--radius-md) bg-accent-700 text-[15px] font-semibold text-white">
+              <a href={tel} data-product={product} className="flex h-11 items-center justify-center gap-2 rounded-(--radius-md) bg-accent-700 text-[16.5px] font-semibold text-white">
                 <PhoneIcon />
                 Call
               </a>
@@ -172,7 +172,7 @@ export function MobileContactBar({ phone }: { phone: string | null }) {
           ) : null}
           {wa ? (
             <li className="flex-1">
-              <a href={wa} data-product={product} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-2 rounded-(--radius-md) border border-accent-700 text-[15px] font-semibold text-accent-700">
+              <a href={wa} data-product={product} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-2 rounded-(--radius-md) border border-accent-700 text-[16.5px] font-semibold text-accent-700">
                 <WhatsAppIcon />
                 WhatsApp
               </a>

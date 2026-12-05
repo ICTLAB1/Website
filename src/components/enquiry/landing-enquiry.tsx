@@ -38,12 +38,12 @@ export async function LandingEnquiry({ slug }: { slug: string }) {
             <h2 id="quote-heading" className="text-section">
               {page.heading}
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
+            <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
               {page.intro ??
                 "Tell us who you are and what you need. We reply with an itemised quotation, and a GST invoice follows the order. Nothing is ordered or charged by sending this."}
             </p>
             {phone ? (
-              <p className="mt-5 text-[15px] leading-relaxed text-ink-600">
+              <p className="mt-5 text-[16.5px] leading-relaxed text-ink-600">
                 Prefer to talk?{" "}
                 <a
                   href={`tel:${phone.replace(/\s/g, "")}`}

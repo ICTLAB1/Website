@@ -116,7 +116,7 @@ export default async function CompanyAddressesPage() {
       <div className="max-w-3xl">
         <h2 className="text-[1.15rem]">Addresses</h2>
         <CompanyTabs />
-        <p className="mt-8 rounded-(--radius-lg) border border-line bg-surface-muted px-5 py-4 text-[14px] leading-relaxed text-ink-600">
+        <p className="mt-8 rounded-(--radius-lg) border border-line bg-surface-muted px-5 py-4 text-[16px] leading-relaxed text-ink-600">
           Add your company details first. Addresses belong to a company.
         </p>
       </div>
@@ -146,7 +146,7 @@ export default async function CompanyAddressesPage() {
   return (
     <div className="max-w-3xl">
       <h2 className="text-[1.15rem]">Addresses</h2>
-      <p className="mt-2 text-[14px] leading-relaxed text-ink-600">
+      <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
         Delivery and billing addresses for your organisation. Your registered address stays on the
         company details page — it is the one that goes on the tax invoice.
       </p>
@@ -154,7 +154,7 @@ export default async function CompanyAddressesPage() {
       <CompanyTabs />
 
       {addresses.length === 0 ? (
-        <p className="mt-8 text-[14px] text-ink-600">No addresses added yet.</p>
+        <p className="mt-8 text-[16px] text-ink-600">No addresses added yet.</p>
       ) : (
         <ul className="mt-8 space-y-5">
           {addresses.map((address) => (
@@ -205,7 +205,7 @@ export default async function CompanyAddressesPage() {
           </div>
         </section>
       ) : (
-        <p className="mt-8 rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[13px] text-ink-600">
+        <p className="mt-8 rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[15px] text-ink-600">
           Only a company administrator can add or change addresses.
         </p>
       )}

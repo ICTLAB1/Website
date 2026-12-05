@@ -23,7 +23,7 @@ export async function AuthorBox() {
       <p className="text-label font-semibold uppercase tracking-[0.12em] text-accent-700">Written by</p>
       <p className="mt-1 text-[1.15rem] font-semibold text-graphite-900">{AUTHOR_NAME}</p>
       <p className="mt-1 text-meta text-ink-600">{credentials.join(" · ")}</p>
-      <p className="mt-3 text-[15px] leading-relaxed text-ink-700">
+      <p className="mt-3 text-[16.5px] leading-relaxed text-ink-700">
         The team that prepares TechZoid&apos;s licensing quotations, renewals and tenant set-ups for Microsoft, Adobe and Autodesk
         customers in India, and invoices every order with GST from New Delhi.{" "}
         <Link href="/about" className="font-medium text-accent-700 underline underline-offset-2">

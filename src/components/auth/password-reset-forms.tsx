@@ -29,7 +29,7 @@ export function ForgotPasswordForm() {
           <FormError>
             {error}
             {correlationId ? (
-              <span className="mt-1 block font-mono text-[11px]">Reference: {correlationId}</span>
+              <span className="mt-1 block font-mono text-[12.5px]">Reference: {correlationId}</span>
             ) : null}
           </FormError>
         ) : null}
@@ -43,7 +43,7 @@ export function ForgotPasswordForm() {
           {pending ? "Sending…" : "Send reset link"}
         </Button>
 
-        <p className="pt-1 text-[13px] text-ink-500">
+        <p className="pt-1 text-[15px] text-ink-500">
           Remembered it?{" "}
           <Link href="/login" className="text-accent-700 underline underline-offset-2">
             Back to sign in
@@ -85,7 +85,7 @@ export function ResetPasswordForm({
           <FormError>
             {error}
             {correlationId ? (
-              <span className="mt-1 block font-mono text-[11px]">Reference: {correlationId}</span>
+              <span className="mt-1 block font-mono text-[12.5px]">Reference: {correlationId}</span>
             ) : null}
           </FormError>
         ) : null}
@@ -113,7 +113,7 @@ export function ResetPasswordForm({
           {pending ? "Changing password…" : "Change password"}
         </Button>
 
-        <p className="pt-1 text-[13px] text-ink-500">
+        <p className="pt-1 text-[15px] text-ink-500">
           <Link href="/login" className="text-accent-700 underline underline-offset-2">
             Go to sign in
           </Link>

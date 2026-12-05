@@ -127,7 +127,7 @@ function Banner({
   const tone = TONES[campaign.tone];
   return (
     <section aria-label="Announcement" className={tone}>
-      <div className="container-page flex items-center gap-3 py-2 text-[13px] leading-snug">
+      <div className="container-page flex items-center gap-3 py-2 text-[15px] leading-snug">
         <p className="min-w-0 flex-1 text-center sm:text-left">
           {campaign.message}
           {campaign.href && campaign.linkLabel ? (
@@ -250,7 +250,7 @@ function Modal({
             {campaign.title}
           </h2>
         ) : null}
-        <p className={`${campaign.title ? "mt-3" : "pr-8"} text-[15px] leading-relaxed text-ink-700`}>
+        <p className={`${campaign.title ? "mt-3" : "pr-8"} text-[16.5px] leading-relaxed text-ink-700`}>
           {campaign.message}
         </p>
 

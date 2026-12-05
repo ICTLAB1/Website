@@ -20,12 +20,12 @@ export default function ForgotPasswordPage() {
       aside={
         <>
           <h2 className="text-[1.15rem]">Not receiving the email?</h2>
-          <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-ink-600">
+          <ul className="mt-4 space-y-3 text-[16px] leading-relaxed text-ink-600">
             <li>Check the spam or quarantine folder — reset emails are often filtered.</li>
             <li>Confirm you are using the address the account was created with.</li>
             <li>Only the most recent link works; earlier ones are invalidated.</li>
           </ul>
-          <p className="mt-6 border-t border-line pt-5 text-[13px] text-ink-500">
+          <p className="mt-6 border-t border-line pt-5 text-[15px] text-ink-500">
             Still stuck?{" "}
             <Link href="/contact" className="text-accent-700 hover:underline">
               Contact support

@@ -51,8 +51,8 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
     return (
       <Shell>
         <div className={CARD}>
-          <h2 className="text-[17px] font-semibold">Add your company first</h2>
-          <p className="mt-2 text-[14px] text-ink-600">An application is made on behalf of a company. Add yours to your account, then come back here.</p>
+          <h2 className="text-[18.5px] font-semibold">Add your company first</h2>
+          <p className="mt-2 text-[16px] text-ink-600">An application is made on behalf of a company. Add yours to your account, then come back here.</p>
           <div className="mt-4"><ButtonLink href="/account/company">Add your company</ButtonLink></div>
         </div>
       </Shell>
@@ -65,8 +65,8 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
     return (
       <Shell>
         <div className={CARD}>
-          <div className="flex flex-wrap items-center gap-3"><h2 className="text-[17px] font-semibold">Your application</h2><Badge tone={account.status === "APPROVED" ? "success" : account.status === "REJECTED" ? "danger" : "warning"}>{account.status}</Badge></div>
-          <p className="mt-2 text-[14px] text-ink-600">
+          <div className="flex flex-wrap items-center gap-3"><h2 className="text-[18.5px] font-semibold">Your application</h2><Badge tone={account.status === "APPROVED" ? "success" : account.status === "REJECTED" ? "danger" : "warning"}>{account.status}</Badge></div>
+          <p className="mt-2 text-[16px] text-ink-600">
             {account.status === "APPLIED" ? `Submitted ${formatDate(account.submittedAt)}. We are checking the details and documents, and will email you when it has been decided.` : account.status === "APPROVED" ? "You are approved." : account.decisionNote || "Please contact us if you would like to discuss this."}
           </p>
           {account.status === "APPROVED" ? <div className="mt-4"><ButtonLink href="/partner">Open the partner portal</ButtonLink></div> : null}
@@ -84,14 +84,14 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
   return (
     <Shell>
       {account?.status === "INFO_REQUESTED" && account.infoRequest ? (
-        <div role="status" className="mb-6 rounded-(--radius-md) border border-warning-200 bg-warning-50 px-4 py-3 text-[14px] text-warning-800">
+        <div role="status" className="mb-6 rounded-(--radius-md) border border-warning-200 bg-warning-50 px-4 py-3 text-[16px] text-warning-800">
           <p className="font-semibold">We need a little more from you</p>
           <p className="mt-1 whitespace-pre-line">{account.infoRequest}</p>
         </div>
       ) : null}
       <div className="grid gap-8 lg:grid-cols-[16rem_1fr]">
         <aside>
-          <p className="text-[13px] font-medium text-ink-600">{completed} of {STEPS.length - 1} sections complete</p>
+          <p className="text-[15px] font-medium text-ink-600">{completed} of {STEPS.length - 1} sections complete</p>
           <div className="mt-2 h-2 rounded-full bg-ink-100"><div className="h-2 rounded-full bg-graphite-900" style={{ width: `${(completed / (STEPS.length - 1)) * 100}%` }} /></div>
           <ol className="mt-5 space-y-1">
             {STEPS.map((s, i) => {
@@ -100,11 +100,11 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
               return (
                 <li key={s.key}>
                   {enabled ? (
-                    <Link href={`/partner/onboarding?step=${s.key}`} aria-current={active ? "step" : undefined} className={active ? "flex items-center gap-3 rounded-(--radius-md) bg-graphite-900 px-3 py-2 text-[14px] font-medium text-white" : "flex items-center gap-3 rounded-(--radius-md) px-3 py-2 text-[14px] text-ink-700 hover:bg-surface-muted"}>
+                    <Link href={`/partner/onboarding?step=${s.key}`} aria-current={active ? "step" : undefined} className={active ? "flex items-center gap-3 rounded-(--radius-md) bg-graphite-900 px-3 py-2 text-[16px] font-medium text-white" : "flex items-center gap-3 rounded-(--radius-md) px-3 py-2 text-[16px] text-ink-700 hover:bg-surface-muted"}>
                       <Dot n={i + 1} ok={progress[s.key]} active={active} />{s.label}
                     </Link>
                   ) : (
-                    <span className="flex items-center gap-3 px-3 py-2 text-[14px] text-ink-400"><Dot n={i + 1} ok={false} active={false} />{s.label}</span>
+                    <span className="flex items-center gap-3 px-3 py-2 text-[16px] text-ink-400"><Dot n={i + 1} ok={false} active={false} />{s.label}</span>
                   )}
                 </li>
               );
@@ -126,7 +126,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
               {step === "terms" ? <TermsStep loaded={loaded} /> : null}
               {step === "review" ? <ReviewStep loaded={loaded} progress={progress} /> : null}
               {step !== "country" && step !== "review" ? (
-                <p className="mt-4 text-[13px]">
+                <p className="mt-4 text-[15px]">
                   {index > 0 ? <Link href={`/partner/onboarding?step=${STEPS[index - 1]!.key}`} className="text-accent-700">← Back</Link> : null}
                 </p>
               ) : null}
@@ -140,7 +140,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
 
 function Dot({ n, ok, active }: { n: number; ok: boolean; active: boolean }) {
   return (
-    <span aria-hidden="true" className={ok ? "flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-700 text-[12px] font-semibold text-white" : active ? "flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[12px] font-semibold text-graphite-900" : "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line-strong text-[12px] text-ink-500"}>{ok ? "✓" : n}</span>
+    <span aria-hidden="true" className={ok ? "flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-700 text-[13.5px] font-semibold text-white" : active ? "flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[13.5px] font-semibold text-graphite-900" : "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line-strong text-[13.5px] text-ink-500"}>{ok ? "✓" : n}</span>
   );
 }
 
@@ -148,7 +148,7 @@ function Heading({ title, body }: { title: string; body?: string }) {
   return (
     <header className="mb-5">
       <h2 className="text-[19px] font-semibold text-graphite-900">{title}</h2>
-      {body ? <p className="mt-1 text-[14px] leading-relaxed text-ink-600">{body}</p> : null}
+      {body ? <p className="mt-1 text-[16px] leading-relaxed text-ink-600">{body}</p> : null}
     </header>
   );
 }
@@ -237,17 +237,17 @@ function PeopleStep({ loaded, saved, userName }: { loaded: Loaded; saved: boolea
 
       <section className={CARD} id="verify">
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="text-[17px] font-semibold text-graphite-900">Verify your official email</h3>
+          <h3 className="text-[18.5px] font-semibold text-graphite-900">Verify your official email</h3>
           {verified ? <Badge tone="success">Verified</Badge> : <Badge tone="warning">Not verified</Badge>}
         </div>
         {verified ? (
-          <div className="mt-3 text-[14px] text-ink-700">
+          <div className="mt-3 text-[16px] text-ink-700">
             <p>{account.contactEmail} was verified on {formatDate(account.contactEmailVerifiedAt)}.</p>
             <p className="mt-4"><ButtonLink href="/partner/onboarding?step=ownership">Continue to ownership</ButtonLink></p>
           </div>
         ) : (
           <div className="mt-3 space-y-5">
-            <p className="text-[14px] text-ink-600">{saved ? "Your details are saved. " : "Save your details first if you changed the email. "}We will send a 6-digit code to <strong>{account.contactEmail}</strong>. Enter it here within 10 minutes.</p>
+            <p className="text-[16px] text-ink-600">{saved ? "Your details are saved. " : "Save your details first if you changed the email. "}We will send a 6-digit code to <strong>{account.contactEmail}</strong>. Enter it here within 10 minutes.</p>
             <AdminForm action={sendOnboardingCode} submitLabel="Send me a code" pendingLabel="Sending…" variant="outline" compact />
             <AdminForm action={verifyOnboardingCode} submitLabel="Verify" pendingLabel="Checking…" compact>
               <Field label="6-digit code" name="code" required><Input name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={12} className="max-w-[10rem] font-mono tracking-widest" /></Field>
@@ -343,13 +343,13 @@ function DocumentsStep({ loaded }: { loaded: Loaded }) {
   return (
     <section className={CARD}>
       <Heading title="Documents" body={`Required: ${required.map((k) => KYC_LABEL_ALL[k]).join("; ")}. PDF, image or Office files up to 10 MB. Only TechZoid staff and your own company can open them.`} />
-      <ul className="divide-y divide-line text-[14px]">
+      <ul className="divide-y divide-line text-[16px]">
         {required.map((k) => (
           <li key={k} className="flex items-center gap-2 py-2"><span aria-hidden="true">{documents.some((d) => d.kind === k) ? "✓" : "○"}</span><span className={documents.some((d) => d.kind === k) ? "text-ink-700" : "font-medium text-graphite-900"}>{KYC_LABEL_ALL[k]}</span></li>
         ))}
       </ul>
-      <h3 className="mt-6 text-[15px] font-semibold">Uploaded</h3>
-      <ul className="mt-2 divide-y divide-line text-[14px]">
+      <h3 className="mt-6 text-[16.5px] font-semibold">Uploaded</h3>
+      <ul className="mt-2 divide-y divide-line text-[16px]">
         {documents.map((d) => (
           <li key={d.documentRef} className="flex flex-wrap items-center justify-between gap-3 py-2.5">
             <span><Link href={`/documents/${d.documentRef}`} className="font-medium text-accent-700">{d.filename}</Link> <span className="text-ink-500">· {KYC_LABEL_ALL[d.kind]} · {formatBytes(d.bytes)}</span> {d.verifiedAt ? <Badge tone="success">Checked</Badge> : null}</span>
@@ -378,7 +378,7 @@ async function TermsStep({ loaded }: { loaded: Loaded }) {
     return (
       <section className={CARD}>
         <Heading title="Legal terms" />
-        <p className="rounded-(--radius-md) bg-warning-50 px-4 py-3 text-[14px] text-warning-800">The reseller terms have not been published yet, so the application cannot be submitted. Please contact TechZoid and we will let you know when they are ready. Everything you have entered is saved.</p>
+        <p className="rounded-(--radius-md) bg-warning-50 px-4 py-3 text-[16px] text-warning-800">The reseller terms have not been published yet, so the application cannot be submitted. Please contact TechZoid and we will let you know when they are ready. Everything you have entered is saved.</p>
       </section>
     );
   }
@@ -386,20 +386,20 @@ async function TermsStep({ loaded }: { loaded: Loaded }) {
   return (
     <section className={CARD}>
       <Heading title="Legal terms and conditions" body="Please read the terms below in full. By accepting them you agree, on behalf of your company, to be bound by them from the moment your application is approved." />
-      <p className="mb-3 text-[13px] text-ink-500">{published.title} · version {published.version} · <Link href={`/partner/terms/${encodeURIComponent(published.version)}`} className="text-accent-700" target="_blank">open as a printable page</Link></p>
+      <p className="mb-3 text-[15px] text-ink-500">{published.title} · version {published.version} · <Link href={`/partner/terms/${encodeURIComponent(published.version)}`} className="text-accent-700" target="_blank">open as a printable page</Link></p>
       <div className="max-h-[26rem] overflow-y-auto rounded-(--radius-md) border border-line bg-surface-muted p-5" tabIndex={0} aria-label="Reseller terms and conditions">
         <TermsDocument body={await renderedBody(published.body)} />
       </div>
       {accepted ? (
-        <div className="mt-6 rounded-(--radius-md) bg-success-50 px-4 py-3 text-[14px] text-success-700">
+        <div className="mt-6 rounded-(--radius-md) bg-success-50 px-4 py-3 text-[16px] text-success-700">
           <p className="font-semibold">Accepted</p>
           <p className="mt-1">Signed by {accepted.signedName}, {accepted.signedTitle}, on {formatDate(accepted.acceptedAt)} (version {accepted.termsVersion}).</p>
           <p className="mt-3"><ButtonLink href="/partner/onboarding?step=review">Continue to review</ButtonLink></p>
         </div>
       ) : (
         <div className="mt-6">
-          <h3 className="text-[15px] font-semibold">Accept and sign</h3>
-          <p className="mt-1 text-[13px] text-ink-600">Your typed name is your signature. It must be your company&rsquo;s authorised signatory: <strong>{account.signatoryName || "not named yet (add it under People and email)"}</strong>.</p>
+          <h3 className="text-[16.5px] font-semibold">Accept and sign</h3>
+          <p className="mt-1 text-[15px] text-ink-600">Your typed name is your signature. It must be your company&rsquo;s authorised signatory: <strong>{account.signatoryName || "not named yet (add it under People and email)"}</strong>.</p>
           <div className="mt-3">
             <AdminForm action={acceptResellerTerms} submitLabel="Accept the terms and sign" pendingLabel="Recording…">
               <div className="space-y-3">
@@ -412,7 +412,7 @@ async function TermsStep({ loaded }: { loaded: Loaded }) {
               </div>
             </AdminForm>
           </div>
-          <p className="mt-3 text-[12px] text-ink-500">We record the version, a digest of the exact text shown, the date and time, your name and title, and a network address identifier as evidence of acceptance.</p>
+          <p className="mt-3 text-[13.5px] text-ink-500">We record the version, a digest of the exact text shown, the date and time, your name and title, and a network address identifier as evidence of acceptance.</p>
         </div>
       )}
     </section>
@@ -426,8 +426,8 @@ function ReviewStep({ loaded, progress }: { loaded: Loaded; progress: Record<Ste
   const row = (label: string, value: React.ReactNode) => (<><dt className="text-ink-500">{label}</dt><dd className="min-w-0 break-words">{value || "—"}</dd></>);
   const section = (key: StepKey, title: string, children: React.ReactNode) => (
     <section className="border-t border-line pt-4">
-      <div className="flex items-center justify-between gap-3"><h3 className="text-[15px] font-semibold">{title} {progress[key] ? <span className="text-success-700">✓</span> : <span className="text-warning-700">incomplete</span>}</h3><Link href={`/partner/onboarding?step=${key}`} className="text-[13px] text-accent-700">Edit</Link></div>
-      <dl className="mt-2 grid grid-cols-[11rem_1fr] gap-y-1 text-[14px]">{children}</dl>
+      <div className="flex items-center justify-between gap-3"><h3 className="text-[16.5px] font-semibold">{title} {progress[key] ? <span className="text-success-700">✓</span> : <span className="text-warning-700">incomplete</span>}</h3><Link href={`/partner/onboarding?step=${key}`} className="text-[15px] text-accent-700">Edit</Link></div>
+      <dl className="mt-2 grid grid-cols-[11rem_1fr] gap-y-1 text-[16px]">{children}</dl>
     </section>
   );
   const refs = referencesOf(account);
@@ -445,7 +445,7 @@ function ReviewStep({ loaded, progress }: { loaded: Loaded; progress: Record<Ste
         {section("terms", "Legal terms", <>{row("Accepted", loaded.termsInfo.accepted ? `Version ${loaded.termsInfo.accepted.termsVersion}, signed by ${loaded.termsInfo.accepted.signedName} on ${formatDate(loaded.termsInfo.accepted.acceptedAt)}` : null)}</>)}
       </div>
       <div className="mt-6 border-t border-line pt-5">
-        {gaps.length > 0 ? <p className="rounded-(--radius-md) bg-warning-50 px-4 py-3 text-[14px] text-warning-800">Still needed: {gaps.join(", ")}.</p> : <p className="text-[14px] text-success-700">Everything required is in.</p>}
+        {gaps.length > 0 ? <p className="rounded-(--radius-md) bg-warning-50 px-4 py-3 text-[16px] text-warning-800">Still needed: {gaps.join(", ")}.</p> : <p className="text-[16px] text-success-700">Everything required is in.</p>}
         <div className="mt-4">
           <AdminForm action={submitOnboarding} submitLabel={account.status === "INFO_REQUESTED" ? "Submit again" : "Submit application"} pendingLabel="Submitting…">
             <div className="space-y-3">{DECLARATIONS.map((d) => <Checkbox key={d.key} name={d.key} label={d.label} />)}</div>
@@ -461,7 +461,7 @@ function Shell({ children }: { children: React.ReactNode }) {
     <div className="container-page py-10 lg:py-14">
       <div className="mx-auto max-w-5xl">
         <h1 className="text-2xl font-bold text-graphite-900">Reseller application</h1>
-        <p className="mt-1 mb-6 text-[15px] text-ink-600">Saved as you go. Nothing is sent to TechZoid until you submit.</p>
+        <p className="mt-1 mb-6 text-[16.5px] text-ink-600">Saved as you go. Nothing is sent to TechZoid until you submit.</p>
         {children}
       </div>
     </div>

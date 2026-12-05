@@ -568,7 +568,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={`/brands/${product.brand.slug}`}
-              className="text-[13px] font-semibold uppercase tracking-wide text-accent-700 hover:underline"
+              className="text-[15px] font-semibold uppercase tracking-wide text-accent-700 hover:underline"
             >
               {product.brand.name}
             </Link>
@@ -617,16 +617,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
             announced twice.
           */}
           <div className="mt-3 flex items-start gap-3">
-            {!hardware && product.imageUrl && !isWideLogo(product.imageUrl) ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={product.imageUrl}
-                alt={`${product.name} logo`}
-                className="mt-1.5 h-8 w-8 shrink-0 rounded-md object-contain sm:mt-2"
-                loading="eager"
-                decoding="async"
-              />
-            ) : null}
             <h1 className="text-3xl leading-tight sm:text-[2.35rem]">
               {guide ? (guide.h1 ?? `${guide.seoName ?? guide.displayName} – Price in India`) : product.name}
             </h1>
@@ -649,7 +639,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             the catalogue's one-liner is not repeated above it.
           */}
           {guide?.whatIs && !hardware ? null : (
-            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-ink-600">
+            <p className="mt-4 max-w-2xl text-[17.5px] leading-relaxed text-ink-600">
               {product.shortDescription}
             </p>
           )}
@@ -772,6 +762,23 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} ratio="16/10" />
               </div>
             ) :
+            product.imageUrl ? (
+              /* The product's own picture fills the panel: contained, never cropped, with only a margin round it. */
+              <div
+                className="mt-8 flex aspect-[16/9] max-h-[26rem] w-full items-center justify-center overflow-hidden rounded-(--radius-lg) border border-line bg-white p-4 sm:p-6"
+                role="img"
+                aria-label={`${product.brand.name} ${product.name}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={product.imageUrl}
+                  alt=""
+                  className="h-full w-full object-contain"
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </div>
+            ) : (
             <div
               className="mt-8 flex aspect-[16/7] items-center justify-center rounded-(--radius-lg) border border-line"
               style={{ backgroundColor: `${product.brand.accentColor}0d` }}
@@ -779,31 +786,18 @@ export default async function ProductDetailPage({ params }: PageProps) {
               aria-label={`${product.brand.name} ${product.name}`}
             >
               <div className="text-center">
-                {isWideLogo(product.imageUrl) ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={product.imageUrl ?? ""}
-                    alt={`${product.name} logo`}
-                    className="mx-auto h-32 w-auto max-w-[18rem] object-contain"
-                    decoding="async"
-                  />
-                ) : (
-                  <span
-                    aria-hidden="true"
-                    className="mx-auto grid h-16 w-16 place-items-center rounded-(--radius-md) text-2xl font-bold text-white"
-                    style={{ backgroundColor: product.brand.accentColor }}
-                  >
-                    {product.brand.name.charAt(0)}
-                  </span>
-                )}
-                <p className="mt-4 text-[15px] font-semibold text-graphite-900">
-                  {product.name}
-                </p>
-                <p className="mt-1 text-[13px] text-ink-500">
-                  {product.brand.name}
-                </p>
+                <span
+                  aria-hidden="true"
+                  className="mx-auto grid h-16 w-16 place-items-center rounded-(--radius-md) text-2xl font-bold text-white"
+                  style={{ backgroundColor: product.brand.accentColor }}
+                >
+                  {product.brand.name.charAt(0)}
+                </span>
+                <p className="mt-4 text-[16.5px] font-semibold text-graphite-900">{product.name}</p>
+                <p className="mt-1 text-[16.5px] text-ink-500">{product.brand.name}</p>
               </div>
             </div>
+            )
           )}
 
           {product.slug === "microsoft-365-family" ? <ConsumerPlanSections name={guide?.displayName ?? product.name} /> : null}
@@ -815,7 +809,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   id: "overview",
                   label: "Description",
                   content: (
-                    <div className="prose-content max-w-3xl text-[15px]">
+                    <div className="prose-content max-w-3xl text-[16.5px]">
                       {product.description
                         .split("\n\n")
                         .map((paragraph, index) =>
@@ -860,7 +854,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                       {product.features.map((feature) => (
                         <li
                           key={feature}
-                          className="flex gap-2.5 text-[14px] leading-relaxed text-ink-700"
+                          className="flex gap-2.5 text-[16px] leading-relaxed text-ink-700"
                         >
                           <span
                             aria-hidden="true"
@@ -927,7 +921,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                         content: (
                           <div className="max-w-3xl space-y-6">
                             {product.licensingNotes ? (
-                              <div className="prose-content text-[15px]">
+                              <div className="prose-content text-[16.5px]">
                                 {product.licensingNotes
                                   .split("\n\n")
                                   .map((paragraph, index) => (
@@ -935,27 +929,27 @@ export default async function ProductDetailPage({ params }: PageProps) {
                                   ))}
                               </div>
                             ) : (
-                              <p className="text-[15px] text-ink-600">
+                              <p className="text-[16.5px] text-ink-600">
                                 Licensing terms for this product are confirmed
                                 in writing on the quotation.
                               </p>
                             )}
                             <div className="rounded-(--radius-lg) border border-line bg-surface-muted p-5">
-                              <h3 className="text-[14px] font-semibold text-graphite-900">
+                              <h3 className="text-[16px] font-semibold text-graphite-900">
                                 Available licence options
                               </h3>
                               <ul className="mt-3 space-y-2.5">
                                 {product.variants.map((variant) => (
                                   <li
                                     key={variant.sku}
-                                    className="flex flex-wrap items-baseline gap-x-3 text-[13px]"
+                                    className="flex flex-wrap items-baseline gap-x-3 text-[15px]"
                                   >
-                                    <span className="font-mono text-[12px] text-ink-500">
+                                    <span className="font-mono text-[13.5px] text-ink-500">
                                       {variant.sku}
                                     </span>
                                     {/* The publisher's number, or nothing — see variant-selector.tsx. */}
                                     {variant.partNumber ? (
-                                      <span className="font-mono text-[12px] text-ink-500">
+                                      <span className="font-mono text-[13.5px] text-ink-500">
                                         {variant.partNumber}
                                       </span>
                                     ) : null}
@@ -983,7 +977,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                       {product.compatibility.map((entry) => (
                         <li
                           key={entry}
-                          className="flex gap-2.5 text-[14px] leading-relaxed text-ink-700"
+                          className="flex gap-2.5 text-[16px] leading-relaxed text-ink-700"
                         >
                           <span
                             aria-hidden="true"
@@ -1010,26 +1004,26 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   content: (
                     <div className="grid max-w-3xl gap-5 sm:grid-cols-2">
                       <div className="rounded-(--radius-lg) border border-line p-5">
-                        <h3 className="text-[14px] font-semibold text-graphite-900">
+                        <h3 className="text-[16px] font-semibold text-graphite-900">
                           Delivery &amp; provisioning
                         </h3>
-                        <p className="mt-2 text-[14px] leading-relaxed text-ink-600">
+                        <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
                           {product.deliveryNotes ??
                             "Delivery timelines are confirmed on the quotation."}
                         </p>
                       </div>
                       <div className="rounded-(--radius-lg) border border-line p-5">
-                        <h3 className="text-[14px] font-semibold text-graphite-900">
+                        <h3 className="text-[16px] font-semibold text-graphite-900">
                           Support
                         </h3>
-                        <p className="mt-2 text-[14px] leading-relaxed text-ink-600">
+                        <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
                           {product.supportNotes ??
                             "Procurement support is included. Deployment and managed support are available separately."}
                         </p>
                         {config.email.support ? (
                           <a
                             href={`mailto:${config.email.support}`}
-                            className="mt-3 inline-block text-[13px] font-medium text-accent-700 hover:underline"
+                            className="mt-3 inline-block text-[15px] font-medium text-accent-700 hover:underline"
                           >
                             {config.email.support}
                           </a>

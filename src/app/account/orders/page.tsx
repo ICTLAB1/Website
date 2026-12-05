@@ -51,7 +51,7 @@ export default async function AccountOrdersPage() {
           <tbody>
             {orders.map((order) => (
               <Tr key={order.reference}>
-                <Td className="font-mono text-[13px] font-medium text-graphite-900">
+                <Td className="font-mono text-[15px] font-medium text-graphite-900">
                   <Link
                     href={`/account/orders/${order.reference}`}
                     className="underline underline-offset-2 hover:text-accent-700"
@@ -70,7 +70,7 @@ export default async function AccountOrdersPage() {
                 </Td>
                 <Td>
                   {order.payments.length > 0 ? (
-                    <span className="text-[13px] font-medium text-success-700">Paid</span>
+                    <span className="text-[15px] font-medium text-success-700">Paid</span>
                   ) : cardPayments && order.status === "PENDING" ? (
                     <PayOrderButton reference={order.reference} gateways={gateways} />
                   ) : (
@@ -79,7 +79,7 @@ export default async function AccountOrdersPage() {
                      * card payment against it is being invoiced, which is the
                      * normal route here, not a gap.
                      */
-                    <span className="text-[13px] text-ink-500">On invoice</span>
+                    <span className="text-[15px] text-ink-500">On invoice</span>
                   )}
                 </Td>
               </Tr>

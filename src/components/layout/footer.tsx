@@ -28,7 +28,7 @@ export async function Footer() {
             <p className="text-label font-semibold uppercase tracking-[0.14em] text-white/80">Buy software online, or get in touch</p>
             <p className="mt-1 text-[1.4rem] font-bold leading-snug text-white sm:text-[1.75rem]">Empowering companies to digitally transform.</p>
           </div>
-          <Link href="/contact" className="inline-flex h-12 shrink-0 items-center justify-center rounded-(--radius-md) bg-white px-8 text-[15px] font-semibold text-shop-blue-700 hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <Link href="/contact" className="inline-flex h-12 shrink-0 items-center justify-center rounded-(--radius-md) bg-white px-8 text-[16.5px] font-semibold text-shop-blue-700 hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
             Contact us
           </Link>
         </div>

@@ -36,7 +36,7 @@ export default async function PartnerDashboard() {
   return (
     <div className="space-y-8">
       {attention > 0 ? (
-        <p role="status" className="rounded-(--radius-md) border border-warning-200 bg-warning-50 px-4 py-3 text-[14px] text-warning-800">{attention} order{attention === 1 ? " needs" : "s need"} your attention. <Link href="/partner/orders" className="font-medium underline">Open orders</Link></p>
+        <p role="status" className="rounded-(--radius-md) border border-warning-200 bg-warning-50 px-4 py-3 text-[16px] text-warning-800">{attention} order{attention === 1 ? " needs" : "s need"} your attention. <Link href="/partner/orders" className="font-medium underline">Open orders</Link></p>
       ) : null}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Customers" value={String(customers)} href="/partner/customers" />
@@ -48,13 +48,13 @@ export default async function PartnerDashboard() {
         </div>
       </div>
       <section>
-        <h2 className="text-[17px] font-semibold text-graphite-900">Recent orders</h2>
+        <h2 className="text-[18.5px] font-semibold text-graphite-900">Recent orders</h2>
         {recent.length === 0 ? (
           <div className="mt-3"><EmptyState title="No orders yet" description="Add a customer, record their Microsoft agreement, then place your first order." /></div>
         ) : (
           <ul className="mt-3 divide-y divide-line rounded-(--radius-lg) border border-line bg-white">
             {recent.map((order) => (
-              <li key={order.reference} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-[14px]">
+              <li key={order.reference} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-[16px]">
                 <Link href={`/partner/orders/${order.reference}`} className="font-medium text-graphite-900 hover:text-accent-700">{order.reference}</Link>
                 <span className="text-ink-600">{order.customer.name}</span>
                 <span className="tabular-nums">{formatMoney(order.totalMinor, order.currency)}</span>
@@ -72,7 +72,7 @@ export default async function PartnerDashboard() {
 function Stat({ label, value, href }: { label: string; value: string; href: string }) {
   return (
     <Link href={href} className="rounded-(--radius-lg) border border-line bg-white p-5 hover:border-line-strong">
-      <p className="text-[13px] text-ink-500">{label}</p>
+      <p className="text-[15px] text-ink-500">{label}</p>
       <p className="mt-1 text-3xl font-bold tabular-nums text-graphite-900">{value}</p>
     </Link>
   );

@@ -89,13 +89,13 @@ export default async function ServicePage({ params }: PageProps) {
         <div className="container-page relative grid gap-8 py-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:py-16">
           <div>
             <div className="max-w-3xl lg:max-w-2xl">
-              <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-accent-300">
+              <p className="mb-3 text-[13.5px] font-semibold uppercase tracking-[0.12em] text-accent-300">
                 {service.category}
               </p>
               <h1 className="text-3xl leading-tight text-white sm:text-[2.5rem]">
                 {service.heroHeadline}
               </h1>
-              <p className="mt-5 text-[16px] leading-relaxed text-graphite-200">
+              <p className="mt-5 text-[17.5px] leading-relaxed text-graphite-200">
                 {service.summary}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -115,7 +115,7 @@ export default async function ServicePage({ params }: PageProps) {
         <section className="grid gap-10 border-b border-line py-14 lg:grid-cols-2 lg:gap-14">
           <div>
             <h2 className="text-[1.4rem]">The problem</h2>
-            <div className="prose-content mt-4 text-[15px]">
+            <div className="prose-content mt-4 text-[16.5px]">
               {service.problem.split("\n\n").map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -123,7 +123,7 @@ export default async function ServicePage({ params }: PageProps) {
           </div>
           <div>
             <h2 className="text-[1.4rem]">How we approach it</h2>
-            <div className="prose-content mt-4 text-[15px]">
+            <div className="prose-content mt-4 text-[16.5px]">
               {service.solution.split("\n\n").map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -138,7 +138,7 @@ export default async function ServicePage({ params }: PageProps) {
             {service.benefits.map((benefit) => (
               <li
                 key={benefit}
-                className="flex gap-3 rounded-(--radius-lg) border border-line bg-white p-5 text-[14px] leading-relaxed text-ink-700"
+                className="flex gap-3 rounded-(--radius-lg) border border-line bg-white p-5 text-[16px] leading-relaxed text-ink-700"
               >
                 <span
                   aria-hidden="true"
@@ -175,14 +175,14 @@ export default async function ServicePage({ params }: PageProps) {
                 >
                   <span
                     aria-hidden="true"
-                    className="mb-3 inline-grid h-8 w-8 place-items-center rounded-(--radius-sm) bg-graphite-900 text-[13px] font-semibold text-white"
+                    className="mb-3 inline-grid h-8 w-8 place-items-center rounded-(--radius-sm) bg-graphite-900 text-[15px] font-semibold text-white"
                   >
                     {step.step}
                   </span>
-                  <h3 className="text-[15px] font-semibold text-graphite-900">
+                  <h3 className="text-[16.5px] font-semibold text-graphite-900">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
                     {step.description}
                   </p>
                 </li>
@@ -203,7 +203,7 @@ export default async function ServicePage({ params }: PageProps) {
               {service.technologies.map((technology) => (
                 <li
                   key={technology}
-                  className="rounded-(--radius-md) border border-line bg-white px-3.5 py-2 text-[13px] font-medium text-ink-700"
+                  className="rounded-(--radius-md) border border-line bg-white px-3.5 py-2 text-[15px] font-medium text-ink-700"
                 >
                   {technology}
                 </li>
@@ -249,7 +249,7 @@ export default async function ServicePage({ params }: PageProps) {
           <h2 className="text-[1.6rem] text-white">
             Talk to us about {service.name.toLowerCase()}
           </h2>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-graphite-200">
+          <p className="mt-3 max-w-2xl text-[16.5px] leading-relaxed text-graphite-200">
             Tell us where you are now and what you are trying to reach. We will
             scope it honestly, including whether this is the engagement you
             actually need.

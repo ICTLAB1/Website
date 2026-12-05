@@ -22,7 +22,7 @@ export default async function AccountProfilePage() {
     <div className="max-w-2xl space-y-10">
       <section>
         <h2 className="text-[1.15rem]">Profile</h2>
-        <p className="mt-2 text-[14px] text-ink-600">
+        <p className="mt-2 text-[16px] text-ink-600">
           Your name and phone number as they appear on quotations and correspondence.
         </p>
 
@@ -39,8 +39,8 @@ export default async function AccountProfilePage() {
       </section>
 
       <section className="rounded-(--radius-lg) border border-line bg-surface-muted p-5">
-        <h3 className="text-[15px] font-semibold text-graphite-900">Account details</h3>
-        <dl className="mt-4 space-y-2.5 text-[13px]">
+        <h3 className="text-[16.5px] font-semibold text-graphite-900">Account details</h3>
+        <dl className="mt-4 space-y-2.5 text-[15px]">
           <div className="flex gap-3">
             <dt className="w-32 shrink-0 text-ink-500">Email</dt>
             <dd className="break-all text-ink-700">{user.email}</dd>
@@ -58,7 +58,7 @@ export default async function AccountProfilePage() {
             <dd className="text-ink-700">{formatDate(user.lastLoginAt)}</dd>
           </div>
         </dl>
-        <p className="mt-4 border-t border-line pt-4 text-[12px] leading-relaxed text-ink-500">
+        <p className="mt-4 border-t border-line pt-4 text-[13.5px] leading-relaxed text-ink-500">
           To change your email address, contact us — the change affects invoicing records and is
           made by our team. To change your password, sign out and use the password reset link.
         </p>

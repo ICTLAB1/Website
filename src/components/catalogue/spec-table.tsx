@@ -17,7 +17,7 @@ export function SpecTable({
 }) {
   if (specs.length === 0) {
     return (
-      <p className="max-w-3xl text-[15px] leading-relaxed text-ink-600">
+      <p className="max-w-3xl text-[16.5px] leading-relaxed text-ink-600">
         Detailed specifications for this model are confirmed on the quotation, against the
         configuration you need.
       </p>
@@ -26,7 +26,7 @@ export function SpecTable({
 
   return (
     <div className="max-w-3xl overflow-x-auto">
-      <table className="w-full border-collapse text-[14px]">
+      <table className="w-full border-collapse text-[16px]">
         <caption className="sr-only">Specifications</caption>
         <tbody>
           {specs.map((spec) => (

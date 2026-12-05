@@ -30,9 +30,9 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  sm: "h-9 px-3 text-[13px]",
+  sm: "h-9 px-3 text-[15px]",
   md: "h-11 px-5 text-sm",
-  lg: "h-12 px-6 text-[15px]",
+  lg: "h-12 px-6 text-[16.5px]",
 };
 
 type CommonProps = {

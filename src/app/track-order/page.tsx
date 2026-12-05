@@ -29,11 +29,11 @@ export default async function TrackOrderPage() {
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Track order" }]} />
 
         <h1 className="mt-4 text-3xl sm:text-4xl">Track an order</h1>
-        <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
+        <p className="mt-4 text-[17.5px] leading-relaxed text-ink-600">
           Order, quotation and enquiry status is shown inside your account, where it is tied to
           the signed-in user.
         </p>
-        <p className="mt-4 text-[14px] leading-relaxed text-ink-600">
+        <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
           We deliberately do not offer a reference-only lookup. A form that returned order
           details for any reference typed into it would expose one customer&rsquo;s order to
           anyone who guessed or intercepted that reference.
@@ -57,7 +57,7 @@ export default async function TrackOrderPage() {
           )}
         </div>
 
-        <p className="mt-8 border-t border-line pt-6 text-[14px] text-ink-600">
+        <p className="mt-8 border-t border-line pt-6 text-[16px] text-ink-600">
           Placed an order without an account, or cannot sign in?{" "}
           <Link href="/support" className="font-medium text-accent-700 underline underline-offset-2">
             Ask support with your reference

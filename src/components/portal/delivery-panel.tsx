@@ -63,11 +63,11 @@ export function DeliveryPanel({ order }: { order: DeliveryFacts }) {
   return (
     <section className="rounded-(--radius-lg) border border-line bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-[15px] font-semibold text-graphite-900">Delivery</h3>
+        <h3 className="text-[16.5px] font-semibold text-graphite-900">Delivery</h3>
         <Badge tone={DELIVERY_STAGE_TONES[stage]}>{DELIVERY_STAGE_LABELS[stage]}</Badge>
       </div>
 
-      <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+      <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
         {DELIVERY_STAGE_HINTS[stage]}
       </p>
 
@@ -77,14 +77,14 @@ export function DeliveryPanel({ order }: { order: DeliveryFacts }) {
         stop trusting.
       */}
       {overdue ? (
-        <p className="mt-3 rounded-(--radius-md) border border-warning-600/40 bg-warning-50 px-4 py-3 text-[13px] leading-relaxed text-ink-700">
+        <p className="mt-3 rounded-(--radius-md) border border-warning-600/40 bg-warning-50 px-4 py-3 text-[15px] leading-relaxed text-ink-700">
           This is past the date we expected. We are chasing it — contact us if you need it sooner
           and we will tell you what we know.
         </p>
       ) : null}
 
       {facts.length > 0 ? (
-        <dl className="mt-4 space-y-2 text-[13px]">
+        <dl className="mt-4 space-y-2 text-[15px]">
           {facts.map(([label, value]) => (
             <div key={label} className="flex gap-3">
               <dt className="w-28 shrink-0 text-ink-500">{label}</dt>
@@ -95,7 +95,7 @@ export function DeliveryPanel({ order }: { order: DeliveryFacts }) {
       ) : null}
 
       {order.deliveryNote ? (
-        <p className="mt-4 whitespace-pre-line rounded-(--radius-md) bg-surface-muted px-4 py-3 text-[13px] leading-relaxed text-ink-700">
+        <p className="mt-4 whitespace-pre-line rounded-(--radius-md) bg-surface-muted px-4 py-3 text-[15px] leading-relaxed text-ink-700">
           {order.deliveryNote}
         </p>
       ) : null}

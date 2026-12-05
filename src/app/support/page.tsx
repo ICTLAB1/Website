@@ -40,7 +40,7 @@ export default async function SupportPage() {
       {photo ? (
         <PhotoHeader photo={photo}>
           <h1 className="text-3xl text-white sm:text-4xl">Support</h1>
-          <p className="mt-4 text-[16px] leading-relaxed text-graphite-100">
+          <p className="mt-4 text-[17.5px] leading-relaxed text-graphite-100">
             Licensing questions, billing queries, renewals and technical issues.
             If you have an account, raising a ticket there keeps everything
             against your record.
@@ -50,10 +50,10 @@ export default async function SupportPage() {
       <div className="container-page pb-16 pt-10">
         <div className="mb-14 grid gap-4 sm:grid-cols-3">
           <div className="rounded-(--radius-lg) border border-line bg-white p-5">
-            <h2 className="text-[15px] font-semibold text-graphite-900">
+            <h2 className="text-[16.5px] font-semibold text-graphite-900">
               Raise a ticket
             </h2>
-            <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
               {user
                 ? "Raise a ticket against your account so it appears in your support history."
                 : "Sign in to raise a ticket that is tracked against your account, with its history in one place."}
@@ -68,10 +68,10 @@ export default async function SupportPage() {
           </div>
 
           <div className="rounded-(--radius-lg) border border-line bg-white p-5">
-            <h2 className="text-[15px] font-semibold text-graphite-900">
+            <h2 className="text-[16.5px] font-semibold text-graphite-900">
               Track an order
             </h2>
-            <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
               Order, quotation and enquiry status lives in your account, where
               it is tied to the signed-in user rather than to a reference anyone
               could guess.
@@ -87,10 +87,10 @@ export default async function SupportPage() {
           </div>
 
           <div className="rounded-(--radius-lg) border border-line bg-white p-5">
-            <h2 className="text-[15px] font-semibold text-graphite-900">
+            <h2 className="text-[16.5px] font-semibold text-graphite-900">
               Contact the team
             </h2>
-            <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
               {config.email.support
                 ? "Email the service desk directly."
                 : "Use the form below — every message is recorded and answered."}
@@ -98,14 +98,14 @@ export default async function SupportPage() {
             {config.email.support ? (
               <a
                 href={`mailto:${config.email.support}`}
-                className="mt-4 inline-block break-all text-[13px] font-medium text-accent-700 hover:underline"
+                className="mt-4 inline-block break-all text-[15px] font-medium text-accent-700 hover:underline"
               >
                 {config.email.support}
               </a>
             ) : (
               <Link
                 href="#support-form"
-                className="mt-4 inline-block text-[13px] font-medium text-accent-700 underline underline-offset-2"
+                className="mt-4 inline-block text-[15px] font-medium text-accent-700 underline underline-offset-2"
               >
                 Go to the form &darr;
               </Link>
@@ -129,10 +129,10 @@ export default async function SupportPage() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="rounded-(--radius-lg) border border-line bg-white p-5">
-              <h3 className="text-[14px] font-semibold text-graphite-900">
+              <h3 className="text-[16px] font-semibold text-graphite-900">
                 What you can raise
               </h3>
-              <ul className="mt-3 space-y-1.5 text-[13px] text-ink-600">
+              <ul className="mt-3 space-y-1.5 text-[15px] text-ink-600">
                 {TICKET_CATEGORIES.map((category) => (
                   <li key={category.value} className="flex gap-2.5">
                     <span
@@ -146,10 +146,10 @@ export default async function SupportPage() {
             </div>
 
             <div className="rounded-(--radius-lg) border border-line bg-white p-5">
-              <h3 className="text-[14px] font-semibold text-graphite-900">
+              <h3 className="text-[16px] font-semibold text-graphite-900">
                 The states a ticket moves through
               </h3>
-              <dl className="mt-3 space-y-2 text-[13px]">
+              <dl className="mt-3 space-y-2 text-[15px]">
                 {TICKET_STATUSES.map((status) => (
                   <div key={status.value} className="flex flex-wrap gap-x-2">
                     <dt className="font-medium text-graphite-900">

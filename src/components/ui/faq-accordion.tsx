@@ -84,7 +84,7 @@ export function FaqAccordion({ items }: { items: FaqEntry[] }) {
 
         return (
           <div key={index} className="faq-row">
-            <h3 className="text-[15px]">
+            <h3 className="text-[16.5px]">
               <button
                 type="button"
                 id={buttonId}

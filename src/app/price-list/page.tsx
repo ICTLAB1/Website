@@ -67,7 +67,7 @@ export default async function PriceListPage() {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Price list" }]} />
       <header className="max-w-3xl">
         <h1 className="text-3xl leading-tight sm:text-[2.4rem]">Software price list for India</h1>
-        <p className="mt-3 text-[16px] leading-relaxed text-ink-600">
+        <p className="mt-3 text-[17.5px] leading-relaxed text-ink-600">
           Every product we supply, with its annual price per user in rupees, excluding 18% GST. Prices are indicative and
           confirmed on a written quotation. Where a product has no listed price, ask for today&apos;s price. The{" "}
           <Link href="/cad-software" className="text-accent-700 underline underline-offset-2">
@@ -107,7 +107,7 @@ export default async function PriceListPage() {
       {guides.length > 0 ? (
         <nav aria-label="Price guides" className="mt-6 max-w-3xl">
           <h2 className="text-[1.25rem] font-bold text-graphite-900">Price guides</h2>
-          <ul className="prose-content mt-2 text-[16px]">
+          <ul className="prose-content mt-2 text-[17.5px]">
             {guides.map((guide) => (
               <li key={guide.slug}>
                 <Link href={`/blog/${guide.slug}`}>{guide.label}</Link>
@@ -140,7 +140,7 @@ export default async function PriceListPage() {
                     .sort((a, b) => a - b);
                   return (
                     <Tr key={product.slug}>
-                      <Th scope="row" className="normal-case tracking-normal text-[14px] font-medium">
+                      <Th scope="row" className="normal-case tracking-normal text-[16px] font-medium">
                         <Link href={`/products/${product.slug}`} className="text-accent-700 underline underline-offset-2">
                           {product.name}
                         </Link>

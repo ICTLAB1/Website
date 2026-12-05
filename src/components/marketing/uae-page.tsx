@@ -34,7 +34,7 @@ export async function UaePage({ copy, showOffice = false }: { copy: UaePageCopy;
           Last updated <time dateTime={UAE_UPDATED}>{formatDate(new Date(UAE_UPDATED))}</time>
         </p>
         {copy.intro.map((paragraph) => (
-          <Markdown key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-5 text-[17px]" />
+          <Markdown key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-5 text-[18.5px]" />
         ))}
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href="/enquiry?market=ae" rel="nofollow">Request a quotation</ButtonLink>
@@ -49,10 +49,10 @@ export async function UaePage({ copy, showOffice = false }: { copy: UaePageCopy;
           <section key={section.heading}>
             <h2 className="mt-12 text-[1.6rem] font-bold text-graphite-900">{section.heading}</h2>
             {section.paragraphs?.map((paragraph) => (
-              <Markdown key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-4 text-[16px]" />
+              <Markdown key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-4 text-[17.5px]" />
             ))}
             {section.bullets ? (
-              <Markdown body={section.bullets.map((item) => `- ${item}`).join("\n")} className="prose-content mt-4 text-[16px]" />
+              <Markdown body={section.bullets.map((item) => `- ${item}`).join("\n")} className="prose-content mt-4 text-[17.5px]" />
             ) : null}
           </section>
         ))}
@@ -60,7 +60,7 @@ export async function UaePage({ copy, showOffice = false }: { copy: UaePageCopy;
         {showOffice && office ? (
           <section>
             <h2 className="mt-12 text-[1.6rem] font-bold text-graphite-900">Our office in the Ajman Free Zone</h2>
-            <address className="mt-4 not-italic text-[16px] leading-relaxed text-ink-700">
+            <address className="mt-4 not-italic text-[17.5px] leading-relaxed text-ink-700">
               <strong className="block text-graphite-900">{office.name}</strong>
               <span className="whitespace-pre-line">{office.address}</span>
               {office.phone ? (
@@ -76,7 +76,7 @@ export async function UaePage({ copy, showOffice = false }: { copy: UaePageCopy;
                 </span>
               ) : null}
             </address>
-            <p className="mt-3 text-[15px] text-ink-600">
+            <p className="mt-3 text-[16.5px] text-ink-600">
               Our head office is in {config.address.city}, India. Visit the <Link href="/contact" className="text-accent-700 underline underline-offset-2">contact page</Link> for both offices.
             </p>
           </section>
@@ -91,7 +91,7 @@ export async function UaePage({ copy, showOffice = false }: { copy: UaePageCopy;
       {copy.links.length > 0 ? (
         <section className="mt-14 max-w-3xl">
           <h2 className="text-[1.3rem] font-bold text-graphite-900">Keep reading</h2>
-          <ul className="prose-content mt-3 text-[16px]">
+          <ul className="prose-content mt-3 text-[17.5px]">
             {copy.links.map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>{link.label}</Link>

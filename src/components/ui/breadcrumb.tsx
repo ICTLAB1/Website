@@ -24,7 +24,7 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
   return (
     <>
       <nav aria-label="Breadcrumb" className="scroll-x">
-        <ol className="flex items-center gap-1.5 whitespace-nowrap py-3 text-[13px] text-ink-500">
+        <ol className="flex items-center gap-1.5 whitespace-nowrap py-3 text-[15px] text-ink-500">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
             return (

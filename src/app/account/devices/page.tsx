@@ -49,7 +49,7 @@ export default async function AccountDevicesPage() {
     <div className="space-y-10">
       <section>
         <h2 className="text-[1.15rem]">Devices</h2>
-        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-600">
+        <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-ink-600">
           What your organisation has, and what is still covered. A ticket raised from a device
           carries its serial number with it, which saves the exchange that usually costs a day.
         </p>
@@ -58,13 +58,13 @@ export default async function AccountDevicesPage() {
           <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {(["active", "expiring", "expired", "unknown"] as const).map((state) => (
               <div key={state} className="rounded-(--radius-lg) border border-line bg-white p-4">
-                <dt className="text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-500">
+                <dt className="text-[13.5px] font-semibold uppercase tracking-[0.08em] text-ink-500">
                   {WARRANTY_LABELS[state]}
                 </dt>
                 <dd className="mt-1 text-[1.4rem] font-semibold tabular-nums text-graphite-900">
                   {counts[state]}
                 </dd>
-                <p className="mt-1 text-[12px] leading-snug text-ink-500">
+                <p className="mt-1 text-[13.5px] leading-snug text-ink-500">
                   {WARRANTY_HINTS[state]}
                 </p>
               </div>
@@ -80,7 +80,7 @@ export default async function AccountDevicesPage() {
         />
       ) : (
         <section>
-          <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">
+          <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">
             {devices.length} {devices.length === 1 ? "device" : "devices"}
           </h3>
           <TableWrap>
@@ -105,11 +105,11 @@ export default async function AccountDevicesPage() {
                       >
                         {device.brandName} {device.model}
                       </Link>
-                      <span className="mt-0.5 block font-mono text-[11px] font-normal text-ink-500">
+                      <span className="mt-0.5 block font-mono text-[12.5px] font-normal text-ink-500">
                         {device.reference}
                       </span>
                     </Td>
-                    <Td className="font-mono text-[12px]">{device.serial ?? "—"}</Td>
+                    <Td className="font-mono text-[13.5px]">{device.serial ?? "—"}</Td>
                     <Td>{device.assignedTo ?? "—"}</Td>
                     <Td>{device.warrantyEndsAt ? formatDate(device.warrantyEndsAt) : "Not recorded"}</Td>
                     <Td>
@@ -128,8 +128,8 @@ export default async function AccountDevicesPage() {
 
       {mayWrite ? (
         <section className="max-w-2xl rounded-(--radius-lg) border border-line bg-white p-5">
-          <h3 className="text-[15px] font-semibold text-graphite-900">Add a device</h3>
-          <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+          <h3 className="text-[16.5px] font-semibold text-graphite-900">Add a device</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
             Only the make and model are required. Leave a date blank if you do not have it —
             we would rather show &ldquo;not recorded&rdquo; than a date nobody checked.
           </p>
@@ -187,7 +187,7 @@ export default async function AccountDevicesPage() {
           </div>
         </section>
       ) : (
-        <p className="rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[13px] text-ink-600">
+        <p className="rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[15px] text-ink-600">
           Your access is read-only. A colleague with IT or procurement access can add a device.
         </p>
       )}

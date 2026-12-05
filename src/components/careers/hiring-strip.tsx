@@ -23,7 +23,7 @@ export function HiringStripView({ careers }: { careers: Careers }) {
     <section aria-label="We're hiring" className="border-t border-line bg-surface-muted">
       <div className="container-page flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <p className="text-[15px] font-semibold text-graphite-900">
+          <p className="text-[16.5px] font-semibold text-graphite-900">
             We&rsquo;re hiring: {first.title}
             {moreRoles(jobs.length)}
           </p>

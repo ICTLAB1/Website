@@ -228,7 +228,7 @@ export default function CareersPage() {
             <p className="mt-6 max-w-md text-[18px] leading-relaxed text-ink-700">
               Build your skills. Solve real business challenges. Grow with TechZoid.
             </p>
-            <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-600">
+            <p className="mt-2 max-w-md text-[16.5px] leading-relaxed text-ink-600">
               Build India&rsquo;s digital backbone with people who care.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -250,7 +250,7 @@ export default function CareersPage() {
             Find your place at TechZoid
           </h2>
           <Rule />
-          <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink-600">
+          <p className="mt-4 max-w-xl text-[17.5px] leading-relaxed text-ink-600">
             Work on meaningful opportunities across business, technology and operations.
           </p>
         </Reveal>
@@ -273,7 +273,7 @@ export default function CareersPage() {
               Wherever you are in your career
             </h2>
             <Rule />
-            <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
+            <p className="mt-4 text-[17.5px] leading-relaxed text-ink-600">
               Opportunities for every stage of your professional journey.
             </p>
           </Reveal>
@@ -289,8 +289,8 @@ export default function CareersPage() {
                       <Icon>{stage.icon}</Icon>
                     </span>
                     <span className="mt-5 text-[18px] font-semibold text-career-navy">{stage.label}</span>
-                    <span className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-600">{stage.text}</span>
-                    <span className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-career-blue">
+                    <span className="mt-2 flex-1 text-[16.5px] leading-relaxed text-ink-600">{stage.text}</span>
+                    <span className="mt-5 inline-flex items-center gap-2 text-[16px] font-semibold text-career-blue">
                       See roles
                       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none">
                         <path d="M4 10h12M11 5l5 5-5 5" />
@@ -321,13 +321,13 @@ export default function CareersPage() {
             <h2 id="life-heading" className="text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] font-bold leading-tight text-career-navy">
               Good work starts with <span className="text-career-orange">good people</span>
             </h2>
-            <p className="mt-4 max-w-md text-[16px] leading-relaxed text-ink-600">
+            <p className="mt-4 max-w-md text-[17.5px] leading-relaxed text-ink-600">
               A collaborative, inclusive and growth-focused culture where people, ideas and
               innovation thrive.
             </p>
             <ul className="mt-7 grid grid-cols-3 divide-x divide-line">
               {VALUES.map((value) => (
-                <li key={value} className="px-3 text-center text-[13px] font-semibold leading-snug text-career-navy first:pl-0 last:pr-0">
+                <li key={value} className="px-3 text-center text-[15px] font-semibold leading-snug text-career-navy first:pl-0 last:pr-0">
                   <span aria-hidden="true" className="mx-auto mb-2 block h-1.5 w-6 rounded-full bg-career-orange" />
                   {value}
                 </li>
@@ -345,7 +345,7 @@ export default function CareersPage() {
               More than a job
             </h2>
             <Rule />
-            <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
+            <p className="mt-4 text-[17.5px] leading-relaxed text-ink-600">
               A career at TechZoid comes with opportunities, support and recognition that help you
               grow, professionally and personally.
             </p>
@@ -358,8 +358,8 @@ export default function CareersPage() {
                     <span className="inline-block text-career-orange transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none">
                       <Icon>{benefit.icon}</Icon>
                     </span>
-                    <h3 className="mt-5 text-[17px] font-semibold text-career-navy">{benefit.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{benefit.text}</p>
+                    <h3 className="mt-5 text-[18.5px] font-semibold text-career-navy">{benefit.title}</h3>
+                    <p className="mt-2 text-[16.5px] leading-relaxed text-ink-600">{benefit.text}</p>
                   </div>
                 </Reveal>
               </li>
@@ -375,7 +375,7 @@ export default function CareersPage() {
             Find your next opportunity
           </h2>
           <Rule />
-          <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink-600">
+          <p className="mt-4 max-w-xl text-[17.5px] leading-relaxed text-ink-600">
             Only roles our HR team has published appear here, straight from the careers portal.
           </p>
         </Reveal>
@@ -395,11 +395,11 @@ export default function CareersPage() {
               <li key={step} className="flex gap-4 lg:flex-col lg:gap-4">
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-career-navy text-[16px] font-semibold text-white"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-career-navy text-[17.5px] font-semibold text-white"
                 >
                   {index + 1}
                 </span>
-                <p className="border-l-2 border-career-orange pl-4 text-[15px] leading-relaxed text-career-navy lg:flex-1">
+                <p className="border-l-2 border-career-orange pl-4 text-[16.5px] leading-relaxed text-career-navy lg:flex-1">
                   {step}
                 </p>
               </li>
@@ -415,7 +415,7 @@ export default function CareersPage() {
             Initial screening questions
           </h2>
           <Rule />
-          <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink-600">
+          <p className="mt-4 max-w-xl text-[17.5px] leading-relaxed text-ink-600">
             Answer a few short questions so our HR team can get to know you before a first conversation. This is not
             an application: apply to a listed role above.
           </p>
@@ -440,7 +440,7 @@ export default function CareersPage() {
             <h2 id="closing-heading" className="text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] font-bold leading-tight text-white">
               Your next chapter starts here
             </h2>
-            <p className="mt-5 text-[17px] leading-relaxed text-white/80">
+            <p className="mt-5 text-[18.5px] leading-relaxed text-white/80">
               Bring your ambition, curiosity and ideas. Let&rsquo;s build something meaningful
               together.
             </p>
@@ -452,7 +452,7 @@ export default function CareersPage() {
                 Open careers portal
               </CareerLink>
             </div>
-            <p className="mt-8 text-[15px] leading-relaxed text-white/75">
+            <p className="mt-8 text-[16.5px] leading-relaxed text-white/75">
               Don&rsquo;t see a role that fits? Send your resume to{" "}
               <a
                 href={`mailto:${HR_EMAIL}`}

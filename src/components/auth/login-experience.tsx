@@ -159,7 +159,7 @@ export async function LoginExperience({
 
         <div className="container-page grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_27rem] lg:items-center lg:gap-x-12 lg:gap-y-8 lg:py-16">
           <div className="lg:col-start-1 lg:row-start-1 lg:max-w-xl lg:self-end">
-            <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-[#101F3B]">
+            <p className="text-[15px] font-bold uppercase tracking-[0.2em] text-[#101F3B]">
               TechZoid Technologies
             </p>
             <span
@@ -171,7 +171,7 @@ export async function LoginExperience({
               <span className="block">Your software.</span>
               <span className="block text-[#E8650A]">One place.</span>
             </h1>
-            <p className="mt-5 max-w-md text-[16px] leading-relaxed text-ink-700">
+            <p className="mt-5 max-w-md text-[17.5px] leading-relaxed text-ink-700">
               Sign in to manage your enquiries, quotations, software licences
               and renewals — all in one secure account.
             </p>
@@ -196,7 +196,7 @@ export async function LoginExperience({
             <h2 className="text-[2rem] font-bold leading-tight text-[#101F3B]">
               Welcome back
             </h2>
-            <p className="mt-1 text-[16px] text-ink-700">
+            <p className="mt-1 text-[17.5px] text-ink-700">
               Sign in to your TechZoid account
             </p>
             <span
@@ -207,7 +207,7 @@ export async function LoginExperience({
             {registered ? (
               <div
                 role="status"
-                className="mt-5 rounded-(--radius-md) border border-success-600/30 bg-success-50 px-4 py-3 text-[14px] text-success-700"
+                className="mt-5 rounded-(--radius-md) border border-success-600/30 bg-success-50 px-4 py-3 text-[16px] text-success-700"
               >
                 If that email address was available, your account is ready. Sign
                 in below.
@@ -218,21 +218,21 @@ export async function LoginExperience({
               <LoginForm next={next} />
             </div>
 
-            <div className="mt-6 flex items-center gap-3 text-[14px] font-semibold text-[#101F3B]">
+            <div className="mt-6 flex items-center gap-3 text-[16px] font-semibold text-[#101F3B]">
               <span aria-hidden="true" className="h-px flex-1 bg-line-strong" />
               New to TechZoid?
               <span aria-hidden="true" className="h-px flex-1 bg-line-strong" />
             </div>
             <Link
               href="/register"
-              className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-(--radius-md) border-2 border-[#F47716] bg-white px-6 text-[16px] font-bold text-[#b8480a] hover:bg-[#fff6ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101F3B]"
+              className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-(--radius-md) border-2 border-[#F47716] bg-white px-6 text-[17.5px] font-bold text-[#b8480a] hover:bg-[#fff6ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101F3B]"
             >
               Create an account
             </Link>
             <p className="mt-4 text-center">
               <Link
                 href="/enquiry"
-                className="inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-[#101F3B] underline underline-offset-2 hover:text-[#b8480a]"
+                className="inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-[#101F3B] underline underline-offset-2 hover:text-[#b8480a]"
               >
                 Request a quotation without an account
                 <svg
@@ -264,7 +264,7 @@ export async function LoginExperience({
                   <path d="M12 3 4.5 6v5.5c0 4.4 3 8 7.5 9.5 4.5-1.5 7.5-5.1 7.5-9.5V6z" />
                   <path d="m8.8 12 2.4 2.4 4-4.4" />
                 </svg>
-                <p className="text-[13px] leading-snug text-ink-700">
+                <p className="text-[15px] leading-snug text-ink-700">
                   Your data is secure with TechZoid
                 </p>
               </div>
@@ -281,7 +281,7 @@ export async function LoginExperience({
                   <rect x="3" y="13" width="4" height="6" rx="1.5" />
                   <rect x="17" y="13" width="4" height="6" rx="1.5" />
                 </svg>
-                <p className="text-[13px] leading-snug text-ink-700">
+                <p className="text-[15px] leading-snug text-ink-700">
                   Need help?{" "}
                   <Link
                     href="/support"
@@ -303,10 +303,10 @@ export async function LoginExperience({
                   {feature.icon}
                 </span>
                 <span>
-                  <span className="block text-[16px] font-bold text-[#101F3B]">
+                  <span className="block text-[17.5px] font-bold text-[#101F3B]">
                     {feature.title}
                   </span>
-                  <span className="mt-0.5 block text-[14px] leading-snug text-ink-700">
+                  <span className="mt-0.5 block text-[16px] leading-snug text-ink-700">
                     {feature.body}
                   </span>
                 </span>
@@ -371,7 +371,7 @@ export async function LoginExperience({
               <span aria-hidden="true" className="shrink-0">
                 {item.icon}
               </span>
-              <span className="text-[15px] font-semibold leading-snug">
+              <span className="text-[16.5px] font-semibold leading-snug">
                 {item.label}
               </span>
             </li>

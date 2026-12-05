@@ -100,7 +100,7 @@ export async function HubIndex({ slug }: { slug: string }) {
                 <li key={product.slug}>
                   <Link
                     href={`/products/${product.slug}`}
-                    className="inline-block py-1 text-[15px] text-accent-700 underline underline-offset-2 hover:text-accent-800"
+                    className="inline-block py-1 text-[16.5px] text-accent-700 underline underline-offset-2 hover:text-accent-800"
                   >
                     {product.name}
                   </Link>
@@ -117,7 +117,7 @@ export async function HubIndex({ slug }: { slug: string }) {
                 <li key={post.slug}>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-block py-1 text-[15px] text-accent-700 underline underline-offset-2 hover:text-accent-800"
+                    className="inline-block py-1 text-[16.5px] text-accent-700 underline underline-offset-2 hover:text-accent-800"
                   >
                     {post.title}
                   </Link>

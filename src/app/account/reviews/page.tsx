@@ -37,7 +37,7 @@ export default async function AccountReviewsPage() {
     <div className="space-y-10">
       <section>
         <h2 className="text-[1.15rem]">Write a review</h2>
-        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-600">
+        <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-ink-600">
           Products from your orders that you have not reviewed yet. Reviews here are open only
           to customers who bought the product from us, which is why this list is your order
           history rather than the catalogue. Every review is read before it appears, and we
@@ -61,7 +61,7 @@ export default async function AccountReviewsPage() {
                 className="rounded-(--radius-lg) border border-line bg-white p-5"
               >
                 <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-[15px] font-semibold text-graphite-900">
+                  <h3 className="text-[16.5px] font-semibold text-graphite-900">
                     <Link href={`/products/${product.slug}`} className="hover:text-accent-700">
                       {product.name}
                     </Link>
@@ -132,7 +132,7 @@ export default async function AccountReviewsPage() {
       {written.length > 0 ? (
         <section>
           <h2 className="text-[1.15rem]">Your reviews</h2>
-          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-600">
+          <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-ink-600">
             Including any still waiting to be read, and any we did not publish. You can withdraw
             one at any time.
           </p>
@@ -145,7 +145,7 @@ export default async function AccountReviewsPage() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="text-[15px] font-semibold text-graphite-900">
+                    <h3 className="text-[16.5px] font-semibold text-graphite-900">
                       <Link
                         href={`/products/${review.product.slug}`}
                         className="hover:text-accent-700"
@@ -164,9 +164,9 @@ export default async function AccountReviewsPage() {
                 </div>
 
                 {review.title ? (
-                  <p className="mt-3 text-[15px] font-medium text-graphite-900">{review.title}</p>
+                  <p className="mt-3 text-[16.5px] font-medium text-graphite-900">{review.title}</p>
                 ) : null}
-                <p className="mt-2 whitespace-pre-line text-[14px] leading-relaxed text-ink-700">
+                <p className="mt-2 whitespace-pre-line text-[16px] leading-relaxed text-ink-700">
                   {review.body}
                 </p>
 
@@ -175,7 +175,7 @@ export default async function AccountReviewsPage() {
                     <p className="text-label font-semibold uppercase tracking-[0.08em] text-ink-500">
                       Our reply
                     </p>
-                    <p className="mt-1.5 whitespace-pre-line text-[14px] leading-relaxed text-ink-700">
+                    <p className="mt-1.5 whitespace-pre-line text-[16px] leading-relaxed text-ink-700">
                       {review.response}
                     </p>
                   </div>

@@ -55,7 +55,7 @@ export function Th({
     <th
       scope={scope}
       className={cn(
-        "border-b border-line bg-surface-muted px-4 py-3 text-left text-[12px] font-semibold uppercase tracking-wide text-ink-600",
+        "border-b border-line bg-surface-muted px-4 py-3 text-left text-[13.5px] font-semibold uppercase tracking-wide text-ink-600",
         className,
       )}
     >

@@ -20,14 +20,14 @@ export default async function ApplyPage() {
     <div className="container-page py-12 lg:py-16">
       <div className="mx-auto max-w-3xl">
         <h1 className="text-3xl font-bold text-graphite-900">Resell Microsoft with TechZoid</h1>
-        <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-700">
+        <p className="mt-3 max-w-2xl text-[17.5px] leading-relaxed text-ink-700">
           For IT companies and system integrators in India and abroad who sell Microsoft cloud subscriptions to their own customers. Manage your customers, order subscriptions, track each order and keep your invoices and renewals in one place.
         </p>
         <ol className="mt-8 space-y-4">
           {STEPS.map(([title, body], index) => (
             <li key={title} className="flex gap-4 rounded-(--radius-lg) border border-line bg-white p-5">
-              <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-graphite-900 text-[14px] font-semibold text-white">{index + 1}</span>
-              <div><p className="font-semibold text-graphite-900">{title}</p><p className="mt-0.5 text-[14px] text-ink-600">{body}</p></div>
+              <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-graphite-900 text-[16px] font-semibold text-white">{index + 1}</span>
+              <div><p className="font-semibold text-graphite-900">{title}</p><p className="mt-0.5 text-[16px] text-ink-600">{body}</p></div>
             </li>
           ))}
         </ol>
@@ -39,7 +39,7 @@ export default async function ApplyPage() {
             </>
           )}
         </div>
-        <p className="mt-4 text-[13px] text-ink-500">Approval, pricing and credit limits are decided by TechZoid for each applicant.</p>
+        <p className="mt-4 text-[15px] text-ink-500">Approval, pricing and credit limits are decided by TechZoid for each applicant.</p>
       </div>
     </div>
   );

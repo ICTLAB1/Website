@@ -57,7 +57,7 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
       </h2>
       {rows.length === 0 ? (
         <>
-          <p className="mt-2 text-[16px] font-semibold text-graphite-900">Price on request</p>
+          <p className="mt-2 text-[17.5px] font-semibold text-graphite-900">Price on request</p>
           <p className="mt-1 text-meta text-ink-600">This product is quoted in writing, with a GST invoice on order.</p>
           <div className="mt-4">
             <ButtonLink href="/enquiry" variant="outline" size="sm">
@@ -84,7 +84,7 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
                   const gst = gstAmountMinor(exGst, variant.gstRatePercent);
                   return (
                     <Tr key={term.label}>
-                      <Th scope="row" className="normal-case tracking-normal text-[14px] font-semibold text-graphite-900">
+                      <Th scope="row" className="normal-case tracking-normal text-[16px] font-semibold text-graphite-900">
                         {term.label}
                       </Th>
                       <Td className="text-right text-[1.05rem] font-bold text-graphite-900">{formatMoney(exGst)}</Td>
@@ -102,7 +102,7 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
                     const monthGst = monthlyEquivalentMinor(exGst + gstAmountMinor(exGst, annual.gstRatePercent));
                     return (
                       <Tr>
-                        <Th scope="row" className="normal-case tracking-normal text-[14px] font-semibold text-graphite-900">
+                        <Th scope="row" className="normal-case tracking-normal text-[16px] font-semibold text-graphite-900">
                           Per month (yearly price ÷ 12)
                         </Th>
                         <Td className="text-right">{formatMoney(month)}</Td>
@@ -159,7 +159,7 @@ export async function resolveProductGuide(guide: ProductGuide): Promise<ProductG
 const H2 = "mt-12 text-[1.6rem] font-bold text-graphite-900";
 
 export function ProductGuideIntro({ guide }: { guide: ProductGuide }) {
-  return <Markdown body={guide.intro} className="prose-content mt-6 max-w-2xl text-[16px]" />;
+  return <Markdown body={guide.intro} className="prose-content mt-6 max-w-2xl text-[17.5px]" />;
 }
 
 /**
@@ -174,13 +174,13 @@ export function ProductGuideWhatIs({ guide }: { guide: ProductGuide }) {
       <h2 id="what-is" className="text-[1.4rem] font-bold text-graphite-900">
         What is {guide.displayName}?
       </h2>
-      <Markdown body={guide.whatIs} className="prose-content mt-3 text-[16px]" />
+      <Markdown body={guide.whatIs} className="prose-content mt-3 text-[17.5px]" />
       {guide.features && guide.features.length > 0 ? (
         <>
           <h2 id="key-features" className="mt-8 text-[1.4rem] font-bold text-graphite-900">
             Key features
           </h2>
-          <ul className="prose-content mt-3 text-[16px]">
+          <ul className="prose-content mt-3 text-[17.5px]">
             {guide.features.map((feature) => (
               <li key={feature}>{feature}</li>
             ))}
@@ -214,15 +214,15 @@ export function ProductGuideSections({
   return (
     <div className="mt-4 max-w-3xl">
       <h2 className={H2}>What&apos;s included</h2>
-      <Markdown body={guide.included} className="prose-content mt-4 text-[16px]" />
+      <Markdown body={guide.included} className="prose-content mt-4 text-[17.5px]" />
 
       <h2 className={H2}>Who {guide.displayName} is for</h2>
-      <Markdown body={guide.whoFor} className="prose-content mt-4 text-[16px]" />
+      <Markdown body={guide.whoFor} className="prose-content mt-4 text-[17.5px]" />
 
       <h2 className={H2}>
         {guide.displayName} vs {guide.vs.alternative}
       </h2>
-      <Markdown body={guide.vs.intro} className="prose-content mt-4 text-[16px]" />
+      <Markdown body={guide.vs.intro} className="prose-content mt-4 text-[17.5px]" />
       <TableWrap className="mt-5">
         <Table>
           <thead>
@@ -235,7 +235,7 @@ export function ProductGuideSections({
           <tbody>
             {guide.vs.rows.map((row) => (
               <Tr key={row.label}>
-                <Th scope="row" className="normal-case tracking-normal text-[13px] font-semibold text-graphite-900">{row.label}</Th>
+                <Th scope="row" className="normal-case tracking-normal text-[15px] font-semibold text-graphite-900">{row.label}</Th>
                 <Td>{row.thisProduct}</Td>
                 <Td>{row.alternative}</Td>
               </Tr>
@@ -243,16 +243,16 @@ export function ProductGuideSections({
           </tbody>
         </Table>
       </TableWrap>
-      <Markdown body={guide.vs.verdict} className="prose-content mt-5 text-[16px]" />
+      <Markdown body={guide.vs.verdict} className="prose-content mt-5 text-[17.5px]" />
 
       <h2 className={H2}>{guide.licensingHeading ?? "Single-user, multi-user and Flex"}</h2>
-      <Markdown body={guide.licensing} className="prose-content mt-4 text-[16px]" />
+      <Markdown body={guide.licensing} className="prose-content mt-4 text-[17.5px]" />
 
       <h2 className={H2}>System requirements</h2>
-      <Markdown body={guide.sysreq} className="prose-content mt-4 text-[16px]" />
+      <Markdown body={guide.sysreq} className="prose-content mt-4 text-[17.5px]" />
 
       <h2 className={H2}>Why buy {productName} from TechZoid</h2>
-      <ul className="prose-content mt-4 text-[16px]">
+      <ul className="prose-content mt-4 text-[17.5px]">
         <li>{resellerLine}</li>
         <li>A GST invoice on every order, with the input credit claimable</li>
         {certifications.length > 0 ? <li>{certifications.join(", ")} certified</li> : null}
@@ -262,7 +262,7 @@ export function ProductGuideSections({
       </ul>
 
       <h2 className={H2}>Keep reading</h2>
-      <ul className="prose-content mt-4 text-[16px]">
+      <ul className="prose-content mt-4 text-[17.5px]">
         {brandLink ? (
           <li>
             <Link href={brandLink.href}>{brandLink.label}</Link>

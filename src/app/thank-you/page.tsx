@@ -46,7 +46,7 @@ export default async function ThankYouPage() {
 
         <ThankYouTracker />
 
-        <p className="mt-6 text-[15px] leading-relaxed text-ink-600">
+        <p className="mt-6 text-[16.5px] leading-relaxed text-ink-600">
           We have your details, and we have emailed you a confirmation. We will contact you within {REPLY_WITHIN_LABEL}, then follow with a written quotation. Need it sooner? Write
           to us at{" "}
           <a

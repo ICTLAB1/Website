@@ -44,7 +44,7 @@ export function ReviewList({ reviews, summary }: { reviews: Review[]; summary: A
 
       {summary.average === null ? (
         <div className="rounded-(--radius-lg) border border-line bg-surface-muted p-6">
-          <p className="text-[15px] text-ink-600">
+          <p className="text-[16.5px] text-ink-600">
             No reviews for this yet. Reviews here are open only to customers who bought the
             product from us, so there are fewer of them than on a marketplace — and every one
             of them is from somebody who paid for it.
@@ -107,13 +107,13 @@ export function ReviewList({ reviews, summary }: { reviews: Review[]; summary: A
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <Stars rating={review.rating} size={15} />
                     {review.title ? (
-                      <h3 className="text-[15px] font-semibold text-graphite-900">
+                      <h3 className="text-[16.5px] font-semibold text-graphite-900">
                         {review.title}
                       </h3>
                     ) : null}
                   </div>
 
-                  <p className="whitespace-pre-line text-[15px] leading-relaxed text-ink-700">
+                  <p className="whitespace-pre-line text-[16.5px] leading-relaxed text-ink-700">
                     {review.body}
                   </p>
 
@@ -145,7 +145,7 @@ export function ReviewList({ reviews, summary }: { reviews: Review[]; summary: A
                           </>
                         ) : null}
                       </p>
-                      <p className="mt-1.5 whitespace-pre-line text-[15px] leading-relaxed text-ink-700">
+                      <p className="mt-1.5 whitespace-pre-line text-[16.5px] leading-relaxed text-ink-700">
                         {review.response}
                       </p>
                     </div>

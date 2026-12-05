@@ -84,12 +84,12 @@ export default async function BlogPostPage({ params }: PageProps) {
       <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
       <article className="min-w-0 max-w-3xl">
         <header className="mb-10 border-b border-line pb-8">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-accent-700">
+          <p className="text-[13.5px] font-semibold uppercase tracking-[0.12em] text-accent-700">
             {post.category}
           </p>
           <h1 className="mt-3 text-3xl leading-tight sm:text-[2.4rem]">{post.title}</h1>
-          <p className="mt-4 text-[17px] leading-relaxed text-ink-600">{post.excerpt}</p>
-          <p className="mt-5 text-[13px] text-ink-500">
+          <p className="mt-4 text-[18.5px] leading-relaxed text-ink-600">{post.excerpt}</p>
+          <p className="mt-5 text-[15px] text-ink-500">
             <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
             {" · "}
             Last updated <time dateTime={post.updatedAt.toISOString()}>{formatDate(post.updatedAt)}</time>
@@ -121,7 +121,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <Link
                   href={`/search?q=${encodeURIComponent(tag)}`}
                   rel="nofollow"
-                  className="inline-block rounded-(--radius-sm) bg-surface-sunken px-2.5 py-1 text-[12px] text-ink-600 hover:bg-graphite-100 hover:text-graphite-800"
+                  className="inline-block rounded-(--radius-sm) bg-surface-sunken px-2.5 py-1 text-[13.5px] text-ink-600 hover:bg-graphite-100 hover:text-graphite-800"
                 >
                   {tag}
                 </Link>
@@ -134,7 +134,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         <aside className="mt-10 rounded-(--radius-lg) bg-graphite-900 p-6 sm:p-8">
           <h2 className="text-[1.35rem] text-white">Need this applied to your organisation?</h2>
-          <p className="mt-3 text-[14px] leading-relaxed text-graphite-200">
+          <p className="mt-3 text-[16px] leading-relaxed text-graphite-200">
             We will review your actual licence position and renewal dates, and tell you what is
             recoverable and where you are exposed — before recommending anything new.
           </p>
@@ -151,7 +151,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       <aside aria-label="Related articles and enquiry" className="mt-12 space-y-8 lg:mt-0 lg:sticky lg:top-40 lg:self-start">
         {related.length > 0 ? (
           <section aria-labelledby="blog-more">
-            <h2 id="blog-more" className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink-500">
+            <h2 id="blog-more" className="text-[15px] font-bold uppercase tracking-[0.12em] text-ink-500">
               More articles
             </h2>
             <ol className="mt-3 divide-y divide-line">
@@ -161,8 +161,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-500">{entry.category}</p>
-                    <Link href={`/blog/${entry.slug}`} className="mt-1 block text-[15px] font-semibold leading-snug text-graphite-900 hover:text-shop-blue-700">
+                    <p className="text-[12.5px] font-semibold uppercase tracking-[0.1em] text-ink-500">{entry.category}</p>
+                    <Link href={`/blog/${entry.slug}`} className="mt-1 block text-[16.5px] font-semibold leading-snug text-graphite-900 hover:text-shop-blue-700">
                       {entry.title}
                     </Link>
                   </div>

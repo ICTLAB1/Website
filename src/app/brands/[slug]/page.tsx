@@ -292,7 +292,7 @@ export default async function BrandPage({ params }: PageProps) {
             </span>
             <h1 className="text-3xl leading-tight text-white sm:text-[2.5rem]">{heading}</h1>
             {brand.tagline ? (
-              <p className="mt-3 text-[15px] font-medium text-accent-300">{brand.tagline}</p>
+              <p className="mt-3 text-[16.5px] font-medium text-accent-300">{brand.tagline}</p>
             ) : null}
             <PartnerBadge brand={brand} tone="dark" className="mt-4" />
 
@@ -308,7 +308,7 @@ export default async function BrandPage({ params }: PageProps) {
               height="h-11"
               className="mt-4 rounded-(--radius-md) bg-white px-3 py-2"
             />
-            <p className="mt-5 text-[16px] leading-relaxed text-graphite-200">{brand.summary}</p>
+            <p className="mt-5 text-[17.5px] leading-relaxed text-graphite-200">{brand.summary}</p>
 
             {/*
               "Browse products" only where there are products to browse.
@@ -339,7 +339,7 @@ export default async function BrandPage({ params }: PageProps) {
             </div>
 
             {hasCatalogue ? null : (
-              <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-graphite-300">
+              <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-graphite-300">
                 There is no published catalogue for {brand.name} yet. Tell us what you need and we
                 will quote it — {brand.name} is sourced and supplied on the same terms as
                 everything else here.
@@ -356,14 +356,14 @@ export default async function BrandPage({ params }: PageProps) {
         {categories.length > 0 ? (
           <aside aria-label={`${brand.name} categories`} className="pt-8 lg:sticky lg:top-40 lg:self-start">
             <div className="rounded-(--radius-lg) border border-line bg-white p-5">
-              <h2 className="text-[15px] font-bold text-graphite-900">Categories</h2>
+              <h2 className="text-[16.5px] font-bold text-graphite-900">Categories</h2>
               <ul className="mt-3 space-y-1">
                 {categories.map((category) => (
                   <li key={category.slug}>
                     <Link
                       href={`/products?brand=${brand.slug}&category=${category.slug}`}
                       rel="nofollow"
-                      className="flex items-center justify-between gap-2 rounded-(--radius-md) px-2 py-1.5 text-[14px] text-ink-700 hover:bg-surface-muted hover:text-shop-blue-700"
+                      className="flex items-center justify-between gap-2 rounded-(--radius-md) px-2 py-1.5 text-[16px] text-ink-700 hover:bg-surface-muted hover:text-shop-blue-700"
                     >
                       <span>{category.name}</span>
                       <span className="text-label text-ink-500">{category.count}</span>
@@ -371,11 +371,11 @@ export default async function BrandPage({ params }: PageProps) {
                   </li>
                 ))}
               </ul>
-              <Link href={`/products?brand=${brand.slug}`} rel="nofollow" className="mt-3 inline-block text-[13px] font-semibold text-shop-blue-700 underline underline-offset-2">
+              <Link href={`/products?brand=${brand.slug}`} rel="nofollow" className="mt-3 inline-block text-[15px] font-semibold text-shop-blue-700 underline underline-offset-2">
                 All {brand.name} products
               </Link>
             </div>
-            <div className="mt-4 rounded-(--radius-lg) border border-line bg-white p-5 text-[13px] text-ink-600">
+            <div className="mt-4 rounded-(--radius-lg) border border-line bg-white p-5 text-[15px] text-ink-600">
               <p className="font-semibold text-graphite-900">Buying with us</p>
               <ul className="mt-2 space-y-1.5">
                 <li>✓ GST invoice with every order</li>
@@ -396,7 +396,7 @@ export default async function BrandPage({ params }: PageProps) {
           />
         ) : (
           <section className="py-14">
-            <div className="prose-content max-w-3xl text-[15px]">
+            <div className="prose-content max-w-3xl text-[16.5px]">
               {brand.description.split("\n\n").map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -502,8 +502,8 @@ export default async function BrandPage({ params }: PageProps) {
               },
             ].map((item) => (
               <div key={item.title} className="rounded-(--radius-lg) border border-line bg-white p-5">
-                <h3 className="text-[15px] font-semibold text-graphite-900">{item.title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-ink-600">{item.body}</p>
+                <h3 className="text-[16.5px] font-semibold text-graphite-900">{item.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{item.body}</p>
               </div>
             ))}
           </div>
@@ -519,13 +519,13 @@ export default async function BrandPage({ params }: PageProps) {
                   href={`/services/${service.slug}`}
                   className="group flex flex-col rounded-(--radius-lg) border border-line bg-white p-5 transition-colors hover:border-graphite-300"
                 >
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-accent-700">
+                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.1em] text-accent-700">
                     {service.category}
                   </span>
-                  <span className="mt-2 text-[15px] font-semibold text-graphite-900 group-hover:text-accent-700">
+                  <span className="mt-2 text-[16.5px] font-semibold text-graphite-900 group-hover:text-accent-700">
                     {service.name}
                   </span>
-                  <span className="clamp-3 mt-2 text-[13px] leading-relaxed text-ink-600">
+                  <span className="clamp-3 mt-2 text-[15px] leading-relaxed text-ink-600">
                     {service.summary}
                   </span>
                 </Link>
@@ -560,7 +560,7 @@ export default async function BrandPage({ params }: PageProps) {
 
         <section className="rounded-(--radius-lg) bg-graphite-900 p-8 sm:p-10">
           <h2 className="text-[1.6rem] text-white">Get {brand.name} pricing</h2>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-graphite-200">
+          <p className="mt-3 max-w-2xl text-[16.5px] leading-relaxed text-graphite-200">
             Tell us the products and seat counts you need. We will return a written quotation
             with the licensing model that suits your situation — including where a different
             one would cost you less.

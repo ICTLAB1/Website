@@ -146,7 +146,7 @@ export function EnquiryBasket({
     return (
       <div className="max-w-3xl" id="enquiry-form">
         <h2 className="text-[1.25rem]">Tell us what you need and we will quote it</h2>
-        <p className="mt-2 mb-8 text-[15px] leading-relaxed text-ink-600">
+        <p className="mt-2 mb-8 text-[16.5px] leading-relaxed text-ink-600">
           You have not added any products, and you do not have to. Name the product or describe
           the requirement below. Prefer to pick from the list?{" "}
           <Link href="/products" className="text-accent-700 underline underline-offset-2">
@@ -181,7 +181,7 @@ export function EnquiryBasket({
             <button
               type="button"
               onClick={clear}
-              className="text-[13px] font-medium text-ink-500 hover:text-danger-700 hover:underline"
+              className="text-[15px] font-medium text-ink-500 hover:text-danger-700 hover:underline"
             >
               Clear all
             </button>
@@ -192,23 +192,23 @@ export function EnquiryBasket({
               <li key={line.sku} className="p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-accent-700">
+                    <p className="text-[12.5px] font-semibold uppercase tracking-wide text-accent-700">
                       {line.brandName}
                     </p>
-                    <h3 className="mt-1 text-[15px] font-semibold text-graphite-900">
+                    <h3 className="mt-1 text-[16.5px] font-semibold text-graphite-900">
                       <Link href={`/products/${line.productSlug}`} className="hover:underline">
                         {line.productName}
                       </Link>
                     </h3>
-                    <p className="mt-1 text-[13px] text-ink-600">{line.variantName}</p>
-                    <p className="mt-1 font-mono text-[11px] text-ink-500">{line.sku}</p>
+                    <p className="mt-1 text-[15px] text-ink-600">{line.variantName}</p>
+                    <p className="mt-1 font-mono text-[12.5px] text-ink-500">{line.sku}</p>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <div>
                       <label
                         htmlFor={`qty-${line.sku}`}
-                        className="mb-1 block text-[12px] font-medium text-ink-600"
+                        className="mb-1 block text-[13.5px] font-medium text-ink-600"
                       >
                         Quantity
                       </label>
@@ -228,8 +228,8 @@ export function EnquiryBasket({
                     </div>
 
                     <div className="min-w-24 text-right">
-                      <p className="text-[12px] text-ink-500">Indicative</p>
-                      <p className="text-[15px] font-semibold text-graphite-900">
+                      <p className="text-[13.5px] text-ink-500">Indicative</p>
+                      <p className="text-[16.5px] font-semibold text-graphite-900">
                         {line.unitPriceMinor === null
                           ? "On quote"
                           : formatMoney(line.unitPriceMinor * line.quantity, line.currency)}
@@ -250,7 +250,7 @@ export function EnquiryBasket({
                 </div>
 
                 <details className="mt-3">
-                  <summary className="cursor-pointer text-[12px] font-medium text-accent-700">
+                  <summary className="cursor-pointer text-[13.5px] font-medium text-accent-700">
                     {line.note ? "Edit note" : "Add a note for this line"}
                   </summary>
                   <textarea
@@ -259,7 +259,7 @@ export function EnquiryBasket({
                     rows={2}
                     maxLength={500}
                     placeholder="Existing entitlements, required start date, edition preference…"
-                    className="mt-2 w-full rounded-(--radius-md) border border-line-strong px-3 py-2 text-[13px]"
+                    className="mt-2 w-full rounded-(--radius-md) border border-line-strong px-3 py-2 text-[15px]"
                   />
                 </details>
               </li>
@@ -270,7 +270,7 @@ export function EnquiryBasket({
         {/* -------------------------------------------------------- form */}
         <section id="enquiry-form" className="scroll-mt-32">
           <h2 className="text-[1.25rem]">Request Enterprise Quote</h2>
-          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-600">
+          <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-ink-600">
             Tell us who to send the quotation to. We reply with a written, itemised
             quotation — not an automated price list.
           </p>
@@ -282,7 +282,7 @@ export function EnquiryBasket({
               <FormError>
                 {formError}
                 {correlationId ? (
-                  <span className="mt-1 block font-mono text-[11px]">Reference: {correlationId}</span>
+                  <span className="mt-1 block font-mono text-[12.5px]">Reference: {correlationId}</span>
                 ) : null}
               </FormError>
             ) : null}
@@ -401,7 +401,7 @@ export function EnquiryBasket({
               <Button type="submit" size="lg" disabled={submitting}>
                 {submitting ? "Submitting…" : "Request Enterprise Quote"}
               </Button>
-              <p className="text-[12px] leading-relaxed text-ink-500">
+              <p className="text-[13.5px] leading-relaxed text-ink-500">
                 We use these details only to prepare and send your quotation. See our{" "}
                 <Link href="/privacy" className="text-accent-700 underline">
                   privacy policy
@@ -418,9 +418,9 @@ export function EnquiryBasket({
       <aside className="min-w-0 lg:sticky lg:top-32 lg:self-start">
         <div className="rounded-(--radius-lg) border border-line bg-white">
           <div className="border-b border-line px-5 py-4">
-            <h2 className="text-[15px] font-semibold text-graphite-900">Enquiry summary</h2>
+            <h2 className="text-[16.5px] font-semibold text-graphite-900">Enquiry summary</h2>
           </div>
-          <dl className="space-y-3 px-5 py-4 text-[13px]">
+          <dl className="space-y-3 px-5 py-4 text-[15px]">
             <div className="flex justify-between gap-3">
               <dt className="text-ink-500">Line items</dt>
               <dd className="font-medium text-graphite-900">{lines.length}</dd>
@@ -431,13 +431,13 @@ export function EnquiryBasket({
             </div>
             <div className="flex justify-between gap-3 border-t border-line pt-3">
               <dt className="text-ink-500">Indicative subtotal</dt>
-              <dd className={cn("font-semibold text-graphite-900", hasQuoteOnly && "text-[13px]")}>
+              <dd className={cn("font-semibold text-graphite-900", hasQuoteOnly && "text-[15px]")}>
                 {indicativeTotal > 0 ? formatMoney(indicativeTotal) : "—"}
               </dd>
             </div>
           </dl>
           <div className="border-t border-line bg-surface-muted px-5 py-4">
-            <p className="text-[12px] leading-relaxed text-ink-600">
+            <p className="text-[13.5px] leading-relaxed text-ink-600">
               {hasQuoteOnly
                 ? "Some items in this enquiry are quoted against configuration, so no subtotal can be shown for them."
                 : "Indicative only, excluding GST."}{" "}
@@ -447,13 +447,13 @@ export function EnquiryBasket({
         </div>
 
         <div className="mt-4 rounded-(--radius-lg) border border-line bg-graphite-900 p-5 text-white">
-          <p className="text-[14px] font-semibold">Prefer to talk it through?</p>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-graphite-200">
+          <p className="text-[16px] font-semibold">Prefer to talk it through?</p>
+          <p className="mt-1.5 text-[15px] leading-relaxed text-graphite-200">
             Complex or multi-brand requirements are often faster to scope in a conversation.
           </p>
           <Link
             href="/contact"
-            className="mt-3 inline-flex h-10 items-center justify-center rounded-(--radius-md) border border-white/30 px-4 text-[13px] font-medium text-white hover:bg-white/10"
+            className="mt-3 inline-flex h-10 items-center justify-center rounded-(--radius-md) border border-white/30 px-4 text-[15px] font-medium text-white hover:bg-white/10"
           >
             Contact enterprise sales
           </Link>

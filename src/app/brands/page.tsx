@@ -93,7 +93,7 @@ export default async function BrandsPage() {
           <h1 className="text-3xl text-white sm:text-4xl">
             Technology brands we supply
           </h1>
-          <p className="mt-4 text-[16px] leading-relaxed text-graphite-100">
+          <p className="mt-4 text-[17.5px] leading-relaxed text-graphite-100">
             Each publisher licenses its software differently, and those
             differences have real commercial consequences. These pages set out
             how each one works and where the decisions usually cost

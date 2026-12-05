@@ -50,9 +50,9 @@ function PromoBanners() {
               <span>
                 <span className="text-label font-bold uppercase tracking-wide text-shop-blue-700">{banner.brand}</span>
                 <span className="mt-1 block text-[1.2rem] font-bold leading-snug text-graphite-900">{banner.title}</span>
-                <span className="mt-1 block text-[14px] text-ink-600">{banner.body}</span>
+                <span className="mt-1 block text-[16px] text-ink-600">{banner.body}</span>
               </span>
-              <span className="mt-4 inline-flex w-fit items-center rounded-(--radius-md) bg-shop-blue-700 px-4 py-2 text-[14px] font-semibold text-white">
+              <span className="mt-4 inline-flex w-fit items-center rounded-(--radius-md) bg-shop-blue-700 px-4 py-2 text-[16px] font-semibold text-white">
                 {banner.cta}
               </span>
             </Link>
@@ -106,7 +106,7 @@ export async function ProductShelves() {
               <li key={category.slug} className="shrink-0">
                 <Link
                   href={`/products?category=${category.slug}`}
-                  className="inline-flex h-11 items-center rounded-full border border-line-strong bg-white px-5 text-[14px] font-medium text-graphite-900 shadow-sm hover:border-shop-blue-600 hover:text-shop-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shop-blue-600"
+                  className="inline-flex h-11 items-center rounded-full border border-line-strong bg-white px-5 text-[16px] font-medium text-graphite-900 shadow-sm hover:border-shop-blue-600 hover:text-shop-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shop-blue-600"
                 >
                   {category.name}
                 </Link>
