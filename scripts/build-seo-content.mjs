@@ -23,6 +23,10 @@ const strip = (o) => { const rest = { ...o }; delete rest.needsVerification; ret
 
 // Search-result metadata for the category pages, written by hand rather than by the copywriter.
 const CATEGORY_META = {
+  "business-email": {
+    title: "Business Email in India – Microsoft 365 vs Google | TechZoid",
+    description: "Business email in India: Microsoft 365 Exchange, Google Workspace and Zoho Mail compared on security, migration and price, with a GST invoice. Get a quote.",
+  },
   "cad-software": {
     title: "CAD Software India – Buy AutoCAD, Revit & More | TechZoid",
     description: "CAD software in India: compare AutoCAD, AutoCAD LT, Revit, Fusion and SketchUp by 2D or 3D use, discipline and budget. Prices excl. GST. Get a quote today.",
@@ -37,7 +41,7 @@ const CATEGORY_META = {
   },
   "firewall-security": {
     title: "Firewall Security in India – Fortinet, Sophos, SonicWall & Cisco | Quote & Guide",
-    description: "Firewall security for Indian businesses: Fortinet, Sophos, SonicWall and Cisco compared, quoted on one purchase order with a GST invoice. Get a quote today.",
+    description: "Firewall security for Indian businesses: Fortinet, Sophos, SonicWall and Cisco compared, quoted on one purchase order with a GST invoice. Get a quote.",
   },
   "data-centre-solutions": {
     title: "Data Centre Solutions in India – HPE, Dell & Cisco Servers, Storage | Quote & Guide",
@@ -45,23 +49,23 @@ const CATEGORY_META = {
   },
   "web-application-firewall": {
     title: "Web Application Firewall (WAF) in India – Fortinet FortiWeb | Quote & Guide",
-    description: "Web application firewall for Indian businesses: how a WAF works, WAF vs network firewall, and Fortinet FortiWeb quoted with a GST invoice. Get a quote today.",
+    description: "Web application firewall for Indian businesses: how a WAF works, WAF vs network firewall, and Fortinet FortiWeb quoted with a GST invoice. Get a quote.",
   },
   "email-security": {
     title: "Email Security in India – FortiMail & Defender for Office 365 | Quote & Guide",
-    description: "Email security for Indian businesses: Fortinet FortiMail and Microsoft Defender for Office 365 compared, quoted per mailbox with a GST invoice. Get a quote today.",
+    description: "Email security for Indian businesses: Fortinet FortiMail and Microsoft Defender for Office 365 compared, quoted per mailbox with a GST invoice. Get a quote.",
   },
   "zero-trust-network-access": {
     title: "Zero Trust Network Access (ZTNA) in India – Identity & Secure Remote Access | Guide",
-    description: "ZTNA for Indian businesses: identity, device health and secure remote access with Microsoft, Fortinet and SonicWall, quoted with a GST invoice. Get a quote today.",
+    description: "ZTNA for Indian businesses: identity, device health and secure remote access with Microsoft, Fortinet and SonicWall, quoted with a GST invoice. Get a quote.",
   },
   "data-loss-prevention": {
     title: "Data Loss Prevention (DLP) in India – Microsoft 365 & Email | Quote & Guide",
-    description: "Data loss prevention for Indian businesses: what DLP does, what Microsoft 365 plans include and how to roll it out, with a GST invoice. Get a quote today.",
+    description: "Data loss prevention for Indian businesses: what DLP does, what Microsoft 365 plans include and how to roll it out, with a GST invoice. Get a quote.",
   },
   "business-laptops": {
     title: "Business Laptops in India – Lenovo, HP & Acer | Quote & Buying Guide",
-    description: "Business laptops for Indian organisations: Lenovo, HP and Acer compared, quoted to your configuration and quantity with a GST invoice. Get a quote today.",
+    description: "Business laptops for Indian organisations: Lenovo, HP and Acer compared, quoted to your configuration and quantity with a GST invoice. Get a quote.",
   },
   "backup-software": {
     title: "Backup Software in India – Acronis & Microsoft 365 Backup | Quote & Guide",
@@ -86,6 +90,7 @@ const CATEGORY_BRANDS = {
   "data-centre-solutions": ["hpe", "dell", "cisco"],
   "web-application-firewall": ["fortinet"],
   "email-security": ["fortinet", "microsoft"],
+  "business-email": ["microsoft", "zoho"],
   "zero-trust-network-access": ["microsoft", "fortinet", "sonicwall"],
   "data-loss-prevention": ["microsoft", "fortinet"],
   "firewall-security": ["fortinet", "sophos", "sonicwall", "cisco"],

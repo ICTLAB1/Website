@@ -110,7 +110,8 @@
   {
    "href": "/web-application-firewall",
    "label": "Web application firewall"
-  }
+  },
+    {"href": "/business-email", "label": "Business email in India: Microsoft 365 vs Google Workspace vs Zoho Mail"}
  ],
  "needsVerification": [
   "Statement that Defender for Office 365 Plan 1 is included in Microsoft 365 Business Premium and Plan 2 in Microsoft 365 E5: confirm against Microsoft's current plan comparison before publishing.",

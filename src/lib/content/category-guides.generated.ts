@@ -477,6 +477,137 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
     "title": "BIM Software in India – Revit & AEC Collection | TechZoid",
     "description": "BIM software in India: compare Revit, Revit LT, the AEC Collection and Navisworks, with prices excluding GST and how to choose. GST invoice. Get a quote today."
   },
+  "business-email": {
+    "slug": "business-email",
+    "h1": "Business Email in India: Microsoft 365 Exchange vs Google Workspace vs Zoho Mail",
+    "intro": "Business email is the one service every employee uses all day and nobody wants to think about. It needs to run on your own domain, stay reachable on every phone and laptop, keep spam and impersonation out, and cost something you can predict. In India the choice usually comes down to three options: Microsoft 365 with Exchange Online, Google Workspace, and Zoho Mail.\n\nThe three are not interchangeable. Microsoft 365 bundles email with the Office applications, Teams and device security, so it suits organisations that already work in Word, Excel and Outlook. Google Workspace suits teams that live in a browser and share documents live. Zoho Mail is the lighter option for companies that only need dependable email on their own domain without paying for a wider suite.\n\nThis page sets out what each one gives you, how they differ on security and migration, and how to buy them with a GST invoice. Prices are shown where they are in our catalogue and are indicative until a written quotation confirms them. Where a product is quoted rather than listed, the table says so.",
+    "sections": [
+      {
+        "heading": "What business email actually includes",
+        "markdown": "A business mailbox is more than an inbox. The service you pay for normally covers:\n\n- **Your own domain.** Addresses like name@yourcompany.com rather than a free consumer address, which matters for trust and for the replies you get from customers.\n- **Mail, calendar and contacts** that stay in step across the web, desktop and mobile apps.\n- **Spam and malware filtering** applied before mail reaches a mailbox.\n- **Admin controls:** creating and removing users, resetting passwords, setting storage and retention, and switching on two-step sign-in for everyone.\n- **Shared mailboxes** such as sales@ or accounts@ that several people read and reply from.\n\nWhat differs is everything around it: the document tools, the chat and meetings, the device and security management, and how much of that you actually use."
+      },
+      {
+        "heading": "Microsoft 365 and Exchange Online",
+        "markdown": "Exchange Online is Microsoft's hosted email, calendar and contacts. You can buy it on its own, as Exchange Online Plan 1 or the larger Plan 2, or you get it inside the Microsoft 365 plans.\n\n- **[Business Basic](/products/microsoft-365-business-basic)** gives web and mobile Office, business email and Teams, without the desktop applications.\n- **[Business Standard](/products/microsoft-365-business-standard)** adds the desktop Office applications, for organisations up to 300 seats.\n- **[Business Premium](/products/microsoft-365-business-premium)** adds device management, advanced threat protection and information protection on top of Standard.\n- **[Exchange Online Plan 1](/products/exchange-online-plan-1)** is email, calendar and contacts only. **[Plan 2](/products/exchange-online-plan-2)** adds a larger mailbox and more archiving and compliance capability.\n\nChoose Microsoft if your staff already use Outlook, Word and Excel, if you need Teams, or if device management and compliance matter. Our [Microsoft 365 page](/microsoft-365) compares the plans and shows current prices."
+      },
+      {
+        "heading": "Google Workspace",
+        "markdown": "Google Workspace is Google's business suite: Gmail on your own domain with Calendar, Drive, Docs, Sheets, Slides and Meet in the browser. Its strength is live, shared documents and a simple admin console.\n\nWe quote Google Workspace on request rather than listing a price, because the right edition and term depend on how many users you have and how quickly that number moves. Send us the number of users and the domain and we return a written quotation with the GST position stated.\n\nChoose Google if your team works mostly in the browser, shares documents constantly and does not depend on the desktop Office applications. If you later need to move to Microsoft, we run that migration: mail, calendar and contacts move cleanly, while the sharing structure of Drive needs planning because it does not map one-to-one to SharePoint permissions."
+      },
+      {
+        "heading": "Zoho Mail",
+        "markdown": "[Zoho Mail](/products/zoho-mail) is ad-free business email hosting on your own domain, with calendars, contacts and shared mailboxes, and none of the wider application suite. It uses standard mail protocols, so desktop clients and phones connect without special software.\n\nIt suits organisations that need professional email but already have their document and collaboration tools settled, and it is one of the lower-cost options for domain-based email. It is not a replacement for Teams, SharePoint or a full office suite, and it is the wrong choice if you want those bundled in."
+      },
+      {
+        "heading": "Which one should you choose?",
+        "markdown": "Start from what your people already use, not from the price of a mailbox.\n\n1. **Staff live in Outlook, Word and Excel, or need Teams:** Microsoft 365, Business Standard for most, Business Premium if you want managed laptops and stronger protection.\n2. **Staff work in the browser and share documents live:** Google Workspace.\n3. **You only need reliable email on your own domain:** Zoho Mail, or Exchange Online Plan 1 if you want to stay inside Microsoft's ecosystem.\n4. **You handle regulated or sensitive data, or need long retention:** look at Microsoft 365 Business Premium or Exchange Online Plan 2 first, and add a separate email security layer.\n\nIf you cannot decide, count the applications each person uses in a normal week. Four or five points to one ecosystem; follow it."
+      },
+      {
+        "heading": "Security: what to switch on whichever you choose",
+        "markdown": "The provider does not protect you on its own. Three things cost almost nothing and stop most attacks:\n\n- **Two-step sign-in for every user.** Do it on day one, starting with administrators.\n- **SPF, DKIM and DMARC records** on your domain, so other mail systems can tell your genuine mail from forged mail and know what to do with the rest.\n- **A rule for payment and bank-detail changes:** nobody acts on an emailed request without a call back to a known number.\n\nFor protection beyond the built-in filtering, see [email security](/email-security), which covers added layers such as attachment scanning and impersonation protection."
+      },
+      {
+        "heading": "Moving from one provider to another",
+        "markdown": "Switching is routine but needs a plan. Mail, calendar and contacts can be copied over while people keep working, and the final step is changing the domain's mail records so new mail lands in the new system. The usual problems are old mail in forgotten mailboxes, shared folders, and people with mail on several devices who must sign in again.\n\nOur [email migration service](/services/email-migration) handles the move between Exchange Online, Google Workspace, Zoho Mail and others, including the cutover and the clean-up afterwards. Tell us how many mailboxes you have and where they are hosted now."
+      },
+      {
+        "heading": "Buying business email in India: GST and quotations",
+        "markdown": "Every order is invoiced with 18% GST, and a GST-registered business can usually claim it as input credit. Give us the registered entity name and GSTIN before the invoice is raised.\n\nMicrosoft 365 and Zoho Mail show an indicative price on the website. Exchange Online and Google Workspace are quoted to your user count and term. A written quotation fixes the price, and we help with setup, domain records and moving your existing mail. Send the number of users, the domain and your current provider through the enquiry form."
+      }
+    ],
+    "products": [
+      {
+        "slug": "microsoft-365-business-basic",
+        "type": "Microsoft 365",
+        "use": "Business email, web and mobile Office and Teams, without desktop applications.",
+        "whoFor": "Small teams that work in the browser and on phones."
+      },
+      {
+        "slug": "microsoft-365-business-standard",
+        "type": "Microsoft 365",
+        "use": "Business email, desktop Office applications and Teams, for up to 300 seats.",
+        "whoFor": "Offices that live in Outlook, Word and Excel."
+      },
+      {
+        "slug": "microsoft-365-business-premium",
+        "type": "Microsoft 365",
+        "use": "Standard plus device management, advanced threat protection and information protection.",
+        "whoFor": "Teams that handle client or sensitive data."
+      },
+      {
+        "slug": "exchange-online-plan-1",
+        "type": "Email only",
+        "use": "Hosted business email, calendar and contacts on Microsoft's cloud.",
+        "whoFor": "Companies that want Microsoft email without the full suite."
+      },
+      {
+        "slug": "exchange-online-plan-2",
+        "type": "Email only",
+        "use": "Hosted email with a larger mailbox and more archiving and compliance capability.",
+        "whoFor": "Organisations with retention or compliance needs."
+      },
+      {
+        "slug": "zoho-mail",
+        "type": "Email only",
+        "use": "Ad-free business email on your own domain, with calendars, contacts and shared mailboxes.",
+        "whoFor": "Companies that need reliable email and nothing else."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which is better for a business in India: Microsoft 365 or Google Workspace?",
+        "answer": "It depends on how your people work. Microsoft 365 suits teams that use Outlook, Word, Excel and Teams, and it adds device and compliance controls. Google Workspace suits teams that work in the browser and share documents live. Count which applications each person uses in a week and follow the majority."
+      },
+      {
+        "question": "Can we use our own domain for business email?",
+        "answer": "Yes. Every option on this page runs email on your own domain, so addresses look like name@yourcompany.com. We help set the domain records, and the cutover is planned so mail is not lost."
+      },
+      {
+        "question": "How much does business email cost?",
+        "answer": "The Microsoft 365 plans and Zoho Mail show an indicative price on their product pages, excluding 18% GST. Exchange Online and Google Workspace are quoted to your number of users and term. A written quotation fixes the price."
+      },
+      {
+        "question": "How do we make business email secure?",
+        "answer": "Turn on two-step sign-in for every user, publish SPF, DKIM and DMARC records for your domain, and set a rule that payment or bank-detail changes are confirmed by phone. For attachment scanning and impersonation protection, see our email security page."
+      },
+      {
+        "question": "Can you move our existing email to a new provider?",
+        "answer": "Yes. We migrate mail, calendar and contacts between Exchange Online, Google Workspace, Zoho Mail and others, and plan the final cutover so people keep working. Shared folders and Drive sharing need extra planning, so tell us what you use."
+      },
+      {
+        "question": "Do we get a GST invoice for business email?",
+        "answer": "Yes. Every order is invoiced with 18% GST, and a GST-registered business can usually claim it as input credit. Give us your registered entity name and GSTIN before the invoice is raised."
+      }
+    ],
+    "related": [
+      {
+        "href": "/microsoft-365",
+        "label": "Microsoft 365 plans and prices"
+      },
+      {
+        "href": "/email-security",
+        "label": "Email security in India"
+      },
+      {
+        "href": "/services/email-migration",
+        "label": "Email migration service"
+      },
+      {
+        "href": "/blog/secure-business-email-providers-india",
+        "label": "Secure business email providers in India"
+      },
+      {
+        "href": "/microsoft-365-business-plans-and-pricing",
+        "label": "Microsoft 365 business plans and pricing"
+      }
+    ],
+    "title": "Business Email in India – Microsoft 365 vs Google | TechZoid",
+    "description": "Business email in India: Microsoft 365 Exchange, Google Workspace and Zoho Mail compared on security, migration and price, with a GST invoice. Get a quote.",
+    "brands": [
+      "microsoft",
+      "zoho"
+    ]
+  },
   "business-laptops": {
     "slug": "business-laptops",
     "h1": "Business Laptops in India: HP, Lenovo & Acer for Offices",
@@ -582,7 +713,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       }
     ],
     "title": "Business Laptops in India – Lenovo, HP & Acer | Quote & Buying Guide",
-    "description": "Business laptops for Indian organisations: Lenovo, HP and Acer compared, quoted to your configuration and quantity with a GST invoice. Get a quote today.",
+    "description": "Business laptops for Indian organisations: Lenovo, HP and Acer compared, quoted to your configuration and quantity with a GST invoice. Get a quote.",
     "brands": [
       "lenovo",
       "hp",
@@ -592,7 +723,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
   "cad-software": {
     "slug": "cad-software",
     "h1": "CAD Software in India: AutoCAD, Revit, Fusion & More",
-    "intro": "CAD, or computer-aided design, software is used to draw, model and document buildings, machines and products before they are made. The right choice depends on four things: whether you need 2D drawings or 3D models, which discipline you work in (architecture, civil, mechanical or product design), what you can spend per person, and whether a named-user subscription suits how your team works.\n\nThe table below lists the CAD products we supply, with the price from our catalogue. Prices are annual, exclude GST and are indicative until confirmed in a written quotation.",
+    "intro": "CAD, or computer-aided design, software is used to draw, model and document buildings, machines and products before they are made. Architects use it for plans and sections, civil engineers for roads and drainage, mechanical teams for parts and assemblies, and visualisation studios for renders and walkthroughs. Almost every drawing that reaches a site or a shop floor in India started life in a CAD package, which is why the choice matters more than it first appears.\n\nThe difficulty is that CAD is not one product. AutoCAD and AutoCAD LT draw in 2D and 3D and share the DWG format that most consultants and contractors expect. Revit and Revit LT build intelligent 3D models of buildings (BIM). Civil 3D adds survey, grading and corridor design for infrastructure. Inventor and Fusion model mechanical parts and assemblies, and 3ds Max produces visualisation and animation. Pick the wrong one and you either pay for features nobody uses or discover mid-project that a client's files will not open cleanly.\n\nFour questions settle most decisions. Do you need 2D drawings or 3D models? Which discipline do you work in: architecture, civil, mechanical or product design? What do your clients and consultants expect to receive? And does a named-user subscription, where each licence belongs to one person, suit how your team works? Answer those in order and the shortlist is usually two products, not seven.\n\nThe comparison table below lists the CAD products we supply, with the price from our catalogue where one is published and a direct link to ask for today's price where it is not. Prices are annual, exclude GST and are indicative until confirmed in a written quotation. Every order is invoiced with GST, and we can quote for a single seat or a whole department.\n\nIf you would rather not decide alone, jump to the section \"Which CAD software do I need?\" further down. It matches common roles to the product that usually fits, and our team will confirm the choice against your actual files and workflow before you pay for anything.",
     "sections": [
       {
         "heading": "What is CAD software?",
@@ -605,6 +736,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "heading": "How to choose CAD software",
         "markdown": "Decide in this order. Each answer narrows the list.\n\n- **2D or 3D?** If you hand over plans, sections and details as drawings, 2D drafting in AutoCAD or AutoCAD LT covers it. If you design objects or buildings in three dimensions and take drawings from the model, you need a 3D or BIM tool such as Revit, Inventor, Fusion or SketchUp.\n- **Which discipline?** Architects look at AutoCAD, Revit, Revit LT and SketchUp. Civil and infrastructure teams look at Civil 3D. Mechanical and product teams look at Inventor and Fusion. Visualisation work often uses 3ds Max.\n- **What do clients and consultants require?** Many Indian supply chains exchange DWG files, which favours AutoCAD or AutoCAD LT. Some public and large private projects specify BIM, which means Revit.\n- **What is the budget per person?** Price each seat, not the team. A drafter who only produces 2D drawings does not need a 3D or BIM seat, and a reviewer who opens a drawing occasionally may only need AutoCAD web or a contributor seat. Current prices are in the table above.\n- **Which licence type?** Autodesk products are sold as named-user subscriptions, one person per seat. If one person uses two or three Autodesk products, a collection can cost less than separate seats. Occasional users can be covered by Flex tokens.\n- **Which operating system and hardware?** Revit, Civil 3D and Inventor run on Windows only. Fusion runs on Windows and macOS. 3D and BIM work needs more memory than 2D drafting, so check the publisher's published requirements before buying.\n\nIf you are still unsure, ask us for a comparison before buying. We would rather size the licence to the work than sell a larger one."
+      },
+      {
+        "heading": "Which CAD software do I need?",
+        "markdown": "Match the work you do to the product that usually fits. If your situation sits between two rows, ask us before buying; it is cheaper to confirm than to swap licences later.\n\n- **I produce 2D plans, sections and details, and exchange DWG files.** AutoCAD LT is usually enough. Choose full AutoCAD if you also need 3D modelling, the industry toolsets or customisation.\n- **I design buildings and want plans, sections and schedules from one model.** Revit. Choose Revit LT only if you want simplified BIM and do not need the full collaboration and analysis tools.\n- **I work on roads, drainage, land development or survey data.** Civil 3D, which includes AutoCAD underneath.\n- **I design mechanical parts, assemblies and machinery.** Inventor for detailed assembly design and drawings. Fusion if you also want cloud collaboration, simulation and manufacturing in one tool.\n- **I produce renders, walkthroughs or animations of designs.** 3ds Max, usually alongside AutoCAD or Revit rather than instead of it.\n- **I am a small studio that needs a bit of everything.** Start with AutoCAD, and add Revit or Fusion for the people who need them. Mixing products by role is normal and often cheaper than buying one bundle for everyone.\n\nWhichever row fits, check the price in the table above or use the **Get price** link for a written quotation with GST."
       },
       {
         "heading": "AutoCAD vs AutoCAD LT vs Revit vs Fusion vs SketchUp",
@@ -1049,7 +1184,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       }
     ],
     "title": "Data Loss Prevention (DLP) in India – Microsoft 365 & Email | Quote & Guide",
-    "description": "Data loss prevention for Indian businesses: what DLP does, what Microsoft 365 plans include and how to roll it out, with a GST invoice. Get a quote today.",
+    "description": "Data loss prevention for Indian businesses: what DLP does, what Microsoft 365 plans include and how to roll it out, with a GST invoice. Get a quote.",
     "brands": [
       "microsoft",
       "fortinet"
@@ -1167,10 +1302,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/web-application-firewall",
         "label": "Web application firewall"
+      },
+      {
+        "href": "/business-email",
+        "label": "Business email in India: Microsoft 365 vs Google Workspace vs Zoho Mail"
       }
     ],
     "title": "Email Security in India – FortiMail & Defender for Office 365 | Quote & Guide",
-    "description": "Email security for Indian businesses: Fortinet FortiMail and Microsoft Defender for Office 365 compared, quoted per mailbox with a GST invoice. Get a quote today.",
+    "description": "Email security for Indian businesses: Fortinet FortiMail and Microsoft Defender for Office 365 compared, quoted per mailbox with a GST invoice. Get a quote.",
     "brands": [
       "fortinet",
       "microsoft"
@@ -1322,7 +1461,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       }
     ],
     "title": "Firewall Security in India – Fortinet, Sophos, SonicWall & Cisco | Quote & Guide",
-    "description": "Firewall security for Indian businesses: Fortinet, Sophos, SonicWall and Cisco compared, quoted on one purchase order with a GST invoice. Get a quote today.",
+    "description": "Firewall security for Indian businesses: Fortinet, Sophos, SonicWall and Cisco compared, quoted on one purchase order with a GST invoice. Get a quote.",
     "brands": [
       "fortinet",
       "sophos",
@@ -1444,7 +1583,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
   "video-editing-software": {
     "slug": "video-editing-software",
     "h1": "Video Editing Software in India: Premiere Pro, After Effects & Creative Cloud",
-    "intro": "Video editing software ranges from editors that assemble footage to tools for motion graphics, sound and client review, and most professional jobs use more than one. To choose, start with what your team delivers (edited video, animated graphics, audio, or all three), then decide per person between a single application and the full Creative Cloud set.\n\nThe table below lists the video and post-production products we supply, with the price from our catalogue. Prices are annual, exclude GST and are indicative until confirmed in a written quotation. Editing is also more demanding on hardware than most office software, which this guide covers.",
+    "intro": "Video editing software ranges from editors that assemble footage to tools for motion graphics, sound and client review, and most professional jobs use more than one. Premiere Pro is the usual starting point for cutting and finishing, After Effects handles animated graphics and visual effects, and Audition cleans and mixes sound. Studios that grade and composite at a higher level look at Autodesk Flame and the Media & Entertainment Collection.\n\nTo choose, start with what your team delivers: edited video, animated graphics, audio, or all three. Then decide per person between a single application and the full Creative Cloud All Apps set. An editor who only cuts interviews rarely needs everything; a motion designer who moves between Premiere Pro, After Effects and Photoshop usually does, and All Apps is then the simpler purchase.\n\nThe table below lists the video and post-production products we supply, with the price from our catalogue where one is published and a link to ask for today's price where it is not. Prices are annual, exclude GST and are indicative until confirmed in a written quotation. Editing is also more demanding on hardware than most office software, which this guide covers further down. Tell us your team size and what you deliver and we will recommend the smallest set of licences that covers it.",
     "sections": [
       {
         "heading": "What video editing and post-production software covers",
@@ -1690,7 +1829,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       }
     ],
     "title": "Web Application Firewall (WAF) in India – Fortinet FortiWeb | Quote & Guide",
-    "description": "Web application firewall for Indian businesses: how a WAF works, WAF vs network firewall, and Fortinet FortiWeb quoted with a GST invoice. Get a quote today.",
+    "description": "Web application firewall for Indian businesses: how a WAF works, WAF vs network firewall, and Fortinet FortiWeb quoted with a GST invoice. Get a quote.",
     "brands": [
       "fortinet"
     ]
@@ -1813,7 +1952,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       }
     ],
     "title": "Zero Trust Network Access (ZTNA) in India – Identity & Secure Remote Access | Guide",
-    "description": "ZTNA for Indian businesses: identity, device health and secure remote access with Microsoft, Fortinet and SonicWall, quoted with a GST invoice. Get a quote today.",
+    "description": "ZTNA for Indian businesses: identity, device health and secure remote access with Microsoft, Fortinet and SonicWall, quoted with a GST invoice. Get a quote.",
     "brands": [
       "microsoft",
       "fortinet",

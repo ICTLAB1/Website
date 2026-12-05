@@ -34,6 +34,28 @@ export const GUIDE_SNIPPETS: Record<string, { whatIs: string; features: string[]
       "Teams edition: named users with an admin console"
     ]
   },
+  "adobe-lightroom-teams": {
+    "whatIs": "Adobe Lightroom is a photo organising and editing application. Instead of working on one image at a time, you import a shoot, sort and rate the pictures, apply the same adjustment to a whole set, and export the finished files for print or screen.\n\nThe edits are non-destructive, so the original file is never changed. The version sold here is the cloud-based Lightroom, which keeps your library in sync across desktop, web and mobile. The Teams edition is the business version, with an admin console and seats you can reassign between people.",
+    "features": [
+      "Organise, rate and search large photo libraries",
+      "Adjust lighting, colour and tone with simple tools",
+      "Apply the same edit to many photographs at once",
+      "AI tools to remove distractions and blur backgrounds",
+      "A cloud-synced library across desktop, web and mobile",
+      "Teams edition: named users with an admin console"
+    ]
+  },
+  "adobe-photoshop-teams": {
+    "whatIs": "Adobe Photoshop is an image editing application. It works on pixels, which makes it the standard tool for retouching photographs, compositing several images into one, masking a subject out of its background and correcting colour before something is printed or published.\n\nIt sits beside Illustrator (vector drawing for logos and artwork) and InDesign (page layout) in the Adobe range. The Teams edition is the business version: one named user per seat, an admin console, and seats you can reassign when people change role.",
+    "features": [
+      "Raster editing, compositing and retouching",
+      "Layers, masks and adjustment layers for non-destructive work",
+      "Generative fill and expand for extending or replacing parts of an image",
+      "Camera Raw processing for photographs shot in raw format",
+      "Photoshop on iPad included with the subscription",
+      "Teams edition: named users with an admin console"
+    ]
+  },
   "autocad-lt": {
     "whatIs": "AutoCAD LT is Autodesk's 2D drafting software. You use it to draw, dimension and annotate plans, sections, details and layouts, and to save them as DWG files, the drawing format most architects, engineers and contractors exchange.\n\nIt is the lighter, lower-cost sibling of full AutoCAD. It covers drafting and documentation, and leaves out 3D modelling, the industry toolsets and automation, which full AutoCAD adds. If your team produces and marks up 2D drawings all day, LT is usually the product to look at first.",
     "features": [
