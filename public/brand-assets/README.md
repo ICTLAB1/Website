@@ -19,7 +19,7 @@ Not a 404 — which is why it takes a moment to spot.
 |---|---|
 | `techzoid-logo.png` | **The master.** 2167×725, RGBA, genuinely transparent (83% alpha-zero). Exactly as supplied. |
 | `techzoid-logo-reversed.png` | The same lockup for dark grounds. Derived. |
-| `techzoid-icon.png` | The aperture alone, 512×512, centred with padding. Derived. |
+| `techzoid-icon.png` | The aperture alone, 512×512, centred with padding. Derived, then re-encoded as an indexed PNG (185 KB to 47 KB, no visible change) because browsers fetch it with the manifest on every page. |
 
 ### The `.webp` derivatives are what the site serves
 

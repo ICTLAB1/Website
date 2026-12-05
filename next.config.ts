@@ -174,16 +174,6 @@ const nextConfig: NextConfig = {
   },
 
   experimental: {
-    /*
-     * The stylesheet goes inside the page instead of being a second request.
-     * The browser cannot paint anything until it has the CSS, and on a slow
-     * phone connection that extra round trip (HTML first, then the stylesheet)
-     * was a large share of the time to the first paint. The CSS here is small
-     * utility classes, so the page grows by a few kilobytes and one wait goes.
-     * Costs returning visitors a re-download of those kilobytes per page.
-     */
-    inlineCss: true,
-
     // Keeps large server-only dependencies out of the client graph.
     optimizePackageImports: ["@prisma/client"],
 
