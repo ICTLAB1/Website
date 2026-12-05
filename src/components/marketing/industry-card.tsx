@@ -82,7 +82,7 @@ export function IndustryCard({ industry }: { industry: IndustryCardRow }) {
       ) : null}
 
       <span className="mt-auto pt-4 text-label font-semibold text-accent-700 transition-colors group-hover:text-white">
-        Explore solutions &rarr;
+        Explore solutions <span aria-hidden="true" className="arrow-shift">&rarr;</span>
       </span>
     </Link>
   );

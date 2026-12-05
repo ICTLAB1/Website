@@ -82,7 +82,7 @@ export default async function ServicesPage() {
                     {service.summary}
                   </p>
                   <span className="mt-4 text-[13px] font-medium text-accent-700">
-                    Read more &rarr;
+                    Read more <span aria-hidden="true" className="arrow-shift">&rarr;</span>
                   </span>
                 </Link>
               ))}

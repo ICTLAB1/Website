@@ -205,7 +205,7 @@ export function MegaMenu({ nav }: { nav: PrimaryNavItem[] }) {
                   <Link
                     href={item.href} rel={facetRel(item.href)}
                     className={cn(
-                      "px-3 py-4 text-sm font-medium transition-colors",
+                      "link-reveal px-3 py-4 text-sm font-medium transition-colors [background-position:12px_calc(100%-12px)] [background-size:0%_2px] hover:[background-size:calc(100%-24px)_2px]",
                       isOpen ? "text-accent-700" : "text-graphite-900 hover:text-accent-700",
                     )}
                   >
@@ -320,16 +320,16 @@ export function MegaMenu({ nav }: { nav: PrimaryNavItem[] }) {
                       <>
                         <div
                           className={cn(
-                            "grid gap-x-8 gap-y-7",
+                            "mega-stagger grid gap-x-8 gap-y-7",
                             item.megaMenu.length > 3 ? "grid-cols-3 xl:grid-cols-6" : "grid-cols-2",
                           )}
                         >
-                          {item.megaMenu.map((column) => (
-                            <div key={column.heading}>
+                          {item.megaMenu.map((column, columnIndex) => (
+                            <div key={column.heading} style={{ "--i": columnIndex } as React.CSSProperties}>
                               <Link
                                 href={column.href} rel={facetRel(column.href)}
                                 onClick={closeNow}
-                                className="mb-3 block text-label font-semibold uppercase tracking-[0.1em] text-accent-700 hover:underline"
+                                className="link-reveal mb-3 inline-block text-label font-semibold uppercase tracking-[0.1em] text-accent-700"
                               >
                                 {column.heading}
                               </Link>
@@ -339,7 +339,7 @@ export function MegaMenu({ nav }: { nav: PrimaryNavItem[] }) {
                                     <Link
                                       href={link.href} rel={facetRel(link.href)}
                                       onClick={closeNow}
-                                      className="block text-meta leading-snug text-ink-700 hover:text-accent-700 hover:underline"
+                                      className="mega-link link-reveal inline-block text-meta leading-snug text-ink-700 hover:text-accent-700"
                                     >
                                       {link.label}
                                     </Link>
@@ -356,9 +356,9 @@ export function MegaMenu({ nav }: { nav: PrimaryNavItem[] }) {
                           <Link
                             href="/enterprise"
                             onClick={closeNow}
-                            className="text-meta font-semibold text-accent-700 hover:underline"
+                            className="group text-meta font-semibold text-accent-700"
                           >
-                            Enterprise procurement &rarr;
+                            Enterprise procurement <span aria-hidden="true" className="arrow-shift">&rarr;</span>
                           </Link>
                         </div>
                       </>

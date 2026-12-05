@@ -565,7 +565,7 @@ export async function CollectionGridBlock({
               <span className="clamp-3 mt-2 text-meta leading-relaxed text-ink-600">
                 {service.summary}
               </span>
-              <span className="mt-4 text-meta font-medium text-accent-700">Read more &rarr;</span>
+              <span className="mt-4 text-meta font-medium text-accent-700">Read more <span aria-hidden="true" className="arrow-shift">&rarr;</span></span>
             </Link>
           ))}
         </Reveal>

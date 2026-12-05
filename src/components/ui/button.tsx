@@ -10,8 +10,8 @@ type Size = "sm" | "md" | "lg";
 // click somewhere to land on touch devices, where there is no hover state.
 const BASE =
   "inline-flex items-center justify-center gap-2 rounded-(--radius-md) font-medium " +
-  "transition-[color,background-color,border-color,transform] duration-150 ease-(--ease-out-quart) " +
-  "active:translate-y-px disabled:pointer-events-none disabled:opacity-55 " +
+  "transition-[color,background-color,border-color,transform,box-shadow] duration-200 ease-(--ease-out-quart) " +
+  "hover:-translate-y-px hover:shadow-md active:translate-y-0 active:scale-[0.98] active:shadow-none disabled:pointer-events-none disabled:opacity-55 " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 whitespace-nowrap";
 
 const VARIANTS: Record<Variant, string> = {

@@ -220,8 +220,13 @@
   to { transform: none; }
 }
 
+@keyframes rise-soft {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
 @keyframes slide-down {
-  from { opacity: 0; transform: translate3d(0, -6px, 0); }
+  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.985); }
   to { opacity: 1; transform: none; }
 }
 
@@ -230,7 +235,7 @@
    frame, and a dismissal whose last frame is visible would never dismiss. */
 @keyframes slide-up-out {
   from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translate3d(0, -6px, 0); }
+  to { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.99); }
 }
 
 @keyframes route-in {
@@ -704,6 +709,121 @@
   }
   .lift:active {
     transform: translate3d(0, 0, 0);
+  }
+
+  /* -----------------------------------------------------------------------
+     Hover and touch micro-interactions
+     One timing family (`--duration-base`, `--ease-out-quart`) and one rule:
+     only `transform`, `opacity` and colour move, so nothing reflows and the
+     effect is composited. Anything that needs a pointer is inside
+     `(hover: hover)`; touch gets the `:active` press instead, which is
+     the same cue at the moment of the tap. Reduced motion is handled by the
+     global cut to 0.01ms above.
+  ----------------------------------------------------------------------- */
+
+  /* An underline that draws in from the left. */
+  .link-reveal {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1.5px;
+    padding-bottom: 1px;
+    transition:
+      background-size var(--duration-slow) var(--ease-out-quart),
+      color var(--duration-base) var(--ease-out-quart);
+  }
+  .link-reveal:hover,
+  .link-reveal:focus-visible,
+  .link-reveal:active {
+    background-size: 100% 1.5px;
+  }
+
+  /* A link that slides a few pixels toward its destination. */
+  .link-nudge {
+    transition:
+      transform var(--duration-base) var(--ease-out-quart),
+      color var(--duration-base) var(--ease-out-quart);
+  }
+  .link-nudge:hover,
+  .link-nudge:focus-visible {
+    transform: translate3d(3px, 0, 0);
+  }
+
+  /* An arrow (or any icon) that moves when its parent is hovered or pressed. */
+  .arrow-shift {
+    display: inline-block;
+    transition: transform var(--duration-base) var(--ease-out-quart);
+  }
+  :is(a, button):hover > .arrow-shift,
+  :is(a, button):focus-visible > .arrow-shift,
+  :is(a, button):active > .arrow-shift,
+  .group:hover .arrow-shift {
+    transform: translate3d(4px, 0, 0);
+  }
+
+  /* An icon that grows and tilts slightly. */
+  .icon-pop {
+    display: inline-block;
+    transition:
+      transform var(--duration-base) var(--ease-out-quart),
+      color var(--duration-base) var(--ease-out-quart);
+  }
+  :is(a, button, li, .group):hover > .icon-pop,
+  :is(a, button):focus-visible > .icon-pop,
+  :is(a, button):active > .icon-pop,
+  .group:hover .icon-pop {
+    transform: scale(1.12) rotate(-4deg);
+  }
+
+  /* Product tile: lifts, its picture zooms, its bar brightens. */
+  .tile-hover {
+    transition:
+      transform var(--duration-slow) var(--ease-out-quart),
+      box-shadow var(--duration-slow) var(--ease-out-quart),
+      border-color var(--duration-base) var(--ease-out-quart);
+  }
+  .tile-img {
+    transition: transform 500ms var(--ease-out-soft);
+    transform-origin: center;
+  }
+  @media (hover: hover) {
+    .tile-hover:hover,
+    .tile-hover:focus-within {
+      transform: translate3d(0, -4px, 0);
+      box-shadow: var(--shadow-raised);
+      border-color: var(--color-line-strong);
+    }
+    .tile-hover:hover .tile-img,
+    .tile-hover:focus-within .tile-img {
+      transform: scale(1.06);
+    }
+  }
+  @media (hover: hover) {
+    .card-hover:hover .tile-img,
+    .card-hover:focus-within .tile-img {
+      transform: scale(1.06);
+    }
+  }
+  .tile-hover:active {
+    transform: scale(0.985);
+  }
+  .tile-hover:active .tile-img {
+    transform: scale(1.04);
+  }
+
+  /* Mega-menu columns arrive one after another. */
+  .mega-stagger > * {
+    animation: rise-soft var(--duration-slow) var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 32ms + 40ms);
+  }
+  .mega-link {
+    transition:
+      transform var(--duration-base) var(--ease-out-quart),
+      color var(--duration-base) var(--ease-out-quart);
+  }
+  .mega-link:hover,
+  .mega-link:focus-visible {
+    transform: translate3d(4px, 0, 0);
   }
 
   /*
