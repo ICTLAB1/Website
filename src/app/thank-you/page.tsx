@@ -5,6 +5,8 @@ import { ThankYouTracker } from "@/components/analytics/thank-you-tracker";
 import { ButtonLink } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/seo";
 import { whatsappHref } from "@/lib/product-context";
+import { TileShelf } from "@/components/home/product-shelves";
+import { getPopularProducts } from "@/lib/queries/catalogue";
 import { getSiteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = buildMetadata({
@@ -26,13 +28,14 @@ export default async function ThankYouPage() {
   const config = await getSiteConfig();
   const email = config.email.sales ?? "sales@techzoidtechnologies.com";
   const wa = whatsappHref(config.phone.sales, "my enquiry", "/thank-you");
+  const popular = await getPopularProducts(12);
 
   return (
-    <div className="container-page flex min-h-[60vh] items-center py-16">
+    <div className="container-page flex min-h-[60vh] flex-col justify-center py-16">
       <div className="mx-auto max-w-2xl text-center">
         <span
           aria-hidden="true"
-          className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-success-50 text-success-700"
+          className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-shop-green-600/10 text-shop-green-700"
         >
           <svg width="28" height="28" viewBox="0 0 20 20" fill="currentColor">
             <path d="M8.2 13.6 4.6 10l1.3-1.3 2.3 2.3 5.9-5.9L15.4 6z" />
@@ -63,6 +66,9 @@ export default async function ThankYouPage() {
           ) : null}
           <ButtonLink href="/">Back to home</ButtonLink>
         </div>
+      </div>
+      <div className="mx-auto mt-14 w-full max-w-5xl text-left">
+        <TileShelf id="while-you-wait" title="While you wait" products={popular} contained={false} />
       </div>
     </div>
   );

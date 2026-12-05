@@ -10,6 +10,7 @@ import { FaqList } from "@/components/ui/accordion";
 import { resolvePriceTokens } from "@/lib/price-tokens";
 import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { AUTHOR_NAME, AuthorBox } from "@/components/blog/author-box";
+import { GetInTouchCard } from "@/components/enquiry/get-in-touch-card";
 import { getSiteConfig } from "@/lib/site-config";
 import { Markdown } from "@/components/markdown";
 import { formatDate } from "@/lib/utils";
@@ -80,7 +81,8 @@ export default async function BlogPostPage({ params }: PageProps) {
         ]}
       />
 
-      <article className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+      <article className="min-w-0 max-w-3xl">
         <header className="mb-10 border-b border-line pb-8">
           <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-accent-700">
             {post.category}
@@ -145,30 +147,33 @@ export default async function BlogPostPage({ params }: PageProps) {
         </aside>
       </article>
 
-      {related.length > 0 ? (
-        <section className="mx-auto mt-14 max-w-5xl border-t border-line pt-10">
-          <h2 className="mb-6 text-[1.25rem]">More articles</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            {related.map((entry) => (
-              <Link
-                key={entry.slug}
-                href={`/blog/${entry.slug}`}
-                className="group flex flex-col rounded-(--radius-lg) border border-line bg-white p-5 transition-colors hover:border-graphite-300"
-              >
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-accent-700">
-                  {entry.category}
-                </span>
-                <span className="mt-2 text-[15px] font-semibold leading-snug text-graphite-900 group-hover:text-accent-700">
-                  {entry.title}
-                </span>
-                <span className="clamp-2 mt-2 text-[13px] leading-relaxed text-ink-600">
-                  {entry.excerpt}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      {/* The side column, as an article site has it: more to read, and a short way to ask. */}
+      <aside aria-label="Related articles and enquiry" className="mt-12 space-y-8 lg:mt-0 lg:sticky lg:top-40 lg:self-start">
+        {related.length > 0 ? (
+          <section aria-labelledby="blog-more">
+            <h2 id="blog-more" className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink-500">
+              More articles
+            </h2>
+            <ol className="mt-3 divide-y divide-line">
+              {related.map((entry, index) => (
+                <li key={entry.slug} className="flex gap-4 py-4">
+                  <span aria-hidden="true" className="text-[1.5rem] font-bold leading-none text-shop-blue-700/40">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-500">{entry.category}</p>
+                    <Link href={`/blog/${entry.slug}`} className="mt-1 block text-[15px] font-semibold leading-snug text-graphite-900 hover:text-shop-blue-700">
+                      {entry.title}
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+        <GetInTouchCard subject={`Blog: ${post.title}`.slice(0, 120)} source="blog_post" phone={config.phone.sales} email={config.email.sales} />
+      </aside>
+      </div>
 
       <JsonLd
         data={{

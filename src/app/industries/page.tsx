@@ -1,3 +1,4 @@
+import { WhyUsBand } from "@/components/marketing/why-us-band";
 import { PhotoHeader } from "@/components/marketing/page-photo";
 import { photoForPath } from "@/lib/page-photos";
 import type { Metadata } from "next";
@@ -67,6 +68,7 @@ export default async function IndustriesPage({
         rows={industries}
         selected={selected}
       />
+      <WhyUsBand />
     </>
   );
 }
