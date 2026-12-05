@@ -57,6 +57,7 @@ const SECTIONS: Array<{
     heading: "Catalogue",
     links: [
       { href: "/admin/products", label: "Products" },
+      { href: "/admin/prices", label: "Prices" },
       { href: "/admin/categories", label: "Categories", adminOnly: true },
       { href: "/admin/brands", label: "Brands", adminOnly: true },
     ],
