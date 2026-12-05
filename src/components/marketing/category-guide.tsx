@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { prisma } from "@/lib/db";
 import { AnswerBlock } from "@/components/marketing/answer-block";
+import { answerFor } from "@/lib/content/answers";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { FaqList } from "@/components/ui/accordion";
 import { Markdown } from "@/components/markdown";
@@ -88,6 +89,20 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
 
       <AnswerBlock path={`/${guide.slug}`} inline />
 
+      {/* A category with no written answer still opens with a plain 40-60 word one: no figure, only what the page lists. */}
+      {answerFor(`/${guide.slug}`) || products.length === 0 ? null : (
+        <section aria-labelledby="category-answer" className="mt-6 max-w-3xl rounded-(--radius-lg) border border-line bg-surface-muted p-5">
+          <h2 id="category-answer" className="text-[1.1rem] font-semibold text-graphite-900">
+            {guide.h1.split(":")[0]}: the short answer
+          </h2>
+          <p className="mt-2 text-[16px] leading-relaxed text-graphite-900">
+            TechZoid supplies {products.length} products in this category, including {products.slice(0, 3).map((product) => product.name).join(", ")}. Prices
+            shown in the comparison table come from our catalogue, exclude GST and are confirmed on a written quotation. Where no price is listed, use the
+            price link to ask for today&apos;s quote with a GST invoice.
+          </p>
+        </section>
+      )}
+
       {guide.products.length > 0 ? (
       <section aria-labelledby="compare" className="mt-12">
         <h2 id="compare" className="text-[1.6rem] font-bold text-graphite-900">
@@ -137,10 +152,19 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
                           {formatMoney(prices[0]!)}
                         </span>
                       ) : (
-                        <Link href="/enquiry" className="text-accent-700 underline underline-offset-2">
+                        <Link href={`/enquiry?product=${encodeURIComponent(product.slug)}`} rel="nofollow" className="text-accent-700 underline underline-offset-2">
                           Get today&apos;s price
                         </Link>
                       )}
+                      {prices.length > 0 ? (
+                        <Link
+                          href={`/enquiry?product=${encodeURIComponent(product.slug)}`}
+                          rel="nofollow"
+                          className="mt-1 block text-[13px] font-medium text-accent-700 underline underline-offset-2"
+                        >
+                          Get price
+                        </Link>
+                      ) : null}
                     </Td>
                   </Tr>
                 );

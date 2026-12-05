@@ -152,6 +152,9 @@ export const legacyRedirects: LegacyRedirect[] = [
   // The per-role pages of the old in-site job board. Jobs now live in the HR
   // portal; the roles that were listed here have no page of their own any more,
   // and `/careers` is where a visitor following an old link can find the way in.
+  // The plain product names people search for, sent to the page that carries them.
+  permanent("/products/adobe-lightroom", "/products/adobe-lightroom-teams"),
+  permanent("/products/windows-11-pro", "/products/windows-11-pro-upgrade"),
   permanent("/careers/:slug", "/careers"),
 ];
 

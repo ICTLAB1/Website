@@ -34,6 +34,7 @@ import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { productDescription, productTitle } from "@/lib/seo-copy";
 import { hreflangFor } from "@/lib/hreflang";
 import { brandHubPath } from "@/lib/brand-hubs";
+import { DirectAnswer, QuickFacts } from "@/components/catalogue/quick-facts";
 import { LastUpdated, ProductPriceAnswer, VariantPriceTable } from "@/components/catalogue/price-answer";
 import { answerFor } from "@/lib/content/answers";
 import { categoryPageFor, GUIDES_UPDATED, PRODUCT_GUIDES } from "@/lib/content/guides";
@@ -674,6 +675,20 @@ export default async function ProductDetailPage({ params }: PageProps) {
               ) : null}
             </>
           )}
+
+          {/* Quote-only products with no written answer still get a plain direct answer, with no figure in it. */}
+          {!guide && !hardware && !hasRealPrice && !answerFor(`/products/${product.slug}`) ? (
+            <DirectAnswer name={product.name} shortDescription={product.shortDescription} priceLine={null} />
+          ) : null}
+
+          {!hardware ? (
+            <QuickFacts
+              name={guide?.displayName ?? product.name}
+              variants={product.variants}
+              deliveryNotes={product.deliveryNotes}
+              supportNotes={product.supportNotes}
+            />
+          ) : null}
 
           {categoryLink ? (
             <p className="mt-4 text-meta text-ink-600">

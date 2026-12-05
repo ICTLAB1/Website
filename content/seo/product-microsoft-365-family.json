@@ -60,10 +60,6 @@
    "answer": "Up to six people under one subscription, per Microsoft's current plan description, each using their own Microsoft account. Microsoft sets the limit and the sharing rules, and can change them, so we confirm the current wording when we quote."
   },
   {
-   "question": "Does Microsoft 365 Family include OneDrive?",
-   "answer": "Yes. Per Microsoft's current plan description each person gets 1 TB of OneDrive cloud storage, not one allowance split between them. We confirm the current figure when we quote."
-  },
-  {
    "question": "Can a business use Microsoft 365 Family for its staff?",
    "answer": "No. It is a home plan and is not licensed for business use, however small the business. Use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium) instead."
   },
@@ -74,10 +70,6 @@
   {
    "question": "Is Microsoft 365 Family a subscription or a one-time purchase?",
    "answer": "A subscription: it stays active while it is renewed. For a one-time edition that you pay for once and keep, see [Office Home 2024](/products/microsoft-office-home-2024), which covers a single device and does not receive new features."
-  },
-  {
-   "question": "Can I switch between Family and Personal?",
-   "answer": "Generally yes, since both are Microsoft home plans, but how a change is made and what happens to the remaining term is Microsoft's decision and may change. Tell us if you expect to switch and we will explain the current options."
   },
   {
    "question": "Why does this page not show a price?",

@@ -1,0 +1,102 @@
+{
+  "slug": "adobe-photoshop-teams",
+  "displayName": "Adobe Photoshop for Teams",
+  "seoName": "Adobe Photoshop",
+  "seoTitle": "Adobe Photoshop Price in India – Buy Licence | TechZoid",
+  "seoDescription": "Adobe Photoshop for teams in India: the annual Teams licence price, what the subscription includes and how seats work. GST invoice or quotation from TechZoid.",
+  "h1": "Adobe Photoshop Price in India",
+  "subheading": "Teams licence price, what is included and how seats work, with a GST invoice",
+  "whatIs": "Adobe Photoshop is an image editing application. It works on pixels, which makes it the standard tool for retouching photographs, compositing several images into one, masking a subject out of its background and correcting colour before something is printed or published.\n\nIt sits beside Illustrator (vector drawing for logos and artwork) and InDesign (page layout) in the Adobe range. The Teams edition is the business version: one named user per seat, an admin console, and seats you can reassign when people change role.",
+  "features": [
+    "Raster editing, compositing and retouching",
+    "Layers, masks and adjustment layers for non-destructive work",
+    "Generative fill and expand for extending or replacing parts of an image",
+    "Camera Raw processing for photographs shot in raw format",
+    "Photoshop on iPad included with the subscription",
+    "Teams edition: named users with an admin console"
+  ],
+  "licensingHeading": "How the subscription works",
+  "intro": "Adobe Photoshop is the image editing application used for photo retouching, product and catalogue imagery, advertising creative, social media artwork and compositing. It is bought by design studios, in-house marketing teams, e-commerce and catalogue photographers, printers and agencies.\n\nThe Teams subscription is per named user at {{price:adobe-photoshop-teams}} per year excluding GST, or {{gst:adobe-photoshop-teams}} with 18% GST. The website price is indicative; a written quotation fixes it.",
+  "included": "The single-app Teams subscription gives one named person:\n\n- Photoshop for desktop, for retouching, compositing and masking\n- Layers, masks and adjustment layers, so edits can be changed later\n- Generative fill and generative expand, for extending a canvas or replacing part of an image\n- Camera Raw, for opening and adjusting raw photographs\n- Photoshop on iPad\n- Cloud storage, which the catalogue lists as 100 GB for this plan\n- Access to Adobe Fonts\n- Admin Console seat management, with seats that can be reassigned\n\nThe admin console is what separates Teams from an individual subscription. The licence belongs to the company, a seat is assigned to a person by email address, and when that person leaves the seat is reassigned rather than lost. Generative features use credits that Adobe sets by plan, so confirm the allowance on the quotation if the team will rely on them.\n\nIt does not include Illustrator, InDesign or Premiere Pro. If a person needs several applications, compare the [All Apps plan](/products/adobe-creative-cloud-all-apps-teams) before you buy.",
+  "whoFor": "**A good fit:**\n\n- A retoucher or e-commerce team preparing product imagery in volume\n- A marketing or advertising team producing campaign creative, banners and social media artwork\n- A photographer or studio that needs compositing and fine colour correction beyond basic adjustments\n- A printer or packaging house that receives photographic artwork and needs to correct it before output\n\n**Probably not the right buy:**\n\n- Someone who mainly organises and lightly edits large photo libraries; see [Lightroom](/products/adobe-lightroom-teams)\n- A designer whose work is logos, icons and layouts, who will spend more time in Illustrator or InDesign\n- Anyone who only needs a quick crop or resize now and then, since a seat costs the same whether it is opened daily or monthly\n\nThe test is simple: ask each person which applications they opened last month. One answer suggests a single-app seat; three or four suggests All Apps.",
+  "vs": {
+    "alternative": "Creative Cloud All Apps",
+    "alternativeSlug": "adobe-creative-cloud-all-apps-teams",
+    "intro": "The practical question is not whether Photoshop is good, but whether the same person also uses other Adobe applications. Both plans are named-user subscriptions managed through the same Admin Console.",
+    "rows": [
+      {
+        "label": "Applications",
+        "thisProduct": "Photoshop",
+        "alternative": "The full Adobe application set, including Photoshop"
+      },
+      {
+        "label": "Best for",
+        "thisProduct": "Image-focused specialists",
+        "alternative": "Designers who use four or more applications"
+      },
+      {
+        "label": "Acrobat Pro",
+        "thisProduct": "Not included",
+        "alternative": "Included"
+      },
+      {
+        "label": "Cloud storage",
+        "thisProduct": "Confirmed on quotation",
+        "alternative": "Confirmed on quotation"
+      },
+      {
+        "label": "Admin Console and reassignable seats",
+        "thisProduct": "Yes",
+        "alternative": "Yes"
+      },
+      {
+        "label": "Annual price (ex GST)",
+        "thisProduct": "{{price:adobe-photoshop-teams}}",
+        "alternative": "{{price:adobe-creative-cloud-all-apps-teams}}"
+      }
+    ],
+    "verdict": "Buy Photoshop on its own when image editing is the person's job. Buy All Apps for the designer who moves between photo editing, drawing, layout and video, because around four applications the combined plan generally costs less than the separate ones.\n\nA mixed team is normal. Our guide to [Creative Cloud pricing in India](/blog/adobe-creative-cloud-price-in-india) shows how to count."
+  },
+  "licensing": "Adobe's business plans are licensed to a **named user** through the Adobe Admin Console. A seat is assigned to a person by email address and can be reassigned when they leave, so the entitlement stays with the company. That is the main reason organisations move from individual subscriptions to Teams.\n\nThe plan carries an annual commitment, with seats added mid-term prorated to a common renewal date. Monthly billing and multi-year terms can be quoted on request. A person may install on more than one computer, but sign-in is limited, so a shared workstation needs one seat per user.\n\nRenewal is the point where most teams overspend: seats that were assigned to people who have since left, or to people who no longer open the application. Review the admin console list a month before the renewal date and reassign or drop what is idle. For 50 or more seats or federated sign-in, see [Creative Cloud for Enterprise](/blog/adobe-creative-cloud-for-enterprise), and [VIP versus VIP Marketplace](/blog/adobe-vip-versus-vip-marketplace) for how the buying programme changes billing. We help with seat assignment after purchase.",
+  "sysreq": "- Windows 11 and Windows 10 (64-bit), and currently supported macOS versions\n- 16 GB of RAM is recommended; large files with many layers and generative features benefit from more\n- A dedicated graphics card improves performance for filters and large canvases\n- An SSD and a calibrated display help for colour-critical and print work\n- Adobe publishes exact system requirements for each release; confirm them before ordering hardware\n- Our [business laptops](/business-laptops) range can be quoted on the same purchase order",
+  "faqs": [
+    {
+      "question": "What is the Adobe Photoshop price in India for a business?",
+      "answer": "The annual single-user Teams subscription is {{price:adobe-photoshop-teams}} excluding GST, or {{gst:adobe-photoshop-teams}} with 18% GST. A written quotation fixes the price, and the website figure is indicative."
+    },
+    {
+      "question": "Is Photoshop included in Creative Cloud All Apps?",
+      "answer": "Yes. All Apps includes Photoshop among its applications, so someone with an All Apps seat does not need a separate Photoshop seat. Check each user before ordering to avoid paying twice for the same application."
+    },
+    {
+      "question": "Do we get a GST invoice for Photoshop?",
+      "answer": "Yes. Every order is invoiced with 18% GST. A GST-registered business can usually claim it as input credit; give us your registered entity name and GSTIN before the invoice is raised."
+    },
+    {
+      "question": "Can we move a seat to a new designer?",
+      "answer": "Yes. Seats are assigned in the Admin Console and can be unassigned and reassigned when someone leaves. Put the step in your leaver checklist so a seat is not left idle until renewal."
+    },
+    {
+      "question": "Does the subscription include generative fill?",
+      "answer": "Generative fill and expand are part of the current Photoshop. They run on generative credits, and the allowance is set by Adobe and can change, so confirm it on the quotation if your team will use the feature heavily."
+    },
+    {
+      "question": "Is Photoshop or Lightroom the better choice for photographers?",
+      "answer": "They do different jobs. Photoshop is for pixel-level editing, compositing and retouching. [Lightroom](/products/adobe-lightroom-teams) is for organising and adjusting many photographs quickly. Many photographers use both, which is where the All Apps plan can work out cheaper."
+    }
+  ],
+  "related": [
+    "adobe-creative-cloud-all-apps-teams",
+    "adobe-lightroom-teams",
+    "adobe-illustrator-teams",
+    "adobe-indesign-teams",
+    "adobe-premiere-pro-teams"
+  ],
+  "needsVerification": [
+    "Photoshop on iPad, Adobe Fonts and the 100 GB cloud storage figure are from the house catalogue (the catalogue lists 100 GB for single-app plans; confirm for Photoshop specifically)",
+    "Generative credit allowance is set by Adobe and varies by plan; no number is stated",
+    "The 'around four applications' All Apps break-even is from the house Creative Cloud notes",
+    "Install and sign-in limits per named user (general Adobe terms)",
+    "System requirements are general guidance; Adobe publishes the exact list per release"
+  ]
+}

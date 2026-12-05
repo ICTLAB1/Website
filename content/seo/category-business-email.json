@@ -1,0 +1,131 @@
+{
+  "slug": "business-email",
+  "h1": "Business Email in India: Microsoft 365 Exchange vs Google Workspace vs Zoho Mail",
+  "intro": "Business email is the one service every employee uses all day and nobody wants to think about. It needs to run on your own domain, stay reachable on every phone and laptop, keep spam and impersonation out, and cost something you can predict. In India the choice usually comes down to three options: Microsoft 365 with Exchange Online, Google Workspace, and Zoho Mail.\n\nThe three are not interchangeable. Microsoft 365 bundles email with the Office applications, Teams and device security, so it suits organisations that already work in Word, Excel and Outlook. Google Workspace suits teams that live in a browser and share documents live. Zoho Mail is the lighter option for companies that only need dependable email on their own domain without paying for a wider suite.\n\nThis page sets out what each one gives you, how they differ on security and migration, and how to buy them with a GST invoice. Prices are shown where they are in our catalogue and are indicative until a written quotation confirms them. Where a product is quoted rather than listed, the table says so.",
+  "sections": [
+    {
+      "heading": "What business email actually includes",
+      "markdown": "A business mailbox is more than an inbox. The service you pay for normally covers:\n\n- **Your own domain.** Addresses like name@yourcompany.com rather than a free consumer address, which matters for trust and for the replies you get from customers.\n- **Mail, calendar and contacts** that stay in step across the web, desktop and mobile apps.\n- **Spam and malware filtering** applied before mail reaches a mailbox.\n- **Admin controls:** creating and removing users, resetting passwords, setting storage and retention, and switching on two-step sign-in for everyone.\n- **Shared mailboxes** such as sales@ or accounts@ that several people read and reply from.\n\nWhat differs is everything around it: the document tools, the chat and meetings, the device and security management, and how much of that you actually use."
+    },
+    {
+      "heading": "Microsoft 365 and Exchange Online",
+      "markdown": "Exchange Online is Microsoft's hosted email, calendar and contacts. You can buy it on its own, as Exchange Online Plan 1 or the larger Plan 2, or you get it inside the Microsoft 365 plans.\n\n- **[Business Basic](/products/microsoft-365-business-basic)** gives web and mobile Office, business email and Teams, without the desktop applications.\n- **[Business Standard](/products/microsoft-365-business-standard)** adds the desktop Office applications, for organisations up to 300 seats.\n- **[Business Premium](/products/microsoft-365-business-premium)** adds device management, advanced threat protection and information protection on top of Standard.\n- **[Exchange Online Plan 1](/products/exchange-online-plan-1)** is email, calendar and contacts only. **[Plan 2](/products/exchange-online-plan-2)** adds a larger mailbox and more archiving and compliance capability.\n\nChoose Microsoft if your staff already use Outlook, Word and Excel, if you need Teams, or if device management and compliance matter. Our [Microsoft 365 page](/microsoft-365) compares the plans and shows current prices."
+    },
+    {
+      "heading": "Google Workspace",
+      "markdown": "Google Workspace is Google's business suite: Gmail on your own domain with Calendar, Drive, Docs, Sheets, Slides and Meet in the browser. Its strength is live, shared documents and a simple admin console.\n\nWe quote Google Workspace on request rather than listing a price, because the right edition and term depend on how many users you have and how quickly that number moves. Send us the number of users and the domain and we return a written quotation with the GST position stated.\n\nChoose Google if your team works mostly in the browser, shares documents constantly and does not depend on the desktop Office applications. If you later need to move to Microsoft, we run that migration: mail, calendar and contacts move cleanly, while the sharing structure of Drive needs planning because it does not map one-to-one to SharePoint permissions."
+    },
+    {
+      "heading": "Zoho Mail",
+      "markdown": "[Zoho Mail](/products/zoho-mail) is ad-free business email hosting on your own domain, with calendars, contacts and shared mailboxes, and none of the wider application suite. It uses standard mail protocols, so desktop clients and phones connect without special software.\n\nIt suits organisations that need professional email but already have their document and collaboration tools settled, and it is one of the lower-cost options for domain-based email. It is not a replacement for Teams, SharePoint or a full office suite, and it is the wrong choice if you want those bundled in."
+    },
+    {
+      "heading": "Which one should you choose?",
+      "markdown": "Start from what your people already use, not from the price of a mailbox.\n\n1. **Staff live in Outlook, Word and Excel, or need Teams:** Microsoft 365, Business Standard for most, Business Premium if you want managed laptops and stronger protection.\n2. **Staff work in the browser and share documents live:** Google Workspace.\n3. **You only need reliable email on your own domain:** Zoho Mail, or Exchange Online Plan 1 if you want to stay inside Microsoft's ecosystem.\n4. **You handle regulated or sensitive data, or need long retention:** look at Microsoft 365 Business Premium or Exchange Online Plan 2 first, and add a separate email security layer.\n\nIf you cannot decide, count the applications each person uses in a normal week. Four or five points to one ecosystem; follow it."
+    },
+    {
+      "heading": "Security: what to switch on whichever you choose",
+      "markdown": "The provider does not protect you on its own. Three things cost almost nothing and stop most attacks:\n\n- **Two-step sign-in for every user.** Do it on day one, starting with administrators.\n- **SPF, DKIM and DMARC records** on your domain, so other mail systems can tell your genuine mail from forged mail and know what to do with the rest.\n- **A rule for payment and bank-detail changes:** nobody acts on an emailed request without a call back to a known number.\n\nFor protection beyond the built-in filtering, see [email security](/email-security), which covers added layers such as attachment scanning and impersonation protection."
+    },
+    {
+      "heading": "Moving from one provider to another",
+      "markdown": "Switching is routine but needs a plan. Mail, calendar and contacts can be copied over while people keep working, and the final step is changing the domain's mail records so new mail lands in the new system. The usual problems are old mail in forgotten mailboxes, shared folders, and people with mail on several devices who must sign in again.\n\nOur [email migration service](/services/email-migration) handles the move between Exchange Online, Google Workspace, Zoho Mail and others, including the cutover and the clean-up afterwards. Tell us how many mailboxes you have and where they are hosted now."
+    },
+    {
+      "heading": "Buying business email in India: GST and quotations",
+      "markdown": "Every order is invoiced with 18% GST, and a GST-registered business can usually claim it as input credit. Give us the registered entity name and GSTIN before the invoice is raised.\n\nMicrosoft 365 and Zoho Mail show an indicative price on the website. Exchange Online and Google Workspace are quoted to your user count and term. A written quotation fixes the price, and we help with setup, domain records and moving your existing mail. Send the number of users, the domain and your current provider through the enquiry form."
+    }
+  ],
+  "products": [
+    {
+      "slug": "microsoft-365-business-basic",
+      "type": "Microsoft 365",
+      "use": "Business email, web and mobile Office and Teams, without desktop applications.",
+      "whoFor": "Small teams that work in the browser and on phones."
+    },
+    {
+      "slug": "microsoft-365-business-standard",
+      "type": "Microsoft 365",
+      "use": "Business email, desktop Office applications and Teams, for up to 300 seats.",
+      "whoFor": "Offices that live in Outlook, Word and Excel."
+    },
+    {
+      "slug": "microsoft-365-business-premium",
+      "type": "Microsoft 365",
+      "use": "Standard plus device management, advanced threat protection and information protection.",
+      "whoFor": "Teams that handle client or sensitive data."
+    },
+    {
+      "slug": "exchange-online-plan-1",
+      "type": "Email only",
+      "use": "Hosted business email, calendar and contacts on Microsoft's cloud.",
+      "whoFor": "Companies that want Microsoft email without the full suite."
+    },
+    {
+      "slug": "exchange-online-plan-2",
+      "type": "Email only",
+      "use": "Hosted email with a larger mailbox and more archiving and compliance capability.",
+      "whoFor": "Organisations with retention or compliance needs."
+    },
+    {
+      "slug": "zoho-mail",
+      "type": "Email only",
+      "use": "Ad-free business email on your own domain, with calendars, contacts and shared mailboxes.",
+      "whoFor": "Companies that need reliable email and nothing else."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which is better for a business in India: Microsoft 365 or Google Workspace?",
+      "answer": "It depends on how your people work. Microsoft 365 suits teams that use Outlook, Word, Excel and Teams, and it adds device and compliance controls. Google Workspace suits teams that work in the browser and share documents live. Count which applications each person uses in a week and follow the majority."
+    },
+    {
+      "question": "Can we use our own domain for business email?",
+      "answer": "Yes. Every option on this page runs email on your own domain, so addresses look like name@yourcompany.com. We help set the domain records, and the cutover is planned so mail is not lost."
+    },
+    {
+      "question": "How much does business email cost?",
+      "answer": "The Microsoft 365 plans and Zoho Mail show an indicative price on their product pages, excluding 18% GST. Exchange Online and Google Workspace are quoted to your number of users and term. A written quotation fixes the price."
+    },
+    {
+      "question": "How do we make business email secure?",
+      "answer": "Turn on two-step sign-in for every user, publish SPF, DKIM and DMARC records for your domain, and set a rule that payment or bank-detail changes are confirmed by phone. For attachment scanning and impersonation protection, see our email security page."
+    },
+    {
+      "question": "Can you move our existing email to a new provider?",
+      "answer": "Yes. We migrate mail, calendar and contacts between Exchange Online, Google Workspace, Zoho Mail and others, and plan the final cutover so people keep working. Shared folders and Drive sharing need extra planning, so tell us what you use."
+    },
+    {
+      "question": "Do we get a GST invoice for business email?",
+      "answer": "Yes. Every order is invoiced with 18% GST, and a GST-registered business can usually claim it as input credit. Give us your registered entity name and GSTIN before the invoice is raised."
+    }
+  ],
+  "related": [
+    {
+      "href": "/microsoft-365",
+      "label": "Microsoft 365 plans and prices"
+    },
+    {
+      "href": "/email-security",
+      "label": "Email security in India"
+    },
+    {
+      "href": "/services/email-migration",
+      "label": "Email migration service"
+    },
+    {
+      "href": "/blog/secure-business-email-providers-india",
+      "label": "Secure business email providers in India"
+    },
+    {
+      "href": "/microsoft-365-business-plans-and-pricing",
+      "label": "Microsoft 365 business plans and pricing"
+    }
+  ],
+  "needsVerification": [
+    "Mailbox sizes and storage limits are not stated because the catalogue does not give them; confirm on the quotation",
+    "Google Workspace is described generally (Gmail, Drive, Docs, Meet); no edition or price is stated and TechZoid's supply of it is quoted on request as the brand record says",
+    "The statement that Business Standard is for up to 300 seats and Premium adds device management and threat protection is from the house catalogue",
+    "Exchange Online Plan 2's larger mailbox and archiving is from the house catalogue; confirm current limits against Microsoft's documentation"
+  ]
+}

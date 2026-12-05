@@ -370,6 +370,196 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "coreldraw-graphics-suite"
     ]
   },
+  "adobe-lightroom-teams": {
+    "slug": "adobe-lightroom-teams",
+    "displayName": "Adobe Lightroom for Teams",
+    "seoName": "Adobe Lightroom",
+    "seoTitle": "Adobe Lightroom Price in India – Buy Licence | TechZoid",
+    "seoDescription": "Adobe Lightroom for teams in India: the annual Teams licence price, what the subscription includes and how seats work. GST invoice or quotation from TechZoid.",
+    "h1": "Adobe Lightroom Price in India",
+    "subheading": "Teams licence price, what is included and how seats work, with a GST invoice",
+    "whatIs": "Adobe Lightroom is a photo organising and editing application. Instead of working on one image at a time, you import a shoot, sort and rate the pictures, apply the same adjustment to a whole set, and export the finished files for print or screen.\n\nThe edits are non-destructive, so the original file is never changed. The version sold here is the cloud-based Lightroom, which keeps your library in sync across desktop, web and mobile. The Teams edition is the business version, with an admin console and seats you can reassign between people.",
+    "features": [
+      "Organise, rate and search large photo libraries",
+      "Adjust lighting, colour and tone with simple tools",
+      "Apply the same edit to many photographs at once",
+      "AI tools to remove distractions and blur backgrounds",
+      "A cloud-synced library across desktop, web and mobile",
+      "Teams edition: named users with an admin console"
+    ],
+    "licensingHeading": "How the subscription works",
+    "intro": "Adobe Lightroom is the application for organising, adjusting and delivering large numbers of photographs. It is bought by photography studios, e-commerce and catalogue teams, real-estate and hospitality marketing teams, and in-house communications teams that handle a steady flow of images.\n\nThe Teams subscription is per named user at {{price:adobe-lightroom-teams}} per year excluding GST, or {{gst:adobe-lightroom-teams}} with 18% GST. The website price is indicative; a written quotation fixes it.",
+    "included": "The single-app Teams subscription gives one named person:\n\n- Lightroom on desktop, web and mobile, with the library kept in sync between them\n- Tools to adjust lighting, colour and tone, applied to one photograph or a whole set\n- AI tools for cleaning up distractions and blurring backgrounds\n- Non-destructive editing, so the original file is preserved\n- Cloud storage, with the amount confirmed on the quotation\n- Admin Console seat management, with seats that can be reassigned\n\nThe sync is the reason teams choose it. A photographer can import on a laptop in the field, an editor can pick and adjust the same shoot from the office, and a marketing colleague can review it on a phone. The licence belongs to the company, so when someone leaves their seat is reassigned and the work stays accessible.\n\nIt does not include Photoshop, Illustrator or Premiere Pro. If a person needs pixel-level retouching or compositing as well, compare [Photoshop](/products/adobe-photoshop-teams) or the [All Apps plan](/products/adobe-creative-cloud-all-apps-teams) before you buy.",
+    "whoFor": "**A good fit:**\n\n- A photography studio handling weddings, events or portraits, where hundreds of images need sorting and a consistent look\n- An e-commerce or catalogue team that edits product photographs in batches\n- A real-estate, hotel or restaurant marketing team that shoots on location and edits from several places\n- A communications team that needs one shared library of approved images\n\n**Probably not the right buy:**\n\n- A retoucher doing detailed compositing and masking, who will spend most of the day in Photoshop\n- A designer whose work is logos, icons and layouts\n- Anyone who edits a handful of photographs a month, since a seat costs the same whether it is opened daily or monthly\n\nIf your team is used to the desktop-only Lightroom Classic with a local catalogue, ask us before ordering: it is a different product with a different way of storing files.",
+    "vs": {
+      "alternative": "Creative Cloud All Apps",
+      "alternativeSlug": "adobe-creative-cloud-all-apps-teams",
+      "intro": "The practical question is whether the same person also needs other Adobe applications. Both plans are named-user subscriptions managed through the same Admin Console.",
+      "rows": [
+        {
+          "label": "Applications",
+          "thisProduct": "Lightroom",
+          "alternative": "The full Adobe application set, including Lightroom"
+        },
+        {
+          "label": "Best for",
+          "thisProduct": "Photo-focused specialists",
+          "alternative": "Designers who use four or more applications"
+        },
+        {
+          "label": "Acrobat Pro",
+          "thisProduct": "Not included",
+          "alternative": "Included"
+        },
+        {
+          "label": "Cloud storage",
+          "thisProduct": "Confirmed on quotation",
+          "alternative": "Confirmed on quotation"
+        },
+        {
+          "label": "Admin Console and reassignable seats",
+          "thisProduct": "Yes",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Annual price (ex GST)",
+          "thisProduct": "{{price:adobe-lightroom-teams}}",
+          "alternative": "{{price:adobe-creative-cloud-all-apps-teams}}"
+        }
+      ],
+      "verdict": "Buy Lightroom on its own when sorting and adjusting photographs is the person's job. Buy All Apps for the person who also retouches in Photoshop, draws in Illustrator or edits video, because around four applications the combined plan generally costs less than the separate ones.\n\nA mixed team is normal. Our guide to [Creative Cloud pricing in India](/blog/adobe-creative-cloud-price-in-india) shows how to count."
+    },
+    "licensing": "Adobe's business plans are licensed to a **named user** through the Adobe Admin Console. A seat is assigned to a person by email address and can be reassigned when they leave, so the entitlement stays with the company. That is the main reason organisations move from individual subscriptions to Teams.\n\nThe plan carries an annual commitment, with seats added mid-term prorated to a common renewal date. Monthly billing and multi-year terms can be quoted on request. A person may install on more than one computer, but sign-in is limited, so a shared workstation needs one seat per user.\n\nBecause the library lives in the cloud, plan storage for the size of your archive before you commit: a studio shooting thousands of raw files a month needs more than a marketing team editing a few hundred images. Ask us to confirm the storage that comes with the plan on the quotation. For 50 or more seats or federated sign-in, see [Creative Cloud for Enterprise](/blog/adobe-creative-cloud-for-enterprise), and [VIP versus VIP Marketplace](/blog/adobe-vip-versus-vip-marketplace) for how the buying programme changes billing. We help with seat assignment after purchase.",
+    "sysreq": "- Windows 11 and Windows 10 (64-bit), and currently supported macOS versions\n- 16 GB of RAM is recommended for large raw files and batch edits\n- An SSD for the working files, and enough local disk space for the photographs you are editing\n- A reliable internet connection, because the library syncs through the cloud\n- A calibrated display for colour-critical work\n- Adobe publishes exact system requirements for each release; confirm them before ordering hardware\n- Our [business laptops](/business-laptops) range can be quoted on the same purchase order",
+    "faqs": [
+      {
+        "question": "What is the Adobe Lightroom price in India for a business?",
+        "answer": "The annual single-user Teams subscription is {{price:adobe-lightroom-teams}} excluding GST, or {{gst:adobe-lightroom-teams}} with 18% GST. A written quotation fixes the price, and the website figure is indicative."
+      },
+      {
+        "question": "Is Lightroom included in Creative Cloud All Apps?",
+        "answer": "Yes. All Apps includes Lightroom among its applications, so someone with an All Apps seat does not need a separate Lightroom seat. Check each user before ordering to avoid paying twice for the same application."
+      },
+      {
+        "question": "Do we get a GST invoice for Lightroom?",
+        "answer": "Yes. Every order is invoiced with 18% GST. A GST-registered business can usually claim it as input credit; give us your registered entity name and GSTIN before the invoice is raised."
+      },
+      {
+        "question": "What is the difference between Lightroom and Photoshop?",
+        "answer": "Lightroom organises and adjusts many photographs quickly and keeps them in a synced library. [Photoshop](/products/adobe-photoshop-teams) works on one image at a time at pixel level, for retouching and compositing. Many photographers use both."
+      },
+      {
+        "question": "Can several people work on the same photo library?",
+        "answer": "Lightroom keeps a library in sync across a person's devices. How a team shares and reviews work depends on how you set up sharing and albums, so tell us your workflow and we will confirm what the plan supports before you order."
+      },
+      {
+        "question": "Can we move a seat to a new photographer?",
+        "answer": "Yes. Seats are assigned in the Admin Console and can be unassigned and reassigned when someone leaves. Put the step in your leaver checklist so a seat is not left idle until renewal."
+      }
+    ],
+    "related": [
+      "adobe-creative-cloud-all-apps-teams",
+      "adobe-photoshop-teams",
+      "adobe-illustrator-teams",
+      "adobe-premiere-pro-teams",
+      "adobe-creative-cloud-single-app-teams"
+    ]
+  },
+  "adobe-photoshop-teams": {
+    "slug": "adobe-photoshop-teams",
+    "displayName": "Adobe Photoshop for Teams",
+    "seoName": "Adobe Photoshop",
+    "seoTitle": "Adobe Photoshop Price in India – Buy Licence | TechZoid",
+    "seoDescription": "Adobe Photoshop for teams in India: the annual Teams licence price, what the subscription includes and how seats work. GST invoice or quotation from TechZoid.",
+    "h1": "Adobe Photoshop Price in India",
+    "subheading": "Teams licence price, what is included and how seats work, with a GST invoice",
+    "whatIs": "Adobe Photoshop is an image editing application. It works on pixels, which makes it the standard tool for retouching photographs, compositing several images into one, masking a subject out of its background and correcting colour before something is printed or published.\n\nIt sits beside Illustrator (vector drawing for logos and artwork) and InDesign (page layout) in the Adobe range. The Teams edition is the business version: one named user per seat, an admin console, and seats you can reassign when people change role.",
+    "features": [
+      "Raster editing, compositing and retouching",
+      "Layers, masks and adjustment layers for non-destructive work",
+      "Generative fill and expand for extending or replacing parts of an image",
+      "Camera Raw processing for photographs shot in raw format",
+      "Photoshop on iPad included with the subscription",
+      "Teams edition: named users with an admin console"
+    ],
+    "licensingHeading": "How the subscription works",
+    "intro": "Adobe Photoshop is the image editing application used for photo retouching, product and catalogue imagery, advertising creative, social media artwork and compositing. It is bought by design studios, in-house marketing teams, e-commerce and catalogue photographers, printers and agencies.\n\nThe Teams subscription is per named user at {{price:adobe-photoshop-teams}} per year excluding GST, or {{gst:adobe-photoshop-teams}} with 18% GST. The website price is indicative; a written quotation fixes it.",
+    "included": "The single-app Teams subscription gives one named person:\n\n- Photoshop for desktop, for retouching, compositing and masking\n- Layers, masks and adjustment layers, so edits can be changed later\n- Generative fill and generative expand, for extending a canvas or replacing part of an image\n- Camera Raw, for opening and adjusting raw photographs\n- Photoshop on iPad\n- Cloud storage, which the catalogue lists as 100 GB for this plan\n- Access to Adobe Fonts\n- Admin Console seat management, with seats that can be reassigned\n\nThe admin console is what separates Teams from an individual subscription. The licence belongs to the company, a seat is assigned to a person by email address, and when that person leaves the seat is reassigned rather than lost. Generative features use credits that Adobe sets by plan, so confirm the allowance on the quotation if the team will rely on them.\n\nIt does not include Illustrator, InDesign or Premiere Pro. If a person needs several applications, compare the [All Apps plan](/products/adobe-creative-cloud-all-apps-teams) before you buy.",
+    "whoFor": "**A good fit:**\n\n- A retoucher or e-commerce team preparing product imagery in volume\n- A marketing or advertising team producing campaign creative, banners and social media artwork\n- A photographer or studio that needs compositing and fine colour correction beyond basic adjustments\n- A printer or packaging house that receives photographic artwork and needs to correct it before output\n\n**Probably not the right buy:**\n\n- Someone who mainly organises and lightly edits large photo libraries; see [Lightroom](/products/adobe-lightroom-teams)\n- A designer whose work is logos, icons and layouts, who will spend more time in Illustrator or InDesign\n- Anyone who only needs a quick crop or resize now and then, since a seat costs the same whether it is opened daily or monthly\n\nThe test is simple: ask each person which applications they opened last month. One answer suggests a single-app seat; three or four suggests All Apps.",
+    "vs": {
+      "alternative": "Creative Cloud All Apps",
+      "alternativeSlug": "adobe-creative-cloud-all-apps-teams",
+      "intro": "The practical question is not whether Photoshop is good, but whether the same person also uses other Adobe applications. Both plans are named-user subscriptions managed through the same Admin Console.",
+      "rows": [
+        {
+          "label": "Applications",
+          "thisProduct": "Photoshop",
+          "alternative": "The full Adobe application set, including Photoshop"
+        },
+        {
+          "label": "Best for",
+          "thisProduct": "Image-focused specialists",
+          "alternative": "Designers who use four or more applications"
+        },
+        {
+          "label": "Acrobat Pro",
+          "thisProduct": "Not included",
+          "alternative": "Included"
+        },
+        {
+          "label": "Cloud storage",
+          "thisProduct": "Confirmed on quotation",
+          "alternative": "Confirmed on quotation"
+        },
+        {
+          "label": "Admin Console and reassignable seats",
+          "thisProduct": "Yes",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Annual price (ex GST)",
+          "thisProduct": "{{price:adobe-photoshop-teams}}",
+          "alternative": "{{price:adobe-creative-cloud-all-apps-teams}}"
+        }
+      ],
+      "verdict": "Buy Photoshop on its own when image editing is the person's job. Buy All Apps for the designer who moves between photo editing, drawing, layout and video, because around four applications the combined plan generally costs less than the separate ones.\n\nA mixed team is normal. Our guide to [Creative Cloud pricing in India](/blog/adobe-creative-cloud-price-in-india) shows how to count."
+    },
+    "licensing": "Adobe's business plans are licensed to a **named user** through the Adobe Admin Console. A seat is assigned to a person by email address and can be reassigned when they leave, so the entitlement stays with the company. That is the main reason organisations move from individual subscriptions to Teams.\n\nThe plan carries an annual commitment, with seats added mid-term prorated to a common renewal date. Monthly billing and multi-year terms can be quoted on request. A person may install on more than one computer, but sign-in is limited, so a shared workstation needs one seat per user.\n\nRenewal is the point where most teams overspend: seats that were assigned to people who have since left, or to people who no longer open the application. Review the admin console list a month before the renewal date and reassign or drop what is idle. For 50 or more seats or federated sign-in, see [Creative Cloud for Enterprise](/blog/adobe-creative-cloud-for-enterprise), and [VIP versus VIP Marketplace](/blog/adobe-vip-versus-vip-marketplace) for how the buying programme changes billing. We help with seat assignment after purchase.",
+    "sysreq": "- Windows 11 and Windows 10 (64-bit), and currently supported macOS versions\n- 16 GB of RAM is recommended; large files with many layers and generative features benefit from more\n- A dedicated graphics card improves performance for filters and large canvases\n- An SSD and a calibrated display help for colour-critical and print work\n- Adobe publishes exact system requirements for each release; confirm them before ordering hardware\n- Our [business laptops](/business-laptops) range can be quoted on the same purchase order",
+    "faqs": [
+      {
+        "question": "What is the Adobe Photoshop price in India for a business?",
+        "answer": "The annual single-user Teams subscription is {{price:adobe-photoshop-teams}} excluding GST, or {{gst:adobe-photoshop-teams}} with 18% GST. A written quotation fixes the price, and the website figure is indicative."
+      },
+      {
+        "question": "Is Photoshop included in Creative Cloud All Apps?",
+        "answer": "Yes. All Apps includes Photoshop among its applications, so someone with an All Apps seat does not need a separate Photoshop seat. Check each user before ordering to avoid paying twice for the same application."
+      },
+      {
+        "question": "Do we get a GST invoice for Photoshop?",
+        "answer": "Yes. Every order is invoiced with 18% GST. A GST-registered business can usually claim it as input credit; give us your registered entity name and GSTIN before the invoice is raised."
+      },
+      {
+        "question": "Can we move a seat to a new designer?",
+        "answer": "Yes. Seats are assigned in the Admin Console and can be unassigned and reassigned when someone leaves. Put the step in your leaver checklist so a seat is not left idle until renewal."
+      },
+      {
+        "question": "Does the subscription include generative fill?",
+        "answer": "Generative fill and expand are part of the current Photoshop. They run on generative credits, and the allowance is set by Adobe and can change, so confirm it on the quotation if your team will use the feature heavily."
+      },
+      {
+        "question": "Is Photoshop or Lightroom the better choice for photographers?",
+        "answer": "They do different jobs. Photoshop is for pixel-level editing, compositing and retouching. [Lightroom](/products/adobe-lightroom-teams) is for organising and adjusting many photographs quickly. Many photographers use both, which is where the All Apps plan can work out cheaper."
+      }
+    ],
+    "related": [
+      "adobe-creative-cloud-all-apps-teams",
+      "adobe-lightroom-teams",
+      "adobe-illustrator-teams",
+      "adobe-indesign-teams",
+      "adobe-premiere-pro-teams"
+    ]
+  },
   "aec-collection": {
     "slug": "aec-collection",
     "displayName": "AEC Collection",
@@ -1603,10 +1793,6 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "Up to six people under one subscription, per Microsoft's current plan description, each using their own Microsoft account. Microsoft sets the limit and the sharing rules, and can change them, so we confirm the current wording when we quote."
       },
       {
-        "question": "Does Microsoft 365 Family include OneDrive?",
-        "answer": "Yes. Per Microsoft's current plan description each person gets 1 TB of OneDrive cloud storage, not one allowance split between them. We confirm the current figure when we quote."
-      },
-      {
         "question": "Can a business use Microsoft 365 Family for its staff?",
         "answer": "No. It is a home plan and is not licensed for business use, however small the business. Use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium) instead."
       },
@@ -1617,10 +1803,6 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Is Microsoft 365 Family a subscription or a one-time purchase?",
         "answer": "A subscription: it stays active while it is renewed. For a one-time edition that you pay for once and keep, see [Office Home 2024](/products/microsoft-office-home-2024), which covers a single device and does not receive new features."
-      },
-      {
-        "question": "Can I switch between Family and Personal?",
-        "answer": "Generally yes, since both are Microsoft home plans, but how a change is made and what happens to the remaining term is Microsoft's decision and may change. Tell us if you expect to switch and we will explain the current options."
       },
       {
         "question": "Why does this page not show a price?",
