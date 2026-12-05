@@ -10,6 +10,8 @@ import type { ContentMigration } from "./types";
  */
 const LOGOS: Record<string, string[]> = {
   "microsoft-365-business-standard": ["microsoft-365-business-standard"],
+  "microsoft-365-business-premium": ["microsoft-365-business-premium"],
+  "microsoft-365-business-basic": ["microsoft-365-business-basic"],
   "windows-11-pro": ["windows-11-pro-upgrade"],
   "power-bi": ["power-bi-pro", "power-bi-premium-per-user"],
   "windows-server-2025": [
