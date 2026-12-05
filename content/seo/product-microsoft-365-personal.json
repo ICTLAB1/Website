@@ -53,27 +53,31 @@
  "faqs": [
   {
    "question": "Why does this page not show a price?",
-   "answer": "There is no catalogue price for this product, so the price is given on a written quotation. Send the [enquiry form](/enquiry) and we reply in writing."
+   "answer": "There is no catalogue price for this product, so the price is given on a written quotation, with a GST invoice. Send the [enquiry form](/enquiry) and we reply in writing."
   },
   {
    "question": "What is the difference between Microsoft 365 Personal and Family?",
-   "answer": "Personal is for one person. [Family](/products/microsoft-365-family) is for a household of up to six people, each with their own sign-in and their own 1 TB of OneDrive storage, per Microsoft's current plan description. The apps are the same. See the comparison table above."
+   "answer": "Personal is for one person. [Family](/products/microsoft-365-family) is for a household of up to six people who share 2 TB of OneDrive storage, per Microsoft's current plan description. The apps are the same. See the comparison table above."
   },
   {
-   "question": "Which apps does Microsoft 365 Personal include?",
-   "answer": "The desktop Office apps: Word, Excel, PowerPoint and Outlook, installed on the person's PC or Mac, with mobile versions for a phone or tablet. Microsoft sometimes adds apps to the plan, so ask us for the current list."
+   "question": "Does Microsoft 365 Personal include the desktop Office apps?",
+   "answer": "Yes. It includes the desktop Office apps for one person (Word, Excel, PowerPoint and Outlook), with mobile versions for a phone or tablet, plus cloud storage and connected benefits. Microsoft updates the AI and storage benefits of its home plans from time to time, so ask us for the current list."
   },
   {
    "question": "Can a company buy Microsoft 365 Personal for staff?",
    "answer": "No. It is a home plan and is not licensed for business use. A company should use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium)."
   },
   {
+   "question": "What happens to the apps if Microsoft 365 Personal expires?",
+   "answer": "After the grace period, editing and the subscription benefits are switched off. You can usually still open and print files, but you need to renew, or move to a suitable licence, to edit again. A lapse can also change OneDrive storage and affect syncing and uploads."
+  },
+  {
    "question": "Can I pay monthly?",
    "answer": "Microsoft sells its home plans on monthly and yearly billing, and the choice is confirmed on the quotation. Ask for both when you send the enquiry form so you can compare them."
   },
   {
-   "question": "Do I get a GST invoice?",
-   "answer": "Yes. TechZoid issues a GST invoice on every order. Because the home plan is meant for personal use, note that a company should buy a Business plan instead; ask through the [enquiry form](/enquiry)."
+   "question": "Can I move a Microsoft 365 subscription to another country?",
+   "answer": "Country and region limits can apply to subscriptions, payment methods and redemption. A subscription bought in one country may not be redeemable or manageable in another. Check Microsoft's current country-change guidance before you buy."
   }
  ],
  "related": [

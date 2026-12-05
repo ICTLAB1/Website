@@ -79,12 +79,16 @@
    "answer": "The price in our catalogue is for the annual commitment, billed yearly, and the monthly figure on this page is that price divided by 12 for comparison. Standard is also sold on a monthly term at a higher rate; ask for a written quotation to compare the two."
   },
   {
-   "question": "Do I get a GST invoice?",
-   "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
-  },
-  {
    "question": "What is the difference between Business Basic and Business Standard?",
    "answer": "Standard adds the installed desktop versions of Word, Excel, PowerPoint and Outlook. Basic has the web and mobile versions only. Email, Teams, SharePoint and 1 TB of OneDrive are the same."
+  },
+  {
+   "question": "How many devices can a Business Standard user install Office on?",
+   "answer": "Microsoft's business comparison generally lets each licensed user install the apps on up to five PCs or Macs, five tablets and five phones. The licence belongs to the user: it is not a licence for five different people."
+  },
+  {
+   "question": "Does Business Standard include Publisher?",
+   "answer": "Do not count on it. Microsoft has announced that Publisher reaches end of life in October 2026, so we do not offer it as an included app. For layout work, use Word or PowerPoint or a third-party layout tool. Check Microsoft's current announcement before you plan around it."
   },
   {
    "question": "What is the difference between Business Standard and Business Premium?",

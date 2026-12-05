@@ -1490,20 +1490,24 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "The price in our catalogue is for the annual commitment, billed yearly, and the monthly figure on this page is that price divided by 12 for comparison. Basic is also sold on a monthly term at a higher rate; ask for a written quotation to compare the two."
       },
       {
-        "question": "Do I get a GST invoice?",
-        "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
-      },
-      {
         "question": "Does Microsoft 365 Business Basic include the Office apps?",
         "answer": "It includes the web and mobile versions of Word, Excel, PowerPoint and Outlook. It does not include the installed desktop versions. Those come with Business Standard and Business Premium."
       },
       {
-        "question": "Can I mix Basic and Standard in one organisation?",
-        "answer": "Yes. Licences are assigned per user, so one tenant can hold several plans. Many organisations give Basic to frontline staff and Standard to office staff."
+        "question": "Does Business Basic include business email on my own domain?",
+        "answer": "Yes. It includes Exchange-based business email, so you can use addresses on your own domain once the domain is added and verified in Microsoft 365 and the DNS records are set correctly."
       },
       {
-        "question": "Is Business Basic enough for a small company?",
-        "answer": "It can be, if people mainly use email, Teams and shared files. If anyone works in large spreadsheets or needs to work offline, give those people Standard instead. See the [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium)."
+        "question": "How much OneDrive storage does Business Basic include?",
+        "answer": "Microsoft's current business plan comparison lists 1 TB of OneDrive per user for Business Basic. Storage entitlements can change, so we confirm the current service description before you commit."
+      },
+      {
+        "question": "Does Business Basic include Microsoft Teams?",
+        "answer": "It depends on the exact product, the country and whether the offer is a Teams-included or Teams-excluded version. We check the exact product name on the current price list before we quote, and never assume Teams is included."
+      },
+      {
+        "question": "Can I mix Basic and Standard in one organisation?",
+        "answer": "Yes. Licences are assigned per user, so one tenant can hold several plans. Many organisations give Basic to frontline staff and Standard to office staff."
       }
     ],
     "related": [
@@ -1613,10 +1617,6 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "How many users can Business Premium have?",
         "answer": "The Business plans share a limit of 300 seats in one tenant, counted across Basic, Standard and Premium together. Above that you need an Enterprise plan."
-      },
-      {
-        "question": "Do you supply it with a GST invoice?",
-        "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We can also help with deployment; see [Microsoft 365 services](/services/microsoft-365)."
       }
     ],
     "related": [
@@ -1707,12 +1707,16 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "The price in our catalogue is for the annual commitment, billed yearly, and the monthly figure on this page is that price divided by 12 for comparison. Standard is also sold on a monthly term at a higher rate; ask for a written quotation to compare the two."
       },
       {
-        "question": "Do I get a GST invoice?",
-        "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
-      },
-      {
         "question": "What is the difference between Business Basic and Business Standard?",
         "answer": "Standard adds the installed desktop versions of Word, Excel, PowerPoint and Outlook. Basic has the web and mobile versions only. Email, Teams, SharePoint and 1 TB of OneDrive are the same."
+      },
+      {
+        "question": "How many devices can a Business Standard user install Office on?",
+        "answer": "Microsoft's business comparison generally lets each licensed user install the apps on up to five PCs or Macs, five tablets and five phones. The licence belongs to the user: it is not a licence for five different people."
+      },
+      {
+        "question": "Does Business Standard include Publisher?",
+        "answer": "Do not count on it. Microsoft has announced that Publisher reaches end of life in October 2026, so we do not offer it as an included app. For layout work, use Word or PowerPoint or a third-party layout tool. Check Microsoft's current announcement before you plan around it."
       },
       {
         "question": "What is the difference between Business Standard and Business Premium?",
@@ -1786,27 +1790,31 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "faqs": [
       {
         "question": "What is the difference between Microsoft 365 Family and Personal?",
-        "answer": "Family covers up to six people, each with their own sign-in and 2 TB of shared OneDrive storage, per Microsoft's current plan description. [Personal](/products/microsoft-365-personal) covers one person. The apps are the same. See the comparison table above."
+        "answer": "Family is for a household: the subscription owner plus up to five other people, sharing 2 TB of OneDrive storage, per Microsoft's current plan description. [Personal](/products/microsoft-365-personal) covers one person. The apps are the same. AI features are for the subscription owner only and cannot be shared. See the comparison table above."
       },
       {
         "question": "How many people can use Microsoft 365 Family?",
-        "answer": "Up to six people under one subscription, per Microsoft's current plan description, each using their own Microsoft account. Microsoft sets the limit and the sharing rules, and can change them, so we confirm the current wording when we quote."
+        "answer": "The owner and up to five additional people, six in all. The owner starts the sharing, and each person signs in with their own Microsoft account, so everyone keeps private files. Microsoft sets the limit and the sharing rules and can change them, so we confirm the current wording when we quote."
+      },
+      {
+        "question": "Does sharing Microsoft 365 Family share my files and emails?",
+        "answer": "No. Each person's OneDrive files, email, contacts and other private content stay separate unless they choose to share something. A few family features, such as a shared family calendar, are separate shared spaces."
+      },
+      {
+        "question": "Can I share Microsoft 365 Family with friends?",
+        "answer": "Sharing runs through the owner's Microsoft family group. Check Microsoft's current family-group requirements and your region's terms before adding people. Sharing a home subscription is not a business volume-licensing arrangement."
+      },
+      {
+        "question": "What happens to the apps if Microsoft 365 Family expires?",
+        "answer": "After the grace period, editing and the subscription benefits are switched off. You can usually still open and print files, but you need to renew, or move to a suitable licence, to edit again. A lapse can also change OneDrive storage and affect syncing and uploads."
       },
       {
         "question": "Can a business use Microsoft 365 Family for its staff?",
         "answer": "No. It is a home plan and is not licensed for business use, however small the business. Use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium) instead."
       },
       {
-        "question": "How does activation work for a family?",
-        "answer": "The owner signs in to a Microsoft account, installs the apps and activates them, then invites each household member. Each person installs the apps and signs in with their own account. The steps are set out under How activation works."
-      },
-      {
-        "question": "Is Microsoft 365 Family a subscription or a one-time purchase?",
-        "answer": "A subscription: it stays active while it is renewed. For a one-time edition that you pay for once and keep, see [Office Home 2024](/products/microsoft-office-home-2024), which covers a single device and does not receive new features."
-      },
-      {
         "question": "Why does this page not show a price?",
-        "answer": "There is no catalogue price for this product, so the price is given on a written quotation. Send the [enquiry form](/enquiry) and say how many people will use it, and we reply in writing."
+        "answer": "There is no catalogue price for this product, so the price is given on a written quotation with a GST invoice. Family is a subscription that stays active while it is renewed; for a one-time edition for a single device, see [Office Home 2024](/products/microsoft-office-home-2024). Send the [enquiry form](/enquiry) and say how many people will use it, and we reply in writing."
       }
     ],
     "related": [
@@ -1885,27 +1893,31 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "faqs": [
       {
         "question": "Why does this page not show a price?",
-        "answer": "There is no catalogue price for this product, so the price is given on a written quotation. Send the [enquiry form](/enquiry) and we reply in writing."
+        "answer": "There is no catalogue price for this product, so the price is given on a written quotation, with a GST invoice. Send the [enquiry form](/enquiry) and we reply in writing."
       },
       {
         "question": "What is the difference between Microsoft 365 Personal and Family?",
-        "answer": "Personal is for one person. [Family](/products/microsoft-365-family) is for a household of up to six people, each with their own sign-in and their own 1 TB of OneDrive storage, per Microsoft's current plan description. The apps are the same. See the comparison table above."
+        "answer": "Personal is for one person. [Family](/products/microsoft-365-family) is for a household of up to six people who share 2 TB of OneDrive storage, per Microsoft's current plan description. The apps are the same. See the comparison table above."
       },
       {
-        "question": "Which apps does Microsoft 365 Personal include?",
-        "answer": "The desktop Office apps: Word, Excel, PowerPoint and Outlook, installed on the person's PC or Mac, with mobile versions for a phone or tablet. Microsoft sometimes adds apps to the plan, so ask us for the current list."
+        "question": "Does Microsoft 365 Personal include the desktop Office apps?",
+        "answer": "Yes. It includes the desktop Office apps for one person (Word, Excel, PowerPoint and Outlook), with mobile versions for a phone or tablet, plus cloud storage and connected benefits. Microsoft updates the AI and storage benefits of its home plans from time to time, so ask us for the current list."
       },
       {
         "question": "Can a company buy Microsoft 365 Personal for staff?",
         "answer": "No. It is a home plan and is not licensed for business use. A company should use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium)."
       },
       {
+        "question": "What happens to the apps if Microsoft 365 Personal expires?",
+        "answer": "After the grace period, editing and the subscription benefits are switched off. You can usually still open and print files, but you need to renew, or move to a suitable licence, to edit again. A lapse can also change OneDrive storage and affect syncing and uploads."
+      },
+      {
         "question": "Can I pay monthly?",
         "answer": "Microsoft sells its home plans on monthly and yearly billing, and the choice is confirmed on the quotation. Ask for both when you send the enquiry form so you can compare them."
       },
       {
-        "question": "Do I get a GST invoice?",
-        "answer": "Yes. TechZoid issues a GST invoice on every order. Because the home plan is meant for personal use, note that a company should buy a Business plan instead; ask through the [enquiry form](/enquiry)."
+        "question": "Can I move a Microsoft 365 subscription to another country?",
+        "answer": "Country and region limits can apply to subscriptions, payment methods and redemption. A subscription bought in one country may not be redeemable or manageable in another. Check Microsoft's current country-change guidance before you buy."
       }
     ],
     "related": [

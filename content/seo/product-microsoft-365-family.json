@@ -53,27 +53,31 @@
  "faqs": [
   {
    "question": "What is the difference between Microsoft 365 Family and Personal?",
-   "answer": "Family covers up to six people, each with their own sign-in and 2 TB of shared OneDrive storage, per Microsoft's current plan description. [Personal](/products/microsoft-365-personal) covers one person. The apps are the same. See the comparison table above."
+   "answer": "Family is for a household: the subscription owner plus up to five other people, sharing 2 TB of OneDrive storage, per Microsoft's current plan description. [Personal](/products/microsoft-365-personal) covers one person. The apps are the same. AI features are for the subscription owner only and cannot be shared. See the comparison table above."
   },
   {
    "question": "How many people can use Microsoft 365 Family?",
-   "answer": "Up to six people under one subscription, per Microsoft's current plan description, each using their own Microsoft account. Microsoft sets the limit and the sharing rules, and can change them, so we confirm the current wording when we quote."
+   "answer": "The owner and up to five additional people, six in all. The owner starts the sharing, and each person signs in with their own Microsoft account, so everyone keeps private files. Microsoft sets the limit and the sharing rules and can change them, so we confirm the current wording when we quote."
+  },
+  {
+   "question": "Does sharing Microsoft 365 Family share my files and emails?",
+   "answer": "No. Each person's OneDrive files, email, contacts and other private content stay separate unless they choose to share something. A few family features, such as a shared family calendar, are separate shared spaces."
+  },
+  {
+   "question": "Can I share Microsoft 365 Family with friends?",
+   "answer": "Sharing runs through the owner's Microsoft family group. Check Microsoft's current family-group requirements and your region's terms before adding people. Sharing a home subscription is not a business volume-licensing arrangement."
+  },
+  {
+   "question": "What happens to the apps if Microsoft 365 Family expires?",
+   "answer": "After the grace period, editing and the subscription benefits are switched off. You can usually still open and print files, but you need to renew, or move to a suitable licence, to edit again. A lapse can also change OneDrive storage and affect syncing and uploads."
   },
   {
    "question": "Can a business use Microsoft 365 Family for its staff?",
    "answer": "No. It is a home plan and is not licensed for business use, however small the business. Use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium) instead."
   },
   {
-   "question": "How does activation work for a family?",
-   "answer": "The owner signs in to a Microsoft account, installs the apps and activates them, then invites each household member. Each person installs the apps and signs in with their own account. The steps are set out under How activation works."
-  },
-  {
-   "question": "Is Microsoft 365 Family a subscription or a one-time purchase?",
-   "answer": "A subscription: it stays active while it is renewed. For a one-time edition that you pay for once and keep, see [Office Home 2024](/products/microsoft-office-home-2024), which covers a single device and does not receive new features."
-  },
-  {
    "question": "Why does this page not show a price?",
-   "answer": "There is no catalogue price for this product, so the price is given on a written quotation. Send the [enquiry form](/enquiry) and say how many people will use it, and we reply in writing."
+   "answer": "There is no catalogue price for this product, so the price is given on a written quotation with a GST invoice. Family is a subscription that stays active while it is renewed; for a one-time edition for a single device, see [Office Home 2024](/products/microsoft-office-home-2024). Send the [enquiry form](/enquiry) and say how many people will use it, and we reply in writing."
   }
  ],
  "related": [
@@ -86,7 +90,6 @@
   "Maximum of six users on Family (owner supplied); confirm against Microsoft's current plan description.",
   "Exact Office app list (owner supplied Word, Excel, PowerPoint, Outlook) and 2 TB shared OneDrive per Microsoft's current India plan page; confirm current figures.",
   "Whether members must live in the same household under current Microsoft terms.",
-  "Activation and invitation steps and the limited-mode behaviour after lapse are general; confirm against Microsoft's current guidance.",
   "Whether and how a switch between Family and Personal is allowed and what happens to the remaining term; text is hedged.",
   "Whether the plan is purchasable through TechZoid with a GST invoice; site lists it as quote-only.",
   "Current system requirements (Windows/macOS versions)."
