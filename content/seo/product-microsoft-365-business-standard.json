@@ -87,12 +87,12 @@
    "answer": "Standard adds the installed desktop versions of Word, Excel, PowerPoint and Outlook. Basic has the web and mobile versions only. Email, Teams, SharePoint and 1 TB of OneDrive are the same."
   },
   {
-   "question": "What is the difference between Business Standard and Business Premium?",
-   "answer": "The applications and services are the same. Premium adds Intune device management, Entra ID P1 conditional access, Defender for Office 365 Plan 1 and Azure Information Protection labelling."
+   "question": "How many devices can a Business Standard user install Office on?",
+   "answer": "Microsoft's business comparison generally lets each licensed user install the apps on up to five PCs or Macs, five tablets and five phones. The licence belongs to the user: it is not a licence for five different people."
   },
   {
-   "question": "Is Business Standard a one-time purchase?",
-   "answer": "No, it is a subscription, billed yearly in our catalogue. If you want a one-time, fixed version of Office instead, see [Office LTSC Professional Plus 2024](/products/microsoft-office-ltsc-professional-plus-2024)."
+   "question": "What is the difference between Business Standard and Business Premium?",
+   "answer": "The applications and services are the same. Premium adds Intune device management, Entra ID P1 conditional access, Defender for Office 365 Plan 1 and Azure Information Protection labelling."
   }
  ],
  "related": [

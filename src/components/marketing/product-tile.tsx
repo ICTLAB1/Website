@@ -58,7 +58,7 @@ export function ProductTile({
       : null;
 
   return (
-    <article className="group flex h-full w-[15.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-(--radius-lg) border border-line bg-white shadow-sm transition-shadow hover:shadow-md sm:w-[16.5rem]">
+    <article className="group flex w-[15.5rem] self-stretch shrink-0 snap-start flex-col overflow-hidden rounded-(--radius-lg) border border-line bg-white shadow-sm transition-shadow hover:shadow-md sm:w-[16.5rem]">
       <Link
         href={`/products/${product.slug}`}
         aria-hidden="true"

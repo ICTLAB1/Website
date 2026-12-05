@@ -53,15 +53,15 @@
  "faqs": [
   {
    "question": "Why does this page not show a price?",
-   "answer": "There is no catalogue price for this product, so the price is given on a written quotation. Send the [enquiry form](/enquiry) and we reply in writing."
+   "answer": "There is no catalogue price for this product, so the price is given on a written quotation, with a GST invoice. Send the [enquiry form](/enquiry) and we reply in writing."
   },
   {
    "question": "What is the difference between Microsoft 365 Personal and Family?",
-   "answer": "Personal is for one person. [Family](/products/microsoft-365-family) is for a household of up to six people, each with their own sign-in and their own 1 TB of OneDrive storage, per Microsoft's current plan description. The apps are the same. See the comparison table above."
+   "answer": "Personal is for one person. [Family](/products/microsoft-365-family) is for a household of up to six people who share 2 TB of OneDrive storage, per Microsoft's current plan description. The apps are the same. See the comparison table above."
   },
   {
-   "question": "Which apps does Microsoft 365 Personal include?",
-   "answer": "The desktop Office apps: Word, Excel, PowerPoint and Outlook, installed on the person's PC or Mac, with mobile versions for a phone or tablet. Microsoft sometimes adds apps to the plan, so ask us for the current list."
+   "question": "Does Microsoft 365 Personal include the desktop Office apps?",
+   "answer": "Yes. It includes the desktop Office apps for one person (Word, Excel, PowerPoint and Outlook), with mobile versions for a phone or tablet, plus cloud storage and connected benefits. Microsoft updates the AI and storage benefits of its home plans from time to time, so ask us for the current list."
   },
   {
    "question": "Can a company buy Microsoft 365 Personal for staff?",

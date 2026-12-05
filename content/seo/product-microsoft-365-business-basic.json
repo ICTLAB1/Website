@@ -82,12 +82,12 @@
    "answer": "It includes the web and mobile versions of Word, Excel, PowerPoint and Outlook. It does not include the installed desktop versions. Those come with Business Standard and Business Premium."
   },
   {
-   "question": "Can I mix Basic and Standard in one organisation?",
-   "answer": "Yes. Licences are assigned per user, so one tenant can hold several plans. Many organisations give Basic to frontline staff and Standard to office staff."
+   "question": "Does Business Basic include business email on my own domain?",
+   "answer": "Yes. It includes Exchange-based business email, so you can use addresses on your own domain once the domain is added and verified in Microsoft 365 and the DNS records are set correctly."
   },
   {
-   "question": "Is Business Basic enough for a small company?",
-   "answer": "It can be, if people mainly use email, Teams and shared files. If anyone works in large spreadsheets or needs to work offline, give those people Standard instead. See the [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium)."
+   "question": "Does Business Basic include Microsoft Teams?",
+   "answer": "It depends on the exact product, the country and whether the offer is a Teams-included or Teams-excluded version. We check the exact product name on the current price list before we quote, and never assume Teams is included."
   }
  ],
  "related": [

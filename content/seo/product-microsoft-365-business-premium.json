@@ -97,10 +97,6 @@
   {
    "question": "How many users can Business Premium have?",
    "answer": "The Business plans share a limit of 300 seats in one tenant, counted across Basic, Standard and Premium together. Above that you need an Enterprise plan."
-  },
-  {
-   "question": "Do you supply it with a GST invoice?",
-   "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We can also help with deployment; see [Microsoft 365 services](/services/microsoft-365)."
   }
  ],
  "related": [
