@@ -1,0 +1,87 @@
+{
+  "slug": "seqrite-endpoint-security",
+  "displayName": "Seqrite Endpoint Security",
+  "seoTitle": "Seqrite Antivirus & Endpoint Security – Quote | TechZoid",
+  "seoDescription": "Seqrite endpoint security in India: Endpoint Protection, Cloud and EDR and who each suits. Quoted on request. GST invoice supplied. Get a quote today.",
+  "h1": "Seqrite Endpoint Security",
+  "subheading": "Quoted on request, with a GST invoice",
+  "whatIs": "Seqrite is a business security brand. Its endpoint range protects computers and servers against malware, ransomware and other threats, and lets an administrator manage every protected device from a central console. People also search for it as Seqrite antivirus.\n\nSeqrite's own pages describe three related products: Seqrite Endpoint Protection, which is managed from your own server, Seqrite Endpoint Protection Cloud, which is managed from a cloud console, and Seqrite EDR, which adds detection and response. TechZoid quotes Seqrite on request, by number of devices and term.",
+  "features": [
+    "Machine-learning threat detection against malware and ransomware, which Seqrite describes as powered by GoDeep.AI",
+    "Central management of all protected devices from one console",
+    "Device control, to limit what can be connected to a computer",
+    "Data loss prevention and asset management, per Seqrite's pages",
+    "Cloud-managed edition, with automatic upgrades",
+    "EDR for detecting and responding to suspicious activity, in on-premise and cloud-native versions"
+  ],
+  "intro": "Seqrite endpoint security is quoted on request. No price is shown on this page, because the amount depends on how many devices you protect, the edition and the term. Tell us the device count, the edition you are considering and whether you want it managed from your own server or from the cloud, and we send a written quotation with the GST position stated.\n\nSeqrite offers business protection for desktops, laptops and servers. For a small or mid-sized company, the choice is usually between managing the protection yourself from a console on your own network and managing it from a cloud console, with EDR added where the team wants to investigate and respond to attacks itself.\n\nThis page covers Seqrite's business endpoint products. It is not a support page for Seqrite or for any Quick Heal consumer product: for downloads, activation help or consumer support, go to Seqrite's or Quick Heal's own support pages.",
+  "included": "From Seqrite's own product pages:\n\n**Seqrite Endpoint Protection** is the platform you manage from a server of your own. Seqrite describes machine-learning-driven threat detection, unified endpoint management from one platform, control of connected devices, and tools to isolate compromised endpoints and start recovery. Its feature list includes application control with safelists and blocklists, data loss prevention, patch management, file sandboxing, multi-site management and reporting.\n\n**Seqrite Endpoint Protection Cloud** is the same family managed from the cloud. Seqrite describes remote management of endpoints from any location, advanced device control, data loss prevention, web filtering and asset management, automatic upgrades, and layered protection including anti-ransomware and behaviour detection. It lists patch management, BitLocker encryption management and remote wipe among its features.\n\n**Seqrite EDR** adds endpoint detection and response, in on-premise and cloud-native versions. Seqrite describes continuous collection of endpoint data, detection of suspicious behaviour, automated response such as isolating an endpoint and ending processes, and an investigation workbench.\n\nEditions and feature lists change, so we confirm the current edition and what it includes on your written quotation.",
+  "whoFor": "**A good fit:**\n\n- Offices with a mixed fleet of Windows PCs, laptops and a few servers that need one console to manage protection\n- Organisations that want an Indian business security company alongside Microsoft or other tools\n- IT teams that need device control and data loss prevention features at endpoint level\n- Companies that want a cloud-managed option so remote staff can be managed without a VPN\n\n**Look at something else when:**\n\n- You already have Microsoft 365 Business Premium and its Defender for Business protection covers your needs; see [antivirus and endpoint security](/antivirus-endpoint-security)\n- You need a firewall rather than endpoint protection: see [firewall security](/firewall-security)",
+  "vs": {
+    "alternative": "Seqrite Endpoint Protection Cloud",
+    "alternativeSlug": null,
+    "intro": "Seqrite's on-premise and cloud editions come from the same family. The main practical difference is where the management console runs.",
+    "rows": [
+      {
+        "label": "Where it is managed",
+        "thisProduct": "From a server on your own network",
+        "alternative": "From Seqrite's cloud console"
+      },
+      {
+        "label": "Upgrades",
+        "thisProduct": "Planned and applied by your team",
+        "alternative": "Automatic, per Seqrite"
+      },
+      {
+        "label": "Remote staff",
+        "thisProduct": "Depends on your network setup",
+        "alternative": "Managed from anywhere, per Seqrite"
+      },
+      {
+        "label": "Price",
+        "thisProduct": "Quoted on request",
+        "alternative": "Quoted on request"
+      }
+    ],
+    "verdict": "Choose the on-premise edition when you want the console inside your own network and have the team to run it. Choose the cloud edition when you want less infrastructure to maintain or have many remote users. Ask us to quote both on the same device count."
+  },
+  "licensingHeading": "Licensing, devices and term",
+  "licensing": "Seqrite business licences are counted by device and run for a term. The number of devices, the edition and the term decide the price, so we quote on request and state the GST position on the quotation.\n\nSend us the number of computers and servers, whether you want cloud or on-premise management, whether you need EDR, and the term. Where you already have a Seqrite licence, tell us its end date and we plan the renewal.",
+  "sysreq": "- Supported operating systems and hardware differ by edition; we confirm them against Seqrite's current documentation for the edition you choose\n- A console server is needed for the on-premise edition; the cloud edition is managed from Seqrite's cloud\n- Plan the rollout: install the agent on a pilot group first, then the rest",
+  "faqs": [
+    {
+      "question": "Does TechZoid sell Seqrite?",
+      "answer": "Yes. TechZoid quotes Seqrite business endpoint security on request, by device count and term, with a GST invoice."
+    },
+    {
+      "question": "What is Seqrite antivirus?",
+      "answer": "Seqrite is a business security brand. Its endpoint products protect computers and servers against malware and ransomware and are managed from a central console. Seqrite describes its detection as powered by GoDeep.AI."
+    },
+    {
+      "question": "What is the Seqrite price in India?",
+      "answer": "It is quoted on request, so no price is shown. The price depends on the number of devices, the edition and the term. Use the quote button with your device count."
+    },
+    {
+      "question": "What is the difference between Seqrite Endpoint Protection and Endpoint Protection Cloud?",
+      "answer": "They come from the same family. The on-premise edition is managed from a server on your network; the cloud edition is managed from Seqrite's cloud console, with automatic upgrades, per Seqrite."
+    },
+    {
+      "question": "Do you offer Seqrite EDR?",
+      "answer": "Seqrite EDR is available in on-premise and cloud-native versions. Ask us to quote it with your endpoint protection."
+    },
+    {
+      "question": "Can you help with Quick Heal downloads or activation?",
+      "answer": "No. TechZoid is not Quick Heal's or Seqrite's support service. For downloads, activation and consumer support, use their own support pages."
+    }
+  ],
+  "related": [
+    "microsoft-365-business-premium",
+    "microsoft-defender-for-endpoint-plan-1"
+  ],
+  "ownFaqsOnly": true,
+  "needsVerification": [
+    "Source: Seqrite's own pages www.seqrite.com/endpoint-protection/, /endpoint-protection-cloud/ and /endpoint-detection-response-edr/, read 5 Dec 2026.",
+    "No price is stated: quoted on request.",
+    "Supported OS list not stated; the page says we confirm against Seqrite documentation."
+  ]
+}

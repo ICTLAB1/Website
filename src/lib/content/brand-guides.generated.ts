@@ -388,6 +388,80 @@ export const BRAND_GUIDE_DATA: Record<string, BrandGuide> = {
       }
     ]
   },
+  "google-workspace": {
+    "slug": "google-workspace",
+    "displayName": "Google Workspace",
+    "description": "Google Workspace in India from a Google Workspace partner: Business Starter, Standard, Plus and Enterprise, quoted on request. GST invoice. Get a quote today.",
+    "intro": "Google Workspace is Google's business suite: Gmail on your own domain, Calendar, Drive, Meet, Chat, and Docs, Sheets, Slides and Vids in the browser, managed from one admin console. Companies choose it for live shared documents, simple administration and email that works the same on every device.\n\nTechZoid is a Google Workspace partner. We sell all four plans (Business Starter, Business Standard, Business Plus and Enterprise), and we quote them on request rather than listing a price, because the amount depends on the number of users, the term and the plan. We also migrate mail in both directions: to Google Workspace from Microsoft 365, Zoho Mail or other mail, and from Google Workspace to Microsoft 365 or Zoho.\n\nThis page explains how the plans differ and how to choose. For the detail of each plan, open its page: [Business Starter](/products/google-workspace-business-starter), [Business Standard](/products/google-workspace-business-standard), [Business Plus](/products/google-workspace-business-plus) and [Enterprise](/products/google-workspace-enterprise). For the plan table and a comparison with Microsoft 365 and Zoho, see the [Google Workspace](/google-workspace) page.",
+    "lines": [
+      {
+        "name": "Google Workspace Business Starter",
+        "use": "Custom email on your own domain, Calendar, Chat, Meet with up to 100 participants and 30 GB of pooled storage per user, for up to 300 users."
+      },
+      {
+        "name": "Google Workspace Business Standard",
+        "use": "Everything in Starter, with 2 TB of pooled storage per user, Meet with up to 150 participants and recordings saved to Drive, for up to 300 users."
+      },
+      {
+        "name": "Google Workspace Business Plus",
+        "use": "Everything in Standard, with 5 TB of pooled storage per user, Meet with up to 500 participants and Advanced endpoint management, for up to 300 users."
+      },
+      {
+        "name": "Google Workspace Enterprise",
+        "use": "Everything in Plus, with data loss prevention, context-aware access, S/MIME, enterprise data regions and no user limit."
+      }
+    ],
+    "choose": "Start from how many people you have and what they must be able to do, not from the plan names.\n\n**Up to 300 users, email and shared documents:** Business Starter is the entry plan. It gives custom email, Calendar, Chat, Meet and the browser apps, with 30 GB of pooled storage per user.\n\n**Meeting recordings, larger calls or more files:** Business Standard adds 2 TB of pooled storage per user, meetings of up to 150 participants and recordings saved to Drive.\n\n**Large meetings, lots of storage or device management:** Business Plus adds 5 TB per user, meetings of up to 500 participants and Advanced endpoint management.\n\n**More than 300 users, or tighter controls:** Enterprise has no user limit and adds data loss prevention, context-aware access, S/MIME encryption and enterprise data regions.\n\nLimits and features above are from Google's plan comparison pages. Check them before you buy, because Google updates its plans.\n\nIf your people live in Outlook, Word and Excel, compare [Microsoft 365](/microsoft-365) before you decide, and for the cheapest email-only option look at [Zoho Mail](/zoho-mail). Our [business email guide](/business-email) sets the three side by side.",
+    "buying": "Google Workspace is bought through TechZoid by written quotation. We show no prices on the website. Send us the number of users, your domain name, the plan you are considering and whether you are moving from another mail system, and we reply with a quotation that states the GST position. The purchase comes with a GST invoice.\n\nMigration is part of the conversation from the start. We plan the move of mail, calendar and contacts, the change of your domain's mail records and the Drive sharing structure, which does not map one-to-one to SharePoint permissions if you are coming from Microsoft 365. See our [email migration service](/services/email-migration).\n\nGoogle's pricing page offers a 14-day trial. Its availability and terms are Google's; ask us how a trial fits with a purchase through TechZoid.",
+    "faqs": [
+      {
+        "question": "Does TechZoid sell Google Workspace?",
+        "answer": "Yes. TechZoid is a Google Workspace partner and sells all four plans: Business Starter, Business Standard, Business Plus and Enterprise. They are quoted on request."
+      },
+      {
+        "question": "How much does Google Workspace cost in India?",
+        "answer": "We quote it on request, so no price is shown on the website. The price depends on the plan, the number of users and the term. Send the number of users and your domain and we reply with a written quotation."
+      },
+      {
+        "question": "Which Google Workspace plan is right for a small business?",
+        "answer": "Most small teams start with Business Starter for email and shared documents, and move to Business Standard when they need more storage or meeting recordings. See the plan pages for the limits."
+      },
+      {
+        "question": "Can you migrate us to or from Google Workspace?",
+        "answer": "Yes, in both directions: to Google Workspace from Microsoft 365, Zoho Mail or other mail, and from Google Workspace to Microsoft 365 or Zoho. See our email migration service."
+      },
+      {
+        "question": "Is there a free Google Workspace trial?",
+        "answer": "Google's pricing page lists a 14-day trial. Availability and terms are set by Google. Ask us how a trial fits with buying through TechZoid."
+      },
+      {
+        "question": "Do you provide a GST invoice for Google Workspace?",
+        "answer": "Yes. The quotation states the GST position and every purchase comes with a GST invoice."
+      }
+    ],
+    "related": [
+      {
+        "href": "/google-workspace",
+        "label": "Google Workspace plans and comparison"
+      },
+      {
+        "href": "/business-email",
+        "label": "Business email in India"
+      },
+      {
+        "href": "/services/email-migration",
+        "label": "Email migration service"
+      },
+      {
+        "href": "/microsoft-365",
+        "label": "Microsoft 365"
+      },
+      {
+        "href": "/zoho-mail",
+        "label": "Zoho Mail"
+      }
+    ]
+  },
   "hp": {
     "slug": "hp",
     "displayName": "HP",

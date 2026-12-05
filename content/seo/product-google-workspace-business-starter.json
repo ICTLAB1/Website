@@ -1,0 +1,106 @@
+{
+  "seoTitle": "Google Workspace Business Starter – India Quote | TechZoid",
+  "seoDescription": "Google Workspace Business Starter in India: plan limits, who it suits and how to buy. Quoted on request by a partner. GST invoice supplied. Get a quote today.",
+  "h1": "Google Workspace Business Starter",
+  "subheading": "Quoted on request, with a GST invoice",
+  "whatIs": "Google Workspace Business Starter is the entry plan of Google's business suite. It gives each person a custom business email address on your own domain, with Calendar, Chat, Meet, and Docs, Sheets, Slides and Vids in the browser.\n\nGoogle lists 30 GB of pooled storage per user and video meetings of up to 100 participants on this plan. TechZoid is a Google Workspace partner and quotes Business Starter on request; the price depends on the number of users and the term.",
+  "features": [
+    "Custom business email on your own domain, with phishing and spam protection and no ads",
+    "30 GB of pooled storage per user, according to Google's plan comparison",
+    "Google Meet video meetings with up to 100 participants",
+    "Calendar, Chat, and Docs, Sheets, Slides and Vids",
+    "2-step verification and group-based policy controls for administrators",
+    "Fundamental endpoint management for company devices",
+    "Up to 300 users on this plan"
+  ],
+  "intro": "Google Workspace Business Starter is quoted on request. We show no price on this page because the amount depends on three things: how many users need a licence, the term you choose, and the plan itself. Tell us the number of users and your domain, and we send a written quotation with the GST position stated.\n\nBusiness Starter is the plan to look at first when a team of up to 300 people wants business email and the Google tools without a large budget. Google sells it for a maximum of 300 users, and it is built around the browser: email in Gmail, files in Drive and documents that several people can edit together.\n\nTechZoid is a Google Workspace partner. We quote all four plans (Business Starter, Business Standard, Business Plus and Enterprise), and we migrate mail in both directions: to Google Workspace from Microsoft 365, Zoho Mail or other mail, and from Google Workspace to Microsoft 365 or Zoho.",
+  "included": "From Google's plan comparison, Business Starter includes:\n\n- Custom email for your business on your own domain, with Google's phishing and spam protection and an ad-free experience\n- 30 GB of pooled storage per user; pooled means the storage is shared across your organisation, not fixed per person\n- Meet video and voice conferencing with up to 100 participants, and a maximum meeting length of 24 hours\n- Calendar with shared calendars and conference-room booking, and Chat for team messaging\n- Docs, Sheets, Slides and Vids for working with others in the browser\n- 2-step verification, group-based policy controls and the Advanced Protection Program\n- Fundamental endpoint management\n\nSome features in Google's comparison are not in Business Starter, for example appointment booking pages, Studio Sound noise cancellation, Adaptive Audio and saving meeting recordings to Drive. Gemini features are also more limited on this plan. Check Google's current comparison for the full list before you commit to the plan.",
+  "whoFor": "**A good fit:**\n\n- Small offices and start-ups that need professional email on their own domain and shared documents\n- Teams that work in the browser and do not need meeting recordings saved to Drive\n- Organisations moving off free email or off an older mail host\n- Companies that want a lower-cost plan now and may move up later\n\n**Look at a higher plan when:**\n\n- People hold larger video meetings, or you need recordings saved to Drive: compare [Business Standard](/products/google-workspace-business-standard)\n- You need advanced endpoint management or more storage per user: compare [Business Plus](/products/google-workspace-business-plus)\n- You have more than 300 users, or need data loss prevention, S/MIME or enterprise data regions: see [Enterprise](/products/google-workspace-enterprise)",
+  "vs": {
+    "alternative": "Google Workspace Business Standard",
+    "alternativeSlug": "google-workspace-business-standard",
+    "intro": "Starter and Standard are both browser-first and both support up to 300 users. The differences Google lists are storage, meeting size and a set of meeting and collaboration features.",
+    "rows": [
+      {
+        "label": "Pooled storage per user",
+        "thisProduct": "30 GB",
+        "alternative": "2 TB"
+      },
+      {
+        "label": "Meet participants",
+        "thisProduct": "Up to 100",
+        "alternative": "Up to 150"
+      },
+      {
+        "label": "Meeting recordings saved to Drive",
+        "thisProduct": "No",
+        "alternative": "Yes"
+      },
+      {
+        "label": "Appointment booking pages",
+        "thisProduct": "No",
+        "alternative": "Yes"
+      },
+      {
+        "label": "Endpoint management",
+        "thisProduct": "Fundamental",
+        "alternative": "Fundamental"
+      },
+      {
+        "label": "Maximum users",
+        "thisProduct": "300",
+        "alternative": "300"
+      },
+      {
+        "label": "Price",
+        "thisProduct": "Quoted on request",
+        "alternative": "Quoted on request"
+      }
+    ],
+    "verdict": "Choose Starter when email, calendar and shared documents are the main need and storage is modest. Choose [Business Standard](/products/google-workspace-business-standard) when people record meetings, hold larger calls or keep many files in Drive."
+  },
+  "licensingHeading": "Licensing, billing and quotation",
+  "licensing": "Google Workspace is licensed per user. Each person who needs a mailbox and the Workspace apps needs a licence, and the plan can differ between users only according to Google's rules for your account.\n\nBusiness Starter can be bought for up to 300 users. Google's own pricing page describes a flexible plan and a one-year commitment; TechZoid confirms the billing terms that apply to your purchase on the written quotation, together with the GST position and the invoice details.\n\nTo get the quotation, send us the number of users, your domain name, whether you are moving from another mail system, and the term you prefer. We reply with a written quotation. Because the price depends on those answers, we do not show a figure on this page.",
+  "sysreq": "- Business Starter works in a current web browser, and Google provides mobile apps for phones and tablets\n- Drive for desktop is available for working with files on a computer\n- Confirm the supported browsers and devices on Google's own pages before you roll out\n- Migration from another mail system is a project of its own; we plan it with you, including the DNS mail records for your domain",
+  "faqs": [
+    {
+      "question": "What is Google Workspace Business Starter?",
+      "answer": "It is Google's entry business plan: custom email on your own domain, Calendar, Chat, Meet, and Docs, Sheets, Slides and Vids. Google lists 30 GB of pooled storage per user and meetings of up to 100 participants."
+    },
+    {
+      "question": "What is the Google Workspace Business Starter price in India?",
+      "answer": "TechZoid quotes it on request, so no price is shown here. The price depends on the number of users and the term. Use the quote button with your user count and domain, and we send a written quotation with GST stated."
+    },
+    {
+      "question": "Is there a Google Workspace free trial?",
+      "answer": "Google's pricing page offers a 14-day trial; its availability and terms are set by Google. If you want to buy through TechZoid, ask us and we explain how the purchase and the quotation work."
+    },
+    {
+      "question": "How many users can Business Starter have?",
+      "answer": "Google sells Business Starter for a maximum of 300 users. Larger organisations look at Enterprise, which has no minimum or maximum user limit."
+    },
+    {
+      "question": "Can you move our email to Google Workspace?",
+      "answer": "Yes. We migrate mail, calendar and contacts to Google Workspace from Microsoft 365, Zoho Mail and other mail systems, and we also migrate from Google Workspace to Microsoft 365 or Zoho. See our [email migration service](/services/email-migration)."
+    },
+    {
+      "question": "Do you provide a GST invoice for Google Workspace?",
+      "answer": "Yes. The written quotation states the GST position, and the purchase comes with a GST invoice."
+    }
+  ],
+  "related": [
+    "google-workspace-business-standard",
+    "google-workspace-business-plus",
+    "google-workspace-enterprise",
+    "zoho-mail",
+    "microsoft-365-business-basic"
+  ],
+  "slug": "google-workspace-business-starter",
+  "displayName": "Google Workspace Business Starter",
+  "ownFaqsOnly": true,
+  "needsVerification": [
+    "Source: Google Workspace pricing and edition comparison pages (workspace.google.com/pricing and workspace.google.com/compare-editions), read 5 Dec 2026.",
+    "Plan limits and features are quoted only from those two Google pages; recheck before publishing if Google changes a plan.",
+    "No price is stated: Google Workspace is quoted on request."
+  ]
+}

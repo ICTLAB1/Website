@@ -1365,6 +1365,390 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "autocad"
     ]
   },
+  "google-workspace-business-plus": {
+    "seoTitle": "Google Workspace Business Plus – India Quote | TechZoid",
+    "seoDescription": "Google Workspace Business Plus in India: 5 TB pooled storage, 500-person Meet and advanced device management. GST invoice supplied. Get a quote today.",
+    "h1": "Google Workspace Business Plus",
+    "subheading": "Quoted on request, with a GST invoice",
+    "whatIs": "Google Workspace Business Plus is the top Business plan. Google lists 5 TB of pooled storage per user, Meet video meetings of up to 500 participants and Advanced endpoint management for company devices.\n\nIt is sold for up to 300 users. TechZoid is a Google Workspace partner and quotes Business Plus on request; the price depends on the number of users and the term.",
+    "features": [
+      "Custom business email on your own domain, with phishing and spam protection",
+      "5 TB of pooled storage per user, according to Google's plan comparison",
+      "Meet video meetings with up to 500 participants",
+      "Advanced endpoint management for company devices",
+      "Everything in Business Standard",
+      "2-step verification, group-based policy controls and the Advanced Protection Program",
+      "Up to 300 users on this plan"
+    ],
+    "intro": "Google Workspace Business Plus is quoted on request. We show no price because it depends on the number of users and the term. Send your user count and domain through the quote button and we reply with a written quotation, with the GST position stated.\n\nBusiness Plus suits organisations that outgrow Business Standard on storage, meeting size or device management but do not yet need Enterprise. It can be bought for up to 300 users.\n\nTechZoid is a Google Workspace partner. We quote all four plans, and we migrate mail in both directions between Google Workspace, Microsoft 365 and Zoho.",
+    "included": "From Google's plan comparison, Business Plus includes everything in Business Standard and:\n\n- 5 TB of pooled storage per user\n- Meet with up to 500 participants\n- Advanced endpoint management, where Business Starter and Business Standard have Fundamental\n\nFeatures that Google reserves for Enterprise, such as data loss prevention, context-aware access, S/MIME encryption, enterprise data regions and enterprise endpoint management, are not in Business Plus. If you need them, look at [Enterprise](/products/google-workspace-enterprise). Check Google's current comparison before you decide.",
+    "whoFor": "**A good fit:**\n\n- Organisations with heavy storage needs, such as design, media or document-heavy teams\n- Companies that hold large internal meetings or webinars\n- IT teams that want more control over company devices than Fundamental management gives\n- Firms with fewer than 300 users that want the most capable Business plan\n\n**Look at another plan when:**\n\n- Smaller meetings and less storage are enough: [Business Standard](/products/google-workspace-business-standard)\n- You have more than 300 users or need data loss prevention and S/MIME: [Enterprise](/products/google-workspace-enterprise)",
+    "vs": {
+      "alternative": "Google Workspace Enterprise",
+      "alternativeSlug": "google-workspace-enterprise",
+      "intro": "Plus and Enterprise share 5 TB of pooled storage per user as a starting point. Enterprise adds security, governance and support features and removes the 300-user limit.",
+      "rows": [
+        {
+          "label": "Pooled storage per user",
+          "thisProduct": "5 TB",
+          "alternative": "5 TB, with the option to upgrade for more"
+        },
+        {
+          "label": "Meet participants",
+          "thisProduct": "Up to 500",
+          "alternative": "Up to 1,000, with in-domain live streaming"
+        },
+        {
+          "label": "Endpoint management",
+          "thisProduct": "Advanced",
+          "alternative": "Enterprise"
+        },
+        {
+          "label": "Data loss prevention",
+          "thisProduct": "No",
+          "alternative": "Yes"
+        },
+        {
+          "label": "S/MIME encryption",
+          "thisProduct": "No",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Maximum users",
+          "thisProduct": "300",
+          "alternative": "No minimum or maximum"
+        },
+        {
+          "label": "Price",
+          "thisProduct": "Quoted on request",
+          "alternative": "Quoted on request"
+        }
+      ],
+      "verdict": "Choose Plus when you need storage and larger meetings. Choose [Enterprise](/products/google-workspace-enterprise) when you need data loss prevention, S/MIME, enterprise data regions or more than 300 users."
+    },
+    "licensingHeading": "Licensing, billing and quotation",
+    "licensing": "Business Plus is licensed per user and can be bought for up to 300 users. Each person who needs the Workspace services needs a licence.\n\nGoogle's pricing page describes a flexible plan and a one-year commitment. TechZoid confirms the billing terms for your purchase on the written quotation, with the GST position and the invoice details. Give us your user count, domain, current mail system and preferred term.",
+    "sysreq": "- Works in a current web browser; Google provides mobile apps\n- Drive for desktop is available for files on a computer\n- Advanced endpoint management applies to devices you enrol; ask us how to plan the enrolment\n- Confirm supported browsers and devices on Google's pages",
+    "faqs": [
+      {
+        "question": "What does Google Workspace Business Plus include?",
+        "answer": "Everything in Business Standard plus 5 TB of pooled storage per user, Meet meetings of up to 500 participants and Advanced endpoint management, per Google's plan comparison."
+      },
+      {
+        "question": "What is the Google Workspace Business Plus price in India?",
+        "answer": "It is quoted on request, so no price is shown. The price depends on the number of users and the term. Use the quote button with your user count and domain."
+      },
+      {
+        "question": "What is the difference between Business Plus and Enterprise?",
+        "answer": "Enterprise adds data loss prevention, context-aware access, S/MIME encryption, enterprise data regions, Cloud Identity Premium, enterprise endpoint management and enhanced support, and has no user limit. Business Plus is limited to 300 users."
+      },
+      {
+        "question": "How many users can Business Plus have?",
+        "answer": "Google sells Business Plus for a maximum of 300 users."
+      },
+      {
+        "question": "Can you migrate us to Google Workspace?",
+        "answer": "Yes, from Microsoft 365, Zoho Mail or other mail, and the other way too. See our [email migration service](/services/email-migration)."
+      },
+      {
+        "question": "Do you provide a GST invoice?",
+        "answer": "Yes. The written quotation states the GST position and the purchase comes with a GST invoice."
+      }
+    ],
+    "related": [
+      "google-workspace-business-standard",
+      "google-workspace-enterprise",
+      "google-workspace-business-starter",
+      "microsoft-365-business-premium",
+      "zoho-workplace"
+    ],
+    "slug": "google-workspace-business-plus",
+    "displayName": "Google Workspace Business Plus",
+    "ownFaqsOnly": true
+  },
+  "google-workspace-business-standard": {
+    "seoTitle": "Google Workspace Business Standard – India Quote | TechZoid",
+    "seoDescription": "Google Workspace Business Standard in India: 2 TB pooled storage per user and Meet recordings. Quoted on request. GST invoice supplied. Get a quote today.",
+    "h1": "Google Workspace Business Standard",
+    "subheading": "Quoted on request, with a GST invoice",
+    "whatIs": "Google Workspace Business Standard is the middle business plan. It keeps everything in Business Starter and adds more storage and larger meetings: Google lists 2 TB of pooled storage per user and Meet video meetings of up to 150 participants.\n\nIt also adds features that Business Starter lacks in Google's comparison, such as saving meeting recordings to Drive and appointment booking pages. TechZoid is a Google Workspace partner and quotes Business Standard on request.",
+    "features": [
+      "Custom business email on your own domain, with phishing and spam protection",
+      "2 TB of pooled storage per user, according to Google's plan comparison",
+      "Meet video meetings with up to 150 participants, with recordings saved to Drive",
+      "Appointment booking pages in Calendar",
+      "Fuller Gemini features than Business Starter, per Google's comparison",
+      "2-step verification, group-based policy controls and fundamental endpoint management",
+      "Up to 300 users on this plan"
+    ],
+    "intro": "Google Workspace Business Standard is quoted on request. The amount depends on the number of users and the term, so we do not show a price here. Send us your user count and domain and we reply with a written quotation, with the GST position stated.\n\nBusiness Standard is the plan many growing teams choose once 30 GB of storage per person stops being enough or when they start recording meetings. It is sold for up to 300 users.\n\nTechZoid is a Google Workspace partner and quotes all four plans. We also migrate mail in both directions: to Google Workspace from Microsoft 365, Zoho Mail or other mail, and from Google Workspace to Microsoft 365 or Zoho.",
+    "included": "From Google's plan comparison, Business Standard includes everything in Business Starter and:\n\n- 2 TB of pooled storage per user, shared across the organisation\n- Meet with up to 150 participants, and meeting recordings saved to Drive\n- Appointment booking pages in Calendar\n- Studio Sound noise cancellation and Adaptive Audio in Meet\n- Gemini in Docs, Sheets, Slides and Drive, which Google lists as not supported on Business Starter\n\nIt keeps Fundamental endpoint management, the same as Business Starter. Advanced endpoint management starts at [Business Plus](/products/google-workspace-business-plus). Google changes features over time, so confirm the current comparison before you decide.",
+    "whoFor": "**A good fit:**\n\n- Teams that record meetings or hold calls with larger groups\n- Offices that store many files, scans or media in Drive\n- Companies that want a single plan for most staff\n- Organisations moving from Microsoft 365 or Zoho that need more than Business Starter offers\n\n**Look at another plan when:**\n\n- Storage and email are all you need: [Business Starter](/products/google-workspace-business-starter)\n- You need advanced endpoint management and larger meetings: [Business Plus](/products/google-workspace-business-plus)\n- You need more than 300 users or enterprise security controls: [Enterprise](/products/google-workspace-enterprise)",
+    "vs": {
+      "alternative": "Google Workspace Business Plus",
+      "alternativeSlug": "google-workspace-business-plus",
+      "intro": "Standard and Plus differ mainly in storage, meeting size and endpoint management, according to Google's comparison.",
+      "rows": [
+        {
+          "label": "Pooled storage per user",
+          "thisProduct": "2 TB",
+          "alternative": "5 TB"
+        },
+        {
+          "label": "Meet participants",
+          "thisProduct": "Up to 150",
+          "alternative": "Up to 500"
+        },
+        {
+          "label": "Endpoint management",
+          "thisProduct": "Fundamental",
+          "alternative": "Advanced"
+        },
+        {
+          "label": "Meeting recordings saved to Drive",
+          "thisProduct": "Yes",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Maximum users",
+          "thisProduct": "300",
+          "alternative": "300"
+        },
+        {
+          "label": "Price",
+          "thisProduct": "Quoted on request",
+          "alternative": "Quoted on request"
+        }
+      ],
+      "verdict": "Choose Standard for most growing teams. Choose [Business Plus](/products/google-workspace-business-plus) when you hold large meetings, need much more storage or want advanced management of company devices."
+    },
+    "licensingHeading": "Licensing, billing and quotation",
+    "licensing": "Business Standard is licensed per user and can be bought for up to 300 users. Each person who needs a mailbox and the Workspace apps needs a licence.\n\nGoogle's pricing page describes a flexible plan and a one-year commitment. We confirm the billing terms for your purchase on the written quotation, with the GST position and invoice details. If your account mixes plans, tell us who needs which, and we quote each group.\n\nSend the number of users, your domain, your current mail system and the term you prefer. We do not show a price on this page because those answers decide it.",
+    "sysreq": "- Works in a current web browser; Google provides mobile apps for phones and tablets\n- Drive for desktop is available for working with files on a computer\n- Confirm supported browsers and devices on Google's pages\n- Moving from another mail system needs a plan for DNS records, shared mailboxes and Drive sharing; we run the migration with you",
+    "faqs": [
+      {
+        "question": "What does Google Workspace Business Standard include?",
+        "answer": "Everything in Business Starter plus 2 TB of pooled storage per user, Meet meetings of up to 150 participants with recordings saved to Drive, appointment booking pages and more Gemini features, per Google's comparison."
+      },
+      {
+        "question": "What is the Google Workspace Business Standard price in India?",
+        "answer": "It is quoted on request. The price depends on the number of users and the term, so none is shown here. Send the quote request with your user count and domain."
+      },
+      {
+        "question": "What is the difference between Business Starter and Business Standard?",
+        "answer": "Mainly storage (30 GB against 2 TB per user), meeting size (100 against 150 participants) and features such as meeting recordings and appointment booking pages. See the comparison table on this page."
+      },
+      {
+        "question": "Is the storage per user or shared?",
+        "answer": "Google describes it as flexible pooled storage per user, shared across the organisation. Each user adds their allowance to the shared pool."
+      },
+      {
+        "question": "Can we mix plans in one organisation?",
+        "answer": "Ask us for your case. We quote each group of users on the plan it needs and confirm what Google allows for your account."
+      },
+      {
+        "question": "Can you migrate us from Microsoft 365 or Zoho?",
+        "answer": "Yes, in both directions. We move mail, calendar and contacts, and we plan Drive and SharePoint sharing carefully. See [email migration](/services/email-migration)."
+      }
+    ],
+    "related": [
+      "google-workspace-business-starter",
+      "google-workspace-business-plus",
+      "google-workspace-enterprise",
+      "microsoft-365-business-standard",
+      "zoho-workplace"
+    ],
+    "slug": "google-workspace-business-standard",
+    "displayName": "Google Workspace Business Standard",
+    "ownFaqsOnly": true
+  },
+  "google-workspace-business-starter": {
+    "seoTitle": "Google Workspace Business Starter – India Quote | TechZoid",
+    "seoDescription": "Google Workspace Business Starter in India: plan limits, who it suits and how to buy. Quoted on request by a partner. GST invoice supplied. Get a quote today.",
+    "h1": "Google Workspace Business Starter",
+    "subheading": "Quoted on request, with a GST invoice",
+    "whatIs": "Google Workspace Business Starter is the entry plan of Google's business suite. It gives each person a custom business email address on your own domain, with Calendar, Chat, Meet, and Docs, Sheets, Slides and Vids in the browser.\n\nGoogle lists 30 GB of pooled storage per user and video meetings of up to 100 participants on this plan. TechZoid is a Google Workspace partner and quotes Business Starter on request; the price depends on the number of users and the term.",
+    "features": [
+      "Custom business email on your own domain, with phishing and spam protection and no ads",
+      "30 GB of pooled storage per user, according to Google's plan comparison",
+      "Google Meet video meetings with up to 100 participants",
+      "Calendar, Chat, and Docs, Sheets, Slides and Vids",
+      "2-step verification and group-based policy controls for administrators",
+      "Fundamental endpoint management for company devices",
+      "Up to 300 users on this plan"
+    ],
+    "intro": "Google Workspace Business Starter is quoted on request. We show no price on this page because the amount depends on three things: how many users need a licence, the term you choose, and the plan itself. Tell us the number of users and your domain, and we send a written quotation with the GST position stated.\n\nBusiness Starter is the plan to look at first when a team of up to 300 people wants business email and the Google tools without a large budget. Google sells it for a maximum of 300 users, and it is built around the browser: email in Gmail, files in Drive and documents that several people can edit together.\n\nTechZoid is a Google Workspace partner. We quote all four plans (Business Starter, Business Standard, Business Plus and Enterprise), and we migrate mail in both directions: to Google Workspace from Microsoft 365, Zoho Mail or other mail, and from Google Workspace to Microsoft 365 or Zoho.",
+    "included": "From Google's plan comparison, Business Starter includes:\n\n- Custom email for your business on your own domain, with Google's phishing and spam protection and an ad-free experience\n- 30 GB of pooled storage per user; pooled means the storage is shared across your organisation, not fixed per person\n- Meet video and voice conferencing with up to 100 participants, and a maximum meeting length of 24 hours\n- Calendar with shared calendars and conference-room booking, and Chat for team messaging\n- Docs, Sheets, Slides and Vids for working with others in the browser\n- 2-step verification, group-based policy controls and the Advanced Protection Program\n- Fundamental endpoint management\n\nSome features in Google's comparison are not in Business Starter, for example appointment booking pages, Studio Sound noise cancellation, Adaptive Audio and saving meeting recordings to Drive. Gemini features are also more limited on this plan. Check Google's current comparison for the full list before you commit to the plan.",
+    "whoFor": "**A good fit:**\n\n- Small offices and start-ups that need professional email on their own domain and shared documents\n- Teams that work in the browser and do not need meeting recordings saved to Drive\n- Organisations moving off free email or off an older mail host\n- Companies that want a lower-cost plan now and may move up later\n\n**Look at a higher plan when:**\n\n- People hold larger video meetings, or you need recordings saved to Drive: compare [Business Standard](/products/google-workspace-business-standard)\n- You need advanced endpoint management or more storage per user: compare [Business Plus](/products/google-workspace-business-plus)\n- You have more than 300 users, or need data loss prevention, S/MIME or enterprise data regions: see [Enterprise](/products/google-workspace-enterprise)",
+    "vs": {
+      "alternative": "Google Workspace Business Standard",
+      "alternativeSlug": "google-workspace-business-standard",
+      "intro": "Starter and Standard are both browser-first and both support up to 300 users. The differences Google lists are storage, meeting size and a set of meeting and collaboration features.",
+      "rows": [
+        {
+          "label": "Pooled storage per user",
+          "thisProduct": "30 GB",
+          "alternative": "2 TB"
+        },
+        {
+          "label": "Meet participants",
+          "thisProduct": "Up to 100",
+          "alternative": "Up to 150"
+        },
+        {
+          "label": "Meeting recordings saved to Drive",
+          "thisProduct": "No",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Appointment booking pages",
+          "thisProduct": "No",
+          "alternative": "Yes"
+        },
+        {
+          "label": "Endpoint management",
+          "thisProduct": "Fundamental",
+          "alternative": "Fundamental"
+        },
+        {
+          "label": "Maximum users",
+          "thisProduct": "300",
+          "alternative": "300"
+        },
+        {
+          "label": "Price",
+          "thisProduct": "Quoted on request",
+          "alternative": "Quoted on request"
+        }
+      ],
+      "verdict": "Choose Starter when email, calendar and shared documents are the main need and storage is modest. Choose [Business Standard](/products/google-workspace-business-standard) when people record meetings, hold larger calls or keep many files in Drive."
+    },
+    "licensingHeading": "Licensing, billing and quotation",
+    "licensing": "Google Workspace is licensed per user. Each person who needs a mailbox and the Workspace apps needs a licence, and the plan can differ between users only according to Google's rules for your account.\n\nBusiness Starter can be bought for up to 300 users. Google's own pricing page describes a flexible plan and a one-year commitment; TechZoid confirms the billing terms that apply to your purchase on the written quotation, together with the GST position and the invoice details.\n\nTo get the quotation, send us the number of users, your domain name, whether you are moving from another mail system, and the term you prefer. We reply with a written quotation. Because the price depends on those answers, we do not show a figure on this page.",
+    "sysreq": "- Business Starter works in a current web browser, and Google provides mobile apps for phones and tablets\n- Drive for desktop is available for working with files on a computer\n- Confirm the supported browsers and devices on Google's own pages before you roll out\n- Migration from another mail system is a project of its own; we plan it with you, including the DNS mail records for your domain",
+    "faqs": [
+      {
+        "question": "What is Google Workspace Business Starter?",
+        "answer": "It is Google's entry business plan: custom email on your own domain, Calendar, Chat, Meet, and Docs, Sheets, Slides and Vids. Google lists 30 GB of pooled storage per user and meetings of up to 100 participants."
+      },
+      {
+        "question": "What is the Google Workspace Business Starter price in India?",
+        "answer": "TechZoid quotes it on request, so no price is shown here. The price depends on the number of users and the term. Use the quote button with your user count and domain, and we send a written quotation with GST stated."
+      },
+      {
+        "question": "Is there a Google Workspace free trial?",
+        "answer": "Google's pricing page offers a 14-day trial; its availability and terms are set by Google. If you want to buy through TechZoid, ask us and we explain how the purchase and the quotation work."
+      },
+      {
+        "question": "How many users can Business Starter have?",
+        "answer": "Google sells Business Starter for a maximum of 300 users. Larger organisations look at Enterprise, which has no minimum or maximum user limit."
+      },
+      {
+        "question": "Can you move our email to Google Workspace?",
+        "answer": "Yes. We migrate mail, calendar and contacts to Google Workspace from Microsoft 365, Zoho Mail and other mail systems, and we also migrate from Google Workspace to Microsoft 365 or Zoho. See our [email migration service](/services/email-migration)."
+      },
+      {
+        "question": "Do you provide a GST invoice for Google Workspace?",
+        "answer": "Yes. The written quotation states the GST position, and the purchase comes with a GST invoice."
+      }
+    ],
+    "related": [
+      "google-workspace-business-standard",
+      "google-workspace-business-plus",
+      "google-workspace-enterprise",
+      "zoho-mail",
+      "microsoft-365-business-basic"
+    ],
+    "slug": "google-workspace-business-starter",
+    "displayName": "Google Workspace Business Starter",
+    "ownFaqsOnly": true
+  },
+  "google-workspace-enterprise": {
+    "seoTitle": "Google Workspace Enterprise – India Quote | TechZoid",
+    "seoDescription": "Google Workspace Enterprise in India: DLP, S/MIME, data regions and no user limit. Quoted on request by a partner. GST invoice supplied. Get a quote today.",
+    "h1": "Google Workspace Enterprise",
+    "subheading": "Quoted on request, with a GST invoice",
+    "whatIs": "Google Workspace Enterprise is the plan for larger organisations and for teams with stricter security and governance needs. Google lists 5 TB of pooled storage per user, with the option to upgrade for more, Meet video meetings of up to 1,000 participants with in-domain live streaming, and no minimum or maximum number of users.\n\nIts extra controls include data loss prevention, context-aware access, S/MIME encryption, enterprise data regions and enterprise endpoint management. TechZoid is a Google Workspace partner and quotes Enterprise on request.",
+    "features": [
+      "Everything in Business Plus",
+      "No minimum or maximum number of users",
+      "Secure custom business email with S/MIME encryption",
+      "Data loss prevention (DLP) and context-aware access",
+      "Enterprise data regions and Cloud Identity Premium",
+      "Enterprise endpoint management",
+      "AI classification for Google Drive, and Enhanced Support for faster responses on critical issues"
+    ],
+    "intro": "Google Workspace Enterprise is quoted on request, because the right terms depend on how many users you have, the term and the controls you need. Send us your requirements through the quote button, and we reply with a written quotation, with the GST position stated.\n\nEnterprise is where Google removes the 300-user limit of the Business plans and adds security and governance features. It suits larger organisations, regulated teams and companies that must control where data is kept and who can reach it.\n\nTechZoid is a Google Workspace partner. We quote all four plans and migrate mail in both directions between Google Workspace, Microsoft 365 and Zoho.",
+    "included": "From Google's plan comparison, Enterprise includes everything in Business Plus and:\n\n- Secure custom business email with S/MIME encryption\n- Meet with up to 1,000 participants and in-domain live streaming\n- Data loss prevention (DLP) and context-aware access\n- Enterprise data regions\n- Cloud Identity Premium and Enterprise endpoint management\n- AI classification for Google Drive\n- Enhanced Support for faster response times for critical issues\n\nGoogle also lists Assured Controls and AI classification as add-ons. Support tiers can be upgraded on Enterprise plans, according to Google. Confirm the current feature list on Google's comparison page before you decide.",
+    "whoFor": "**A good fit:**\n\n- Organisations with more than 300 users, or that expect to grow beyond that\n- Teams that must prevent sensitive data leaving through email or sharing, using data loss prevention\n- Companies that need S/MIME encryption or control over data regions\n- IT teams that want enterprise-level management of company devices and identity\n\n**Look at another plan when:**\n\n- You have fewer than 300 users and do not need those controls: [Business Plus](/products/google-workspace-business-plus) or [Business Standard](/products/google-workspace-business-standard)",
+    "vs": {
+      "alternative": "Microsoft 365 E3",
+      "alternativeSlug": "microsoft-365-e3",
+      "intro": "Enterprise buyers often compare Google Workspace Enterprise with Microsoft 365 E3. The two cover similar ground and differ in where people already work and in what must be managed.",
+      "rows": [
+        {
+          "label": "Main working style",
+          "thisProduct": "Browser-first, Gmail and Drive",
+          "alternative": "Desktop Office apps, Outlook, Teams"
+        },
+        {
+          "label": "User limit",
+          "thisProduct": "No minimum or maximum",
+          "alternative": "No user cap on Enterprise plans"
+        },
+        {
+          "label": "Email",
+          "thisProduct": "Gmail on your own domain, with S/MIME",
+          "alternative": "Exchange Online"
+        },
+        {
+          "label": "Price",
+          "thisProduct": "Quoted on request",
+          "alternative": "See the plan page"
+        }
+      ],
+      "verdict": "The deciding question is how your staff work today. Teams that live in Outlook, Word and Excel usually fit [Microsoft 365 E3](/products/microsoft-365-e3). Teams that work in the browser and share documents live usually fit Google Workspace. We quote both, and migrate in either direction."
+    },
+    "licensingHeading": "Licensing, billing and quotation",
+    "licensing": "Enterprise is licensed per user, with no minimum or maximum number of users according to Google's pricing page. Google asks buyers to contact sales for Enterprise terms, and TechZoid handles that quotation for you as a partner.\n\nSend the number of users, the controls you need (for example data loss prevention or data regions), your current mail system and the term you prefer. We reply with a written quotation, with the GST position and invoice details stated.",
+    "sysreq": "- Works in a current web browser, with mobile apps for phones and tablets\n- Enterprise endpoint management applies to devices you enrol; plan the enrolment with your IT team\n- Data regions and data loss prevention need configuration after purchase; ask us about setup help\n- Confirm the details on Google's own pages",
+    "faqs": [
+      {
+        "question": "What does Google Workspace Enterprise include?",
+        "answer": "Everything in Business Plus, with no user limit, and secure custom email with S/MIME, data loss prevention, context-aware access, enterprise data regions, Cloud Identity Premium, enterprise endpoint management, AI classification for Drive and Enhanced Support, per Google."
+      },
+      {
+        "question": "What is the Google Workspace Enterprise price in India?",
+        "answer": "It is quoted on request, so no price is shown. Use the quote button with your user count and the controls you need, and we send a written quotation with GST stated."
+      },
+      {
+        "question": "How many users can Enterprise have?",
+        "answer": "Google lists no minimum or maximum number of users for Enterprise plans. The Business plans are limited to 300 users."
+      },
+      {
+        "question": "Is Google Workspace Enterprise better than Microsoft 365 E3?",
+        "answer": "Neither is better for everyone. It depends on whether your staff work in the browser or in desktop Office apps. We quote both and migrate in either direction."
+      },
+      {
+        "question": "Can you migrate us from Microsoft 365 or Zoho Mail to Google Workspace?",
+        "answer": "Yes, and from Google Workspace to Microsoft 365 or Zoho. See our [email migration service](/services/email-migration)."
+      },
+      {
+        "question": "Do you provide a GST invoice?",
+        "answer": "Yes. The written quotation states the GST position and the purchase comes with a GST invoice."
+      }
+    ],
+    "related": [
+      "google-workspace-business-plus",
+      "google-workspace-business-standard",
+      "google-workspace-business-starter",
+      "microsoft-365-e3",
+      "microsoft-365-e5"
+    ],
+    "slug": "google-workspace-enterprise",
+    "displayName": "Google Workspace Enterprise",
+    "ownFaqsOnly": true
+  },
   "maya": {
     "slug": "maya",
     "displayName": "Maya",
@@ -2646,6 +3030,88 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "autodesk-revit-lt",
       "aec-collection",
       "autocad"
+    ],
+    "ownFaqsOnly": true
+  },
+  "seqrite-endpoint-security": {
+    "slug": "seqrite-endpoint-security",
+    "displayName": "Seqrite Endpoint Security",
+    "seoTitle": "Seqrite Antivirus & Endpoint Security – Quote | TechZoid",
+    "seoDescription": "Seqrite endpoint security in India: Endpoint Protection, Cloud and EDR and who each suits. Quoted on request. GST invoice supplied. Get a quote today.",
+    "h1": "Seqrite Endpoint Security",
+    "subheading": "Quoted on request, with a GST invoice",
+    "whatIs": "Seqrite is a business security brand. Its endpoint range protects computers and servers against malware, ransomware and other threats, and lets an administrator manage every protected device from a central console. People also search for it as Seqrite antivirus.\n\nSeqrite's own pages describe three related products: Seqrite Endpoint Protection, which is managed from your own server, Seqrite Endpoint Protection Cloud, which is managed from a cloud console, and Seqrite EDR, which adds detection and response. TechZoid quotes Seqrite on request, by number of devices and term.",
+    "features": [
+      "Machine-learning threat detection against malware and ransomware, which Seqrite describes as powered by GoDeep.AI",
+      "Central management of all protected devices from one console",
+      "Device control, to limit what can be connected to a computer",
+      "Data loss prevention and asset management, per Seqrite's pages",
+      "Cloud-managed edition, with automatic upgrades",
+      "EDR for detecting and responding to suspicious activity, in on-premise and cloud-native versions"
+    ],
+    "intro": "Seqrite endpoint security is quoted on request. No price is shown on this page, because the amount depends on how many devices you protect, the edition and the term. Tell us the device count, the edition you are considering and whether you want it managed from your own server or from the cloud, and we send a written quotation with the GST position stated.\n\nSeqrite offers business protection for desktops, laptops and servers. For a small or mid-sized company, the choice is usually between managing the protection yourself from a console on your own network and managing it from a cloud console, with EDR added where the team wants to investigate and respond to attacks itself.\n\nThis page covers Seqrite's business endpoint products. It is not a support page for Seqrite or for any Quick Heal consumer product: for downloads, activation help or consumer support, go to Seqrite's or Quick Heal's own support pages.",
+    "included": "From Seqrite's own product pages:\n\n**Seqrite Endpoint Protection** is the platform you manage from a server of your own. Seqrite describes machine-learning-driven threat detection, unified endpoint management from one platform, control of connected devices, and tools to isolate compromised endpoints and start recovery. Its feature list includes application control with safelists and blocklists, data loss prevention, patch management, file sandboxing, multi-site management and reporting.\n\n**Seqrite Endpoint Protection Cloud** is the same family managed from the cloud. Seqrite describes remote management of endpoints from any location, advanced device control, data loss prevention, web filtering and asset management, automatic upgrades, and layered protection including anti-ransomware and behaviour detection. It lists patch management, BitLocker encryption management and remote wipe among its features.\n\n**Seqrite EDR** adds endpoint detection and response, in on-premise and cloud-native versions. Seqrite describes continuous collection of endpoint data, detection of suspicious behaviour, automated response such as isolating an endpoint and ending processes, and an investigation workbench.\n\nEditions and feature lists change, so we confirm the current edition and what it includes on your written quotation.",
+    "whoFor": "**A good fit:**\n\n- Offices with a mixed fleet of Windows PCs, laptops and a few servers that need one console to manage protection\n- Organisations that want an Indian business security company alongside Microsoft or other tools\n- IT teams that need device control and data loss prevention features at endpoint level\n- Companies that want a cloud-managed option so remote staff can be managed without a VPN\n\n**Look at something else when:**\n\n- You already have Microsoft 365 Business Premium and its Defender for Business protection covers your needs; see [antivirus and endpoint security](/antivirus-endpoint-security)\n- You need a firewall rather than endpoint protection: see [firewall security](/firewall-security)",
+    "vs": {
+      "alternative": "Seqrite Endpoint Protection Cloud",
+      "alternativeSlug": null,
+      "intro": "Seqrite's on-premise and cloud editions come from the same family. The main practical difference is where the management console runs.",
+      "rows": [
+        {
+          "label": "Where it is managed",
+          "thisProduct": "From a server on your own network",
+          "alternative": "From Seqrite's cloud console"
+        },
+        {
+          "label": "Upgrades",
+          "thisProduct": "Planned and applied by your team",
+          "alternative": "Automatic, per Seqrite"
+        },
+        {
+          "label": "Remote staff",
+          "thisProduct": "Depends on your network setup",
+          "alternative": "Managed from anywhere, per Seqrite"
+        },
+        {
+          "label": "Price",
+          "thisProduct": "Quoted on request",
+          "alternative": "Quoted on request"
+        }
+      ],
+      "verdict": "Choose the on-premise edition when you want the console inside your own network and have the team to run it. Choose the cloud edition when you want less infrastructure to maintain or have many remote users. Ask us to quote both on the same device count."
+    },
+    "licensingHeading": "Licensing, devices and term",
+    "licensing": "Seqrite business licences are counted by device and run for a term. The number of devices, the edition and the term decide the price, so we quote on request and state the GST position on the quotation.\n\nSend us the number of computers and servers, whether you want cloud or on-premise management, whether you need EDR, and the term. Where you already have a Seqrite licence, tell us its end date and we plan the renewal.",
+    "sysreq": "- Supported operating systems and hardware differ by edition; we confirm them against Seqrite's current documentation for the edition you choose\n- A console server is needed for the on-premise edition; the cloud edition is managed from Seqrite's cloud\n- Plan the rollout: install the agent on a pilot group first, then the rest",
+    "faqs": [
+      {
+        "question": "Does TechZoid sell Seqrite?",
+        "answer": "Yes. TechZoid quotes Seqrite business endpoint security on request, by device count and term, with a GST invoice."
+      },
+      {
+        "question": "What is Seqrite antivirus?",
+        "answer": "Seqrite is a business security brand. Its endpoint products protect computers and servers against malware and ransomware and are managed from a central console. Seqrite describes its detection as powered by GoDeep.AI."
+      },
+      {
+        "question": "What is the Seqrite price in India?",
+        "answer": "It is quoted on request, so no price is shown. The price depends on the number of devices, the edition and the term. Use the quote button with your device count."
+      },
+      {
+        "question": "What is the difference between Seqrite Endpoint Protection and Endpoint Protection Cloud?",
+        "answer": "They come from the same family. The on-premise edition is managed from a server on your network; the cloud edition is managed from Seqrite's cloud console, with automatic upgrades, per Seqrite."
+      },
+      {
+        "question": "Do you offer Seqrite EDR?",
+        "answer": "Seqrite EDR is available in on-premise and cloud-native versions. Ask us to quote it with your endpoint protection."
+      },
+      {
+        "question": "Can you help with Quick Heal downloads or activation?",
+        "answer": "No. TechZoid is not Quick Heal's or Seqrite's support service. For downloads, activation and consumer support, use their own support pages."
+      }
+    ],
+    "related": [
+      "microsoft-365-business-premium",
+      "microsoft-defender-for-endpoint-plan-1"
     ],
     "ownFaqsOnly": true
   },

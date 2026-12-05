@@ -5,7 +5,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
   "antivirus-endpoint-security": {
     "slug": "antivirus-endpoint-security",
     "h1": "Antivirus and Endpoint Security in India: Kaspersky and Sophos",
-    "intro": "Every laptop, desktop and server in your business is a way in. Email attachments, fake invoices, infected USB drives and compromised websites all end at an endpoint, and a single unprotected machine can become the route to your file server. Choosing endpoint security means deciding how much protection and visibility you need, how many devices you have, and who will watch the console.\n\nThis guide explains the difference between antivirus and endpoint detection and response, how to choose using a decision rule, how licensing is usually structured by device count and term, and what to check when buying in India. It is written for the IT head or admin manager who has to protect a mixed fleet of Windows PCs, laptops and a few servers without a dedicated security team.\n\nOn availability: Kaspersky and Sophos endpoint security carry no website price. Sophos hardware, such as its firewalls, is listed separately on the firewall page. We quote both on request, to your device counts and feature needs, and the price is fixed only by a written quotation. Read the [Kaspersky](/brands/kaspersky) and [Sophos](/brands/sophos) pages and send your requirement through the [enquiry form](/enquiry).",
+    "intro": "Every laptop, desktop and server in your business is a way in. Email attachments, fake invoices, infected USB drives and compromised websites all end at an endpoint, and a single unprotected machine can become the route to your file server. Choosing endpoint security means deciding how much protection and visibility you need, how many devices you have, and who will watch the console.\n\nThis guide explains the difference between antivirus and endpoint detection and response, how to choose using a decision rule, how licensing is usually structured by device count and term, and what to check when buying in India. It is written for the IT head or admin manager who has to protect a mixed fleet of Windows PCs, laptops and a few servers without a dedicated security team.\n\nOn availability: Kaspersky and Sophos endpoint security carry no website price. Sophos hardware, such as its firewalls, is listed separately on the firewall page. We also quote [Seqrite](/products/seqrite-endpoint-security) endpoint security. We quote all three on request, to your device counts and feature needs, and the price is fixed only by a written quotation. Read the [Kaspersky](/brands/kaspersky) and [Sophos](/brands/sophos) pages and send your requirement through the [enquiry form](/enquiry).",
     "sections": [
       {
         "heading": "Antivirus, endpoint protection and EDR: what each one means",
@@ -28,7 +28,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "markdown": "- **Written quotation.** We quote Kaspersky and Sophos on request, so the quotation is your price document. Send device counts by type, the term you want, whether you need EDR or managed detection, and the console type you prefer. Ask for each tier and quantity on its own line.\n- **GST invoice.** Every TechZoid order is invoiced with GST. Give us your registered entity name and GSTIN before the invoice is raised. GST-registered buyers can usually claim input credit; see [GST input credit on software purchases](/blog/gst-input-credit-on-software-purchases) and confirm with your accountant.\n- **Purchase order.** We accept orders against your purchase order and can quote security together with laptops, servers, networking and other software on one PO across brands. See [IT procurement](/services/it-procurement).\n- **Activation and setup.** We help with activation and with assigning seats. Tell us if you also want help deploying agents across devices; our [endpoint management](/services/endpoint-management) service is relevant.\n- **Procurement policies.** Government departments and some regulated sectors may have rules on which security products can be bought. Check these first and tell us when you request the quotation. See [how government departments procure genuine software](/blog/how-government-departments-procure-genuine-software).\n\nIf you also need new devices, read our [business laptops](/business-laptops) guide."
       }
     ],
-    "products": [],
+    "products": [
+      {
+        "slug": "seqrite-endpoint-security",
+        "type": "Endpoint protection",
+        "use": "Business endpoint protection, with cloud management and EDR options, quoted by device count and term.",
+        "whoFor": "Offices that want one console for protection across PCs and servers."
+      }
+    ],
     "faqs": [
       {
         "question": "Do you list Kaspersky and Sophos products with prices?",
@@ -492,7 +499,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       },
       {
         "heading": "Google Workspace",
-        "markdown": "Google Workspace is Google's business suite: Gmail on your own domain with Calendar, Drive, Docs, Sheets, Slides and Meet in the browser. Its strength is live, shared documents and a simple admin console.\n\nWe quote Google Workspace on request rather than listing a price, because the right edition and term depend on how many users you have and how quickly that number moves. Send us the number of users and the domain and we return a written quotation with the GST position stated.\n\nChoose Google if your team works mostly in the browser, shares documents constantly and does not depend on the desktop Office applications. If you later need to move to Microsoft, we run that migration: mail, calendar and contacts move cleanly, while the sharing structure of Drive needs planning because it does not map one-to-one to SharePoint permissions."
+        "markdown": "Google Workspace is Google's business suite: Gmail on your own domain with Calendar, Drive, Docs, Sheets, Slides and Meet in the browser. Its strength is live, shared documents and a simple admin console.\n\nTechZoid is a Google Workspace partner and sells all four plans, Business Starter, Business Standard, Business Plus and Enterprise. We quote them on request rather than listing a price, because the right plan and term depend on how many users you have and how quickly that number moves. Send us the number of users and the domain and we return a written quotation with the GST position stated. See [Google Workspace](/google-workspace) for the plans, or open [Business Starter](/products/google-workspace-business-starter), [Business Standard](/products/google-workspace-business-standard), [Business Plus](/products/google-workspace-business-plus) or [Enterprise](/products/google-workspace-enterprise).\n\nChoose Google if your team works mostly in the browser, shares documents constantly and does not depend on the desktop Office applications. We migrate in both directions: to Google Workspace from Microsoft 365, Zoho Mail or other mail, and from Google Workspace to Microsoft 365 or Zoho. Mail, calendar and contacts move cleanly, while the sharing structure of Drive needs planning because it does not map one-to-one to SharePoint permissions."
       },
       {
         "heading": "Zoho Mail",
@@ -512,7 +519,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       },
       {
         "heading": "Buying business email in India: GST and quotations",
-        "markdown": "Every order is invoiced with 18% GST, and a GST-registered business can usually claim it as input credit. Give us the registered entity name and GSTIN before the invoice is raised.\n\nMicrosoft 365 and Zoho Mail show an indicative price on the website. Exchange Online and Google Workspace are quoted to your user count and term. A written quotation fixes the price, and we help with setup, domain records and moving your existing mail. Send the number of users, the domain and your current provider through the enquiry form."
+        "markdown": "Every order is invoiced with 18% GST, and a GST-registered business can usually claim it as input credit. Give us the registered entity name and GSTIN before the invoice is raised.\n\nMicrosoft 365 and Zoho Mail show an indicative price on the website. Exchange Online and Google Workspace are quoted on request, to your user count and term. A written quotation fixes the price, and we help with setup, domain records and moving your existing mail. Send the number of users, the domain and your current provider through the enquiry form."
       }
     ],
     "products": [
@@ -551,6 +558,30 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "type": "Email only",
         "use": "Ad-free business email on your own domain, with calendars, contacts and shared mailboxes.",
         "whoFor": "Companies that need reliable email and nothing else."
+      },
+      {
+        "slug": "google-workspace-business-starter",
+        "type": "Google Workspace",
+        "use": "Custom business email, Calendar, Chat and Meet with 30 GB of pooled storage per user. Quoted on request.",
+        "whoFor": "Small teams that work in the browser."
+      },
+      {
+        "slug": "google-workspace-business-standard",
+        "type": "Google Workspace",
+        "use": "Adds 2 TB of pooled storage per user and Meet recordings saved to Drive. Quoted on request.",
+        "whoFor": "Growing teams that record meetings or store many files."
+      },
+      {
+        "slug": "google-workspace-business-plus",
+        "type": "Google Workspace",
+        "use": "5 TB of pooled storage per user, Meet with up to 500 participants and advanced device management. Quoted on request.",
+        "whoFor": "Teams with heavy storage or large-meeting needs."
+      },
+      {
+        "slug": "google-workspace-enterprise",
+        "type": "Google Workspace",
+        "use": "No user limit, with data loss prevention, S/MIME and enterprise data regions. Quoted on request.",
+        "whoFor": "Large organisations and regulated teams."
       }
     ],
     "faqs": [
@@ -564,7 +595,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       },
       {
         "question": "How much does business email cost?",
-        "answer": "The Microsoft 365 plans and Zoho Mail show an indicative price on their product pages, excluding 18% GST. Exchange Online and Google Workspace are quoted to your number of users and term. A written quotation fixes the price."
+        "answer": "The Microsoft 365 plans and Zoho Mail show an indicative price on their product pages, excluding 18% GST. Exchange Online and Google Workspace are quoted on request, to your number of users and term. A written quotation fixes the price."
       },
       {
         "question": "How do we make business email secure?",
@@ -588,6 +619,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       }
     ],
     "related": [
+      {
+        "href": "/google-workspace",
+        "label": "Google Workspace plans, quote and migration"
+      },
       {
         "href": "/microsoft-365",
         "label": "Microsoft 365 plans and prices"

@@ -1,0 +1,91 @@
+{
+  "seoTitle": "Google Workspace Enterprise – India Quote | TechZoid",
+  "seoDescription": "Google Workspace Enterprise in India: DLP, S/MIME, data regions and no user limit. Quoted on request by a partner. GST invoice supplied. Get a quote today.",
+  "h1": "Google Workspace Enterprise",
+  "subheading": "Quoted on request, with a GST invoice",
+  "whatIs": "Google Workspace Enterprise is the plan for larger organisations and for teams with stricter security and governance needs. Google lists 5 TB of pooled storage per user, with the option to upgrade for more, Meet video meetings of up to 1,000 participants with in-domain live streaming, and no minimum or maximum number of users.\n\nIts extra controls include data loss prevention, context-aware access, S/MIME encryption, enterprise data regions and enterprise endpoint management. TechZoid is a Google Workspace partner and quotes Enterprise on request.",
+  "features": [
+    "Everything in Business Plus",
+    "No minimum or maximum number of users",
+    "Secure custom business email with S/MIME encryption",
+    "Data loss prevention (DLP) and context-aware access",
+    "Enterprise data regions and Cloud Identity Premium",
+    "Enterprise endpoint management",
+    "AI classification for Google Drive, and Enhanced Support for faster responses on critical issues"
+  ],
+  "intro": "Google Workspace Enterprise is quoted on request, because the right terms depend on how many users you have, the term and the controls you need. Send us your requirements through the quote button, and we reply with a written quotation, with the GST position stated.\n\nEnterprise is where Google removes the 300-user limit of the Business plans and adds security and governance features. It suits larger organisations, regulated teams and companies that must control where data is kept and who can reach it.\n\nTechZoid is a Google Workspace partner. We quote all four plans and migrate mail in both directions between Google Workspace, Microsoft 365 and Zoho.",
+  "included": "From Google's plan comparison, Enterprise includes everything in Business Plus and:\n\n- Secure custom business email with S/MIME encryption\n- Meet with up to 1,000 participants and in-domain live streaming\n- Data loss prevention (DLP) and context-aware access\n- Enterprise data regions\n- Cloud Identity Premium and Enterprise endpoint management\n- AI classification for Google Drive\n- Enhanced Support for faster response times for critical issues\n\nGoogle also lists Assured Controls and AI classification as add-ons. Support tiers can be upgraded on Enterprise plans, according to Google. Confirm the current feature list on Google's comparison page before you decide.",
+  "whoFor": "**A good fit:**\n\n- Organisations with more than 300 users, or that expect to grow beyond that\n- Teams that must prevent sensitive data leaving through email or sharing, using data loss prevention\n- Companies that need S/MIME encryption or control over data regions\n- IT teams that want enterprise-level management of company devices and identity\n\n**Look at another plan when:**\n\n- You have fewer than 300 users and do not need those controls: [Business Plus](/products/google-workspace-business-plus) or [Business Standard](/products/google-workspace-business-standard)",
+  "vs": {
+    "alternative": "Microsoft 365 E3",
+    "alternativeSlug": "microsoft-365-e3",
+    "intro": "Enterprise buyers often compare Google Workspace Enterprise with Microsoft 365 E3. The two cover similar ground and differ in where people already work and in what must be managed.",
+    "rows": [
+      {
+        "label": "Main working style",
+        "thisProduct": "Browser-first, Gmail and Drive",
+        "alternative": "Desktop Office apps, Outlook, Teams"
+      },
+      {
+        "label": "User limit",
+        "thisProduct": "No minimum or maximum",
+        "alternative": "No user cap on Enterprise plans"
+      },
+      {
+        "label": "Email",
+        "thisProduct": "Gmail on your own domain, with S/MIME",
+        "alternative": "Exchange Online"
+      },
+      {
+        "label": "Price",
+        "thisProduct": "Quoted on request",
+        "alternative": "See the plan page"
+      }
+    ],
+    "verdict": "The deciding question is how your staff work today. Teams that live in Outlook, Word and Excel usually fit [Microsoft 365 E3](/products/microsoft-365-e3). Teams that work in the browser and share documents live usually fit Google Workspace. We quote both, and migrate in either direction."
+  },
+  "licensingHeading": "Licensing, billing and quotation",
+  "licensing": "Enterprise is licensed per user, with no minimum or maximum number of users according to Google's pricing page. Google asks buyers to contact sales for Enterprise terms, and TechZoid handles that quotation for you as a partner.\n\nSend the number of users, the controls you need (for example data loss prevention or data regions), your current mail system and the term you prefer. We reply with a written quotation, with the GST position and invoice details stated.",
+  "sysreq": "- Works in a current web browser, with mobile apps for phones and tablets\n- Enterprise endpoint management applies to devices you enrol; plan the enrolment with your IT team\n- Data regions and data loss prevention need configuration after purchase; ask us about setup help\n- Confirm the details on Google's own pages",
+  "faqs": [
+    {
+      "question": "What does Google Workspace Enterprise include?",
+      "answer": "Everything in Business Plus, with no user limit, and secure custom email with S/MIME, data loss prevention, context-aware access, enterprise data regions, Cloud Identity Premium, enterprise endpoint management, AI classification for Drive and Enhanced Support, per Google."
+    },
+    {
+      "question": "What is the Google Workspace Enterprise price in India?",
+      "answer": "It is quoted on request, so no price is shown. Use the quote button with your user count and the controls you need, and we send a written quotation with GST stated."
+    },
+    {
+      "question": "How many users can Enterprise have?",
+      "answer": "Google lists no minimum or maximum number of users for Enterprise plans. The Business plans are limited to 300 users."
+    },
+    {
+      "question": "Is Google Workspace Enterprise better than Microsoft 365 E3?",
+      "answer": "Neither is better for everyone. It depends on whether your staff work in the browser or in desktop Office apps. We quote both and migrate in either direction."
+    },
+    {
+      "question": "Can you migrate us from Microsoft 365 or Zoho Mail to Google Workspace?",
+      "answer": "Yes, and from Google Workspace to Microsoft 365 or Zoho. See our [email migration service](/services/email-migration)."
+    },
+    {
+      "question": "Do you provide a GST invoice?",
+      "answer": "Yes. The written quotation states the GST position and the purchase comes with a GST invoice."
+    }
+  ],
+  "related": [
+    "google-workspace-business-plus",
+    "google-workspace-business-standard",
+    "google-workspace-business-starter",
+    "microsoft-365-e3",
+    "microsoft-365-e5"
+  ],
+  "slug": "google-workspace-enterprise",
+  "displayName": "Google Workspace Enterprise",
+  "ownFaqsOnly": true,
+  "needsVerification": [
+    "Source: Google Workspace pricing and edition comparison pages (workspace.google.com/pricing and workspace.google.com/compare-editions), read 5 Dec 2026.",
+    "Plan limits and features are quoted only from those two Google pages; recheck before publishing if Google changes a plan.",
+    "No price is stated: Google Workspace is quoted on request."
+  ]
+}
