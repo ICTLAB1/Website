@@ -94,6 +94,14 @@
   {
    "question": "What do I need to buy architecture software for my practice?",
    "answer": "Request a written quotation through the enquiry page. You can then order against a purchase order, and we issue a GST invoice. Tell us how many named users you need and which tools each person will use."
+  },
+  {
+   "question": "What is architecture software?",
+   "answer": "It is software architects use to design and document buildings: 2D drafting such as AutoCAD, BIM such as Revit and 3D modelling and visualisation such as SketchUp. Many firms use two or three together. This page compares them by the work you do."
+  },
+  {
+   "question": "Which software is best for interior design?",
+   "answer": "Interior designers usually combine 2D drafting, 3D modelling and rendering. [SketchUp](/brands/sketchup) is a common choice for modelling, with [AutoCAD](/products/autocad) or [Revit](/products/revit) for drawings. Pick by whether your clients need drawings, models or images."
   }
  ],
  "related": [
@@ -120,6 +128,18 @@
   {
    "href": "/blog/autocad-vs-autocad-lt",
    "label": "AutoCAD vs AutoCAD LT"
+  },
+  {
+   "href": "/revit",
+   "label": "Revit software price and licence"
+  },
+  {
+   "href": "/products/autocad",
+   "label": "AutoCAD for architectural drafting"
+  },
+  {
+   "href": "/brands/sketchup",
+   "label": "SketchUp licences"
   }
  ],
  "needsVerification": [

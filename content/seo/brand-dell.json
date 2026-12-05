@@ -1,7 +1,7 @@
 {
  "slug": "dell",
  "displayName": "Dell",
- "description": "Dell PowerEdge servers, PowerStore storage and Precision workstations for Indian offices from a Dell reseller. GST invoice on every order. Request a quote.",
+ "description": "Dell PowerEdge servers, PowerStore storage and Precision workstations for Indian offices from a Dell reseller. GST invoice supplied. Get a quote today.",
  "intro": "Dell is the name most Indian IT heads reach for first when a server room needs new hardware. Its enterprise range is built around PowerEdge servers in rack and tower form, PowerStore for shared storage, and Precision workstations for design and engineering. Between them they cover the file server in a branch office, the virtualisation cluster in a head office and the workstation under an engineer's desk.\n\nThe TechZoid catalogue carries real Dell listings: eight PowerEdge rack models, three PowerEdge tower models, PowerStore storage and the Precision workstation. We do not list Dell laptops, desktops or monitors, so this page is about data-centre and workstation hardware only. None of it carries a price on the website. A server is quoted to configuration and quantity, because processors, memory, drive bays, network cards, power supplies and support term all change the figure, and a single displayed number would only mislead.\n\nIn practice the catalogue pages work as a shortlist. Pick the models that fit, note what you want changed, and send it to us. We come back with a written quotation, and that document fixes the price. Every order carries a GST invoice, which GST-registered buyers can usually claim as input credit.\n\nTechZoid is a Dell reseller, and that is all we claim. We quote and supply, we help you put the specification together, and we can include the operating system, virtualisation licensing, database licences and backup on the same quotation, so the purchase order is raised once. If you are comparing Dell against another server maker for the same project, the [HP](/brands/hp) and [HPE](/brands/hpe) hubs and our [IT procurement service](/services/it-procurement) page cover the alternatives and how multi-line purchases are handled.",
  "lines": [
   {
@@ -25,7 +25,7 @@
  "buying": "Dell hardware on TechZoid is quoted, never priced on the page. The listings tell you what the server is; the quotation tells you what it costs for your configuration and quantity.\n\n### From catalogue page to quotation\n\n1. Open the listings you are considering, for instance the [PowerEdge R760](/products/dell-poweredge-r760) or the [PowerEdge T360](/products/dell-poweredge-t360).\n2. Send us the models, quantities and any changes to memory, drives, network or support term through the [enquiry form](/enquiry).\n3. We reply with a written quotation. That is the price; nothing on the website is.\n4. You raise a purchase order against the quotation and we invoice with GST.\n\n### Warranty and ProSupport\n\nServers normally come with a manufacturer warranty, and Dell offers higher service levels, including its ProSupport range, as upgrades. The exact term, response commitment and onsite coverage depend on the model, the level chosen at the time of order and the location. Tell us the cities where the hardware will sit, and we will state the support terms in the quotation so they are on record before you commit.\n\n### Operating system, virtualisation and database on one quotation\n\nA server is rarely useful until it is licensed. TechZoid supplies Microsoft licensing, so you can ask for [Windows Server 2025 Standard](/products/windows-server-2025-standard) for physical or lightly virtualised hosts, [Windows Server 2025 Datacenter](/products/windows-server-2025-datacenter) for heavily virtualised hosts, [user CALs](/products/windows-server-cal-user) for the people who connect, and [SQL Server 2022 Standard](/products/sql-server-2022-standard) where a database is needed. Licensing rules depend on core counts, so give us the processor configuration and we will size the licences to the hardware.\n\n### Backup and recovery\n\nA new server needs a recovery plan from day one. Add [backup software](/backup-software) to the same quotation, or read about our [backup and disaster recovery service](/services/backup-disaster-recovery) if you want help designing it.\n\n### Tenders and purchase orders\n\nFor government, university and public-sector tenders, send the specification and the delivery and warranty clauses. We quote against a written specification and issue a GST invoice, so the quotation and invoice can go into your PO file. Staged delivery across locations can be discussed and recorded in the quotation.\n\n### Information that speeds up the quote\n\n- Models from the catalogue, with quantities.\n- Workload, memory, drive capacity and network needs.\n- Operating system, virtualisation and database licences required.\n- Support term and onsite requirements.\n- Delivery locations, and your GST number for the invoice.",
  "faqs": [
   {
-   "question": "Do you list Dell laptops, desktops or monitors?",
+   "question": "Do you sell Dell computers, Latitude laptops, desktops or monitors?",
    "answer": "No. The Dell listings on this website are PowerEdge rack and tower servers, PowerStore storage and the Precision workstation. For laptops see our business laptops page, or send an enquiry for anything else and we will say whether we can quote it."
   },
   {
@@ -69,6 +69,14 @@
   {
    "href": "/backup-software",
    "label": "Backup software"
+  },
+  {
+   "href": "/enterprise-it-hardware",
+   "label": "Buying a server for your office"
+  },
+  {
+   "href": "/microsoft-licensing",
+   "label": "Microsoft licensing programmes explained"
   }
  ],
  "needsVerification": [
@@ -77,5 +85,6 @@
   "Confirm which ProSupport levels Dell currently offers in India and that TechZoid can quote them",
   "Confirm staged delivery and onsite coverage are offered by TechZoid for Dell",
   "Confirm the Windows Server Standard versus Datacenter positioning wording suits the owner"
- ]
+ ],
+ "seoTitle": "Dell Reseller India – Servers, Workstations | TechZoid"
 }

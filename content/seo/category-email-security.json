@@ -88,6 +88,10 @@
   {
    "question": "Can you quote it with Microsoft 365 licences?",
    "answer": "Yes. We quote email security together with Microsoft 365 licences and the rest of your requirement on one purchase order, with a GST invoice."
+  },
+  {
+   "question": "What is a secure email account for a business?",
+   "answer": "It is a business mailbox on your own domain with protection against phishing, spam and spoofing, enforced multi-factor sign-in and, where needed, encryption. Plain free email lacks most of these controls. See our [business email guide](/business-email)."
   }
  ],
  "related": [
@@ -111,7 +115,8 @@
    "href": "/web-application-firewall",
    "label": "Web application firewall"
   },
-    {"href": "/business-email", "label": "Business email in India: Microsoft 365 vs Google Workspace vs Zoho Mail"}
+    {"href": "/business-email", "label": "Business email in India: Microsoft 365 vs Google Workspace vs Zoho Mail"},
+    {"href": "/google-workspace", "label": "Google Workspace plans"}
  ],
  "needsVerification": [
   "Statement that Defender for Office 365 Plan 1 is included in Microsoft 365 Business Premium and Plan 2 in Microsoft 365 E5: confirm against Microsoft's current plan comparison before publishing.",

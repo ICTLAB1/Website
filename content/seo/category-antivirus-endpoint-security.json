@@ -1,7 +1,7 @@
 {
  "slug": "antivirus-endpoint-security",
  "h1": "Antivirus and Endpoint Security in India: Kaspersky and Sophos",
- "intro": "Every laptop, desktop and server in your business is a way in. Email attachments, fake invoices, infected USB drives and compromised websites all end at an endpoint, and a single unprotected machine can become the route to your file server. Choosing endpoint security means deciding how much protection and visibility you need, how many devices you have, and who will watch the console.\n\nThis guide explains the difference between antivirus and endpoint detection and response, how to choose using a decision rule, how licensing is usually structured by device count and term, and what to check when buying in India. It is written for the IT head or admin manager who has to protect a mixed fleet of Windows PCs, laptops and a few servers without a dedicated security team.\n\nOn availability: Kaspersky and Sophos endpoint security carry no website price. Sophos hardware, such as its firewalls, is listed separately on the firewall page. We quote both on request, to your device counts and feature needs, and the price is fixed only by a written quotation. Read the [Kaspersky](/brands/kaspersky) and [Sophos](/brands/sophos) pages and send your requirement through the [enquiry form](/enquiry).",
+ "intro": "Every laptop, desktop and server in your business is a way in. Email attachments, fake invoices, infected USB drives and compromised websites all end at an endpoint, and a single unprotected machine can become the route to your file server. Choosing endpoint security means deciding how much protection and visibility you need, how many devices you have, and who will watch the console.\n\nThis guide explains the difference between antivirus and endpoint detection and response, how to choose using a decision rule, how licensing is usually structured by device count and term, and what to check when buying in India. It is written for the IT head or admin manager who has to protect a mixed fleet of Windows PCs, laptops and a few servers without a dedicated security team.\n\nOn availability: Kaspersky and Sophos endpoint security carry no website price. Sophos hardware, such as its firewalls, is listed separately on the firewall page. We also quote [Seqrite](/products/seqrite-endpoint-security) endpoint security. We quote all three on request, to your device counts and feature needs, and the price is fixed only by a written quotation. Read the [Kaspersky](/brands/kaspersky) and [Sophos](/brands/sophos) pages and send your requirement through the [enquiry form](/enquiry).",
  "sections": [
   {
    "heading": "Antivirus, endpoint protection and EDR: what each one means",
@@ -24,7 +24,14 @@
    "markdown": "- **Written quotation.** We quote Kaspersky and Sophos on request, so the quotation is your price document. Send device counts by type, the term you want, whether you need EDR or managed detection, and the console type you prefer. Ask for each tier and quantity on its own line.\n- **GST invoice.** Every TechZoid order is invoiced with GST. Give us your registered entity name and GSTIN before the invoice is raised. GST-registered buyers can usually claim input credit; see [GST input credit on software purchases](/blog/gst-input-credit-on-software-purchases) and confirm with your accountant.\n- **Purchase order.** We accept orders against your purchase order and can quote security together with laptops, servers, networking and other software on one PO across brands. See [IT procurement](/services/it-procurement).\n- **Activation and setup.** We help with activation and with assigning seats. Tell us if you also want help deploying agents across devices; our [endpoint management](/services/endpoint-management) service is relevant.\n- **Procurement policies.** Government departments and some regulated sectors may have rules on which security products can be bought. Check these first and tell us when you request the quotation. See [how government departments procure genuine software](/blog/how-government-departments-procure-genuine-software).\n\nIf you also need new devices, read our [business laptops](/business-laptops) guide."
   }
  ],
- "products": [],
+ "products": [
+  {
+   "slug": "seqrite-endpoint-security",
+   "type": "Endpoint protection",
+   "use": "Business endpoint protection, with cloud management and EDR options, quoted by device count and term.",
+   "whoFor": "Offices that want one console for protection across PCs and servers."
+  }
+ ],
  "faqs": [
   {
    "question": "Do you list Kaspersky and Sophos products with prices?",
@@ -53,6 +60,10 @@
   {
    "question": "Can you quote Kaspersky and Sophos together for comparison?",
    "answer": "Yes. Send your device counts and feature needs through the enquiry page and we will set out both on written quotations, with a GST invoice and acceptance of your purchase order."
+  },
+  {
+   "question": "Do you sell Seqrite antivirus?",
+   "answer": "Yes. We quote [Seqrite endpoint security](/products/seqrite-endpoint-security), including cloud-managed and EDR options, by device count and term, with a GST invoice. We do not provide Quick Heal or Seqrite consumer support or downloads."
   }
  ],
  "related": [
@@ -83,6 +94,18 @@
   {
    "href": "/data-loss-prevention",
    "label": "Data loss prevention in India"
+  },
+  {
+   "href": "/products/seqrite-endpoint-security",
+   "label": "Seqrite endpoint security"
+  },
+  {
+   "href": "/brands/sophos",
+   "label": "Sophos Intercept X"
+  },
+  {
+   "href": "/brands/kaspersky",
+   "label": "Kaspersky endpoint security"
   }
  ],
  "needsVerification": [

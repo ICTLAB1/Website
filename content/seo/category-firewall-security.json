@@ -141,6 +141,26 @@
   {
    "href": "/zero-trust-network-access",
    "label": "Zero trust network access"
+  },
+  {
+   "href": "/brands/fortinet",
+   "label": "Fortinet FortiGate firewalls"
+  },
+  {
+   "href": "/brands/sonicwall",
+   "label": "SonicWall TZ and NSa firewalls"
+  },
+  {
+   "href": "/brands/sophos",
+   "label": "Sophos firewall and Intercept X"
+  },
+  {
+   "href": "/brands/cisco",
+   "label": "Cisco Meraki and Secure Firewall"
+  },
+  {
+   "href": "/blog/how-to-choose-business-firewall-hardware-india",
+   "label": "Choosing firewall hardware, step by step"
   }
  ],
  "needsVerification": [

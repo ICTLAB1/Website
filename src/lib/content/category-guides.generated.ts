@@ -5,7 +5,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
   "antivirus-endpoint-security": {
     "slug": "antivirus-endpoint-security",
     "h1": "Antivirus and Endpoint Security in India: Kaspersky and Sophos",
-    "intro": "Every laptop, desktop and server in your business is a way in. Email attachments, fake invoices, infected USB drives and compromised websites all end at an endpoint, and a single unprotected machine can become the route to your file server. Choosing endpoint security means deciding how much protection and visibility you need, how many devices you have, and who will watch the console.\n\nThis guide explains the difference between antivirus and endpoint detection and response, how to choose using a decision rule, how licensing is usually structured by device count and term, and what to check when buying in India. It is written for the IT head or admin manager who has to protect a mixed fleet of Windows PCs, laptops and a few servers without a dedicated security team.\n\nOn availability: Kaspersky and Sophos endpoint security carry no website price. Sophos hardware, such as its firewalls, is listed separately on the firewall page. We quote both on request, to your device counts and feature needs, and the price is fixed only by a written quotation. Read the [Kaspersky](/brands/kaspersky) and [Sophos](/brands/sophos) pages and send your requirement through the [enquiry form](/enquiry).",
+    "intro": "Every laptop, desktop and server in your business is a way in. Email attachments, fake invoices, infected USB drives and compromised websites all end at an endpoint, and a single unprotected machine can become the route to your file server. Choosing endpoint security means deciding how much protection and visibility you need, how many devices you have, and who will watch the console.\n\nThis guide explains the difference between antivirus and endpoint detection and response, how to choose using a decision rule, how licensing is usually structured by device count and term, and what to check when buying in India. It is written for the IT head or admin manager who has to protect a mixed fleet of Windows PCs, laptops and a few servers without a dedicated security team.\n\nOn availability: Kaspersky and Sophos endpoint security carry no website price. Sophos hardware, such as its firewalls, is listed separately on the firewall page. We also quote [Seqrite](/products/seqrite-endpoint-security) endpoint security. We quote all three on request, to your device counts and feature needs, and the price is fixed only by a written quotation. Read the [Kaspersky](/brands/kaspersky) and [Sophos](/brands/sophos) pages and send your requirement through the [enquiry form](/enquiry).",
     "sections": [
       {
         "heading": "Antivirus, endpoint protection and EDR: what each one means",
@@ -28,7 +28,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "markdown": "- **Written quotation.** We quote Kaspersky and Sophos on request, so the quotation is your price document. Send device counts by type, the term you want, whether you need EDR or managed detection, and the console type you prefer. Ask for each tier and quantity on its own line.\n- **GST invoice.** Every TechZoid order is invoiced with GST. Give us your registered entity name and GSTIN before the invoice is raised. GST-registered buyers can usually claim input credit; see [GST input credit on software purchases](/blog/gst-input-credit-on-software-purchases) and confirm with your accountant.\n- **Purchase order.** We accept orders against your purchase order and can quote security together with laptops, servers, networking and other software on one PO across brands. See [IT procurement](/services/it-procurement).\n- **Activation and setup.** We help with activation and with assigning seats. Tell us if you also want help deploying agents across devices; our [endpoint management](/services/endpoint-management) service is relevant.\n- **Procurement policies.** Government departments and some regulated sectors may have rules on which security products can be bought. Check these first and tell us when you request the quotation. See [how government departments procure genuine software](/blog/how-government-departments-procure-genuine-software).\n\nIf you also need new devices, read our [business laptops](/business-laptops) guide."
       }
     ],
-    "products": [],
+    "products": [
+      {
+        "slug": "seqrite-endpoint-security",
+        "type": "Endpoint protection",
+        "use": "Business endpoint protection, with cloud management and EDR options, quoted by device count and term.",
+        "whoFor": "Offices that want one console for protection across PCs and servers."
+      }
+    ],
     "faqs": [
       {
         "question": "Do you list Kaspersky and Sophos products with prices?",
@@ -57,6 +64,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "Can you quote Kaspersky and Sophos together for comparison?",
         "answer": "Yes. Send your device counts and feature needs through the enquiry page and we will set out both on written quotations, with a GST invoice and acceptance of your purchase order."
+      },
+      {
+        "question": "Do you sell Seqrite antivirus?",
+        "answer": "Yes. We quote [Seqrite endpoint security](/products/seqrite-endpoint-security), including cloud-managed and EDR options, by device count and term, with a GST invoice. We do not provide Quick Heal or Seqrite consumer support or downloads."
       }
     ],
     "related": [
@@ -87,10 +98,22 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/data-loss-prevention",
         "label": "Data loss prevention in India"
+      },
+      {
+        "href": "/products/seqrite-endpoint-security",
+        "label": "Seqrite endpoint security"
+      },
+      {
+        "href": "/brands/sophos",
+        "label": "Sophos Intercept X"
+      },
+      {
+        "href": "/brands/kaspersky",
+        "label": "Kaspersky endpoint security"
       }
     ],
-    "title": "Antivirus & Endpoint Security in India – Kaspersky & Sophos | Quote & Guide",
-    "description": "Antivirus and endpoint security for Indian businesses: Kaspersky and Sophos compared, quoted per device with a GST invoice from TechZoid. Get a quote today.",
+    "title": "Antivirus & Endpoint Security India – Seqrite | TechZoid",
+    "description": "Business antivirus and endpoint security in India: Seqrite, Kaspersky and Sophos compared, quoted per device. GST invoice supplied. Get a quote today.",
     "brands": [
       "kaspersky",
       "sophos"
@@ -192,6 +215,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "What do I need to buy architecture software for my practice?",
         "answer": "Request a written quotation through the enquiry page. You can then order against a purchase order, and we issue a GST invoice. Tell us how many named users you need and which tools each person will use."
+      },
+      {
+        "question": "What is architecture software?",
+        "answer": "It is software architects use to design and document buildings: 2D drafting such as AutoCAD, BIM such as Revit and 3D modelling and visualisation such as SketchUp. Many firms use two or three together. This page compares them by the work you do."
+      },
+      {
+        "question": "Which software is best for interior design?",
+        "answer": "Interior designers usually combine 2D drafting, 3D modelling and rendering. [SketchUp](/brands/sketchup) is a common choice for modelling, with [AutoCAD](/products/autocad) or [Revit](/products/revit) for drawings. Pick by whether your clients need drawings, models or images."
       }
     ],
     "related": [
@@ -218,10 +249,22 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/autocad-vs-autocad-lt",
         "label": "AutoCAD vs AutoCAD LT"
+      },
+      {
+        "href": "/revit",
+        "label": "Revit software price and licence"
+      },
+      {
+        "href": "/products/autocad",
+        "label": "AutoCAD for architectural drafting"
+      },
+      {
+        "href": "/brands/sketchup",
+        "label": "SketchUp licences"
       }
     ],
-    "title": "Architecture Software in India – Revit & AutoCAD | TechZoid",
-    "description": "Architecture software in India: compare Revit, AutoCAD, SketchUp and the AEC Collection by BIM, 2D or visualisation use. Prices excl. GST. Get a quote today."
+    "title": "Architecture Software India – Revit, AutoCAD | TechZoid",
+    "description": "Architecture software in India: Revit, AutoCAD, SketchUp and the AEC Collection compared for architects and interior designers. GST invoice. Get a quote today."
   },
   "backup-software": {
     "slug": "backup-software",
@@ -304,10 +347,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/perpetual-versus-subscription-software-licensing",
         "label": "Perpetual versus subscription software licensing"
+      },
+      {
+        "href": "/brands/acronis",
+        "label": "Acronis backup and cyber protection"
       }
     ],
-    "title": "Backup Software in India – Acronis & Microsoft 365 Backup | Quote & Guide",
-    "description": "Backup software for Indian businesses: how to choose, what to protect and how Acronis is quoted, with a GST invoice from TechZoid. Get a quote today.",
+    "title": "Backup Software India – Acronis, Microsoft 365 | TechZoid",
+    "description": "Backup software for Indian businesses: how to choose, what to protect, and how Acronis is quoted by TechZoid. GST invoice supplied. Get a quote today.",
     "brands": [
       "acronis"
     ]
@@ -442,6 +489,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "What documents do I need to buy BIM software for my company?",
         "answer": "Ask for a written quotation, which fixes the price. You can order against a purchase order and we issue a GST invoice at 18% GST. We help with activation and with assigning each seat to a named user. Priced-on-request products always need a quotation first."
+      },
+      {
+        "question": "What is BIM architecture software?",
+        "answer": "BIM, or building information modelling, software builds a building as a model of real objects, such as walls and beams, each carrying data. Plans, sections and schedules are generated from the model. [Revit](/products/revit) is the best-known BIM tool for architects."
       }
     ],
     "related": [
@@ -472,10 +523,18 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/autocad-subscription-versus-the-alternatives",
         "label": "AutoCAD subscription versus the alternatives"
+      },
+      {
+        "href": "/aec-collection",
+        "label": "Autodesk AEC Collection pricing"
+      },
+      {
+        "href": "/products/autodesk-navisworks-simulate",
+        "label": "Navisworks for model review"
       }
     ],
-    "title": "BIM Software in India – Revit & AEC Collection | TechZoid",
-    "description": "BIM software in India: compare Revit, Revit LT, the AEC Collection and Navisworks, with prices excluding GST and how to choose. GST invoice. Get a quote today."
+    "title": "BIM Software India – Revit, AEC Collection | TechZoid",
+    "description": "BIM software for architects in India: Revit, Revit LT, the AEC Collection and Navisworks compared, with prices excl. GST. GST invoice. Get a quote today."
   },
   "business-email": {
     "slug": "business-email",
@@ -492,7 +551,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       },
       {
         "heading": "Google Workspace",
-        "markdown": "Google Workspace is Google's business suite: Gmail on your own domain with Calendar, Drive, Docs, Sheets, Slides and Meet in the browser. Its strength is live, shared documents and a simple admin console.\n\nWe quote Google Workspace on request rather than listing a price, because the right edition and term depend on how many users you have and how quickly that number moves. Send us the number of users and the domain and we return a written quotation with the GST position stated.\n\nChoose Google if your team works mostly in the browser, shares documents constantly and does not depend on the desktop Office applications. If you later need to move to Microsoft, we run that migration: mail, calendar and contacts move cleanly, while the sharing structure of Drive needs planning because it does not map one-to-one to SharePoint permissions."
+        "markdown": "Google Workspace is Google's business suite: Gmail on your own domain with Calendar, Drive, Docs, Sheets, Slides and Meet in the browser. Its strength is live, shared documents and a simple admin console.\n\nTechZoid is a Google Workspace partner and sells all four plans, Business Starter, Business Standard, Business Plus and Enterprise. We quote them on request rather than listing a price, because the right plan and term depend on how many users you have and how quickly that number moves. Send us the number of users and the domain and we return a written quotation with the GST position stated. See [Google Workspace](/google-workspace) for the plans, or open [Business Starter](/products/google-workspace-business-starter), [Business Standard](/products/google-workspace-business-standard), [Business Plus](/products/google-workspace-business-plus) or [Enterprise](/products/google-workspace-enterprise).\n\nChoose Google if your team works mostly in the browser, shares documents constantly and does not depend on the desktop Office applications. We migrate in both directions: to Google Workspace from Microsoft 365, Zoho Mail or other mail, and from Google Workspace to Microsoft 365 or Zoho. Mail, calendar and contacts move cleanly, while the sharing structure of Drive needs planning because it does not map one-to-one to SharePoint permissions."
       },
       {
         "heading": "Zoho Mail",
@@ -512,7 +571,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       },
       {
         "heading": "Buying business email in India: GST and quotations",
-        "markdown": "Every order is invoiced with 18% GST, and a GST-registered business can usually claim it as input credit. Give us the registered entity name and GSTIN before the invoice is raised.\n\nMicrosoft 365 and Zoho Mail show an indicative price on the website. Exchange Online and Google Workspace are quoted to your user count and term. A written quotation fixes the price, and we help with setup, domain records and moving your existing mail. Send the number of users, the domain and your current provider through the enquiry form."
+        "markdown": "Every order is invoiced with 18% GST, and a GST-registered business can usually claim it as input credit. Give us the registered entity name and GSTIN before the invoice is raised.\n\nMicrosoft 365 and Zoho Mail show an indicative price on the website. Exchange Online and Google Workspace are quoted on request, to your user count and term. A written quotation fixes the price, and we help with setup, domain records and moving your existing mail. Send the number of users, the domain and your current provider through the enquiry form."
       }
     ],
     "products": [
@@ -551,6 +610,30 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "type": "Email only",
         "use": "Ad-free business email on your own domain, with calendars, contacts and shared mailboxes.",
         "whoFor": "Companies that need reliable email and nothing else."
+      },
+      {
+        "slug": "google-workspace-business-starter",
+        "type": "Google Workspace",
+        "use": "Custom business email, Calendar, Chat and Meet with 30 GB of pooled storage per user. Quoted on request.",
+        "whoFor": "Small teams that work in the browser."
+      },
+      {
+        "slug": "google-workspace-business-standard",
+        "type": "Google Workspace",
+        "use": "Adds 2 TB of pooled storage per user and Meet recordings saved to Drive. Quoted on request.",
+        "whoFor": "Growing teams that record meetings or store many files."
+      },
+      {
+        "slug": "google-workspace-business-plus",
+        "type": "Google Workspace",
+        "use": "5 TB of pooled storage per user, Meet with up to 500 participants and advanced device management. Quoted on request.",
+        "whoFor": "Teams with heavy storage or large-meeting needs."
+      },
+      {
+        "slug": "google-workspace-enterprise",
+        "type": "Google Workspace",
+        "use": "No user limit, with data loss prevention, S/MIME and enterprise data regions. Quoted on request.",
+        "whoFor": "Large organisations and regulated teams."
       }
     ],
     "faqs": [
@@ -564,7 +647,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       },
       {
         "question": "How much does business email cost?",
-        "answer": "The Microsoft 365 plans and Zoho Mail show an indicative price on their product pages, excluding 18% GST. Exchange Online and Google Workspace are quoted to your number of users and term. A written quotation fixes the price."
+        "answer": "The Microsoft 365 plans and Zoho Mail show an indicative price on their product pages, excluding 18% GST. Exchange Online and Google Workspace are quoted on request, to your number of users and term. A written quotation fixes the price."
       },
       {
         "question": "How do we make business email secure?",
@@ -589,6 +672,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
     ],
     "related": [
       {
+        "href": "/google-workspace",
+        "label": "Google Workspace plans, quote and migration"
+      },
+      {
         "href": "/microsoft-365",
         "label": "Microsoft 365 plans and prices"
       },
@@ -607,6 +694,18 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/microsoft-365-business-plans-and-pricing",
         "label": "Microsoft 365 business plans and pricing"
+      },
+      {
+        "href": "/blog/what-is-business-email-hosting-india",
+        "label": "What business email hosting is and how to choose"
+      },
+      {
+        "href": "/zoho-mail",
+        "label": "Zoho Mail for business"
+      },
+      {
+        "href": "/products/google-workspace-business-starter",
+        "label": "Google Workspace Business Starter"
       }
     ],
     "title": "Business Email Hosting India – Microsoft, Zoho | TechZoid",
@@ -718,6 +817,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/microsoft-365-business-premium-security-you-already-own",
         "label": "The security you already own in Microsoft 365 Business Premium"
+      },
+      {
+        "href": "/brands/lenovo",
+        "label": "Lenovo ThinkBook and ThinkPad quotations"
+      },
+      {
+        "href": "/blog/business-laptop-buying-guide-india",
+        "label": "How to choose business laptops: a buying guide"
       }
     ],
     "title": "Business Laptops India – HP, Lenovo & Acer | TechZoid",
@@ -940,6 +1047,18 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/autodesk-aec-collection-explained",
         "label": "The AEC Collection explained"
+      },
+      {
+        "href": "/fusion-360",
+        "label": "Autodesk Fusion for product design"
+      },
+      {
+        "href": "/products/autodesk-civil-3d",
+        "label": "Civil 3D for roads and land development"
+      },
+      {
+        "href": "/blog/what-is-cad-software-types-and-uses-india",
+        "label": "What CAD software is and who uses which type"
       }
     ],
     "title": "CAD Software India – AutoCAD, Revit, Fusion | TechZoid",
@@ -1296,6 +1415,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "Can you quote it with Microsoft 365 licences?",
         "answer": "Yes. We quote email security together with Microsoft 365 licences and the rest of your requirement on one purchase order, with a GST invoice."
+      },
+      {
+        "question": "What is a secure email account for a business?",
+        "answer": "It is a business mailbox on your own domain with protection against phishing, spam and spoofing, enforced multi-factor sign-in and, where needed, encryption. Plain free email lacks most of these controls. See our [business email guide](/business-email)."
       }
     ],
     "related": [
@@ -1322,10 +1445,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/business-email",
         "label": "Business email in India: Microsoft 365 vs Google Workspace vs Zoho Mail"
+      },
+      {
+        "href": "/google-workspace",
+        "label": "Google Workspace plans"
       }
     ],
-    "title": "Email Security in India – FortiMail & Defender for Office 365 | Quote & Guide",
-    "description": "Email security for Indian businesses: Fortinet FortiMail and Microsoft Defender for Office 365 compared, quoted per mailbox with a GST invoice. Get a quote.",
+    "title": "Email Security India – Secure Business Email | TechZoid",
+    "description": "Email security for Indian businesses: FortiMail and Defender for Office 365 compared for secure business email. GST invoice supplied. Get a quote today.",
     "brands": [
       "fortinet",
       "microsoft"
@@ -1474,6 +1601,26 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/zero-trust-network-access",
         "label": "Zero trust network access"
+      },
+      {
+        "href": "/brands/fortinet",
+        "label": "Fortinet FortiGate firewalls"
+      },
+      {
+        "href": "/brands/sonicwall",
+        "label": "SonicWall TZ and NSa firewalls"
+      },
+      {
+        "href": "/brands/sophos",
+        "label": "Sophos firewall and Intercept X"
+      },
+      {
+        "href": "/brands/cisco",
+        "label": "Cisco Meraki and Secure Firewall"
+      },
+      {
+        "href": "/blog/how-to-choose-business-firewall-hardware-india",
+        "label": "Choosing firewall hardware, step by step"
       }
     ],
     "title": "Firewall Hardware India – Fortinet, Sophos | TechZoid",
@@ -1744,6 +1891,18 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "href": "/blog/hidden-cost-of-unused-software-licences",
         "label": "The hidden cost of unused software licences"
+      },
+      {
+        "href": "/blog/best-video-editing-software-for-business-india",
+        "label": "Choosing video editing software for a company"
+      },
+      {
+        "href": "/products/adobe-premiere-pro-teams",
+        "label": "Premiere Pro for Teams"
+      },
+      {
+        "href": "/products/adobe-after-effects-teams",
+        "label": "After Effects for Teams"
       }
     ],
     "title": "Video Editing Software India – Premiere Pro | TechZoid",

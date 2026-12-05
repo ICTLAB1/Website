@@ -1,0 +1,106 @@
+{
+  "seoTitle": "Google Workspace Business Plus – India Quote | TechZoid",
+  "seoDescription": "Google Workspace Business Plus in India: 5 TB pooled storage, 500-person Meet and advanced device management. GST invoice supplied. Get a quote today.",
+  "h1": "Google Workspace Business Plus",
+  "subheading": "Quoted on request, with a GST invoice",
+  "whatIs": "Google Workspace Business Plus is the top Business plan. Google lists 5 TB of pooled storage per user, Meet video meetings of up to 500 participants and Advanced endpoint management for company devices.\n\nIt is sold for up to 300 users. TechZoid is a Google Workspace partner and quotes Business Plus on request; the price depends on the number of users and the term.",
+  "features": [
+    "Custom business email on your own domain, with phishing and spam protection",
+    "5 TB of pooled storage per user, according to Google's plan comparison",
+    "Meet video meetings with up to 500 participants",
+    "Advanced endpoint management for company devices",
+    "Everything in Business Standard",
+    "2-step verification, group-based policy controls and the Advanced Protection Program",
+    "Up to 300 users on this plan"
+  ],
+  "intro": "Google Workspace Business Plus is quoted on request. We show no price because it depends on the number of users and the term. Send your user count and domain through the quote button and we reply with a written quotation, with the GST position stated.\n\nBusiness Plus suits organisations that outgrow Business Standard on storage, meeting size or device management but do not yet need Enterprise. It can be bought for up to 300 users.\n\nTechZoid is a Google Workspace partner. We quote all four plans, and we migrate mail in both directions between Google Workspace, Microsoft 365 and Zoho.",
+  "included": "From Google's plan comparison, Business Plus includes everything in Business Standard and:\n\n- 5 TB of pooled storage per user\n- Meet with up to 500 participants\n- Advanced endpoint management, where Business Starter and Business Standard have Fundamental\n\nFeatures that Google reserves for Enterprise, such as data loss prevention, context-aware access, S/MIME encryption, enterprise data regions and enterprise endpoint management, are not in Business Plus. If you need them, look at [Enterprise](/products/google-workspace-enterprise). Check Google's current comparison before you decide.",
+  "whoFor": "**A good fit:**\n\n- Organisations with heavy storage needs, such as design, media or document-heavy teams\n- Companies that hold large internal meetings or webinars\n- IT teams that want more control over company devices than Fundamental management gives\n- Firms with fewer than 300 users that want the most capable Business plan\n\n**Look at another plan when:**\n\n- Smaller meetings and less storage are enough: [Business Standard](/products/google-workspace-business-standard)\n- You have more than 300 users or need data loss prevention and S/MIME: [Enterprise](/products/google-workspace-enterprise)",
+  "vs": {
+    "alternative": "Google Workspace Enterprise",
+    "alternativeSlug": "google-workspace-enterprise",
+    "intro": "Plus and Enterprise share 5 TB of pooled storage per user as a starting point. Enterprise adds security, governance and support features and removes the 300-user limit.",
+    "rows": [
+      {
+        "label": "Pooled storage per user",
+        "thisProduct": "5 TB",
+        "alternative": "5 TB, with the option to upgrade for more"
+      },
+      {
+        "label": "Meet participants",
+        "thisProduct": "Up to 500",
+        "alternative": "Up to 1,000, with in-domain live streaming"
+      },
+      {
+        "label": "Endpoint management",
+        "thisProduct": "Advanced",
+        "alternative": "Enterprise"
+      },
+      {
+        "label": "Data loss prevention",
+        "thisProduct": "No",
+        "alternative": "Yes"
+      },
+      {
+        "label": "S/MIME encryption",
+        "thisProduct": "No",
+        "alternative": "Yes"
+      },
+      {
+        "label": "Maximum users",
+        "thisProduct": "300",
+        "alternative": "No minimum or maximum"
+      },
+      {
+        "label": "Price",
+        "thisProduct": "Quoted on request",
+        "alternative": "Quoted on request"
+      }
+    ],
+    "verdict": "Choose Plus when you need storage and larger meetings. Choose [Enterprise](/products/google-workspace-enterprise) when you need data loss prevention, S/MIME, enterprise data regions or more than 300 users."
+  },
+  "licensingHeading": "Licensing, billing and quotation",
+  "licensing": "Business Plus is licensed per user and can be bought for up to 300 users. Each person who needs the Workspace services needs a licence.\n\nGoogle's pricing page describes a flexible plan and a one-year commitment. TechZoid confirms the billing terms for your purchase on the written quotation, with the GST position and the invoice details. Give us your user count, domain, current mail system and preferred term.",
+  "sysreq": "- Works in a current web browser; Google provides mobile apps\n- Drive for desktop is available for files on a computer\n- Advanced endpoint management applies to devices you enrol; ask us how to plan the enrolment\n- Confirm supported browsers and devices on Google's pages",
+  "faqs": [
+    {
+      "question": "What does Google Workspace Business Plus include?",
+      "answer": "Everything in Business Standard plus 5 TB of pooled storage per user, Meet meetings of up to 500 participants and Advanced endpoint management, per Google's plan comparison."
+    },
+    {
+      "question": "What is the Google Workspace Business Plus price in India?",
+      "answer": "It is quoted on request, so no price is shown. The price depends on the number of users and the term. Use the quote button with your user count and domain."
+    },
+    {
+      "question": "What is the difference between Business Plus and Enterprise?",
+      "answer": "Enterprise adds data loss prevention, context-aware access, S/MIME encryption, enterprise data regions, Cloud Identity Premium, enterprise endpoint management and enhanced support, and has no user limit. Business Plus is limited to 300 users."
+    },
+    {
+      "question": "How many users can Business Plus have?",
+      "answer": "Google sells Business Plus for a maximum of 300 users."
+    },
+    {
+      "question": "Can you migrate us to Google Workspace?",
+      "answer": "Yes, from Microsoft 365, Zoho Mail or other mail, and the other way too. See our [email migration service](/services/email-migration)."
+    },
+    {
+      "question": "Do you provide a GST invoice?",
+      "answer": "Yes. The written quotation states the GST position and the purchase comes with a GST invoice."
+    }
+  ],
+  "related": [
+    "google-workspace-business-standard",
+    "google-workspace-enterprise",
+    "google-workspace-business-starter",
+    "microsoft-365-business-premium",
+    "zoho-workplace"
+  ],
+  "slug": "google-workspace-business-plus",
+  "displayName": "Google Workspace Business Plus",
+  "ownFaqsOnly": true,
+  "needsVerification": [
+    "Source: Google Workspace pricing and edition comparison pages (workspace.google.com/pricing and workspace.google.com/compare-editions), read 5 Dec 2026.",
+    "Plan limits and features are quoted only from those two Google pages; recheck before publishing if Google changes a plan.",
+    "No price is stated: Google Workspace is quoted on request."
+  ]
+}

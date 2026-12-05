@@ -1,0 +1,101 @@
+{
+  "seoTitle": "Google Workspace Business Standard – India Quote | TechZoid",
+  "seoDescription": "Google Workspace Business Standard in India: 2 TB pooled storage per user and Meet recordings. Quoted on request. GST invoice supplied. Get a quote today.",
+  "h1": "Google Workspace Business Standard",
+  "subheading": "Quoted on request, with a GST invoice",
+  "whatIs": "Google Workspace Business Standard is the middle business plan. It keeps everything in Business Starter and adds more storage and larger meetings: Google lists 2 TB of pooled storage per user and Meet video meetings of up to 150 participants.\n\nIt also adds features that Business Starter lacks in Google's comparison, such as saving meeting recordings to Drive and appointment booking pages. TechZoid is a Google Workspace partner and quotes Business Standard on request.",
+  "features": [
+    "Custom business email on your own domain, with phishing and spam protection",
+    "2 TB of pooled storage per user, according to Google's plan comparison",
+    "Meet video meetings with up to 150 participants, with recordings saved to Drive",
+    "Appointment booking pages in Calendar",
+    "Fuller Gemini features than Business Starter, per Google's comparison",
+    "2-step verification, group-based policy controls and fundamental endpoint management",
+    "Up to 300 users on this plan"
+  ],
+  "intro": "Google Workspace Business Standard is quoted on request. The amount depends on the number of users and the term, so we do not show a price here. Send us your user count and domain and we reply with a written quotation, with the GST position stated.\n\nBusiness Standard is the plan many growing teams choose once 30 GB of storage per person stops being enough or when they start recording meetings. It is sold for up to 300 users.\n\nTechZoid is a Google Workspace partner and quotes all four plans. We also migrate mail in both directions: to Google Workspace from Microsoft 365, Zoho Mail or other mail, and from Google Workspace to Microsoft 365 or Zoho.",
+  "included": "From Google's plan comparison, Business Standard includes everything in Business Starter and:\n\n- 2 TB of pooled storage per user, shared across the organisation\n- Meet with up to 150 participants, and meeting recordings saved to Drive\n- Appointment booking pages in Calendar\n- Studio Sound noise cancellation and Adaptive Audio in Meet\n- Gemini in Docs, Sheets, Slides and Drive, which Google lists as not supported on Business Starter\n\nIt keeps Fundamental endpoint management, the same as Business Starter. Advanced endpoint management starts at [Business Plus](/products/google-workspace-business-plus). Google changes features over time, so confirm the current comparison before you decide.",
+  "whoFor": "**A good fit:**\n\n- Teams that record meetings or hold calls with larger groups\n- Offices that store many files, scans or media in Drive\n- Companies that want a single plan for most staff\n- Organisations moving from Microsoft 365 or Zoho that need more than Business Starter offers\n\n**Look at another plan when:**\n\n- Storage and email are all you need: [Business Starter](/products/google-workspace-business-starter)\n- You need advanced endpoint management and larger meetings: [Business Plus](/products/google-workspace-business-plus)\n- You need more than 300 users or enterprise security controls: [Enterprise](/products/google-workspace-enterprise)",
+  "vs": {
+    "alternative": "Google Workspace Business Plus",
+    "alternativeSlug": "google-workspace-business-plus",
+    "intro": "Standard and Plus differ mainly in storage, meeting size and endpoint management, according to Google's comparison.",
+    "rows": [
+      {
+        "label": "Pooled storage per user",
+        "thisProduct": "2 TB",
+        "alternative": "5 TB"
+      },
+      {
+        "label": "Meet participants",
+        "thisProduct": "Up to 150",
+        "alternative": "Up to 500"
+      },
+      {
+        "label": "Endpoint management",
+        "thisProduct": "Fundamental",
+        "alternative": "Advanced"
+      },
+      {
+        "label": "Meeting recordings saved to Drive",
+        "thisProduct": "Yes",
+        "alternative": "Yes"
+      },
+      {
+        "label": "Maximum users",
+        "thisProduct": "300",
+        "alternative": "300"
+      },
+      {
+        "label": "Price",
+        "thisProduct": "Quoted on request",
+        "alternative": "Quoted on request"
+      }
+    ],
+    "verdict": "Choose Standard for most growing teams. Choose [Business Plus](/products/google-workspace-business-plus) when you hold large meetings, need much more storage or want advanced management of company devices."
+  },
+  "licensingHeading": "Licensing, billing and quotation",
+  "licensing": "Business Standard is licensed per user and can be bought for up to 300 users. Each person who needs a mailbox and the Workspace apps needs a licence.\n\nGoogle's pricing page describes a flexible plan and a one-year commitment. We confirm the billing terms for your purchase on the written quotation, with the GST position and invoice details. If your account mixes plans, tell us who needs which, and we quote each group.\n\nSend the number of users, your domain, your current mail system and the term you prefer. We do not show a price on this page because those answers decide it.",
+  "sysreq": "- Works in a current web browser; Google provides mobile apps for phones and tablets\n- Drive for desktop is available for working with files on a computer\n- Confirm supported browsers and devices on Google's pages\n- Moving from another mail system needs a plan for DNS records, shared mailboxes and Drive sharing; we run the migration with you",
+  "faqs": [
+    {
+      "question": "What does Google Workspace Business Standard include?",
+      "answer": "Everything in Business Starter plus 2 TB of pooled storage per user, Meet meetings of up to 150 participants with recordings saved to Drive, appointment booking pages and more Gemini features, per Google's comparison."
+    },
+    {
+      "question": "What is the Google Workspace Business Standard price in India?",
+      "answer": "It is quoted on request. The price depends on the number of users and the term, so none is shown here. Send the quote request with your user count and domain."
+    },
+    {
+      "question": "What is the difference between Business Starter and Business Standard?",
+      "answer": "Mainly storage (30 GB against 2 TB per user), meeting size (100 against 150 participants) and features such as meeting recordings and appointment booking pages. See the comparison table on this page."
+    },
+    {
+      "question": "Is the storage per user or shared?",
+      "answer": "Google describes it as flexible pooled storage per user, shared across the organisation. Each user adds their allowance to the shared pool."
+    },
+    {
+      "question": "Can we mix plans in one organisation?",
+      "answer": "Ask us for your case. We quote each group of users on the plan it needs and confirm what Google allows for your account."
+    },
+    {
+      "question": "Can you migrate us from Microsoft 365 or Zoho?",
+      "answer": "Yes, in both directions. We move mail, calendar and contacts, and we plan Drive and SharePoint sharing carefully. See [email migration](/services/email-migration)."
+    }
+  ],
+  "related": [
+    "google-workspace-business-starter",
+    "google-workspace-business-plus",
+    "google-workspace-enterprise",
+    "microsoft-365-business-standard",
+    "zoho-workplace"
+  ],
+  "slug": "google-workspace-business-standard",
+  "displayName": "Google Workspace Business Standard",
+  "ownFaqsOnly": true,
+  "needsVerification": [
+    "Source: Google Workspace pricing and edition comparison pages (workspace.google.com/pricing and workspace.google.com/compare-editions), read 5 Dec 2026.",
+    "Plan limits and features are quoted only from those two Google pages; recheck before publishing if Google changes a plan.",
+    "No price is stated: Google Workspace is quoted on request."
+  ]
+}

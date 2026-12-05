@@ -446,6 +446,11 @@
   "faq"
  ],
  "newProducts": [
+  "google-workspace-business-starter",
+  "google-workspace-business-standard",
+  "google-workspace-business-plus",
+  "google-workspace-enterprise",
+  "seqrite-endpoint-security",
   "microsoft-365-personal",
   "microsoft-365-family",
   "microsoft-office-home-2024",
@@ -488,6 +493,7 @@
   "top-firewall-brands-india-fortinet-sophos-sonicwall-cisco"
  ],
  "newRoutes": [
+  "/google-workspace",
   "/business-email",
   "/firewall-security",
   "/business-laptops",

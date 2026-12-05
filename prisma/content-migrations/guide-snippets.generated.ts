@@ -78,6 +78,54 @@ export const GUIDE_SNIPPETS: Record<string, { whatIs: string; features: string[]
       "Named-user annual subscription"
     ]
   },
+  "google-workspace-business-plus": {
+    "whatIs": "Google Workspace Business Plus is the top Business plan. Google lists 5 TB of pooled storage per user, Meet video meetings of up to 500 participants and Advanced endpoint management for company devices.\n\nIt is sold for up to 300 users. TechZoid is a Google Workspace partner and quotes Business Plus on request; the price depends on the number of users and the term.",
+    "features": [
+      "Custom business email on your own domain, with phishing and spam protection",
+      "5 TB of pooled storage per user, according to Google's plan comparison",
+      "Meet video meetings with up to 500 participants",
+      "Advanced endpoint management for company devices",
+      "Everything in Business Standard",
+      "2-step verification, group-based policy controls and the Advanced Protection Program",
+      "Up to 300 users on this plan"
+    ]
+  },
+  "google-workspace-business-standard": {
+    "whatIs": "Google Workspace Business Standard is the middle business plan. It keeps everything in Business Starter and adds more storage and larger meetings: Google lists 2 TB of pooled storage per user and Meet video meetings of up to 150 participants.\n\nIt also adds features that Business Starter lacks in Google's comparison, such as saving meeting recordings to Drive and appointment booking pages. TechZoid is a Google Workspace partner and quotes Business Standard on request.",
+    "features": [
+      "Custom business email on your own domain, with phishing and spam protection",
+      "2 TB of pooled storage per user, according to Google's plan comparison",
+      "Meet video meetings with up to 150 participants, with recordings saved to Drive",
+      "Appointment booking pages in Calendar",
+      "Fuller Gemini features than Business Starter, per Google's comparison",
+      "2-step verification, group-based policy controls and fundamental endpoint management",
+      "Up to 300 users on this plan"
+    ]
+  },
+  "google-workspace-business-starter": {
+    "whatIs": "Google Workspace Business Starter is the entry plan of Google's business suite. It gives each person a custom business email address on your own domain, with Calendar, Chat, Meet, and Docs, Sheets, Slides and Vids in the browser.\n\nGoogle lists 30 GB of pooled storage per user and video meetings of up to 100 participants on this plan. TechZoid is a Google Workspace partner and quotes Business Starter on request; the price depends on the number of users and the term.",
+    "features": [
+      "Custom business email on your own domain, with phishing and spam protection and no ads",
+      "30 GB of pooled storage per user, according to Google's plan comparison",
+      "Google Meet video meetings with up to 100 participants",
+      "Calendar, Chat, and Docs, Sheets, Slides and Vids",
+      "2-step verification and group-based policy controls for administrators",
+      "Fundamental endpoint management for company devices",
+      "Up to 300 users on this plan"
+    ]
+  },
+  "google-workspace-enterprise": {
+    "whatIs": "Google Workspace Enterprise is the plan for larger organisations and for teams with stricter security and governance needs. Google lists 5 TB of pooled storage per user, with the option to upgrade for more, Meet video meetings of up to 1,000 participants with in-domain live streaming, and no minimum or maximum number of users.\n\nIts extra controls include data loss prevention, context-aware access, S/MIME encryption, enterprise data regions and enterprise endpoint management. TechZoid is a Google Workspace partner and quotes Enterprise on request.",
+    "features": [
+      "Everything in Business Plus",
+      "No minimum or maximum number of users",
+      "Secure custom business email with S/MIME encryption",
+      "Data loss prevention (DLP) and context-aware access",
+      "Enterprise data regions and Cloud Identity Premium",
+      "Enterprise endpoint management",
+      "AI classification for Google Drive, and Enhanced Support for faster responses on critical issues"
+    ]
+  },
   "microsoft-365-business-basic": {
     "whatIs": "Microsoft 365 Business Basic is Microsoft's entry business plan. It gives each person a business email address on your own domain, Microsoft Teams for chat and meetings, SharePoint for shared files and 1 TB of OneDrive storage.\n\nStaff use Word, Excel, PowerPoint and Outlook through the web and mobile apps. The installed desktop versions of those apps are not included; they start at Business Standard. Basic suits organisations of up to 300 seats whose people mainly need email, meetings and shared files.",
     "features": [
@@ -158,6 +206,17 @@ export const GUIDE_SNIPPETS: Record<string, { whatIs: string; features: string[]
       "Architecture, structure and MEP tools in one application",
       "Shared model for coordination between disciplines",
       "Named-user annual subscription"
+    ]
+  },
+  "seqrite-endpoint-security": {
+    "whatIs": "Seqrite is a business security brand. Its endpoint range protects computers and servers against malware, ransomware and other threats, and lets an administrator manage every protected device from a central console. People also search for it as Seqrite antivirus.\n\nSeqrite's own pages describe three related products: Seqrite Endpoint Protection, which is managed from your own server, Seqrite Endpoint Protection Cloud, which is managed from a cloud console, and Seqrite EDR, which adds detection and response. TechZoid quotes Seqrite on request, by number of devices and term.",
+    "features": [
+      "Machine-learning threat detection against malware and ransomware, which Seqrite describes as powered by GoDeep.AI",
+      "Central management of all protected devices from one console",
+      "Device control, to limit what can be connected to a computer",
+      "Data loss prevention and asset management, per Seqrite's pages",
+      "Cloud-managed edition, with automatic upgrades",
+      "EDR for detecting and responding to suspicious activity, in on-premise and cloud-native versions"
     ]
   }
 };

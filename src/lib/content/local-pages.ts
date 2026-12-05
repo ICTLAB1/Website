@@ -135,9 +135,9 @@ After you confirm, we deliver the licences digitally and can set up the tenant r
 
   "autodesk-reseller-delhi": {
     slug: "autodesk-reseller-delhi",
-    title: "Autodesk Reseller in Delhi – AutoCAD & Revit | TechZoid",
+    title: "Autodesk Reseller in Delhi – Partner Locator | TechZoid",
     description:
-      "AutoCAD, Revit, Civil 3D and AEC Collection for architects and engineers in Delhi NCR. Written quotes, renewals and a GST invoice on every order.",
+      "Autodesk reseller in Delhi NCR for AutoCAD, Revit, Civil 3D and AEC Collection. Written quotes, renewals, GST invoice on every order. Get a quote today.",
     h1: "Autodesk reseller in Delhi for AutoCAD, Revit and Civil 3D",
     subheading:
       "Named-user subscriptions and renewals for architecture, engineering and drafting offices in Delhi NCR.",
@@ -192,14 +192,14 @@ Installation and account set-up can be done remotely, or we can visit your studi
     ],
     faqs: [
       {
+        question: "How do I find an Autodesk reseller or partner near me in Delhi?",
+        answer:
+          "Autodesk lists its partners on its own website, and any reseller can confirm its authorisation on request. TechZoid is an Autodesk reseller serving Delhi NCR, with quotations, renewals and a GST invoice by phone and email. Send us your requirement for a quote.",
+      },
+      {
         question: "Is AutoCAD LT enough for our drafting team?",
         answer:
           "If the team only produces 2D drawings and details, usually yes. If anyone needs 3D modelling, customisation or the specialised toolsets, they need full AutoCAD. Many offices run a mix of both.",
-      },
-      {
-        question: "Can we buy a few seats now and add more later?",
-        answer:
-          "Yes. Subscriptions are per named user, so you can start with the seats a project needs and add people as it grows. Tell us your timeline and we will quote in stages.",
       },
       {
         question: "Can a licence be moved to another person when a colleague leaves?",

@@ -128,6 +128,10 @@
   {
    "question": "What documents do I need to buy BIM software for my company?",
    "answer": "Ask for a written quotation, which fixes the price. You can order against a purchase order and we issue a GST invoice at 18% GST. We help with activation and with assigning each seat to a named user. Priced-on-request products always need a quotation first."
+  },
+  {
+   "question": "What is BIM architecture software?",
+   "answer": "BIM, or building information modelling, software builds a building as a model of real objects, such as walls and beams, each carrying data. Plans, sections and schedules are generated from the model. [Revit](/products/revit) is the best-known BIM tool for architects."
   }
  ],
  "related": [
@@ -158,6 +162,14 @@
   {
    "href": "/blog/autocad-subscription-versus-the-alternatives",
    "label": "AutoCAD subscription versus the alternatives"
+  },
+  {
+   "href": "/aec-collection",
+   "label": "Autodesk AEC Collection pricing"
+  },
+  {
+   "href": "/products/autodesk-navisworks-simulate",
+   "label": "Navisworks for model review"
   }
  ],
  "needsVerification": [

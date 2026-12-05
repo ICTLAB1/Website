@@ -1,3 +1,4 @@
+import { AnswerBlock } from "@/components/marketing/answer-block";
 import Link from "next/link";
 
 import { PartnerShowcase } from "@/components/marketing/partner-showcase";
@@ -51,6 +52,7 @@ export async function LocalPageView({ page }: { page: LocalPage }) {
           Last updated <time dateTime={LOCAL_PAGES_UPDATED}>{formatDate(new Date(LOCAL_PAGES_UPDATED))}</time>
         </p>
         <Markdown body={page.intro} className="prose-content mt-5 text-[18.5px]" />
+          <AnswerBlock path={`/${page.slug}`} inline />
       </header>
 
       <div className="mt-6 max-w-3xl">

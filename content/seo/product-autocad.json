@@ -64,7 +64,7 @@
  "sysreq": "- Windows is the usual platform for an office drafting seat; confirm macOS availability and the toolsets you need before planning hardware\n- 3D work and large drawings need more memory and a better graphics card than plain 2D drafting\n- A single named user may install on several machines but sign in on one at a time\n- Confirm current system requirements on Autodesk's published page before buying hardware, as they change between releases",
  "faqs": [
   {
-   "question": "How much does AutoCAD cost in India?",
+   "question": "How much does AutoCAD software cost in India?",
    "answer": "AutoCAD costs {{annual:autocad}} excluding GST, or {{gst:autocad}} per year including 18% GST. AutoCAD LT, the 2D version, is {{annual:autocad-lt}}. Prices are indicative until a written quotation fixes them."
   },
   {
@@ -92,7 +92,8 @@
   "autocad-lt",
   "revit",
   "aec-collection",
-  "autocad-revit-lt-suite"
+  "autocad-revit-lt-suite",
+  "autodesk-civil-3d"
  ],
  "needsVerification": [
   "Platform support (Windows and macOS) and the web and mobile apps are not in site facts; page tells reader to confirm.",

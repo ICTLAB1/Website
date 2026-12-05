@@ -309,7 +309,7 @@ export const services: ServiceSeed[] = [
       { step: 5, title: "Recovery documentation", description: "Written recovery procedures for each system, in enough detail to be followed under pressure." },
       { step: 6, title: "Restore testing", description: "Scheduled tests with documented results, performed by someone who did not build the system." },
     ],
-    technologies: ["Veeam", "Azure Backup", "Microsoft 365 Backup", "Azure Site Recovery", "Immutable object storage"],
+    technologies: ["Azure Backup", "Microsoft 365 Backup", "Azure Site Recovery", "Immutable object storage"],
     displayOrder: 40,
     featured: true,
     faqs: [

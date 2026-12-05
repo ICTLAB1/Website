@@ -82,6 +82,10 @@
   {
    "question": "Do you help with activation and invoicing?",
    "answer": "TechZoid issues a GST invoice on every order, with 18% GST on software, and input credit is usually claimable by GST-registered buyers. We also help with activation and with assigning licences to users and machines."
+  },
+  {
+   "question": "What is Office LTSC 2024, and how is it different from Microsoft 365?",
+   "answer": "Office LTSC 2024 is Microsoft's long-term servicing channel edition of the core Office apps, available through volume licensing. According to Microsoft, it receives no feature updates after launch and has five years of mainstream support, whereas Microsoft 365 Apps keep receiving new features. Choose LTSC when a fixed version suits regulated or locked-down machines."
   }
  ],
  "related": [

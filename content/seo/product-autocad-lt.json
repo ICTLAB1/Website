@@ -64,7 +64,7 @@
  "sysreq": "- Windows is the usual platform for an office drafting seat; confirm macOS availability for LT before planning Mac hardware\n- A modern business-class PC with an SSD is comfortable for 2D work, since LT is lighter than 3D or BIM products\n- A single named user may install on several machines but sign in on one at a time\n- Confirm current system requirements on Autodesk's published page before buying hardware, as they change between releases",
  "faqs": [
   {
-   "question": "How much does AutoCAD LT cost in India?",
+   "question": "How much does AutoCAD LT software cost in India?",
    "answer": "AutoCAD LT costs {{annual:autocad-lt}} excluding GST, or {{gst:autocad-lt}} per year including 18% GST. Full AutoCAD is {{annual:autocad}}. Prices are indicative until a written quotation fixes them."
   },
   {
