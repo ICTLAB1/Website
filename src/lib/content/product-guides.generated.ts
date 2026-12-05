@@ -1490,6 +1490,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "The price in our catalogue is for the annual commitment, billed yearly, and the monthly figure on this page is that price divided by 12 for comparison. Basic is also sold on a monthly term at a higher rate; ask for a written quotation to compare the two."
       },
       {
+        "question": "Do I get a GST invoice?",
+        "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
+      },
+      {
         "question": "Does Microsoft 365 Business Basic include the Office apps?",
         "answer": "It includes the web and mobile versions of Word, Excel, PowerPoint and Outlook. It does not include the installed desktop versions. Those come with Business Standard and Business Premium."
       },
@@ -1498,16 +1502,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "Yes. It includes Exchange-based business email, so you can use addresses on your own domain once the domain is added and verified in Microsoft 365 and the DNS records are set correctly."
       },
       {
-        "question": "How much OneDrive storage does Business Basic include?",
-        "answer": "Microsoft's current business plan comparison lists 1 TB of OneDrive per user for Business Basic. Storage entitlements can change, so we confirm the current service description before you commit."
-      },
-      {
         "question": "Does Business Basic include Microsoft Teams?",
         "answer": "It depends on the exact product, the country and whether the offer is a Teams-included or Teams-excluded version. We check the exact product name on the current price list before we quote, and never assume Teams is included."
-      },
-      {
-        "question": "Can I mix Basic and Standard in one organisation?",
-        "answer": "Yes. Licences are assigned per user, so one tenant can hold several plans. Many organisations give Basic to frontline staff and Standard to office staff."
       }
     ],
     "related": [
@@ -1707,6 +1703,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "The price in our catalogue is for the annual commitment, billed yearly, and the monthly figure on this page is that price divided by 12 for comparison. Standard is also sold on a monthly term at a higher rate; ask for a written quotation to compare the two."
       },
       {
+        "question": "Do I get a GST invoice?",
+        "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
+      },
+      {
         "question": "What is the difference between Business Basic and Business Standard?",
         "answer": "Standard adds the installed desktop versions of Word, Excel, PowerPoint and Outlook. Basic has the web and mobile versions only. Email, Teams, SharePoint and 1 TB of OneDrive are the same."
       },
@@ -1715,16 +1715,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "Microsoft's business comparison generally lets each licensed user install the apps on up to five PCs or Macs, five tablets and five phones. The licence belongs to the user: it is not a licence for five different people."
       },
       {
-        "question": "Does Business Standard include Publisher?",
-        "answer": "Do not count on it. Microsoft has announced that Publisher reaches end of life in October 2026, so we do not offer it as an included app. For layout work, use Word or PowerPoint or a third-party layout tool. Check Microsoft's current announcement before you plan around it."
-      },
-      {
         "question": "What is the difference between Business Standard and Business Premium?",
         "answer": "The applications and services are the same. Premium adds Intune device management, Entra ID P1 conditional access, Defender for Office 365 Plan 1 and Azure Information Protection labelling."
-      },
-      {
-        "question": "Is Business Standard a one-time purchase?",
-        "answer": "No, it is a subscription, billed yearly in our catalogue. If you want a one-time, fixed version of Office instead, see [Office LTSC Professional Plus 2024](/products/microsoft-office-ltsc-professional-plus-2024)."
       }
     ],
     "related": [
@@ -1908,16 +1900,12 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "No. It is a home plan and is not licensed for business use. A company should use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium)."
       },
       {
-        "question": "What happens to the apps if Microsoft 365 Personal expires?",
-        "answer": "After the grace period, editing and the subscription benefits are switched off. You can usually still open and print files, but you need to renew, or move to a suitable licence, to edit again. A lapse can also change OneDrive storage and affect syncing and uploads."
-      },
-      {
         "question": "Can I pay monthly?",
         "answer": "Microsoft sells its home plans on monthly and yearly billing, and the choice is confirmed on the quotation. Ask for both when you send the enquiry form so you can compare them."
       },
       {
-        "question": "Can I move a Microsoft 365 subscription to another country?",
-        "answer": "Country and region limits can apply to subscriptions, payment methods and redemption. A subscription bought in one country may not be redeemable or manageable in another. Check Microsoft's current country-change guidance before you buy."
+        "question": "Do I get a GST invoice?",
+        "answer": "Yes. TechZoid issues a GST invoice on every order. Because the home plan is meant for personal use, note that a company should buy a Business plan instead; ask through the [enquiry form](/enquiry)."
       }
     ],
     "related": [

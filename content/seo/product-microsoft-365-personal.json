@@ -68,16 +68,12 @@
    "answer": "No. It is a home plan and is not licensed for business use. A company should use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium)."
   },
   {
-   "question": "What happens to the apps if Microsoft 365 Personal expires?",
-   "answer": "After the grace period, editing and the subscription benefits are switched off. You can usually still open and print files, but you need to renew, or move to a suitable licence, to edit again. A lapse can also change OneDrive storage and affect syncing and uploads."
-  },
-  {
    "question": "Can I pay monthly?",
    "answer": "Microsoft sells its home plans on monthly and yearly billing, and the choice is confirmed on the quotation. Ask for both when you send the enquiry form so you can compare them."
   },
   {
-   "question": "Can I move a Microsoft 365 subscription to another country?",
-   "answer": "Country and region limits can apply to subscriptions, payment methods and redemption. A subscription bought in one country may not be redeemable or manageable in another. Check Microsoft's current country-change guidance before you buy."
+   "question": "Do I get a GST invoice?",
+   "answer": "Yes. TechZoid issues a GST invoice on every order. Because the home plan is meant for personal use, note that a company should buy a Business plan instead; ask through the [enquiry form](/enquiry)."
   }
  ],
  "related": [
