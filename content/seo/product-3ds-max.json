@@ -51,6 +51,10 @@
  "sysreq": "- Windows 11 and Windows 10, 64-bit only\n- A GPU with 4 GB VRAM or more is recommended\n- 32 GB RAM is recommended for large scenes\n- Fast SSD storage and a strong processor help with scene loading and simulation, though rendering performance depends on the renderer you use\n- Confirm current requirements on Autodesk's published page before buying hardware",
  "faqs": [
   {
+   "question": "How is 3ds Max licensed for large teams?",
+   "answer": "3ds Max is licensed per named user: a subscription belongs to one person and can be reassigned when they leave. Each named user can install on several machines and sign in on one at a time. A large team counts seats by person, not by workstation. The annual price is {{annual:3ds-max}} excluding GST; send us the team size and we quote the seats together."
+  },
+  {
    "question": "Can 3ds Max open our Revit files directly?",
    "answer": "The catalogue lists interoperability with Revit, AutoCAD and Inventor files, which is why architectural practices license it alongside those tools. Expect some clean-up of materials and geometry after import. Ask your visualisation lead to test a typical project file before you commit to a workflow."
   },
@@ -85,5 +89,7 @@
   "Statement that import from Revit needs some clean-up of materials/geometry (general knowledge).",
   "Existence and contents of the Media & Entertainment Collection beyond its catalogue slug; page only says to ask for a quotation.",
   "Maya leaning toward characters/VFX and 3ds Max toward visualisation (general positioning plus site facts)."
- ]
+ ],
+ "seoTitle": "3ds Max Licensing for Large Teams – India | TechZoid",
+ "seoDescription": "3ds Max licensing for large teams in India: named-user price excl. GST, how studios count seats, and a same-day quote with a GST invoice from our Delhi team."
 }

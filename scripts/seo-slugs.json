@@ -468,7 +468,9 @@
   "sonicwall-sma-series-secure-mobile-access",
   "cisco-ucs-c-series-rack-servers",
   "cisco-nexus-9000-series-switches",
-  "cisco-mds-9100-series-multilayer-fabric-switches"
+  "cisco-mds-9100-series-multilayer-fabric-switches",
+  "microsoft-365-apps-for-business",
+  "microsoft-365-f3"
  ],
  "newPosts": [
   "top-10-cloud-computing-services-india",

@@ -8,7 +8,7 @@
  * designation: this file never states a partner level of its own.
  */
 export type Answer = {
-  brand: "autodesk" | "microsoft" | "zoho" | "multi";
+  brand: "adobe" | "autodesk" | "microsoft" | "zoho" | "multi";
   answer: string;
   qas: Array<{ q: string; a: string }>;
   /** A price article the page links to, by blog slug. Shown only if that article is published. */
@@ -161,6 +161,72 @@ const ANSWERS: Record<string, Answer> = {
       { q: "What is the difference between the upgrade and a full licence?", a: "The upgrade moves a device that already has Windows 11 Home to Pro. A full Windows 11 Pro licence is for a device with no qualifying Windows licence, and is quoted on request." },
     ],
     guide: { slug: "windows-11-pro-upgrade-licence-price-in-india", label: "Windows licence cost in India: the full price guide" },
+  },
+  "/products/maya": {
+    brand: "autodesk",
+    answer:
+      "Autodesk Maya is 3D animation, modelling and effects software, licensed per named user. It costs {{annual:maya}} in India (1-year subscription), and it suits animation, VFX and games studios. A studio counts one seat per artist. TechZoid is {reseller}.",
+    qas: [],
+  },
+  "/products/3ds-max": {
+    brand: "autodesk",
+    answer:
+      "Autodesk 3ds Max is 3D modelling, rendering and visualisation software, licensed per named user. It costs {{annual:3ds-max}} in India (1-year subscription), and it suits visualisation, architecture and games teams. A large team counts one seat per person, not per workstation. TechZoid is {reseller}.",
+    qas: [],
+  },
+  "/products/aec-collection": {
+    brand: "autodesk",
+    answer:
+      "The Autodesk AEC Collection bundles Revit, AutoCAD, Civil 3D and other architecture, engineering and construction tools in one named-user subscription. It costs {{annual:aec-collection}} in India (1-year subscription), and it suits teams that use several of them. TechZoid is {reseller}.",
+    qas: [],
+  },
+  "/products/autodesk-civil-3d": {
+    brand: "autodesk",
+    answer:
+      "Autodesk Civil 3D is civil engineering design software for infrastructure and site design, licensed per named user. It costs {{annual:autodesk-civil-3d}} in India (1-year subscription), and it suits civil and infrastructure engineers. It is also part of the AEC Collection. TechZoid is {reseller}.",
+    qas: [],
+  },
+  "/products/adobe-acrobat-pro-teams": {
+    brand: "adobe",
+    answer:
+      "Adobe Acrobat Pro for Teams edits, signs and secures PDFs, with each seat assigned to a named user by an administrator. It costs {{annual:adobe-acrobat-pro-teams}} in India (1-year subscription). Before renewing, check seats in use, e-signature needs and the renewal date. TechZoid is {reseller}.",
+    qas: [],
+  },
+  "/products/windows-server-2025-standard": {
+    brand: "microsoft",
+    answer:
+      "Windows Server 2025 Standard is a core-licensed server operating system for physical or lightly virtualised hosts. A 2-core pack starts at {{price:windows-server-2025-standard}} excluding GST, and every user or device also needs a Client Access Licence. Standard covers two virtual machines per licensed host. TechZoid is {reseller}.",
+    qas: [],
+  },
+  "/products/windows-server-2025-datacenter": {
+    brand: "microsoft",
+    answer:
+      "Windows Server 2025 Datacenter is the core-licensed edition with unlimited virtual machines per licensed host, for heavily virtualised environments. A 2-core pack starts at {{price:windows-server-2025-datacenter}} excluding GST, and every user or device also needs a Client Access Licence. TechZoid is {reseller}.",
+    qas: [],
+  },
+  "/products/visio-plan-1": {
+    brand: "microsoft",
+    answer:
+      "Microsoft Visio Plan 1 is the web version of Visio, for creating and sharing professional diagrams in a browser, licensed per user. It costs {{annual:visio-plan-1}} in India (1-year subscription), against {{annual:visio-plan-2}} for Visio Plan 2, which adds the Visio desktop app. TechZoid is {reseller}.",
+    qas: [],
+  },
+  "/products/visio-plan-2": {
+    brand: "microsoft",
+    answer:
+      "Microsoft Visio Plan 2 gives each user the Visio web app and the Visio desktop app, with advanced diagram types and data linking. It costs {{annual:visio-plan-2}} in India (1-year subscription), against {{annual:visio-plan-1}} for Visio Plan 1, which is web only. TechZoid is {reseller}.",
+    qas: [],
+  },
+  "/products/autodesk-arnold": {
+    brand: "autodesk",
+    answer:
+      "Autodesk Arnold is a rendering engine that turns 3D scenes into final images using global illumination, licensed as an annual named-user subscription. It costs {{annual:autodesk-arnold}} in India (1-year subscription), and it suits studios that render animation and visual effects. TechZoid is {reseller}.",
+    qas: [],
+  },
+  "/products/autodesk-advance-steel": {
+    brand: "autodesk",
+    answer:
+      "Autodesk Advance Steel is 3D modelling software for steel detailing. We do not list a fixed price for it: contact us for current pricing and we reply with a written quotation including GST. Tell us how many detailers will use it and the term you need. TechZoid is {reseller}.",
+    qas: [],
   },
 };
 

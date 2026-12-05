@@ -55,16 +55,20 @@
    "answer": "The annual single-user subscription is {{price:aec-collection}} excluding GST, or {{gst:aec-collection}} with 18% GST. The website figure is indicative, and a written quotation fixes the price. Send us who uses which product and we will compare the collection against individual subscriptions. Ask us if you want it checked against your own team before you order."
   },
   {
+   "question": "Is the AEC Collection considered expensive?",
+   "answer": "It depends on how many of its products each person uses. On our catalogue prices the collection is {{annual:aec-collection}} per user excluding GST, while Revit alone is {{annual:revit}}, AutoCAD {{annual:autocad}} and Civil 3D {{annual:autodesk-civil-3d}}. For someone who needs all three, the collection is the lower figure; for someone who only models in Revit, a single product costs less than the collection."
+  },
+  {
+   "question": "What subscription options does the AEC Collection have?",
+   "answer": "Our catalogue lists the collection as an annual named-user subscription at {{annual:aec-collection}} excluding GST. If you need a different term or a team quantity, ask for a written quotation and we will confirm what is available for your order. A seat belongs to one person and can be reassigned when they leave."
+  },
+  {
    "question": "At what point does the collection make sense over single products?",
    "answer": "Our site's rule of thumb: at two products per user it is roughly break-even, and at three or more, or where occasional access to extra tools is needed, the collection tends to win. One product per user usually favours standalone subscriptions. We run the comparison on your actual usage."
   },
   {
    "question": "Does the AEC Collection include Navisworks?",
    "answer": "Yes. Navisworks Manage is listed in the collection for clash detection and coordination, and for many firms this is the single product that justifies it. Coordination problems found in the model are easier to resolve than those found on site. Ask us if you want it checked against your own team before you order."
-  },
-  {
-   "question": "Can I use every product on one Mac?",
-   "answer": "No. The catalogue notes that several products in the collection are Windows-only, and the collection lists Windows 11 and Windows 10 as supported systems. A team on Macs would need Windows workstations or virtual desktops. Check this before assigning seats. Ask us if you want it checked against your own team before you order."
   },
   {
    "question": "Can the collection seat be moved to another employee?",
@@ -85,5 +89,7 @@
   "Statement that Autodesk changes collection contents between releases (from blog-autodesk-aec-collection-explained.md; general)",
   "Blog lists additional products (Advance Steel, Forma, ReCap Pro) not in the catalogue; deliberately omitted, flag for human reconciliation",
   "Roughly-break-even-at-two-products rule from page-aec-collection.md"
- ]
+ ],
+ "seoTitle": "AEC Collection Pricing & Subscription India | TechZoid",
+ "seoDescription": "AEC Collection pricing in India: price per user excl. GST, what's included and whether it beats buying Revit and AutoCAD apart. Same-day quote, GST invoice."
 }
