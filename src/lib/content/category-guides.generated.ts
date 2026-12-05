@@ -577,6 +577,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "Do we get a GST invoice for business email?",
         "answer": "Yes. Every order is invoiced with 18% GST, and a GST-registered business can usually claim it as input credit. Give us your registered entity name and GSTIN before the invoice is raised."
+      },
+      {
+        "question": "What is business email hosting?",
+        "answer": "Business email hosting means your mailboxes live on a provider's servers and use your own domain, for example name@yourcompany.com, instead of a free address. The provider runs the servers, spam filtering and backups, and you pay per mailbox. Microsoft 365, Google Workspace and [Zoho Mail](/zoho-mail) are the three options we compare on this page."
+      },
+      {
+        "question": "Is free email enough for a company?",
+        "answer": "A free address works for a start-up's first week, but it has no company domain, no admin control over leavers, and usually no support or compliance tools. A paid business mailbox lets you add and remove users centrally, enforce multi-factor sign-in and keep the domain you print on invoices. Choose a plan on this page and we quote it with a GST invoice."
       }
     ],
     "related": [
@@ -601,8 +609,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "Microsoft 365 business plans and pricing"
       }
     ],
-    "title": "Business Email in India – Microsoft 365 vs Google | TechZoid",
-    "description": "Business email in India: Microsoft 365 Exchange, Google Workspace and Zoho Mail compared on security, migration and price, with a GST invoice. Get a quote.",
+    "title": "Business Email Hosting India – Microsoft, Zoho | TechZoid",
+    "description": "Business email hosting in India: Microsoft 365, Google Workspace and Zoho Mail compared on security and price. Supplied with a GST invoice. Get a quote today.",
     "brands": [
       "microsoft",
       "zoho"
@@ -662,8 +670,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
     ],
     "faqs": [
       {
-        "question": "Which business laptops does TechZoid list?",
-        "answer": "Four HP notebooks: the HP 250R G10, HP 255 G10, HP 240R G10 and HP 245 G10. They are hardware, so they are quoted to configuration and the price is confirmed on a written quotation. Lenovo and Acer are quoted on request."
+        "question": "Which business laptops does TechZoid list, and how do they differ from home laptops?",
+        "answer": "Four HP notebooks: the HP 250R G10, HP 255 G10, HP 240R G10 and HP 245 G10. They are hardware, so they are quoted to configuration and the price is confirmed on a written quotation. Lenovo and Acer are quoted on request. A business laptop is built for managed office use: it is easier to service, can carry an onsite warranty option and can be set up with a standard company image, which home models usually are not."
       },
       {
         "question": "Can you quote Lenovo or Acer laptops?",
@@ -712,8 +720,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "The security you already own in Microsoft 365 Business Premium"
       }
     ],
-    "title": "Business Laptops in India – Lenovo, HP & Acer | Quote & Buying Guide",
-    "description": "Business laptops for Indian organisations: Lenovo, HP and Acer compared, quoted to your configuration and quantity with a GST invoice. Get a quote.",
+    "title": "Business Laptops India – HP, Lenovo & Acer | TechZoid",
+    "description": "Business laptops in India: HP notebooks listed, Lenovo and Acer on request, quoted to your configuration. Supplied with a GST invoice. Get a quote today.",
     "brands": [
       "lenovo",
       "hp",
@@ -886,6 +894,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "What do I need to place an Autodesk order with TechZoid?",
         "answer": "Request a written quotation through the enquiry page, which fixes the price. You can then order against a purchase order, and we issue a GST invoice. We also help with activation and with assigning each seat to a named user."
+      },
+      {
+        "question": "What is CAD (computer aided design) software used for?",
+        "answer": "CAD, short for computer aided design, is software for drawing and modelling things before they are built or manufactured: floor plans, road layouts, machine parts and product shapes. 2D tools such as [AutoCAD](/products/autocad) produce drawings, and 3D and BIM tools such as [Revit](/products/revit) produce models. Pick by the output you need, not by the brand."
+      },
+      {
+        "question": "Is there a free CAD alternative, and when is a paid licence needed?",
+        "answer": "Free and low-cost tools exist for personal projects. A business needs a paid licence when files are exchanged with clients, when the team must work in DWG, Revit or Autodesk formats, or when licence compliance matters. If your needs are modest, compare [AutoCAD LT](/products/autocad-lt) with the full version before buying."
       }
     ],
     "related": [
@@ -926,8 +942,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "The AEC Collection explained"
       }
     ],
-    "title": "CAD Software India – Buy AutoCAD, Revit & More | TechZoid",
-    "description": "CAD software in India: compare AutoCAD, AutoCAD LT, Revit, Fusion and SketchUp by 2D or 3D use, discipline and budget. Prices excl. GST. Get a quote today."
+    "title": "CAD Software India – AutoCAD, Revit, Fusion | TechZoid",
+    "description": "CAD software in India: what it is and how to pick AutoCAD, LT, Revit or Fusion, with prices excl. GST. Supplied with a GST invoice. Get a quote today."
   },
   "data-centre-solutions": {
     "slug": "data-centre-solutions",
@@ -1390,8 +1406,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
     ],
     "faqs": [
       {
-        "question": "Do you list Fortinet, Sophos, SonicWall or Cisco firewalls with prices?",
-        "answer": "No. No brand here has a website price: the Cisco Secure Firewall series, the Fortinet FortiGate models, the Sophos XGS firewalls and the SonicWall TZ, NSa and NSsp firewalls are all listed without prices. We quote them to your configuration, and a written quotation fixes the price. Send your requirement through the enquiry page."
+        "question": "Do you list Fortinet, Sophos, SonicWall or Cisco firewall hardware, and what do they cost?",
+        "answer": "No. No brand here has a website price: the Cisco Secure Firewall series, the Fortinet FortiGate models, the Sophos XGS firewalls and the SonicWall TZ, NSa and NSsp firewalls are all listed without prices. We quote them to your configuration, and a written quotation fixes the price. Send your requirement through the enquiry page. Prices for firewall hardware depend on the model, the subscriptions and the support term, so they are fixed in the quotation."
       },
       {
         "question": "Which firewall brand is best for a small office?",
@@ -1460,8 +1476,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "Zero trust network access"
       }
     ],
-    "title": "Firewall Security in India – Fortinet, Sophos, SonicWall & Cisco | Quote & Guide",
-    "description": "Firewall security for Indian businesses: Fortinet, Sophos, SonicWall and Cisco compared, quoted on one purchase order with a GST invoice. Get a quote.",
+    "title": "Firewall Hardware India – Fortinet, Sophos | TechZoid",
+    "description": "Firewall hardware in India: Fortinet, Sophos, SonicWall and Cisco compared, quoted to your exact setup. Supplied with a GST invoice. Get a quote today.",
     "brands": [
       "fortinet",
       "sophos",
@@ -1698,6 +1714,14 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "question": "How do I get a quotation and GST invoice for Adobe video tools?",
         "answer": "Send us the names, the application each person needs and your preferred term through the enquiry page. We issue a written quotation that fixes the price, accept your purchase order, and invoice with 18% GST to your registered entity. Registered businesses can generally claim input credit."
+      },
+      {
+        "question": "Which is the best video editing software for a company?",
+        "answer": "For professional editing, Premiere Pro is the usual choice because most editors, plugins and training are built around it. Add After Effects for animated graphics and Audition for sound, or take All Apps if several of these are needed. A free editor can cut a simple clip, but it will not give you licence control, shared seats or a GST invoice. See [Premiere Pro](/products/adobe-premiere-pro-teams)."
+      },
+      {
+        "question": "What does a video editing software subscription cost?",
+        "answer": "Adobe video tools are sold as per-user subscriptions, so the cost depends on whether you buy one application or [All Apps](/products/adobe-creative-cloud-all-apps-teams), and on the number of people. Prices excluding GST are shown on each product page, and a written quotation fixes the final amount. Tell us the number of editors for a combined quote."
       }
     ],
     "related": [
@@ -1722,8 +1746,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "The hidden cost of unused software licences"
       }
     ],
-    "title": "Video Editing Software – Premiere Pro in India | TechZoid",
-    "description": "Video editing software in India: compare Premiere Pro, After Effects, Audition and Creative Cloud for Teams. Prices excl. GST, GST invoice. Get a quote today."
+    "title": "Video Editing Software India – Premiere Pro | TechZoid",
+    "description": "Video editing software for business in India: Premiere Pro, After Effects and Creative Cloud compared by role. Supplied with a GST invoice. Get a quote today."
   },
   "web-application-firewall": {
     "slug": "web-application-firewall",

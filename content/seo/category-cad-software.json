@@ -164,6 +164,14 @@
   {
    "question": "What do I need to place an Autodesk order with TechZoid?",
    "answer": "Request a written quotation through the enquiry page, which fixes the price. You can then order against a purchase order, and we issue a GST invoice. We also help with activation and with assigning each seat to a named user."
+  },
+  {
+   "question": "What is CAD (computer aided design) software used for?",
+   "answer": "CAD, short for computer aided design, is software for drawing and modelling things before they are built or manufactured: floor plans, road layouts, machine parts and product shapes. 2D tools such as [AutoCAD](/products/autocad) produce drawings, and 3D and BIM tools such as [Revit](/products/revit) produce models. Pick by the output you need, not by the brand."
+  },
+  {
+   "question": "Is there a free CAD alternative, and when is a paid licence needed?",
+   "answer": "Free and low-cost tools exist for personal projects. A business needs a paid licence when files are exchanged with clients, when the team must work in DWG, Revit or Autodesk formats, or when licence compliance matters. If your needs are modest, compare [AutoCAD LT](/products/autocad-lt) with the full version before buying."
   }
  ],
  "related": [
