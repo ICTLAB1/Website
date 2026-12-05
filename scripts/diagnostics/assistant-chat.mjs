@@ -139,7 +139,7 @@ if (reply) {
   console.log(`  replied: ${reply}\n`);
   console.log(
     `  for a human to judge: names the product — ${/business standard/i.test(reply) ? "yes" : "no"}; ` +
-      `calls the price tentative — ${/tentative/i.test(reply) ? "yes" : "no"}`,
+      `calls the price tentative or approximate — ${/tentative|approx/i.test(reply) ? "yes" : "no"}`,
   );
 }
 

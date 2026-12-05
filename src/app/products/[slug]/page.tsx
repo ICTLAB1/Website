@@ -772,7 +772,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={product.imageUrl}
-                  alt=""
+                  alt={`${product.brand.name} ${product.name} logo`}
                   className="h-full w-full object-contain"
                   decoding="async"
                   fetchPriority="high"

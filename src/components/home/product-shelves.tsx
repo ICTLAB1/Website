@@ -4,7 +4,9 @@ import { ProductTile } from "@/components/marketing/product-tile";
 import { Shelf } from "@/components/marketing/shelf";
 import { isHardware } from "@/lib/catalogue/hardware";
 import { getDisplayCurrency } from "@/lib/display-currency";
+import { tags } from "@/lib/cache";
 import { prisma } from "@/lib/db";
+import { cached } from "@/lib/queries/cached";
 import { getFeaturedProducts, getPopularProducts, productListSelect, type ProductListItem } from "@/lib/queries/catalogue";
 import { ratingsForProducts } from "@/lib/queries/reviews";
 
@@ -18,7 +20,7 @@ import { ratingsForProducts } from "@/lib/queries/reviews";
  * no ordering here that a visitor could mistake for a claim about quality other
  * than the labels it carries.
  */
-async function newestProducts(limit: number): Promise<ProductListItem[]> {
+async function newestProductsUncached(limit: number): Promise<ProductListItem[]> {
   return prisma.product.findMany({
     where: { status: "ACTIVE", deletedAt: null, formFactor: null },
     select: productListSelect,
@@ -63,7 +65,7 @@ function PromoBanners() {
   );
 }
 
-async function categoryPills() {
+async function categoryPillsUncached() {
   return prisma.category.findMany({
     where: { parentId: null },
     orderBy: [{ displayOrder: "asc" }, { name: "asc" }],
@@ -71,6 +73,9 @@ async function categoryPills() {
     take: 14,
   });
 }
+
+const newestProducts = cached(newestProductsUncached, ["home-newest-products"], [tags.catalogue, tags.brands, tags.categories]);
+const categoryPills = cached(categoryPillsUncached, ["home-category-pills"], [tags.categories, tags.catalogue]);
 
 export async function ProductShelves() {
   const [popular, featured, newest, display, categories] = await Promise.all([

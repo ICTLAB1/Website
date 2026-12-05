@@ -78,23 +78,36 @@ export const productRating = cache(
  * that is fine at 49 products and not at the thousands this catalogue is built
  * for.
  */
+/*
+ * Stored as [id, aggregate] pairs, because the cache persists JSON and a Map does not survive it.
+ * Cached on the reviews tag, so an approved or removed review shows up as soon as it is saved.
+ */
+const ratingEntriesCached = cached(
+  async (productIds: string[]): Promise<Array<[string, Aggregate]>> => {
+    if (productIds.length === 0) return [];
+
+    const grouped = await prisma.productReview.groupBy({
+      by: ["productId", "rating"],
+      where: { status: "APPROVED", productId: { in: productIds } },
+      _count: { _all: true },
+    });
+
+    const byProduct = new Map<string, { rating: number }[]>();
+    for (const row of grouped) {
+      const list = byProduct.get(row.productId) ?? [];
+      for (let n = 0; n < row._count._all; n += 1) list.push({ rating: row.rating });
+      byProduct.set(row.productId, list);
+    }
+
+    return [...byProduct].map(([id, rows]) => [id, aggregate(rows)] as [string, Aggregate]);
+  },
+  ["product-rating-entries"],
+  [tags.reviews, tags.catalogue],
+);
+
 export const ratingsForProducts = cache(async (productIds: string[]) => {
-  if (productIds.length === 0) return new Map<string, Aggregate>();
-
-  const grouped = await prisma.productReview.groupBy({
-    by: ["productId", "rating"],
-    where: { status: "APPROVED", productId: { in: productIds } },
-    _count: { _all: true },
-  });
-
-  const byProduct = new Map<string, { rating: number }[]>();
-  for (const row of grouped) {
-    const list = byProduct.get(row.productId) ?? [];
-    for (let n = 0; n < row._count._all; n += 1) list.push({ rating: row.rating });
-    byProduct.set(row.productId, list);
-  }
-
-  return new Map([...byProduct].map(([id, rows]) => [id, aggregate(rows)]));
+  const sorted = [...new Set(productIds)].sort();
+  return new Map<string, Aggregate>(await ratingEntriesCached(sorted));
 });
 
 /**

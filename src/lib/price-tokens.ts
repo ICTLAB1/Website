@@ -1,7 +1,9 @@
 import "server-only";
 import { cache } from "react";
 
+import { tags } from "@/lib/cache";
 import { prisma } from "@/lib/db";
+import { cached } from "@/lib/queries/cached";
 import { publicVariantWhere } from "@/lib/catalogue/audience";
 import { effectivePriceMinor, formatMoney, gstAmountMinor } from "@/lib/money";
 import { annualPriceText, isAnnualPerUser, seatUnit } from "@/lib/price-display";
@@ -24,10 +26,10 @@ export const NO_PRICE_TEXT = "price on request";
 type Quote = { exGstMinor: number; gstRate: number; annual: boolean; unit: "user" | "seat" };
 
 /** The lowest priced public variant per product slug — the figure a listing shows as "from". */
-const loadQuotes = cache(async (key: string): Promise<Map<string, Quote>> => {
+const loadQuoteEntries = cached(async (key: string): Promise<Array<[string, Quote]>> => {
   const slugs = key ? key.split(",") : [];
   const result = new Map<string, Quote>();
-  if (slugs.length === 0) return result;
+  if (slugs.length === 0) return [];
   const rows = await prisma.productVariant.findMany({
     where: { ...publicVariantWhere, product: { slug: { in: slugs }, status: "ACTIVE", deletedAt: null } },
     select: {
@@ -48,8 +50,11 @@ const loadQuotes = cache(async (key: string): Promise<Map<string, Quote>> => {
       result.set(row.product.slug, { exGstMinor: price, gstRate: row.gstRatePercent, annual: isAnnualPerUser(row), unit: seatUnit(row.product.brand.slug) });
     }
   }
-  return result;
-});
+  return [...result];
+}, ["price-token-quotes"], [tags.catalogue]);
+
+/** Per-render copy of the cached quotes, as the Map the callers expect (the cache persists JSON, which has no Map). */
+const loadQuotes = cache(async (key: string): Promise<Map<string, Quote>> => new Map(await loadQuoteEntries(key)));
 
 export function priceTokenSlugs(text: string): string[] {
   return [...new Set([...text.matchAll(TOKEN)].map((match) => match[2]!))];

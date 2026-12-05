@@ -581,7 +581,7 @@ export async function getRelatedProducts(
   return [...sameCategory, ...sameBrand];
 }
 
-export async function getFeaturedProducts(limit = 8): Promise<ProductListItem[]> {
+async function getFeaturedProductsUncached(limit = 8): Promise<ProductListItem[]> {
   return prisma.product.findMany({
     where: { status: "ACTIVE", deletedAt: null, featured: true },
     select: productListSelect,
@@ -590,7 +590,7 @@ export async function getFeaturedProducts(limit = 8): Promise<ProductListItem[]>
   });
 }
 
-export async function getPopularProducts(limit = 8): Promise<ProductListItem[]> {
+async function getPopularProductsUncached(limit = 8): Promise<ProductListItem[]> {
   return prisma.product.findMany({
     where: { status: "ACTIVE", deletedAt: null },
     select: productListSelect,
@@ -598,6 +598,13 @@ export async function getPopularProducts(limit = 8): Promise<ProductListItem[]> 
     take: limit,
   });
 }
+
+/*
+ * The home page shelves read these on every request, each with three relation queries behind it, so they
+ * are cached like the rest of the catalogue and dropped by the same tags when a product or price is saved.
+ */
+export const getFeaturedProducts = cached(getFeaturedProductsUncached, ["featured-products"], [tags.catalogue, tags.brands, tags.categories]);
+export const getPopularProducts = cached(getPopularProductsUncached, ["popular-products"], [tags.catalogue, tags.brands, tags.categories]);
 
 /** Resolves basket SKUs to live catalogue rows. Unknown SKUs are simply absent. */
 export async function resolveVariantsBySku(skus: string[]) {
@@ -643,7 +650,7 @@ export const getAllProductSlugs = cache(async () => {
 });
 
 /** Products by slug, in the order given; a slug that is not on sale is skipped. */
-export async function getProductsBySlugs(slugs: string[]): Promise<ProductListItem[]> {
+async function getProductsBySlugsUncached(slugs: string[]): Promise<ProductListItem[]> {
   if (slugs.length === 0) return [];
   const rows = await prisma.product.findMany({
     where: { slug: { in: slugs }, status: "ACTIVE", deletedAt: null },
@@ -652,3 +659,6 @@ export async function getProductsBySlugs(slugs: string[]): Promise<ProductListIt
   const bySlug = new Map(rows.map((row) => [row.slug, row]));
   return slugs.map((slug) => bySlug.get(slug)).filter((row) => row !== undefined);
 }
+
+/** Cached on the catalogue tags: category guides and CMS grids list the same products on every request. */
+export const getProductsBySlugs = cached(getProductsBySlugsUncached, ["products-by-slugs"], [tags.catalogue, tags.brands, tags.categories]);
