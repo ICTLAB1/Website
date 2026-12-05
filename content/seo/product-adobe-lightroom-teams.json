@@ -2,8 +2,8 @@
   "slug": "adobe-lightroom-teams",
   "displayName": "Adobe Lightroom for Teams",
   "seoName": "Adobe Lightroom",
-  "seoTitle": "Adobe Lightroom Price in India – Buy Licence | TechZoid",
-  "seoDescription": "Adobe Lightroom for teams in India: the annual Teams licence price, what the subscription includes and how seats work. GST invoice or quotation from TechZoid.",
+  "seoTitle": "Adobe Lightroom Price India – Subscription | TechZoid",
+  "seoDescription": "Adobe Lightroom subscription price in India: annual cost per named user excl. GST, how the licence works for a team, and a same-day quote with a GST invoice.",
   "h1": "Adobe Lightroom Price in India",
   "subheading": "Teams licence price, what is included and how seats work, with a GST invoice",
   "whatIs": "Adobe Lightroom is a photo organising and editing application. Instead of working on one image at a time, you import a shoot, sort and rate the pictures, apply the same adjustment to a whole set, and export the finished files for print or screen.\n\nThe edits are non-destructive, so the original file is never changed. The version sold here is the cloud-based Lightroom, which keeps your library in sync across desktop, web and mobile. The Teams edition is the business version, with an admin console and seats you can reassign between people.",
@@ -63,6 +63,10 @@
     {
       "question": "What is the Adobe Lightroom price in India for a business?",
       "answer": "The annual single-user Teams subscription is {{price:adobe-lightroom-teams}} excluding GST, or {{gst:adobe-lightroom-teams}} with 18% GST. A written quotation fixes the price, and the website figure is indicative."
+    },
+    {
+      "question": "Is Lightroom a subscription, and can I use it on my PC?",
+      "answer": "Lightroom for Teams is an annual named-user subscription at {{annual:adobe-lightroom-teams}} excluding GST, so the licence belongs to a person rather than to one computer. Before buying for a PC, check Adobe's current system requirements for your machine, and tell us how many photographers need a seat. For Lightroom with Photoshop and more, see [Creative Cloud All Apps](/products/adobe-creative-cloud-all-apps-teams)."
     },
     {
       "question": "Is Lightroom included in Creative Cloud All Apps?",

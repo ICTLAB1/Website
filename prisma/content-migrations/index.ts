@@ -29,6 +29,8 @@ import { mergeWhatIsMicrosoft365 } from "./2026-12-merge-what-is-microsoft-365";
 import { resellerHubs } from "./2026-12-reseller-hubs";
 import { homeResourcesCarousel } from "./2026-12-home-resources-carousel";
 import { pageOneLift } from "./2026-12-page-one-lift";
+import { competitorGuides } from "./2026-12-competitor-guides";
+import { competitorKeywordPages } from "./2026-12-competitor-keyword-pages";
 import { rankingLinks } from "./2026-12-ranking-links";
 import { consolidatePricePages } from "./2026-12-consolidate-price-pages";
 import { gbpProfileLink } from "./2026-12-gbp-profile-link";
@@ -309,6 +311,8 @@ export const contentMigrations: ContentMigration[] = [
   homeResourcesCarousel,
   /* Descriptions, FAQs and articles for pages near the top of Google; last. */
   pageOneLift,
+  competitorKeywordPages,
+  competitorGuides,
 ];
 
 export type { ContentMigration };

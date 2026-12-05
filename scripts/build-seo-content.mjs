@@ -24,12 +24,12 @@ const strip = (o) => { const rest = { ...o }; delete rest.needsVerification; ret
 // Search-result metadata for the category pages, written by hand rather than by the copywriter.
 const CATEGORY_META = {
   "business-email": {
-    title: "Business Email in India – Microsoft 365 vs Google | TechZoid",
-    description: "Business email in India: Microsoft 365 Exchange, Google Workspace and Zoho Mail compared on security, migration and price, with a GST invoice. Get a quote.",
+    title: "Business Email Hosting India – Microsoft, Zoho | TechZoid",
+    description: "Business email hosting in India: Microsoft 365, Google Workspace and Zoho Mail compared on security and price. Supplied with a GST invoice. Get a quote today.",
   },
   "cad-software": {
-    title: "CAD Software India – Buy AutoCAD, Revit & More | TechZoid",
-    description: "CAD software in India: compare AutoCAD, AutoCAD LT, Revit, Fusion and SketchUp by 2D or 3D use, discipline and budget. Prices excl. GST. Get a quote today.",
+    title: "CAD Software India – AutoCAD, Revit, Fusion | TechZoid",
+    description: "CAD software in India: what it is and how to pick AutoCAD, LT, Revit or Fusion, with prices excl. GST. Supplied with a GST invoice. Get a quote today.",
   },
   "bim-software": {
     title: "BIM Software in India – Revit & AEC Collection | TechZoid",
@@ -40,8 +40,8 @@ const CATEGORY_META = {
     description: "PDF software for business in India: Adobe Acrobat Pro, Standard and Studio compared, with prices excluding GST and how to choose. Get a quote today.",
   },
   "firewall-security": {
-    title: "Firewall Security in India – Fortinet, Sophos, SonicWall & Cisco | Quote & Guide",
-    description: "Firewall security for Indian businesses: Fortinet, Sophos, SonicWall and Cisco compared, quoted on one purchase order with a GST invoice. Get a quote.",
+    title: "Firewall Hardware India – Fortinet, Sophos | TechZoid",
+    description: "Firewall hardware in India: Fortinet, Sophos, SonicWall and Cisco compared, quoted to your exact setup. Supplied with a GST invoice. Get a quote today.",
   },
   "data-centre-solutions": {
     title: "Data Centre Solutions in India – HPE, Dell & Cisco Servers, Storage | Quote & Guide",
@@ -64,8 +64,8 @@ const CATEGORY_META = {
     description: "Data loss prevention for Indian businesses: what DLP does, what Microsoft 365 plans include and how to roll it out, with a GST invoice. Get a quote.",
   },
   "business-laptops": {
-    title: "Business Laptops in India – Lenovo, HP & Acer | Quote & Buying Guide",
-    description: "Business laptops for Indian organisations: Lenovo, HP and Acer compared, quoted to your configuration and quantity with a GST invoice. Get a quote.",
+    title: "Business Laptops India – HP, Lenovo & Acer | TechZoid",
+    description: "Business laptops in India: HP notebooks listed, Lenovo and Acer on request, quoted to your configuration. Supplied with a GST invoice. Get a quote today.",
   },
   "backup-software": {
     title: "Backup Software in India – Acronis & Microsoft 365 Backup | Quote & Guide",
@@ -76,8 +76,8 @@ const CATEGORY_META = {
     description: "Antivirus and endpoint security for Indian businesses: Kaspersky and Sophos compared, quoted per device with a GST invoice from TechZoid. Get a quote today.",
   },
   "video-editing-software": {
-    title: "Video Editing Software – Premiere Pro in India | TechZoid",
-    description: "Video editing software in India: compare Premiere Pro, After Effects, Audition and Creative Cloud for Teams. Prices excl. GST, GST invoice. Get a quote today.",
+    title: "Video Editing Software India – Premiere Pro | TechZoid",
+    description: "Video editing software for business in India: Premiere Pro, After Effects and Creative Cloud compared by role. Supplied with a GST invoice. Get a quote today.",
   },
   "architecture-software": {
     title: "Architecture Software in India – Revit & AutoCAD | TechZoid",

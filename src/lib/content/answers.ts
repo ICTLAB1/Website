@@ -7,6 +7,8 @@
  * current, published partner designation for the brand, in which case it names that
  * designation: this file never states a partner level of its own.
  */
+import { COMPETITOR_ANSWERS } from "./answers-competitor";
+
 export type Answer = {
   brand: "adobe" | "autodesk" | "microsoft" | "zoho" | "multi";
   answer: string;
@@ -228,6 +230,7 @@ const ANSWERS: Record<string, Answer> = {
       "Autodesk Advance Steel is 3D modelling software for steel detailing. We do not list a fixed price for it: contact us for current pricing and we reply with a written quotation including GST. Tell us how many detailers will use it and the term you need. TechZoid is {reseller}.",
     qas: [],
   },
+  ...COMPETITOR_ANSWERS,
 };
 
 export function answerFor(path: string): Answer | null {

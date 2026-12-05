@@ -55,7 +55,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- Windows 11 and Windows 10, 64-bit only\n- A GPU with 4 GB VRAM or more is recommended\n- 32 GB RAM is recommended for large scenes\n- Fast SSD storage and a strong processor help with scene loading and simulation, though rendering performance depends on the renderer you use\n- Confirm current requirements on Autodesk's published page before buying hardware",
     "faqs": [
       {
-        "question": "How is 3ds Max licensed for large teams?",
+        "question": "How is 3ds Max (also searched as 3D Max or 3D Studio Max) licensed for large teams?",
         "answer": "3ds Max is licensed per named user: a subscription belongs to one person and can be reassigned when they leave. Each named user can install on several machines and sign in on one at a time. A large team counts seats by person, not by workstation. The annual price is {{annual:3ds-max}} excluding GST; send us the team size and we quote the seats together."
       },
       {
@@ -167,8 +167,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "The annual named-user subscription is {{price:adobe-acrobat-pro-teams}} excluding GST, or {{gst:adobe-acrobat-pro-teams}} with 18% GST. The website price is indicative, and a written quotation fixes it."
       },
       {
-        "question": "Can Pro compare two versions of a contract?",
-        "answer": "Yes. Document comparison lists text and layout differences between two PDFs, which helps with contract and tender revisions. It works best when both files have real text; scans need OCR first."
+        "question": "Is Acrobat Pro the PDF editor to buy, and does it include a digital signature?",
+        "answer": "Acrobat Pro edits PDFs, compares two versions of a document, turns scans into searchable text with OCR, and redacts content. It includes signature requests with a fair-use allowance; regulated or high-volume signing is served by Adobe Acrobat Sign, which is licensed separately. Comparison works best when both files have real text; scans need OCR first. The annual seat is {{annual:adobe-acrobat-pro-teams}} excluding GST."
       },
       {
         "question": "Does Pro include unlimited e-signatures?",
@@ -194,8 +194,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "slug": "adobe-creative-cloud-all-apps-teams",
     "displayName": "Adobe Creative Cloud All Apps for Teams",
     "seoName": "Adobe Creative Cloud for Teams",
-    "seoTitle": "Adobe Creative Cloud – Price & Licence in India | TechZoid",
-    "seoDescription": "Adobe Creative Cloud software with all apps for teams. See the annual Teams licence price in India, with a GST invoice or written quotation from TechZoid.",
+    "seoTitle": "Adobe Creative Cloud Price India – Subscription | TechZoid",
+    "seoDescription": "Adobe Creative Cloud subscription for teams in India: annual price per seat excl. GST, how the membership and plans work, GST invoice and same-day quote.",
     "h1": "Adobe Creative Cloud Software",
     "subheading": "Price and licence options in India, with a GST invoice",
     "whatIs": "Adobe Creative Cloud is Adobe's subscription for its creative applications, including Photoshop for images, Illustrator for vector artwork, InDesign for page layout, Premiere Pro and After Effects for video, Lightroom for photographs and Acrobat Pro for PDFs.\n\nThe All Apps plan gives each person the full set. The Teams edition is the business version: an admin console, seats you can reassign when staff change and one renewal date, instead of separate individual subscriptions for each person.",
@@ -257,6 +257,14 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "The annual All Apps subscription, billed yearly, is {{price:adobe-creative-cloud-all-apps-teams}} per user excluding GST, or {{gst:adobe-creative-cloud-all-apps-teams}} with 18% GST. Billing monthly under an annual commitment is also available. A written quotation fixes the price."
       },
       {
+        "question": "How does an Adobe Creative Cloud subscription or membership work for a business?",
+        "answer": "Creative Cloud for Teams is an annual named-user subscription: the administrator assigns a seat to one person by email and can reassign it when they leave. The All Apps seat is {{annual:adobe-creative-cloud-all-apps-teams}} excluding GST. Monthly billing and other terms can be quoted on request. Our team sets up the seat assignments after purchase."
+      },
+      {
+        "question": "Which Adobe Creative Cloud subscription plans can a business buy?",
+        "answer": "For teams there are two seat types: [All Apps](/products/adobe-creative-cloud-all-apps-teams), which includes the full set of Creative Cloud applications, and [Single App](/products/adobe-creative-cloud-single-app-teams), for people who need one application. Larger organisations that need federated sign-in look at [Creative Cloud for Enterprise](/products/adobe-creative-cloud-enterprise). Tell us who needs which tools and we will compare the seats."
+      },
+      {
         "question": "Does All Apps include Acrobat Pro?",
         "answer": "Yes. Do not buy a separate Acrobat seat for a person who holds All Apps. Check each user before ordering, because paying for both is a frequent double purchase."
       },
@@ -267,10 +275,6 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Can a seat move to a new employee?",
         "answer": "Yes. Seats are assigned in the Admin Console and can be unassigned and reassigned when someone leaves, which is the main operational reason for choosing Teams."
-      },
-      {
-        "question": "Do the plans include Adobe Stock images?",
-        "answer": "Stock integrates with the applications, but stock assets themselves are licensed separately; see [Adobe Stock](/products/adobe-stock-10-assets). Tell us the volume of assets you use when you enquire."
       },
       {
         "question": "When should we move to Enterprise?",
@@ -289,8 +293,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "slug": "adobe-illustrator-teams",
     "displayName": "Adobe Illustrator for Teams",
     "seoName": "Adobe Illustrator",
-    "seoTitle": "Adobe Illustrator Software – Buy Licence in India | TechZoid",
-    "seoDescription": "Adobe Illustrator software for logos, icons and vector artwork. See the Teams licence price in India, with a GST invoice or written quotation from TechZoid.",
+    "seoTitle": "Adobe Illustrator Price India – Subscription | TechZoid",
+    "seoDescription": "Adobe Illustrator price in India: annual subscription per named user excl. GST, what is included, and how to buy for a design team. GST invoice, same-day quote.",
     "h1": "Adobe Illustrator Software",
     "subheading": "Price and licence options in India, with a GST invoice",
     "whatIs": "Adobe Illustrator is a vector graphics application. You draw with paths and shapes instead of pixels, so logos, icons, packaging artwork and signage stay sharp at any size, from a visiting card to a hoarding.\n\nIt is the standard tool for logos and brand artwork, and it sits beside Photoshop (photo and pixel editing) and InDesign (page layout) in the Adobe range. The Teams edition is the business version, with an admin console and seats you can reassign between people.",
@@ -352,6 +356,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "The annual single-user Teams subscription is {{price:adobe-illustrator-teams}} excluding GST, or {{gst:adobe-illustrator-teams}} with 18% GST. A written quotation fixes the price, and the website figure is indicative."
       },
       {
+        "question": "How much is an Adobe Illustrator subscription, and is it monthly or yearly?",
+        "answer": "Illustrator for Teams is sold here as an annual subscription at {{annual:adobe-illustrator-teams}} per named user excluding GST. Monthly billing and other terms can be quoted on request. If the person also needs Photoshop or other Adobe applications, compare it with [Creative Cloud All Apps](/products/adobe-creative-cloud-all-apps-teams)."
+      },
+      {
         "question": "Is Illustrator included in Creative Cloud All Apps?",
         "answer": "Yes. All Apps includes Illustrator among its applications, so someone with an All Apps seat does not need a separate Illustrator seat. Check each user before ordering to avoid paying twice for the same application."
       },
@@ -384,8 +392,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "slug": "adobe-lightroom-teams",
     "displayName": "Adobe Lightroom for Teams",
     "seoName": "Adobe Lightroom",
-    "seoTitle": "Adobe Lightroom Price in India – Buy Licence | TechZoid",
-    "seoDescription": "Adobe Lightroom for teams in India: the annual Teams licence price, what the subscription includes and how seats work. GST invoice or quotation from TechZoid.",
+    "seoTitle": "Adobe Lightroom Price India – Subscription | TechZoid",
+    "seoDescription": "Adobe Lightroom subscription price in India: annual cost per named user excl. GST, how the licence works for a team, and a same-day quote with a GST invoice.",
     "h1": "Adobe Lightroom Price in India",
     "subheading": "Teams licence price, what is included and how seats work, with a GST invoice",
     "whatIs": "Adobe Lightroom is a photo organising and editing application. Instead of working on one image at a time, you import a shoot, sort and rate the pictures, apply the same adjustment to a whole set, and export the finished files for print or screen.\n\nThe edits are non-destructive, so the original file is never changed. The version sold here is the cloud-based Lightroom, which keeps your library in sync across desktop, web and mobile. The Teams edition is the business version, with an admin console and seats you can reassign between people.",
@@ -445,6 +453,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "What is the Adobe Lightroom price in India for a business?",
         "answer": "The annual single-user Teams subscription is {{price:adobe-lightroom-teams}} excluding GST, or {{gst:adobe-lightroom-teams}} with 18% GST. A written quotation fixes the price, and the website figure is indicative."
+      },
+      {
+        "question": "Is Lightroom a subscription, and can I use it on my PC?",
+        "answer": "Lightroom for Teams is an annual named-user subscription at {{annual:adobe-lightroom-teams}} excluding GST, so the licence belongs to a person rather than to one computer. Before buying for a PC, check Adobe's current system requirements for your machine, and tell us how many photographers need a seat. For Lightroom with Photoshop and more, see [Creative Cloud All Apps](/products/adobe-creative-cloud-all-apps-teams)."
       },
       {
         "question": "Is Lightroom included in Creative Cloud All Apps?",
@@ -1526,12 +1538,12 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         "answer": "It includes the web and mobile versions of Word, Excel, PowerPoint and Outlook. It does not include the installed desktop versions. Those come with Business Standard and Business Premium."
       },
       {
-        "question": "Does Business Basic include business email on my own domain?",
-        "answer": "Yes. It includes Exchange-based business email, so you can use addresses on your own domain once the domain is added and verified in Microsoft 365 and the DNS records are set correctly."
+        "question": "Is Microsoft 365 Basic the same as Microsoft 365 Business Basic?",
+        "answer": "No. Microsoft 365 Basic is a consumer plan that focuses on cloud storage and selected Outlook benefits, and it does not include the full desktop Office apps. Microsoft 365 Business Basic is a business plan, licensed per user with business email on your own domain, Teams, SharePoint and OneDrive, and web and mobile Office apps. This page is about Business Basic."
       },
       {
-        "question": "Does Business Basic include Microsoft Teams?",
-        "answer": "It depends on the exact product, the country and whether the offer is a Teams-included or Teams-excluded version. We check the exact product name on the current price list before we quote, and never assume Teams is included."
+        "question": "Does Business Basic include business email on my own domain?",
+        "answer": "Yes. It includes Exchange-based business email, so you can use addresses on your own domain once the domain is added and verified in Microsoft 365 and the DNS records are set correctly."
       }
     ],
     "related": [
@@ -1912,8 +1924,12 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- A supported version of Windows or macOS for the desktop apps; check Microsoft's current list before buying\n- An internet connection to sign in, activate and keep the subscription valid\n- Enough free disk space for the apps, which is modest on any current business or home PC\n- A Microsoft account for the person who will own the subscription\n- Mobile and web access depends on the device and browser; confirm on Microsoft's published requirements page",
     "faqs": [
       {
-        "question": "Why does this page not show a price?",
-        "answer": "There is no catalogue price for this product, so the price is given on a written quotation, with a GST invoice. Send the [enquiry form](/enquiry) and we reply in writing."
+        "question": "How much does Microsoft 365 Personal cost in India?",
+        "answer": "We do not list a catalogue price for Microsoft 365 Personal, so the price is given on a written quotation with a GST invoice: contact us for current pricing using the quote button. It is a home plan for one person, and a company should buy a [Business plan](/microsoft-365) instead."
+      },
+      {
+        "question": "Is Office 365 a lifetime purchase or a subscription?",
+        "answer": "Microsoft 365, the successor to Office 365, is a subscription: it stays active while it is renewed. If you want to pay once and keep the apps, the one-time option is Office, for example [Office Home 2024](/products/microsoft-office-home-2024), which covers a single device and does not receive new features. For a team, see [Microsoft Office LTSC](/microsoft-office)."
       },
       {
         "question": "What is the difference between Microsoft 365 Personal and Family?",
@@ -1922,10 +1938,6 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Does Microsoft 365 Personal include the desktop Office apps?",
         "answer": "Yes. It includes the desktop Office apps for one person (Word, Excel, PowerPoint and Outlook), with mobile versions for a phone or tablet, plus cloud storage and connected benefits. Microsoft updates the AI and storage benefits of its home plans from time to time, so ask us for the current list."
-      },
-      {
-        "question": "Can a company buy Microsoft 365 Personal for staff?",
-        "answer": "No. It is a home plan and is not licensed for business use. A company should use [Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium)."
       },
       {
         "question": "Can I pay monthly?",
@@ -2693,6 +2705,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Can I upgrade a Windows 10 Home machine to Windows 11 Pro?",
         "answer": "If the hardware meets the Windows 11 requirements, including TPM 2.0 and Secure Boot, the machine can move to Windows 11 and then to Pro. Windows 10 reached end of support in October 2025, so unsupported machines are a security concern. Check each model with the PC Health Check tool."
+      },
+      {
+        "question": "What does Windows 10 cost now, and should we still buy it?",
+        "answer": "Windows 10 reached end of support on 14 October 2025, according to Microsoft: it no longer receives security updates unless a PC is enrolled in the paid Extended Security Updates programme, and Microsoft recommends moving to Windows 11. We therefore point buyers to Windows 11 Pro, whose Upgrade licence is {{price:windows-11-pro-upgrade}} per device excluding GST. If a PC cannot run Windows 11, plan to replace it."
       },
       {
         "question": "What is the Windows 11 Pro upgrade price in India?",

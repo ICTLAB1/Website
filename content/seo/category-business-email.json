@@ -98,6 +98,14 @@
     {
       "question": "Do we get a GST invoice for business email?",
       "answer": "Yes. Every order is invoiced with 18% GST, and a GST-registered business can usually claim it as input credit. Give us your registered entity name and GSTIN before the invoice is raised."
+    },
+    {
+      "question": "What is business email hosting?",
+      "answer": "Business email hosting means your mailboxes live on a provider's servers and use your own domain, for example name@yourcompany.com, instead of a free address. The provider runs the servers, spam filtering and backups, and you pay per mailbox. Microsoft 365, Google Workspace and [Zoho Mail](/zoho-mail) are the three options we compare on this page."
+    },
+    {
+      "question": "Is free email enough for a company?",
+      "answer": "A free address works for a start-up's first week, but it has no company domain, no admin control over leavers, and usually no support or compliance tools. A paid business mailbox lets you add and remove users centrally, enforce multi-factor sign-in and keep the domain you print on invoices. Choose a plan on this page and we quote it with a GST invoice."
     }
   ],
   "related": [
