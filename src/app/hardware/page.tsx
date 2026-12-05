@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button";
+import { GetInTouchCard } from "@/components/enquiry/get-in-touch-card";
 import { CatalogueListing } from "@/components/catalogue/catalogue-listing";
 import {
   getHardwareBrands,
@@ -121,7 +122,18 @@ export default async function HardwarePage({ searchParams }: PageProps) {
         />
       </div>
       {photo ? (
-        <PhotoHeader photo={photo}>
+        <PhotoHeader
+          photo={photo}
+          aside={
+            <GetInTouchCard
+              subject={copy ? copy.heading : "Business hardware"}
+              source="hardware_hero"
+              quantityLabel="Quantity"
+              phone={config.phone.sales}
+              email={config.email.sales}
+            />
+          }
+        >
           <h1 className="text-3xl text-white sm:text-4xl">
             {copy
               ? copy.heading

@@ -136,3 +136,31 @@ export async function ProductShelves() {
     </div>
   );
 }
+
+/**
+ * A single shelf of product tiles for a given list of products — used on the
+ * category pages, where the products are the ones the guide names. Ratings and
+ * the display currency are read here so a page that uses it does not have to.
+ */
+export async function TileShelf({
+  id,
+  title,
+  products,
+  contained = true,
+}: {
+  id: string;
+  title: string;
+  products: ProductListItem[];
+  contained?: boolean;
+}) {
+  const items = products.filter((product) => !isHardware(product) && product.variants.length > 0);
+  if (items.length === 0) return null;
+  const [display, ratings] = await Promise.all([getDisplayCurrency(), ratingsForProducts(items.map((product) => product.id))]);
+  return (
+    <Shelf id={id} title={title} contained={contained}>
+      {items.map((product) => (
+        <ProductTile key={product.id} product={product} display={display} rating={ratings.get(product.id) ?? null} />
+      ))}
+    </Shelf>
+  );
+}

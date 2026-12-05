@@ -6,6 +6,10 @@ import { AnswerBlock } from "@/components/marketing/answer-block";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { FaqList } from "@/components/ui/accordion";
 import { Markdown } from "@/components/markdown";
+import { GetInTouchCard } from "@/components/enquiry/get-in-touch-card";
+import { TileShelf } from "@/components/home/product-shelves";
+import { isHardware } from "@/lib/catalogue/hardware";
+import { getSiteConfig } from "@/lib/site-config";
 import { ProductGrid } from "@/components/marketing/product-card";
 import { QuickEnquiry } from "@/components/enquiry/quick-enquiry";
 import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
@@ -30,6 +34,7 @@ const PRICE_ANCHORS: Array<{ slug: string; label: string }> = [
 ];
 
 export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
+  const config = await getSiteConfig();
   const products = await getProductsBySlugs(guide.products.map((entry) => entry.slug));
   const bySlug = new Map(products.map((product) => [product.slug, product]));
 
@@ -64,13 +69,22 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
     <div className="container-page pb-16">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: guide.h1.split(":")[0] ?? guide.h1 }]} />
 
-      <header className="max-w-3xl">
-        <h1 className="text-3xl leading-tight sm:text-[2.4rem]">{guide.h1}</h1>
-        <p className="mt-3 text-meta text-ink-500">
-          Last updated <time dateTime={GUIDES_UPDATED}>{formatDate(new Date(GUIDES_UPDATED))}</time>
-        </p>
-        <Markdown body={intro} className="prose-content mt-5 text-[17px]" />
-      </header>
+      {/* The opening: the guide's own words on the left, a short enquiry card on the right, on a soft blue band. */}
+      <div className="grid gap-8 rounded-(--radius-lg) bg-gradient-to-br from-sky-50 to-blue-100/70 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        <header className="max-w-3xl">
+          <h1 className="text-3xl leading-tight sm:text-[2.4rem]">{guide.h1}</h1>
+          <p className="mt-3 text-meta text-ink-500">
+            Last updated <time dateTime={GUIDES_UPDATED}>{formatDate(new Date(GUIDES_UPDATED))}</time>
+          </p>
+          <Markdown body={intro} className="prose-content mt-5 text-[17px]" />
+        </header>
+        <GetInTouchCard
+          subject={guide.h1.split(":")[0]?.replace(/ in India$/i, "") ?? guide.h1}
+          source={`category_${guide.slug}`}
+          phone={config.phone.sales}
+          email={config.email.sales}
+        />
+      </div>
 
       <AnswerBlock path={`/${guide.slug}`} inline />
 
@@ -168,7 +182,8 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
           <h2 id="products-grid" className="mb-6 text-[1.6rem] font-bold text-graphite-900">
             Buy {guide.h1.split(":")[0]?.replace(/ in India$/i, "")} from TechZoid
           </h2>
-          <ProductGrid products={products} />
+          <TileShelf id="category-shelf" title="In stock for quotation" products={products} contained={false} />
+          <ProductGrid products={products.filter((product) => product.variants.length === 0 || isHardware(product))} />
         </section>
       ) : null}
 

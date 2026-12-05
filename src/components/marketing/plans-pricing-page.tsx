@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { FaqList } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
+import { GetInTouchCard } from "@/components/enquiry/get-in-touch-card";
+import { getSiteConfig } from "@/lib/site-config";
 import { QuickEnquiry } from "@/components/enquiry/quick-enquiry";
 import { DIRECT_PURCHASE_ENABLED, isQuoteOnly } from "@/lib/catalogue/quote-only";
 import { isDirectlyPurchasable } from "@/lib/catalogue/audience";
@@ -110,6 +112,7 @@ function PlanCard({ product }: { product: Card }) {
 }
 
 export async function PlansPricingPage({ page }: { page: PlansPage }) {
+  const config = await getSiteConfig();
   const slugs = page.groups.flatMap((group) => group.slugs);
   const rows = await prisma.product.findMany({
     where: { slug: { in: slugs }, status: "ACTIVE", deletedAt: null },
@@ -126,19 +129,22 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
     <div className="container-page pb-16">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: page.breadcrumb }]} />
 
+      <div className="grid gap-8 rounded-(--radius-lg) bg-gradient-to-br from-sky-50 to-blue-100/70 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
       <header className="max-w-3xl">
-        <h1 className="text-3xl leading-tight sm:text-[2.4rem]">{page.h1}</h1>
-        <p className="mt-3 text-meta text-ink-500">
-          Last updated <time dateTime={PLANS_UPDATED}>{formatDate(new Date(PLANS_UPDATED))}</time>
-        </p>
-        <p className="mt-5 text-[17px] leading-relaxed text-ink-700">{page.intro}</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href="/enquiry">Get a quotation</ButtonLink>
-          <ButtonLink href={page.related[0]?.href ?? "/products"} variant="outline">
-            {page.related[0]?.label ?? "All products"}
-          </ButtonLink>
-        </div>
-      </header>
+          <h1 className="text-3xl leading-tight sm:text-[2.4rem]">{page.h1}</h1>
+          <p className="mt-3 text-meta text-ink-500">
+            Last updated <time dateTime={PLANS_UPDATED}>{formatDate(new Date(PLANS_UPDATED))}</time>
+          </p>
+          <p className="mt-5 text-[17px] leading-relaxed text-ink-700">{page.intro}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ButtonLink href="/enquiry">Get a quotation</ButtonLink>
+            <ButtonLink href={page.related[0]?.href ?? "/products"} variant="outline">
+              {page.related[0]?.label ?? "All products"}
+            </ButtonLink>
+          </div>
+        </header>
+  <GetInTouchCard subject={page.breadcrumb} source={`plans_${page.slug}`} phone={config.phone.sales} email={config.email.sales} />
+      </div>
 
       {page.groups.map((group) => {
         const cards = group.slugs.map((slug) => bySlug.get(slug)).filter((product): product is Card => Boolean(product));

@@ -192,15 +192,21 @@ export function ConsentBanner({ mode = "banner" }: Props) {
       className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white/95 backdrop-blur"
     >
       <div className="container-page flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-2xl text-meta leading-relaxed text-ink-600">
-          We use Google Analytics to see which pages and products are useful, and Google&rsquo;s
-          advertising measurement alongside it. Where the law requires us to ask first they stay
-          off until you accept; elsewhere you can switch them off here. Neither ever runs on the
-          pages you see once you are signed in. The{" "}
+        {/*
+          Short on purpose. This banner is the largest block of text on a phone
+          screen for the first seconds of every visit, and the browser counts
+          the largest block as "the page has loaded" — so a long notice made
+          every page look slow until it appeared. Same facts, fewer words; the
+          cookie policy still names every cookie.
+        */}
+        <p className="max-w-2xl text-label leading-snug text-ink-600">
+          We use Google Analytics and Google advertising measurement to see what is useful. Where
+          the law requires it they stay off until you accept; elsewhere you can switch them off
+          here. Neither runs once you are signed in.{" "}
           <Link href="/cookie-policy" className="text-accent-700 underline underline-offset-2">
-            cookie policy
-          </Link>{" "}
-          names every cookie involved.
+            Cookie policy
+          </Link>
+          .
         </p>
         {buttons}
       </div>

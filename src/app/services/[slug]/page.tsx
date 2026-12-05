@@ -13,6 +13,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { getServiceBySlug, parseProcess } from "@/lib/queries/content";
 import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { SERVICE_DESCRIPTIONS } from "@/lib/content/service-meta";
+import { GetInTouchCard } from "@/components/enquiry/get-in-touch-card";
 import { getSiteConfig } from "@/lib/site-config";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -85,7 +86,7 @@ export default async function ServicePage({ params }: PageProps) {
       {/* Hero */}
       <section className="relative isolate overflow-hidden border-y border-line bg-graphite-900">
         {photo ? <PhotoBackdrop photo={photo} /> : null}
-        <div className="container-page relative py-14 lg:py-16">
+        <div className="container-page relative grid gap-8 py-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:py-16">
           <div>
             <div className="max-w-3xl lg:max-w-2xl">
               <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-accent-300">
@@ -105,6 +106,7 @@ export default async function ServicePage({ params }: PageProps) {
               </div>
             </div>
           </div>
+          <GetInTouchCard subject={service.name} source="service_hero" phone={config.phone.sales} email={config.email.sales} />
         </div>
       </section>
 

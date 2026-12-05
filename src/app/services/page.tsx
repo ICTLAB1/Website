@@ -6,7 +6,9 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ButtonLink } from "@/components/ui/button";
+import { GetInTouchCard } from "@/components/enquiry/get-in-touch-card";
 import { getServices } from "@/lib/queries/content";
+import { getSiteConfig } from "@/lib/site-config";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -17,7 +19,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function ServicesPage() {
-  const services = await getServices();
+  const [services, config] = await Promise.all([getServices(), getSiteConfig()]);
 
   const grouped = services.reduce<Record<string, typeof services>>(
     (accumulator, service) => {
@@ -41,7 +43,7 @@ export default async function ServicesPage() {
 
       <section className="relative isolate overflow-hidden border-y border-line bg-graphite-900">
         {photo ? <PhotoBackdrop photo={photo} /> : null}
-        <div className="container-page relative py-14 lg:py-16">
+        <div className="container-page relative grid gap-8 py-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:py-16">
           <div className="max-w-3xl lg:max-w-2xl">
             <h1 className="text-3xl leading-tight text-white sm:text-[2.5rem]">
               Services that make the licensing worth owning
@@ -58,6 +60,7 @@ export default async function ServicesPage() {
               </ButtonLink>
             </div>
           </div>
+          <GetInTouchCard subject="Managed IT services" source="services_hero" phone={config.phone.sales} email={config.email.sales} />
         </div>
       </section>
 
