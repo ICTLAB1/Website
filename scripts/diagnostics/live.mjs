@@ -337,14 +337,14 @@ console.log("\nThe October release");
  * that had none, the comparison tables, and an icon.
  */
 const NEW_PRODUCTS = [
-  ["/products/adobe-photoshop-teams", "50,280"],
-  ["/products/autocad", "1,41,250"],
-  ["/products/microsoft-365-e7", null],
-  ["/products/office-365-e1", null],
-  ["/products/dell-poweredge-r260", null],
+  "/products/adobe-photoshop-teams",
+  "/products/autocad",
+  "/products/microsoft-365-e7",
+  "/products/office-365-e1",
+  "/products/dell-poweredge-r260",
 ];
 
-for (const [path, figure] of NEW_PRODUCTS) {
+for (const path of NEW_PRODUCTS) {
   const page = await fetchPage(path);
   if (page.status !== 200) {
     check(`${path} is served`, false, `status ${page.status}`);
