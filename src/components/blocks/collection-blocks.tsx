@@ -22,6 +22,8 @@ import { PriceDisclaimer } from "@/components/pricing/price-disclaimer";
 import type { BlockData } from "@/lib/blocks/schemas";
 import type { ProductListItem } from "@/lib/queries/catalogue";
 import { formatDate } from "@/lib/utils";
+import { PostCarousel } from "@/components/blocks/post-carousel";
+import { postPhoto } from "@/lib/post-photos";
 
 /**
  * Blocks that render live database rows.
@@ -570,26 +572,53 @@ export async function CollectionGridBlock({
           ))}
         </Reveal>
       ) : (
-        <Reveal className="grid gap-4 md:grid-cols-3">
-          {(rows as PostRow[]).map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="lift group flex flex-col rounded-(--radius-lg) border border-line bg-white p-5 hover:border-graphite-300"
-            >
-              <span className="text-label font-semibold uppercase tracking-[0.1em] text-accent-700">
-                {post.category}
-              </span>
-              <h3 className="mt-2 text-body font-semibold leading-snug text-graphite-900 group-hover:text-accent-700">
-                {post.title}
-              </h3>
-              <p className="clamp-3 mt-2 text-meta leading-relaxed text-ink-600">{post.excerpt}</p>
-              <span className="mt-4 text-label text-ink-500">
-                {formatDate(post.publishedAt)} &middot; {post.readMinutes} min read
-              </span>
-            </Link>
-          ))}
-        </Reveal>
+        (() => {
+          const cards = (rows as PostRow[]).map((post) => {
+            const photo = postPhoto(post.category, post.slug);
+            return (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className={
+                  "tile-hover group flex flex-col overflow-hidden rounded-(--radius-lg) border border-line bg-white " +
+                  (data.layout === "carousel" ? "w-[17.5rem] shrink-0 snap-start sm:w-[19rem]" : "")
+                }
+              >
+                <span className="relative block aspect-[3/2] overflow-hidden bg-surface-muted">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 1024px) 19rem, (min-width: 640px) 33vw, 80vw"
+                    className="tile-img object-cover"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-label font-semibold uppercase tracking-[0.08em] text-accent-700 shadow-sm">
+                    {post.category}
+                  </span>
+                </span>
+                <span className="flex flex-1 flex-col p-5">
+                  <span className="text-label text-ink-500">
+                    {formatDate(post.publishedAt)} &middot; {post.readMinutes} min read
+                  </span>
+                  <h3 className="mt-2 text-body font-semibold leading-snug text-graphite-900 transition-colors group-hover:text-accent-700">
+                    {post.title}
+                  </h3>
+                  <p className="clamp-3 mt-2 text-meta leading-relaxed text-ink-600">{post.excerpt}</p>
+                  <span className="mt-auto pt-4 text-meta font-semibold text-accent-700">
+                    Read more <span aria-hidden="true" className="arrow-shift">&rarr;</span>
+                  </span>
+                </span>
+              </Link>
+            );
+          });
+          return data.layout === "carousel" ? (
+            <Reveal>
+              <PostCarousel label={data.heading ?? "Articles"}>{cards}</PostCarousel>
+            </Reveal>
+          ) : (
+            <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{cards}</Reveal>
+          );
+        })()
       )}
     </BlockSection>
   );

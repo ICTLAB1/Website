@@ -225,7 +225,7 @@ export const collectionGridSchema = z.object({
   description: optionalText(600),
   kind: z.enum(["brands", "categories", "services", "posts", "postCategories", "certifications"]),
   limit: z.number().int().min(1).max(24).optional().default(8),
-  layout: z.enum(["grid", "strip"]).optional().default("grid"),
+  layout: z.enum(["grid", "strip", "carousel"]).optional().default("grid"),
   /** Optional link beside the heading. */
   action: z.object({ label: text(60), href: safeHref }).optional(),
 });
