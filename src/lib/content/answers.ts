@@ -63,7 +63,7 @@ const ANSWERS: Record<string, Answer> = {
     answer:
       "CAD software is used to draft and design in 2D and 3D. In India, AutoCAD costs {{annual:autocad}} and AutoCAD LT {{annual:autocad-lt}}, and Fusion is {{annual:fusion-360}}. TechZoid is {reseller}, and quotes every product on a written quotation with a GST invoice.",
     qas: [
-      { q: "How much does CAD software cost in India?", a: "On our catalogue prices, AutoCAD LT is {{annual:autocad-lt}}, AutoCAD is {{annual:autocad}} and Fusion is {{annual:fusion-360}}. Prices are indicative and fixed by a written quotation." },
+      { q: "How much does CAD software cost in India?", a: "The prices for AutoCAD LT, AutoCAD and Fusion are in the answer above, per user per year excluding GST. They are indicative, and a written quotation fixes the final amount." },
       { q: "Which CAD software should a small firm buy?", a: "For 2D drafting only, AutoCAD LT is usually enough. For 3D modelling or an industry toolset, buy AutoCAD. For product design and manufacturing, look at Fusion." },
     ],
     guide: { slug: "autocad-subscription-price-in-india", label: "AutoCAD price in India: the full price guide" },
@@ -73,7 +73,7 @@ const ANSWERS: Record<string, Answer> = {
     answer:
       "BIM software builds one data-rich model of a building from which drawings and schedules are produced. In India, Revit costs {{annual:revit}}, and the AEC Collection, which bundles several Autodesk tools, costs {{annual:aec-collection}}. TechZoid is {reseller}.",
     qas: [
-      { q: "How much does BIM software cost in India?", a: "Revit is {{annual:revit}} and the AEC Collection is {{annual:aec-collection}}. Prices are indicative and fixed by a written quotation." },
+      { q: "How much does BIM software cost in India?", a: "The Revit and AEC Collection prices are in the answer above, per user per year excluding GST. They are indicative, and a written quotation fixes the final amount." },
       { q: "Which is better, Revit or the AEC Collection?", a: "Revit alone suits a person who only models. The AEC Collection suits a person who uses several Autodesk tools, where a collection can cost less than separate subscriptions." },
     ],
   },
@@ -82,7 +82,7 @@ const ANSWERS: Record<string, Answer> = {
     answer:
       "Architecture software is used to design, document and present buildings, from 2D drawings to a full BIM model. In India, Revit costs {{annual:revit}} and AutoCAD, which includes the Architecture toolset, costs {{annual:autocad}}. TechZoid is {reseller}, and quotes every product on a written quotation with a GST invoice.",
     qas: [
-      { q: "How much does architecture software cost in India?", a: "On our catalogue prices, Revit is {{annual:revit}} and AutoCAD is {{annual:autocad}}, per user per year excluding GST. Prices are indicative and fixed by a written quotation." },
+      { q: "How much does architecture software cost in India?", a: "The Revit and AutoCAD prices are in the answer above, per user per year excluding GST. They are indicative, and a written quotation fixes the final amount." },
       { q: "Which architecture software should a small practice buy?", a: "A practice that delivers BIM models buys Revit. A practice that mainly produces 2D drawings can start with AutoCAD or AutoCAD LT. The page compares the options." },
     ],
   },
@@ -91,7 +91,7 @@ const ANSWERS: Record<string, Answer> = {
     answer:
       "Video editing software cuts footage into a finished film, and post-production software adds motion graphics, effects and sound. In India, Adobe Premiere Pro for Teams costs {{annual:adobe-premiere-pro-teams}}, After Effects for Teams {{annual:adobe-after-effects-teams}} and Creative Cloud All Apps for Teams {{annual:adobe-creative-cloud-all-apps-teams}}. TechZoid quotes each on a written quotation with a GST invoice.",
     qas: [
-      { q: "How much does video editing software cost in India?", a: "On our catalogue prices, Premiere Pro for Teams is {{annual:adobe-premiere-pro-teams}}, After Effects for Teams is {{annual:adobe-after-effects-teams}} and Creative Cloud All Apps for Teams is {{annual:adobe-creative-cloud-all-apps-teams}}. Prices are indicative and fixed by a written quotation." },
+      { q: "How much does video editing software cost in India?", a: "The Premiere Pro, After Effects and Creative Cloud All Apps prices are in the answer above, per named user per year excluding GST. They are indicative, and a written quotation fixes the final amount." },
       { q: "Should an editor buy Premiere Pro or Creative Cloud All Apps?", a: "Premiere Pro alone suits an editor who only cuts footage. All Apps suits a person who also uses After Effects, Audition and the other applications, where one subscription can cost less than several single-app seats." },
     ],
   },
@@ -100,7 +100,7 @@ const ANSWERS: Record<string, Answer> = {
     answer:
       "Microsoft 365 is Microsoft's subscription for Office apps, business email, Teams and security. In India, Business Basic is {{annual:microsoft-365-business-basic}}, Business Standard is {{annual:microsoft-365-business-standard}} and Business Premium is {{annual:microsoft-365-business-premium}}, for organisations of up to 300 seats. TechZoid is {reseller}.",
     qas: [
-      { q: "How much does Microsoft 365 cost in India?", a: "Business Basic is {{annual:microsoft-365-business-basic}}, Business Standard is {{annual:microsoft-365-business-standard}} and Business Premium is {{annual:microsoft-365-business-premium}}; GST is charged at 18%. Enterprise plans are on our [enterprise plans and pricing](/microsoft-365-enterprise-plans-and-pricing) page." },
+      { q: "How much does Microsoft 365 cost in India?", a: "The three Business plan prices are in the answer above. They are per user per year, GST is charged at 18% on top, and a written quotation confirms the final amount. Enterprise plans are on our [enterprise plans and pricing](/microsoft-365-enterprise-plans-and-pricing) page." },
       { q: "Which Microsoft 365 plan should a business choose?", a: "Basic gives web and mobile Office without the desktop apps. Standard adds the desktop apps. Premium adds device management and advanced threat protection. See the [business plans and pricing](/microsoft-365-business-plans-and-pricing) page." },
       { q: "Is there a user limit?", a: "Microsoft 365 Business plans are for organisations of up to 300 seats. Larger organisations use the enterprise plans." },
     ],

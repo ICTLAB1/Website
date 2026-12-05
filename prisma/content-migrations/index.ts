@@ -32,6 +32,7 @@ import { pageOneLift } from "./2026-12-page-one-lift";
 import { googleWorkspaceAndSeqrite } from "./2026-12-google-workspace-and-seqrite";
 import { remainingTargetPages } from "./2026-12-remaining-target-pages";
 import { microsoftFaqCorrections } from "./2026-12-microsoft-faq-corrections";
+import { googleWorkspaceLogo } from "./2026-12-google-workspace-logo";
 import { competitorGuides } from "./2026-12-competitor-guides";
 import { competitorKeywordPages } from "./2026-12-competitor-keyword-pages";
 import { rankingLinks } from "./2026-12-ranking-links";
@@ -319,6 +320,7 @@ export const contentMigrations: ContentMigration[] = [
   googleWorkspaceAndSeqrite,
   remainingTargetPages,
   microsoftFaqCorrections,
+  googleWorkspaceLogo,
 ];
 
 export type { ContentMigration };
