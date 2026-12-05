@@ -108,6 +108,7 @@ import { adobePriceList } from "./2026-10-adobe-price-list";
 import { autodeskPriceList } from "./2026-10-autodesk-price-list";
 import { microsoftPriceList } from "./2026-10-microsoft-price-list";
 import { dtpPriceList } from "./2026-10-dtp-price-list";
+import { suppliedProductLogos } from "./2026-12-supplied-product-logos";
 import { productTiles } from "./2026-12-product-tiles";
 import { adobeProductIcons } from "./2026-10-adobe-product-icons";
 import { microsoftComparisonTables } from "./2026-10-microsoft-comparison-tables";
@@ -300,6 +301,8 @@ export const contentMigrations: ContentMigration[] = [
   m365PlanArticleTitles,
   /* Own tile for each Microsoft, Adobe and Autodesk product still on a shared placeholder; after the icon migrations. */
   productTiles,
+  /* The supplied Microsoft logos over those tiles; after them. */
+  suppliedProductLogos,
 ];
 
 export type { ContentMigration };
