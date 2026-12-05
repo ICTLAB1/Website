@@ -69,7 +69,7 @@ export function ProductTile({
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
             src={product.imageUrl}
-            alt=""
+            alt={`${product.name} logo`}
             width={400}
             height={260}
             className="tile-img h-full w-full object-contain"

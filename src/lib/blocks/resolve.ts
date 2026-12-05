@@ -70,7 +70,7 @@ const getCounts = cached(
  * been archived since the page was written, and the renderer says so rather
  * than showing a column with a hole in it.
  */
-async function comparisonFor(
+async function comparisonForUncached(
   block: Extract<ParsedBlock, { type: "PRICE_COMPARISON" }>,
 ): Promise<ProductListItem[]> {
   const slugs = [block.data.ourSlug, ...block.data.againstSlugs].filter(Boolean);
@@ -100,7 +100,7 @@ async function comparisonFor(
  * was written keeps its description and loses its price, which is the honest
  * outcome and the one `verify:cms` can see.
  */
-async function plansFor(
+async function plansForUncached(
   block: Extract<ParsedBlock, { type: "PLANS" }>,
 ): Promise<ProductListItem[]> {
   const slugs = block.data.items
@@ -118,7 +118,7 @@ async function plansFor(
     .filter((row): row is ProductListItem => row !== undefined);
 }
 
-async function productsFor(
+async function productsForUncached(
   block: Extract<ParsedBlock, { type: "PRODUCT_GRID" }>,
 ): Promise<ProductListItem[]> {
   const base = { status: "ACTIVE" as const, deletedAt: null };
@@ -175,7 +175,7 @@ async function productsFor(
   }
 }
 
-async function collectionFor(
+async function collectionForUncached(
   block: Extract<ParsedBlock, { type: "COLLECTION_GRID" }>,
 ): Promise<unknown[]> {
   const take = block.data.limit;
@@ -412,3 +412,15 @@ export async function resolveBlocks(
       : { productCount: 0, skuCount: 0, brandCount: 0, categoryCount: 0 },
   };
 }
+
+/** Cached with the catalogue and content tags, so a home page does not repeat the queries on every request. */
+const productsFor = cached(productsForUncached, ["block-productsFor"], [tags.catalogue, tags.brands, tags.categories]);
+
+/** Cached with the catalogue and content tags, so a home page does not repeat the queries on every request. */
+const collectionFor = cached(collectionForUncached, ["block-collectionFor"], [tags.catalogue, tags.brands, tags.categories, tags.services, tags.posts, tags.certifications]);
+
+/** Cached with the catalogue and content tags, so a home page does not repeat the queries on every request. */
+const comparisonFor = cached(comparisonForUncached, ["block-comparisonFor"], [tags.catalogue, tags.brands, tags.categories]);
+
+/** Cached with the catalogue and content tags, so a home page does not repeat the queries on every request. */
+const plansFor = cached(plansForUncached, ["block-plansFor"], [tags.catalogue, tags.brands, tags.categories]);
