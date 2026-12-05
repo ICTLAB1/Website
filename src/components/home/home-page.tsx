@@ -1,3 +1,4 @@
+import { ProductBanners } from "@/components/home/product-banners";
 import { ProductShelves } from "@/components/home/product-shelves";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import Image from "next/image";
@@ -393,6 +394,7 @@ export async function HomePage({
 
       {/* Shelves of products, straight under the opening: where a buyer expects to start shopping. */}
       <ProductShelves />
+      <ProductBanners />
 
       {/* The brands, as a plain logo wall under the shelves. */}
       {data.brands.length > 0 ? (

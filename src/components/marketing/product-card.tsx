@@ -205,7 +205,7 @@ export function ProductCard({
           <img
             src={product.imageUrl ?? ""}
             alt={`${product.name} logo`}
-            className="h-14 w-auto max-w-full object-contain"
+            className="tile-img h-14 w-auto max-w-full object-contain"
             loading="lazy"
             decoding="async"
           />

@@ -564,7 +564,7 @@ export function LinkListBlock({
               </span>
               <span className="mt-1 shrink-0 text-meta font-medium text-ink-300 group-hover:text-accent-700">
                 {data.itemAction ? `${data.itemAction} ` : null}
-                <span aria-hidden="true">&rarr;</span>
+                <span aria-hidden="true" className="arrow-shift">&rarr;</span>
               </span>
             </BlockLink>
           ))}

@@ -539,15 +539,15 @@ export const pageSeeds: PageSeed[] = [
         "visible": true,
         "data": {
           "kind": "posts",
-          "limit": 3,
+          "limit": 8,
           "action": {
-            "href": "/resources",
-            "label": "Resource centre"
+            "href": "/blog",
+            "label": "Explore all articles"
           },
-          "layout": "grid",
+          "layout": "carousel",
           "eyebrow": "Resources",
-          "heading": "Licensing and procurement guidance",
-          "description": "Practical explainers on the decisions that cost the most when they go wrong."
+          "heading": "Explore resources",
+          "description": "Practical guides on Microsoft, Adobe and Autodesk licensing, cloud, security and buying software for your business."
         }
       },
       {

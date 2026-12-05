@@ -68,7 +68,7 @@ export function Pagination({
         >
           <span className="mr-1.5 hidden sm:inline">Next</span>
           <span className="sr-only sm:hidden">Next page</span>
-          <span aria-hidden="true">&rarr;</span>
+          <span aria-hidden="true" className="arrow-shift">&rarr;</span>
         </Link>
       ) : (
         <span className={cn(linkClass, "border-line bg-surface-muted text-ink-500")} aria-hidden="true">

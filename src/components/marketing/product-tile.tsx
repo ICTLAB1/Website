@@ -58,7 +58,7 @@ export function ProductTile({
       : null;
 
   return (
-    <article className="group flex w-[15.5rem] self-stretch shrink-0 snap-start flex-col overflow-hidden rounded-(--radius-lg) border border-line bg-white shadow-sm transition-shadow hover:shadow-md sm:w-[16.5rem]">
+    <article className="tile-hover group flex w-[15.5rem] self-stretch shrink-0 snap-start flex-col overflow-hidden rounded-(--radius-lg) border border-line bg-white shadow-sm transition-shadow hover:shadow-md sm:w-[16.5rem]">
       <Link
         href={`/products/${product.slug}`}
         aria-hidden="true"
@@ -72,7 +72,7 @@ export function ProductTile({
             alt=""
             width={160}
             height={96}
-            className="max-h-24 w-auto max-w-full object-contain"
+            className="tile-img max-h-24 w-auto max-w-full object-contain"
             loading="lazy"
             decoding="async"
           />
@@ -114,9 +114,10 @@ export function ProductTile({
 
       <Link
         href={priced ? `/products/${product.slug}` : `/products/${product.slug}#quote`}
-        className="flex h-10 items-center justify-center bg-shop-green-600 text-label font-bold uppercase tracking-wide text-white hover:bg-shop-green-700 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
+        className="flex h-10 items-center justify-center bg-shop-green-600 transition-colors duration-150 text-label font-bold uppercase tracking-wide text-white hover:bg-shop-green-700 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
       >
         {saving ? `Save up to ${saving}%` : priced ? "View details" : "Get a quote"}
+        <span aria-hidden="true" className="arrow-shift ml-1.5">&rarr;</span>
       </Link>
     </article>
   );
