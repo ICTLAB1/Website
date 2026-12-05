@@ -1,3 +1,4 @@
+import { REPLY_WITHIN_LABEL } from "@/lib/reply-time";
 import { OfficeMap } from "@/components/contact/office-map";
 import { PartnerShowcase } from "@/components/marketing/partner-showcase";
 import { PhotoHeader } from "@/components/marketing/page-photo";
@@ -69,6 +70,23 @@ export default async function ContactPage() {
       <div className="container-page pb-16 pt-10">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
           <section aria-labelledby="contact-form-heading">
+            <div className="mb-8 rounded-(--radius-lg) border border-shop-blue-600/20 bg-shop-blue-600/5 p-5 sm:p-6">
+              <h2 className="text-[1.25rem] font-semibold text-shop-blue-700">Let&rsquo;s discuss your requirement</h2>
+              <p className="mt-1 text-[14px] text-ink-600">Tell us what you need and we will come back with a written quotation.</p>
+              <ul className="mt-4 grid gap-x-8 gap-y-2 text-[14px] text-ink-700 sm:grid-cols-2">
+                {[
+                  `We reply within ${REPLY_WITHIN_LABEL}`,
+                  "Partner pricing for teams",
+                  "GST invoice with every order",
+                  "Help with setup and renewals",
+                ].map((point) => (
+                  <li key={point} className="flex gap-2">
+                    <span aria-hidden="true" className="text-shop-green-600">✓</span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <h2 id="contact-form-heading" className="mb-6 text-[1.25rem]">
               Send us a message
             </h2>
