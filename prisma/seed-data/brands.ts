@@ -277,6 +277,7 @@ export const brands: BrandSeed[] = [
   },
   {
     slug: "google-workspace",
+    logoUrl: "/brands/google-workspace.png",
     name: "Google Workspace",
     tagline: "Email, documents and collaboration",
     summary:

@@ -1,6 +1,5 @@
 import { BrandLogoFrame } from "@/components/catalogue/brand-logo-frame";
 import { resolveProductPhoto } from "@/lib/representative-image";
-import { isWideLogo } from "@/lib/product-logos";
 import { isDirectlyPurchasable } from "@/lib/catalogue/audience";
 import Link from "next/link";
 import { RevealGroup } from "@/components/motion/reveal";
@@ -149,22 +148,20 @@ export function ProductCard({
       });
     return (
       <article className="card-hover flex h-full flex-col rounded-(--radius-lg) border border-line bg-white p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-(--radius-md) border border-line bg-white p-2">
-            {product.imageUrl ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img src={product.imageUrl} alt={`${product.name} logo`} className="h-full w-full object-contain" loading="lazy" decoding="async" />
-            ) : (
-              <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} />
-            )}
-          </div>
-          <Link
-            href={`/brands/${product.brand.slug}`}
-            className="text-label font-semibold uppercase tracking-wide text-accent-700 hover:underline"
-          >
-            {product.brand.name}
-          </Link>
+        <div className="flex h-44 w-full items-center justify-center rounded-(--radius-md) border border-line bg-white p-2">
+          {product.imageUrl ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={product.imageUrl} alt={`${product.name} logo`} className="tile-img h-full w-full object-contain" loading="lazy" decoding="async" />
+          ) : (
+            <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} />
+          )}
         </div>
+        <Link
+          href={`/brands/${product.brand.slug}`}
+          className="mt-3 text-label font-semibold uppercase tracking-wide text-accent-700 hover:underline"
+        >
+          {product.brand.name}
+        </Link>
         <h3 className="mt-4 text-body font-semibold leading-snug text-graphite-900">
           <Link href={`/products/${product.slug}`} className="hover:text-accent-700">
             {product.name}
@@ -199,8 +196,8 @@ export function ProductCard({
 
   return (
     <article className="card-hover group flex h-full flex-col rounded-(--radius-lg) border border-line bg-white">
-      {!hardware && isWideLogo(product.imageUrl) ? (
-        <div className="flex h-32 items-center justify-center border-b border-line p-3">
+      {!hardware && product.imageUrl ? (
+        <div className="flex h-44 items-center justify-center border-b border-line bg-white p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={product.imageUrl ?? ""}
@@ -211,7 +208,7 @@ export function ProductCard({
           />
         </div>
       ) : null}
-      {!hardware && isHardwareCategory(product.category?.slug) && !isWideLogo(product.imageUrl) ? (
+      {!hardware && isHardwareCategory(product.category?.slug) && !product.imageUrl ? (
         <div className="border-b border-line p-4">
           <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} />
         </div>
@@ -272,16 +269,6 @@ export function ProductCard({
             The alt is "<product> logo", not the bare name: the name is the next
             thing in the same heading, and the bare name would be read twice.
           */}
-          {!hardware && product.imageUrl && !isWideLogo(product.imageUrl) ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={product.imageUrl}
-              alt={`${product.name} logo`}
-              className="mt-0.5 h-5 w-5 shrink-0 rounded-[4px] object-contain"
-              loading="lazy"
-              decoding="async"
-            />
-          ) : null}
           <Link
             href={`/products/${product.slug}`}
             className="hover:text-accent-700"
