@@ -48,9 +48,9 @@ function Box({ title, body, action, footnote }: { title: string; body: string; a
     <div className="container-page py-16">
       <div className="mx-auto max-w-xl rounded-(--radius-lg) border border-line bg-white p-8 text-center">
         <h1 className="text-xl font-bold text-graphite-900">{title}</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{body}</p>
+        <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">{body}</p>
         <div className="mt-6 flex justify-center">{action}</div>
-        {footnote ? <p className="mt-4 text-[12px] text-ink-500">{footnote}</p> : null}
+        {footnote ? <p className="mt-4 text-[13.5px] text-ink-500">{footnote}</p> : null}
       </div>
     </div>
   );

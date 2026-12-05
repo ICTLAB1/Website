@@ -36,7 +36,7 @@ export async function BrandProductIndex({ brandId, brandName }: { brandId: strin
       <h2 id="brand-product-index" className="text-[1.5rem] font-semibold text-graphite-900">
         All {brandName} products ({rows.length})
       </h2>
-      <p className="mt-2 max-w-3xl text-[15px] text-ink-600">
+      <p className="mt-2 max-w-3xl text-[16.5px] text-ink-600">
         Every {brandName} product we supply. Models without a listed price are quoted to your configuration and
         quantity on a written quotation with a GST invoice.
       </p>
@@ -47,7 +47,7 @@ export async function BrandProductIndex({ brandId, brandName }: { brandId: strin
             <ul className="mt-3 grid gap-x-6 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">
               {group.items.map((item) => (
                 <li key={item.slug}>
-                  <Link href={`/products/${item.slug}`} className="inline-block py-1 text-[14px] text-accent-700 underline underline-offset-2 hover:text-accent-800">
+                  <Link href={`/products/${item.slug}`} className="inline-block py-1 text-[16px] text-accent-700 underline underline-offset-2 hover:text-accent-800">
                     {item.name}
                   </Link>
                 </li>

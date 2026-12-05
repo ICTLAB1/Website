@@ -23,7 +23,7 @@ export function QuoteJumpLink({ product, children }: { product?: string; childre
         const line = document.querySelector<HTMLInputElement>('#quote input[name="lines.0.description"]');
         if (line && !line.value) line.value = product;
       }}
-      className="inline-flex h-12 items-center justify-center rounded-(--radius-md) bg-accent-700 px-6 text-[15px] font-semibold text-white hover:bg-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-700"
+      className="inline-flex h-12 items-center justify-center rounded-(--radius-md) bg-accent-700 px-6 text-[16.5px] font-semibold text-white hover:bg-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-700"
     >
       {children}
     </a>

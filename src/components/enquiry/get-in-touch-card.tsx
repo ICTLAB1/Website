@@ -25,7 +25,7 @@ function Submit() {
     <button
       type="submit"
       disabled={pending}
-      className="h-11 w-full rounded-(--radius-md) bg-shop-blue-700 text-[15px] font-semibold text-white hover:bg-shop-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shop-blue-700 disabled:opacity-70"
+      className="h-11 w-full rounded-(--radius-md) bg-shop-blue-700 text-[16.5px] font-semibold text-white hover:bg-shop-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shop-blue-700 disabled:opacity-70"
     >
       {pending ? "Sending…" : "Submit"}
     </button>
@@ -53,7 +53,7 @@ export function GetInTouchCard({
     return (
       <div role="status" className="rounded-(--radius-lg) bg-white p-6 text-center shadow-lg">
         <p className="text-[1.15rem] font-semibold text-graphite-900">Thank you — we have your details</p>
-        <p className="mt-2 text-[14px] text-ink-600">Taking you to the confirmation…</p>
+        <p className="mt-2 text-[16px] text-ink-600">Taking you to the confirmation…</p>
       </div>
     );
   }
@@ -89,7 +89,7 @@ export function GetInTouchCard({
         <Submit />
       </div>
       {phone || email ? (
-        <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[13px] text-shop-blue-700">
+        <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[15px] text-shop-blue-700">
           {phone ? <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="font-medium hover:underline">{phone}</a> : null}
           {email ? <a href={`mailto:${email}`} className="font-medium hover:underline">{email}</a> : null}
         </p>

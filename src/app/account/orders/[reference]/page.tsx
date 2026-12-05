@@ -92,14 +92,14 @@ export default async function AccountOrderPage({ params }: PageProps) {
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/account/orders" className="text-[13px] text-accent-700 hover:underline">
+        <Link href="/account/orders" className="text-[15px] text-accent-700 hover:underline">
           &larr; All orders
         </Link>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-mono text-[1.35rem] text-graphite-900">{order.reference}</h2>
           <StatusBadge status={order.status} />
         </div>
-        <p className="mt-1.5 text-[13px] text-ink-500">
+        <p className="mt-1.5 text-[15px] text-ink-500">
           Placed {formatDate(order.placedAt)}
           {order.quote ? ` · from quotation ${order.quote.reference}` : ""}
           {order.poNumber ? ` · your PO ${order.poNumber}` : ""}
@@ -107,7 +107,7 @@ export default async function AccountOrderPage({ params }: PageProps) {
       </div>
 
       <section>
-        <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Ordered</h3>
+        <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">Ordered</h3>
         <TableWrap>
           <Table className="min-w-[34rem]">
             <thead>
@@ -123,7 +123,7 @@ export default async function AccountOrderPage({ params }: PageProps) {
                 <Tr key={item.id}>
                   <Td className="font-medium text-graphite-900">
                     {item.productName}
-                    <span className="mt-0.5 block font-mono text-[11px] font-normal text-ink-500">
+                    <span className="mt-0.5 block font-mono text-[12.5px] font-normal text-ink-500">
                       {item.sku}
                     </span>
                   </Td>
@@ -140,7 +140,7 @@ export default async function AccountOrderPage({ params }: PageProps) {
           </Table>
         </TableWrap>
 
-        <dl className="mt-5 ml-auto max-w-xs space-y-2 text-[13px]">
+        <dl className="mt-5 ml-auto max-w-xs space-y-2 text-[15px]">
           <div className="flex justify-between gap-3">
             <dt className="text-ink-500">Subtotal</dt>
             <dd className="tabular-nums">{formatMoney(order.subtotalMinor, order.currency)}</dd>
@@ -149,7 +149,7 @@ export default async function AccountOrderPage({ params }: PageProps) {
             <dt className="text-ink-500">GST</dt>
             <dd className="tabular-nums">{formatMoney(order.taxMinor, order.currency)}</dd>
           </div>
-          <div className="flex justify-between gap-3 border-t border-line pt-2 text-[15px] font-semibold text-graphite-900">
+          <div className="flex justify-between gap-3 border-t border-line pt-2 text-[16.5px] font-semibold text-graphite-900">
             <dt>Total</dt>
             <dd className="tabular-nums">{formatMoney(order.totalMinor, order.currency)}</dd>
           </div>
@@ -159,7 +159,7 @@ export default async function AccountOrderPage({ params }: PageProps) {
       <DeliveryPanel order={order} />
 
       <section>
-        <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Documents</h3>
+        <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">Documents</h3>
         <DocumentList
           documents={order.documents}
           emptyMessage="Nothing has been attached to this order yet."
@@ -168,8 +168,8 @@ export default async function AccountOrderPage({ params }: PageProps) {
 
       {closed ? null : mayUpload ? (
         <section className="max-w-xl rounded-(--radius-lg) border border-line bg-white p-5">
-          <h3 className="text-[15px] font-semibold text-graphite-900">Send your purchase order</h3>
-          <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+          <h3 className="text-[16.5px] font-semibold text-graphite-900">Send your purchase order</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
             {ACCEPTED_DOCUMENTS}, up to 10 MB. We check it against this order before confirming —
             uploading it does not confirm the order by itself.
           </p>
@@ -205,15 +205,15 @@ export default async function AccountOrderPage({ params }: PageProps) {
           </div>
         </section>
       ) : (
-        <p className="rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[13px] text-ink-600">
+        <p className="rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[15px] text-ink-600">
           Your access is read-only. A colleague with procurement or finance access can send the
           purchase order.
         </p>
       )}
 
       <section className="rounded-(--radius-lg) border border-line bg-surface-muted p-5">
-        <h3 className="text-[15px] font-semibold text-graphite-900">Billing</h3>
-        <dl className="mt-3 space-y-2 text-[13px]">
+        <h3 className="text-[16.5px] font-semibold text-graphite-900">Billing</h3>
+        <dl className="mt-3 space-y-2 text-[15px]">
           {[
             ["Billed to", order.billingName],
             ["GSTIN", order.billingGstin],

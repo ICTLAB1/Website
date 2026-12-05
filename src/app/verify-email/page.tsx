@@ -56,7 +56,7 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
     return (
       <div className="container-page flex min-h-[55vh] items-center pb-16">
         <div className="mx-auto max-w-lg text-center">
-          <p className="text-[13px] font-medium uppercase tracking-wide text-success-700">
+          <p className="text-[15px] font-medium uppercase tracking-wide text-success-700">
             {result.alreadyVerified ? "Already confirmed" : "Confirmed"}
           </p>
           <h1 className="mt-3 text-3xl">
@@ -64,7 +64,7 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
               ? "This address was already confirmed"
               : "Your email address is confirmed"}
           </h1>
-          <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
+          <p className="mt-4 text-[17.5px] leading-relaxed text-ink-600">
             {result.alreadyVerified
               ? "Nothing more to do. You can carry on where you left off."
               : "Thank you. You can now request quotations and place orders, and we can send you quotations, order confirmations and licence details."}
@@ -87,18 +87,18 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
   return (
     <div className="container-page flex min-h-[55vh] items-center pb-16">
       <div className="mx-auto max-w-lg text-center">
-        <p className="text-[13px] font-medium uppercase tracking-wide text-ink-500">
+        <p className="text-[15px] font-medium uppercase tracking-wide text-ink-500">
           Email confirmation
         </p>
         <h1 className="mt-3 text-3xl">{outcome.heading}</h1>
-        <p className="mt-4 text-[16px] leading-relaxed text-ink-600">{outcome.body}</p>
+        <p className="mt-4 text-[17.5px] leading-relaxed text-ink-600">{outcome.body}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <ButtonLink href={user ? "/verify-email/required" : "/login"}>
             {user ? "Send me a new link" : "Sign in"}
           </ButtonLink>
           <Link
             href="/support"
-            className="inline-flex h-11 items-center px-2 text-[14px] font-medium text-accent-700 hover:underline"
+            className="inline-flex h-11 items-center px-2 text-[16px] font-medium text-accent-700 hover:underline"
           >
             Contact support
           </Link>

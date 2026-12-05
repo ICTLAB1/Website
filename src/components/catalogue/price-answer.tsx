@@ -42,7 +42,7 @@ export function ProductPriceAnswer({ name, shortDescription, variants, year }: {
       <h2 id="price-answer" className="text-[1.1rem] font-semibold text-graphite-900">
         How much does {name} cost in India in {year}?
       </h2>
-      <p className="mt-2 text-[16px] leading-relaxed text-graphite-900">
+      <p className="mt-2 text-[17.5px] leading-relaxed text-graphite-900">
         {price} {included} The price is indicative and is confirmed on a written quotation.
       </p>
     </section>

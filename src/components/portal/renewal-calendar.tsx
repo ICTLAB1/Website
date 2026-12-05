@@ -49,10 +49,10 @@ export function RenewalCalendar({
                 <div className="h-px w-8 bg-line-strong" />
               )}
             </div>
-            <p className="mt-2 text-[12px] font-medium text-graphite-900">
+            <p className="mt-2 text-[13.5px] font-medium text-graphite-900">
               {month.count > 0 ? month.count : "—"}
             </p>
-            <p className="text-[11px] leading-tight text-ink-500">{month.label}</p>
+            <p className="text-[12.5px] leading-tight text-ink-500">{month.label}</p>
             {month.count > 0 ? (
               <p className="sr-only">
                 {month.count} {month.count === 1 ? "renewal" : "renewals"} due in {month.label},{" "}

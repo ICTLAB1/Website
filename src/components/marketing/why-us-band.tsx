@@ -30,7 +30,7 @@ export async function WhyUsBand() {
           <h2 id="why-us" className="text-[1.4rem] font-bold text-white">
             Why organisations work with us
           </h2>
-          <ul className="mt-5 space-y-3 text-[15px]">
+          <ul className="mt-5 space-y-3 text-[16.5px]">
             {points.map((point) => (
               <li key={point} className="flex gap-3 border-b border-white/15 pb-3 last:border-b-0 last:pb-0">
                 <span aria-hidden="true" className="text-shop-amber-500">✓</span>
@@ -41,14 +41,14 @@ export async function WhyUsBand() {
         </div>
         <div className="flex flex-col justify-center rounded-(--radius-lg) border border-line bg-surface-muted p-6 text-center sm:p-8">
           <p className="text-[1.25rem] font-semibold text-graphite-900">Looking for advice?</p>
-          <p className="mt-1 text-[14px] text-ink-600">Talk to our team about your requirement.</p>
+          <p className="mt-1 text-[16px] text-ink-600">Talk to our team about your requirement.</p>
           {config.phone.sales && tel ? (
             <a href={`tel:${tel}`} className="mt-4 text-[1.15rem] font-semibold text-shop-blue-700 hover:underline">
               {config.phone.sales}
             </a>
           ) : null}
           {config.email.sales ? (
-            <a href={`mailto:${config.email.sales}`} className="mt-1 text-[14px] text-shop-blue-700 hover:underline">
+            <a href={`mailto:${config.email.sales}`} className="mt-1 text-[16px] text-shop-blue-700 hover:underline">
               {config.email.sales}
             </a>
           ) : null}

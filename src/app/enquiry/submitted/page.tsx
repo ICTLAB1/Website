@@ -45,20 +45,20 @@ export default async function EnquirySubmittedPage({ searchParams }: PageProps) 
 
         {reference ? (
           <div className="mt-6 inline-block rounded-(--radius-lg) border border-line bg-surface-muted px-6 py-4">
-            <p className="text-[12px] uppercase tracking-wide text-ink-500">Your reference</p>
+            <p className="text-[13.5px] uppercase tracking-wide text-ink-500">Your reference</p>
             <p className="mt-1 font-mono text-[20px] font-semibold text-graphite-900">{reference}</p>
           </div>
         ) : null}
 
-        <p className="mt-6 text-[15px] leading-relaxed text-ink-600">
+        <p className="mt-6 text-[16.5px] leading-relaxed text-ink-600">
           Thank you. Our team is reviewing your requirement and will contact you within {REPLY_WITHIN_LABEL},
           then follow with a written, itemised quotation. We have sent a confirmation to the email address you gave us
           {reference ? " with this reference" : ""}.
         </p>
 
         <div className="mt-8 rounded-(--radius-lg) border border-line bg-white p-6 text-left">
-          <h2 className="text-[15px] font-semibold text-graphite-900">What happens next</h2>
-          <ol className="mt-4 space-y-3 text-[14px] leading-relaxed text-ink-600">
+          <h2 className="text-[16.5px] font-semibold text-graphite-900">What happens next</h2>
+          <ol className="mt-4 space-y-3 text-[16px] leading-relaxed text-ink-600">
             <li className="flex gap-3">
               <span className="font-semibold text-accent-700">1.</span>
               We review the products, quantities and any context you provided.
@@ -77,7 +77,7 @@ export default async function EnquirySubmittedPage({ searchParams }: PageProps) 
         </div>
 
         {config.email.sales || config.phone.sales ? (
-          <p className="mt-6 text-[14px] text-ink-600">
+          <p className="mt-6 text-[16px] text-ink-600">
             Need it sooner? Contact us
             {config.phone.sales ? (
               <>
@@ -106,7 +106,7 @@ export default async function EnquirySubmittedPage({ searchParams }: PageProps) 
           </ButtonLink>
         </div>
 
-        <p className="mt-6 text-[13px] text-ink-500">
+        <p className="mt-6 text-[15px] text-ink-500">
           Not signed in?{" "}
           <Link href="/register" className="text-accent-700 underline underline-offset-2">
             Create an account

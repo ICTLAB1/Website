@@ -47,11 +47,11 @@ export function CategoryCard({
       <span className="p-6">
         <span className="block h-0.5 w-8 bg-career-orange transition-all duration-300 group-hover:w-14" />
         <span className="mt-3 block text-[1.25rem] font-semibold leading-tight">{title}</span>
-        <span className="mt-2 block text-[14px] leading-relaxed text-white/80">{description}</span>
-        <span className="mt-3 block text-[12px] leading-relaxed text-white/60">
+        <span className="mt-2 block text-[16px] leading-relaxed text-white/80">{description}</span>
+        <span className="mt-3 block text-[13.5px] leading-relaxed text-white/60">
           {roles.join(" · ")}
         </span>
-        <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold">
+        <span className="mt-4 inline-flex items-center gap-2 text-[16px] font-semibold">
           Explore opportunities
           <svg
             aria-hidden="true"

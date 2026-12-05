@@ -49,7 +49,7 @@ export default async function IndustriesPage({
           <h1 className="text-3xl text-white sm:text-4xl">
             Industries we serve
           </h1>
-          <p className="mt-4 text-[16px] leading-relaxed text-graphite-100">
+          <p className="mt-4 text-[17.5px] leading-relaxed text-graphite-100">
             Technology procurement and solutions for enterprises, institutions,
             government organisations and mission-critical environments. Each
             sector buys differently; these pages set out what that difference is

@@ -63,16 +63,16 @@ export function ProductTile({
         href={`/products/${product.slug}`}
         aria-hidden="true"
         tabIndex={-1}
-        className="relative flex h-36 items-center justify-center border-b border-line bg-white p-5"
+        className="relative flex h-44 items-center justify-center border-b border-line bg-white p-3"
       >
         {product.imageUrl ? (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
             src={product.imageUrl}
             alt=""
-            width={160}
-            height={96}
-            className="tile-img max-h-24 w-auto max-w-full object-contain"
+            width={400}
+            height={260}
+            className="tile-img h-full w-full object-contain"
             loading="lazy"
             decoding="async"
           />
@@ -93,13 +93,13 @@ export function ProductTile({
         >
           {product.brand.name}
         </Link>
-        <h3 className="mt-1 text-[15px] font-semibold leading-snug text-graphite-900">
+        <h3 className="mt-1 text-[16.5px] font-semibold leading-snug text-graphite-900">
           <Link href={`/products/${product.slug}`} className="clamp-2 inline-block min-h-6 py-0.5 hover:text-shop-blue-700">
             {product.name}
           </Link>
         </h3>
         {rating ? <RatingSummary average={rating.average} count={rating.count} className="mt-2" /> : null}
-        <p className="mt-auto pt-3 text-[15px] font-bold text-graphite-900">
+        <p className="mt-auto pt-3 text-[16.5px] font-bold text-graphite-900">
           {priced ? (
             <>
               {listLine ? <span className="mr-1.5 text-meta font-normal text-ink-500 line-through">{listLine}</span> : null}

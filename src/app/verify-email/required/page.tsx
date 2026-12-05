@@ -39,12 +39,12 @@ export default async function VerificationRequiredPage() {
   return (
     <div className="container-page pb-16">
       <div className="mx-auto max-w-xl py-10">
-        <p className="text-[13px] font-medium uppercase tracking-wide text-ink-500">
+        <p className="text-[15px] font-medium uppercase tracking-wide text-ink-500">
           One step left
         </p>
         <h1 className="mt-3 text-3xl">Confirm your email address</h1>
 
-        <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
+        <p className="mt-4 text-[17.5px] leading-relaxed text-ink-600">
           We emailed a six-digit code to{" "}
           <strong className="text-graphite-900">{user.email}</strong> when you registered. Enter
           it below, or open the link in the same message.
@@ -57,7 +57,7 @@ export default async function VerificationRequiredPage() {
           link across the gap; they can read six digits across it.
         */}
         <div className="mt-8 rounded-(--radius-lg) border border-line bg-white p-5">
-          <h2 className="text-[15px] font-semibold text-graphite-900">Enter your code</h2>
+          <h2 className="text-[16.5px] font-semibold text-graphite-900">Enter your code</h2>
           <AdminForm
             action={confirmVerificationCode}
             submitLabel="Confirm"
@@ -93,8 +93,8 @@ export default async function VerificationRequiredPage() {
         </div>
 
         <div className="mt-8 rounded-(--radius-lg) border border-line bg-white p-5">
-          <h2 className="text-[15px] font-semibold text-graphite-900">Why we ask</h2>
-          <p className="mt-2 text-[14px] leading-relaxed text-ink-600">
+          <h2 className="text-[16.5px] font-semibold text-graphite-900">Why we ask</h2>
+          <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
             Quotations, order confirmations, invoices and licence keys are all sent to this
             address. A single mistyped character would send yours to somebody else, or nowhere
             at all — so we confirm it before anything is issued.
@@ -102,10 +102,10 @@ export default async function VerificationRequiredPage() {
         </div>
 
         <div className="mt-6 rounded-(--radius-lg) border border-line bg-surface-muted p-5">
-          <h2 className="text-[15px] font-semibold text-graphite-900">
+          <h2 className="text-[16.5px] font-semibold text-graphite-900">
             What you can still do
           </h2>
-          <p className="mt-2 text-[14px] leading-relaxed text-ink-600">
+          <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
             Everything except transacting. Browse the catalogue, build an enquiry basket and use
             your account as normal. Only submitting an enquiry, accepting a quotation and
             placing an order wait for confirmation.
@@ -113,10 +113,10 @@ export default async function VerificationRequiredPage() {
         </div>
 
         <div className="mt-8">
-          <h2 className="mb-3 text-[15px] font-semibold text-graphite-900">
+          <h2 className="mb-3 text-[16.5px] font-semibold text-graphite-900">
             Not arrived, or expired?
           </h2>
-          <p className="mb-4 text-[14px] leading-relaxed text-ink-600">
+          <p className="mb-4 text-[16px] leading-relaxed text-ink-600">
             Check your spam folder first — that is where it usually is. Otherwise we will send a
             new code, which replaces the old one.
           </p>

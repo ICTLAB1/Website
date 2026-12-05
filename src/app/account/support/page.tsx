@@ -24,7 +24,7 @@ export default async function AccountSupportPage() {
     <div className="space-y-10">
       <section className="max-w-2xl">
         <h2 className="text-[1.15rem]">Raise a support ticket</h2>
-        <p className="mt-2 text-[14px] leading-relaxed text-ink-600">
+        <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
           We respond to the email address on your account. For anything urgent, contact us
           directly
           {config.phone.support ? (
@@ -80,7 +80,7 @@ export default async function AccountSupportPage() {
               <tbody>
                 {tickets.map((ticket) => (
                   <Tr key={ticket.reference}>
-                    <Td className="font-mono text-[12px]">{ticket.reference}</Td>
+                    <Td className="font-mono text-[13.5px]">{ticket.reference}</Td>
                     <Td className="font-medium text-graphite-900">
                       <Link
                         href={`/account/support/${ticket.reference}`}

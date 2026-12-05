@@ -40,20 +40,20 @@ export default async function AccountTicketPage({ params }: PageProps) {
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/account/support" className="text-[13px] text-accent-700 hover:underline">
+        <Link href="/account/support" className="text-[15px] text-accent-700 hover:underline">
           &larr; All tickets
         </Link>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-[1.35rem] text-graphite-900">{ticket.subject}</h2>
           <StatusBadge status={ticket.status} />
         </div>
-        <p className="mt-1.5 text-[13px] text-ink-500">
+        <p className="mt-1.5 text-[15px] text-ink-500">
           <span className="font-mono">{ticket.reference}</span> · {humanise(ticket.category)} ·
           raised {formatDateTime(ticket.createdAt)}
         </p>
 
         {ticket.device ? (
-          <p className="mt-3 rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[13px] text-ink-700">
+          <p className="mt-3 rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[15px] text-ink-700">
             About{" "}
             <Link
               href={`/account/devices/${ticket.device.reference}`}
@@ -67,7 +67,7 @@ export default async function AccountTicketPage({ params }: PageProps) {
       </div>
 
       <section>
-        <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Conversation</h3>
+        <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">Conversation</h3>
         <TicketThread
           opening={{
             body: ticket.message,
@@ -79,7 +79,7 @@ export default async function AccountTicketPage({ params }: PageProps) {
       </section>
 
       {closed ? (
-        <p className="rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[13px] leading-relaxed text-ink-600">
+        <p className="rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[15px] leading-relaxed text-ink-600">
           This ticket is {ticket.status === "RESOLVED" ? "resolved" : "closed"}. If the problem is
           back, please{" "}
           <Link href="/account/support" className="font-medium text-accent-700 hover:underline">
@@ -90,7 +90,7 @@ export default async function AccountTicketPage({ params }: PageProps) {
       ) : mayWrite ? (
         <>
           <section className="max-w-2xl rounded-(--radius-lg) border border-line bg-white p-5">
-            <h3 className="text-[15px] font-semibold text-graphite-900">Reply</h3>
+            <h3 className="text-[16.5px] font-semibold text-graphite-900">Reply</h3>
             <div className="mt-5">
               <AccountForm
                 action={replyOnTicket}
@@ -106,8 +106,8 @@ export default async function AccountTicketPage({ params }: PageProps) {
           </section>
 
           <section className="max-w-xl rounded-(--radius-lg) border border-line bg-white p-5">
-            <h3 className="text-[15px] font-semibold text-graphite-900">Attach a file</h3>
-            <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+            <h3 className="text-[16.5px] font-semibold text-graphite-900">Attach a file</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
               A screenshot of the error, a photograph of the damage, a log. {ACCEPTED_DOCUMENTS}, up
               to 10 MB.
             </p>
@@ -132,13 +132,13 @@ export default async function AccountTicketPage({ params }: PageProps) {
           </section>
         </>
       ) : (
-        <p className="rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[13px] text-ink-600">
+        <p className="rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[15px] text-ink-600">
           Your access is read-only. A colleague with support access can reply here.
         </p>
       )}
 
       <section>
-        <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Files</h3>
+        <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">Files</h3>
         <DocumentList
           documents={ticket.documents}
           emptyMessage="Nothing has been attached to this ticket."

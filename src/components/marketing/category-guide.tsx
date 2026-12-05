@@ -77,7 +77,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
           <p className="mt-3 text-meta text-ink-500">
             Last updated <time dateTime={GUIDES_UPDATED}>{formatDate(new Date(GUIDES_UPDATED))}</time>
           </p>
-          <Markdown body={intro} className="prose-content mt-5 text-[17px]" />
+          <Markdown body={intro} className="prose-content mt-5 text-[18.5px]" />
         </header>
         <GetInTouchCard
           subject={guide.h1.split(":")[0]?.replace(/ in India$/i, "") ?? guide.h1}
@@ -95,7 +95,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
           <h2 id="category-answer" className="text-[1.1rem] font-semibold text-graphite-900">
             {guide.h1.split(":")[0]}: the short answer
           </h2>
-          <p className="mt-2 text-[16px] leading-relaxed text-graphite-900">
+          <p className="mt-2 text-[17.5px] leading-relaxed text-graphite-900">
             TechZoid supplies {products.length} products in this category, including {products.slice(0, 3).map((product) => product.name).join(", ")}. Prices
             shown in the comparison table come from our catalogue, exclude GST and are confirmed on a written quotation. Where no price is listed, use the
             price link to ask for today&apos;s quote with a GST invoice.
@@ -108,7 +108,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
         <h2 id="compare" className="text-[1.6rem] font-bold text-graphite-900">
           Compare the products
         </h2>
-        <p className="mt-2 max-w-3xl text-[15px] text-ink-600">
+        <p className="mt-2 max-w-3xl text-[16.5px] text-ink-600">
           {guide.products.some((entry) => {
             const product = bySlug.get(entry.slug);
             return product ? product.variants.some((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) > 0) : false;
@@ -137,7 +137,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
                   .sort((a, b) => a - b);
                 return (
                   <Tr key={entry.slug}>
-                    <Th scope="row" className="normal-case tracking-normal text-[14px] font-medium">
+                    <Th scope="row" className="normal-case tracking-normal text-[16px] font-medium">
                       <Link href={`/products/${product.slug}`} className="text-accent-700 underline underline-offset-2">
                         {product.name}
                       </Link>
@@ -160,7 +160,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
                         <Link
                           href={`/enquiry?product=${encodeURIComponent(product.slug)}`}
                           rel="nofollow"
-                          className="mt-1 block text-[13px] font-medium text-accent-700 underline underline-offset-2"
+                          className="mt-1 block text-[15px] font-medium text-accent-700 underline underline-offset-2"
                         >
                           Get price
                         </Link>
@@ -178,7 +178,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
       {(() => {
         const anchors = PRICE_ANCHORS.filter((anchor) => guide.products.some((entry) => entry.slug === anchor.slug));
         return anchors.length > 0 ? (
-          <p className="mt-4 max-w-3xl text-[15px] text-ink-700">
+          <p className="mt-4 max-w-3xl text-[16.5px] text-ink-700">
             Price pages:{" "}
             {anchors.map((anchor, index) => (
               <span key={anchor.slug}>
@@ -196,7 +196,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
         {sections.map((section) => (
           <section key={section.heading}>
             <h2 className="mt-12 text-[1.6rem] font-bold text-graphite-900">{section.heading}</h2>
-            <Markdown body={section.markdown} className="prose-content mt-4 text-[16px]" />
+            <Markdown body={section.markdown} className="prose-content mt-4 text-[17.5px]" />
           </section>
         ))}
       </div>
@@ -216,7 +216,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
           <h2 id="brands-we-quote" className="text-[1.6rem] font-bold text-graphite-900">
             Brands we quote
           </h2>
-          <p className="mt-2 max-w-3xl text-[15px] text-ink-600">
+          <p className="mt-2 max-w-3xl text-[16.5px] text-ink-600">
             {products.length > 0
               ? "More brands are quoted on request, on the same purchase order."
               : "These brands are quoted on request rather than listed with prices. Tell us what you need and we return a written quotation with a GST invoice."}
@@ -228,8 +228,8 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
                   href={`/brands/${brand.slug}`}
                   className="flex h-full flex-col rounded-(--radius-lg) border border-line bg-white p-5 transition-colors hover:border-graphite-300"
                 >
-                  <span className="text-[15px] font-semibold text-graphite-900">{brand.name} reseller in India</span>
-                  <span className="mt-1.5 text-[13px] leading-relaxed text-ink-600">{brand.summary}</span>
+                  <span className="text-[16.5px] font-semibold text-graphite-900">{brand.name} reseller in India</span>
+                  <span className="mt-1.5 text-[15px] leading-relaxed text-ink-600">{brand.summary}</span>
                 </Link>
               </li>
             ))}
@@ -245,7 +245,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
       {guide.related.length > 0 ? (
         <section className="mt-14 max-w-3xl">
           <h2 className="text-[1.3rem] font-bold text-graphite-900">Keep reading</h2>
-          <ul className="prose-content mt-3 text-[16px]">
+          <ul className="prose-content mt-3 text-[17.5px]">
             {guide.related.map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>{link.label}</Link>

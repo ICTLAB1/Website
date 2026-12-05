@@ -46,13 +46,13 @@ export function NeedPicker({
         <h2 id={`${groupId}-h`} className="text-section">
           {heading}
         </h2>
-        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-600">{intro}</p>
+        <p className="mt-2 max-w-2xl text-[16.5px] leading-relaxed text-ink-600">{intro}</p>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
           <div className="space-y-5">
             {config.questions.map((question, index) => (
               <fieldset key={question.id} className="min-w-0">
-                <legend className="text-[15px] font-medium text-graphite-900">
+                <legend className="text-[16.5px] font-medium text-graphite-900">
                   {index + 1}. {question.label}
                 </legend>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -63,7 +63,7 @@ export function NeedPicker({
                       <label
                         key={option.value}
                         htmlFor={inputId}
-                        className={`cursor-pointer rounded-(--radius-md) border px-4 py-2 text-[14px] font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-700 ${
+                        className={`cursor-pointer rounded-(--radius-md) border px-4 py-2 text-[16px] font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-700 ${
                           checked ? "border-accent-700 bg-accent-700 text-white" : "border-line bg-white text-ink-700 hover:border-accent-700"
                         }`}
                       >
@@ -90,14 +90,14 @@ export function NeedPicker({
               <>
                 <p className="text-label font-semibold uppercase tracking-[0.12em] text-ink-500">We suggest</p>
                 <p className="mt-1 text-[1.25rem] font-bold text-graphite-900">{result.name}</p>
-                <p className="mt-1 text-[15px] text-ink-700">{result.priceText}</p>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{result.blurb}</p>
+                <p className="mt-1 text-[16.5px] text-ink-700">{result.priceText}</p>
+                <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">{result.blurb}</p>
                 <div className="mt-4">
                   <QuoteJumpLink product={result.name}>Get a quote for {result.name}</QuoteJumpLink>
                 </div>
               </>
             ) : (
-              <p className="text-[15px] leading-relaxed text-ink-600">
+              <p className="text-[16.5px] leading-relaxed text-ink-600">
                 Answer the questions and your recommended option appears here.
               </p>
             )}

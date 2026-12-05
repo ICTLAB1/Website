@@ -24,7 +24,7 @@ export default async function PartnerCustomers() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
       <section>
-        <h2 className="text-[17px] font-semibold text-graphite-900">Your customers</h2>
+        <h2 className="text-[18.5px] font-semibold text-graphite-900">Your customers</h2>
         {customers.length === 0 ? (
           <div className="mt-3"><EmptyState title="No customers yet" description="Add the businesses you resell to. Each one needs a Microsoft tenant domain." /></div>
         ) : (
@@ -33,14 +33,14 @@ export default async function PartnerCustomers() {
               <li key={customer.id} className="rounded-(--radius-lg) border border-line bg-white p-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="text-[15px] font-semibold text-graphite-900">{customer.name}</p>
-                    <p className="text-[13px] text-ink-500">{customer.tenantDomain} · {countryName(customer.country)}{customer.gstin ? ` · ${taxIdLabel(customer.country)} ${customer.gstin}` : ""}</p>
+                    <p className="text-[16.5px] font-semibold text-graphite-900">{customer.name}</p>
+                    <p className="text-[15px] text-ink-500">{customer.tenantDomain} · {countryName(customer.country)}{customer.gstin ? ` · ${taxIdLabel(customer.country)} ${customer.gstin}` : ""}</p>
                   </div>
                   <StatusBadge status={customer.agreementAcceptedAt ? "Agreement recorded" : "Agreement needed"} />
                 </div>
-                <p className="mt-2 text-[13px] text-ink-600">{customer._count.orders} order{customer._count.orders === 1 ? "" : "s"}</p>
+                <p className="mt-2 text-[15px] text-ink-600">{customer._count.orders} order{customer._count.orders === 1 ? "" : "s"}</p>
                 {customer.agreementAcceptedAt ? (
-                  <p className="mt-1 text-[13px] text-ink-500">Accepted by {customer.agreementAcceptedBy} on {formatDate(customer.agreementAcceptedAt)}</p>
+                  <p className="mt-1 text-[15px] text-ink-500">Accepted by {customer.agreementAcceptedBy} on {formatDate(customer.agreementAcceptedAt)}</p>
                 ) : (
                   <div className="mt-4 border-t border-line pt-4">
                     <AdminForm action={recordCustomerAgreement} submitLabel="Record acceptance" pendingLabel="Saving…" variant="outline" compact hidden={{ customerId: customer.id }}>
@@ -52,7 +52,7 @@ export default async function PartnerCustomers() {
                   </div>
                 )}
                 <details className="mt-4 border-t border-line pt-3">
-                  <summary className="cursor-pointer text-[13px] font-medium text-accent-700">Edit or archive</summary>
+                  <summary className="cursor-pointer text-[15px] font-medium text-accent-700">Edit or archive</summary>
                   <div className="mt-3 space-y-4">
                     <AdminForm action={updateResellerCustomer} submitLabel="Save changes" pendingLabel="Saving…" variant="outline" compact hidden={{ customerId: customer.id, tenantDomain: customer.tenantDomain }}>
                       <Field label="Business name" name="name" required><Input name="name" required defaultValue={customer.name} maxLength={160} /></Field>
@@ -71,7 +71,7 @@ export default async function PartnerCustomers() {
         )}
       </section>
       <aside className="rounded-(--radius-lg) border border-line bg-white p-5 self-start">
-        <h2 className="text-[17px] font-semibold text-graphite-900">Add a customer</h2>
+        <h2 className="text-[18.5px] font-semibold text-graphite-900">Add a customer</h2>
         <div className="mt-4">
           <AdminForm action={addResellerCustomer} submitLabel="Add customer" pendingLabel="Adding…">
             <Field label="Business name" name="name" required><Input name="name" required maxLength={160} /></Field>

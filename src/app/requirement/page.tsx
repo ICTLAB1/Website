@@ -45,12 +45,12 @@ export default async function RequirementPage() {
 
       <header className="mb-10 max-w-3xl">
         <h1 className="text-3xl sm:text-4xl">Tell us what you need</h1>
-        <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
+        <p className="mt-4 text-[17.5px] leading-relaxed text-ink-600">
           You do not need to know the product. Describe the requirement — how many, what it is
           for, roughly what specification, and when you need it — and we will come back with
           options from the brands we supply and a written quotation covering all of them.
         </p>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
+        <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
           Already know the products?{" "}
           <Link href="/products" className="text-accent-700 underline underline-offset-2">
             Browse the catalogue

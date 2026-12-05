@@ -57,7 +57,7 @@ export function BrandShelfClient({
   const shownGroups = groups.filter((group) => visible.some((product) => product.group === group.key));
 
   const row = (selected: boolean) =>
-    `flex min-h-10 shrink-0 items-center justify-between gap-3 rounded-(--radius-md) px-3 text-left text-[14px] font-medium transition-colors ${
+    `flex min-h-10 shrink-0 items-center justify-between gap-3 rounded-(--radius-md) px-3 text-left text-[16px] font-medium transition-colors ${
       selected ? "bg-shop-blue-700 text-white" : "text-ink-700 hover:bg-surface-muted hover:text-shop-blue-700"
     }`;
 
@@ -73,10 +73,10 @@ export function BrandShelfClient({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={`Search ${brandName} products`}
-              className="min-h-11 w-full rounded-(--radius-md) border border-line bg-white px-3 text-[14px] text-graphite-900 placeholder:text-ink-500 focus:border-shop-blue-600 focus:outline-none"
+              className="min-h-11 w-full rounded-(--radius-md) border border-line bg-white px-3 text-[16px] text-graphite-900 placeholder:text-ink-500 focus:border-shop-blue-600 focus:outline-none"
             />
           </label>
-          <h3 className="mt-4 text-[14px] font-bold text-graphite-900">Categories</h3>
+          <h3 className="mt-4 text-[16px] font-bold text-graphite-900">Categories</h3>
           <div role="group" aria-label={`${brandName} product families`} className="mt-2 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible">
             <button
               type="button"
@@ -106,14 +106,14 @@ export function BrandShelfClient({
       </aside>
 
       <div className="mt-6 min-w-0 lg:mt-0">
-      <p className="text-[14px] text-ink-600" aria-live="polite">
+      <p className="text-[16px] text-ink-600" aria-live="polite">
         Showing {visible.length} of {products.length} products. Prices are per user unless stated, indicative and exclude GST.
       </p>
 
       {visible.length === 0 ? (
         <div className="mt-8 rounded-(--radius-lg) border border-line bg-white p-8 text-center">
-          <p className="text-[16px] font-medium text-graphite-900">No {brandName} product matches “{query}”.</p>
-          <p className="mt-1 text-[14px] text-ink-600">
+          <p className="text-[17.5px] font-medium text-graphite-900">No {brandName} product matches “{query}”.</p>
+          <p className="mt-1 text-[16px] text-ink-600">
             We can source products that are not listed. <Link href="/enquiry" className="text-accent-700 underline underline-offset-2">Tell us what you need</Link>,
             or <Link href={catalogueHref} className="text-accent-700 underline underline-offset-2">search the full catalogue</Link>.
           </p>
@@ -129,13 +129,13 @@ export function BrandShelfClient({
                     <h3 id={`shelf-${group.key}`} className="text-[1.3rem] font-bold text-graphite-900">
                       {group.name}
                     </h3>
-                    <p className="text-[14px] text-ink-600">{group.blurb}</p>
+                    <p className="text-[16px] text-ink-600">{group.blurb}</p>
                   </div>
                 </div>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
                   {items.map((product) => (
                     <li key={product.slug} className="flex flex-col rounded-(--radius-lg) border border-line bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
-                      <Link href={`/products/${product.slug}`} className="text-[16px] font-semibold text-graphite-900 hover:text-accent-700">
+                      <Link href={`/products/${product.slug}`} className="text-[17.5px] font-semibold text-graphite-900 hover:text-accent-700">
                         {product.name}
                       </Link>
                       <p className="mt-1.5 line-clamp-3 text-[13.5px] leading-relaxed text-ink-600">{product.description}</p>
@@ -143,36 +143,36 @@ export function BrandShelfClient({
                         {product.price ? (
                           <p>
                             <span className="text-[1.5rem] font-bold text-graphite-900">{product.price}</span>
-                            <span className="ml-1.5 text-[13px] text-ink-600">{product.term}</span>
-                            <span className="block text-[12px] text-ink-500">
+                            <span className="ml-1.5 text-[15px] text-ink-600">{product.term}</span>
+                            <span className="block text-[13.5px] text-ink-500">
                               excl. GST{product.gstIncl ? ` · ${product.gstIncl} incl.` : ""}
                             </span>
                           </p>
                         ) : (
                           <p>
                             <span className="text-[1.15rem] font-bold text-graphite-900">Get today&apos;s price</span>
-                            <span className="block text-[12px] text-ink-500">Quoted on a written quotation</span>
+                            <span className="block text-[13.5px] text-ink-500">Quoted on a written quotation</span>
                           </p>
                         )}
                         <div className="mt-3 flex gap-2">
                           {product.buyHref ? (
                             <Link
                               href={product.buyHref}
-                              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-(--radius-md) bg-accent-700 px-3 text-[14px] font-semibold text-white hover:bg-accent-800"
+                              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-(--radius-md) bg-accent-700 px-3 text-[16px] font-semibold text-white hover:bg-accent-800"
                             >
                               Buy now
                             </Link>
                           ) : (
                             <Link
                               href="/enquiry"
-                              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-(--radius-md) bg-accent-700 px-3 text-[14px] font-semibold text-white hover:bg-accent-800"
+                              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-(--radius-md) bg-accent-700 px-3 text-[16px] font-semibold text-white hover:bg-accent-800"
                             >
                               Get a quote
                             </Link>
                           )}
                           <Link
                             href={`/products/${product.slug}`}
-                            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-(--radius-md) border border-line bg-white px-3 text-[14px] font-medium text-graphite-900 hover:border-graphite-300"
+                            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-(--radius-md) border border-line bg-white px-3 text-[16px] font-medium text-graphite-900 hover:border-graphite-300"
                           >
                             Details
                           </Link>

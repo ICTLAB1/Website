@@ -84,7 +84,7 @@ export default async function BuyPage({ searchParams }: PageProps) {
       <div className="mx-auto max-w-2xl">
         <header className="mb-8">
           <h1 className="text-3xl sm:text-[2.15rem]">Place an order</h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
+          <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
             For {variant.product.brand.name} licensing
             {cardPayments ? ", paid by card or against a purchase order" : " bought against a purchase order"}
             . Buying for a larger team, or need several products on one quotation?{" "}

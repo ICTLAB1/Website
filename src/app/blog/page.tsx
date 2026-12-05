@@ -44,7 +44,7 @@ export default async function BlogIndexPage({ searchParams }: PageProps) {
           <h1 className="text-3xl text-white sm:text-4xl">
             Licensing and procurement
           </h1>
-          <p className="mt-4 text-[16px] leading-relaxed text-graphite-100">
+          <p className="mt-4 text-[17.5px] leading-relaxed text-graphite-100">
             Practical explainers on the decisions that cost the most when they
             go wrong — written for people making the purchase rather than for a
             search engine.
@@ -57,7 +57,7 @@ export default async function BlogIndexPage({ searchParams }: PageProps) {
             <Link
               href="/blog"
               className={cn(
-                "rounded-(--radius-md) px-3 py-2 text-[13px]",
+                "rounded-(--radius-md) px-3 py-2 text-[15px]",
                 !params.category
                   ? "bg-shop-blue-700 font-medium text-white"
                   : "text-ink-600 hover:bg-surface-muted",
@@ -70,7 +70,7 @@ export default async function BlogIndexPage({ searchParams }: PageProps) {
                 key={category.name}
                 href={`/blog?category=${encodeURIComponent(category.name)}`}
                 className={cn(
-                  "whitespace-nowrap rounded-(--radius-md) px-3 py-2 text-[13px]",
+                  "whitespace-nowrap rounded-(--radius-md) px-3 py-2 text-[15px]",
                   params.category === category.name
                     ? "bg-shop-blue-700 font-medium text-white"
                     : "text-ink-600 hover:bg-surface-muted",
@@ -94,7 +94,7 @@ export default async function BlogIndexPage({ searchParams }: PageProps) {
           {magazine ? (
             <div className="mb-10 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
               <article className="flex flex-col justify-end rounded-(--radius-lg) bg-gradient-to-br from-shop-blue-700 to-career-navy-dark p-7 text-white sm:p-9 lg:min-h-[20rem]">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/80">
+                <p className="text-[13.5px] font-semibold uppercase tracking-[0.12em] text-white/80">
                   {lead.category} &middot; Latest
                 </p>
                 <h2 className="mt-3 text-[1.6rem] font-bold leading-tight text-white sm:text-[2rem]">
@@ -102,13 +102,13 @@ export default async function BlogIndexPage({ searchParams }: PageProps) {
                     {lead.title}
                   </Link>
                 </h2>
-                <p className="clamp-3 mt-3 max-w-2xl text-[15px] leading-relaxed text-white/90">{lead.excerpt}</p>
-                <p className="mt-5 text-[13px] text-white/80">
+                <p className="clamp-3 mt-3 max-w-2xl text-[16.5px] leading-relaxed text-white/90">{lead.excerpt}</p>
+                <p className="mt-5 text-[15px] text-white/80">
                   {formatDate(lead.publishedAt)} &middot; {lead.readMinutes} min read
                 </p>
               </article>
               <aside aria-label="Most recent articles">
-                <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink-500">Most recent</h2>
+                <h2 className="text-[15px] font-bold uppercase tracking-[0.12em] text-ink-500">Most recent</h2>
                 <ol className="mt-3 divide-y divide-line">
                   {recent.map((post, index) => (
                     <li key={post.slug} className="flex gap-4 py-4">
@@ -116,10 +116,10 @@ export default async function BlogIndexPage({ searchParams }: PageProps) {
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-500">
+                        <p className="text-[12.5px] font-semibold uppercase tracking-[0.1em] text-ink-500">
                           {post.category} &middot; {formatDate(post.publishedAt)}
                         </p>
-                        <h3 className="mt-1 text-[15px] font-semibold leading-snug text-graphite-900">
+                        <h3 className="mt-1 text-[16.5px] font-semibold leading-snug text-graphite-900">
                           <Link href={`/blog/${post.slug}`} className="hover:text-shop-blue-700">
                             {post.title}
                           </Link>
@@ -137,10 +137,10 @@ export default async function BlogIndexPage({ searchParams }: PageProps) {
                 key={post.slug}
                 className="flex flex-col rounded-(--radius-lg) border border-line bg-white p-5 transition-colors hover:border-graphite-300"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-accent-700">
+                <p className="text-[12.5px] font-semibold uppercase tracking-[0.1em] text-accent-700">
                   {post.category}
                 </p>
-                <h2 className="mt-2 text-[16px] font-semibold leading-snug text-graphite-900">
+                <h2 className="mt-2 text-[17.5px] font-semibold leading-snug text-graphite-900">
                   <Link
                     href={`/blog/${post.slug}`}
                     className="hover:text-accent-700"
@@ -148,10 +148,10 @@ export default async function BlogIndexPage({ searchParams }: PageProps) {
                     {post.title}
                   </Link>
                 </h2>
-                <p className="clamp-3 mt-2 flex-1 text-[13px] leading-relaxed text-ink-600">
+                <p className="clamp-3 mt-2 flex-1 text-[15px] leading-relaxed text-ink-600">
                   {post.excerpt}
                 </p>
-                <p className="mt-4 text-[12px] text-ink-500">
+                <p className="mt-4 text-[13.5px] text-ink-500">
                   {formatDate(post.publishedAt)} &middot; {post.readMinutes} min
                   read
                 </p>

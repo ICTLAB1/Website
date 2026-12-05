@@ -141,14 +141,14 @@ export function ConsentBanner({ mode = "banner" }: Props) {
       <button
         type="button"
         onClick={() => decide("granted")}
-        className="h-9 rounded-(--radius-md) bg-graphite-900 px-4 text-[13px] font-medium text-white hover:bg-graphite-800"
+        className="h-9 rounded-(--radius-md) bg-graphite-900 px-4 text-[15px] font-medium text-white hover:bg-graphite-800"
       >
         Accept analytics
       </button>
       <button
         type="button"
         onClick={() => decide("denied")}
-        className="h-9 rounded-(--radius-md) border border-graphite-400 bg-white px-4 text-[13px] font-medium text-graphite-900 hover:border-graphite-900"
+        className="h-9 rounded-(--radius-md) border border-graphite-400 bg-white px-4 text-[15px] font-medium text-graphite-900 hover:border-graphite-900"
       >
         Reject
       </button>

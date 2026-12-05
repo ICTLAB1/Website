@@ -46,13 +46,13 @@ export function CrmQuotationsTable({
             <Tr key={quote.id}>
               <Td>
                 {href ? (
-                  <Link href={href(quote.id)} className="font-mono text-[13px] font-medium text-accent-700 hover:underline">
+                  <Link href={href(quote.id)} className="font-mono text-[15px] font-medium text-accent-700 hover:underline">
                     {quote.number}
                   </Link>
                 ) : (
-                  <span className="font-mono text-[13px]">{quote.number}</span>
+                  <span className="font-mono text-[15px]">{quote.number}</span>
                 )}
-                {quote.subject ? <span className="mt-0.5 block text-[12px] text-ink-500">{quote.subject}</span> : null}
+                {quote.subject ? <span className="mt-0.5 block text-[13.5px] text-ink-500">{quote.subject}</span> : null}
               </Td>
               <Td>{quote.issuedOn ? formatDate(quote.issuedOn) : "—"}</Td>
               <Td>{quote.validUntil ? formatDate(quote.validUntil) : "—"}</Td>

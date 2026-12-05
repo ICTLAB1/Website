@@ -38,12 +38,12 @@ export default async function PartnerLayout({ children }: { children: React.Reac
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-graphite-900">Partner portal</h1>
-          <p className="mt-1 text-[15px] text-ink-600">
+          <p className="mt-1 text-[16.5px] text-ink-600">
             {account.company.name}
             {account.tier ? <> · {account.tier.name} tier</> : null}
           </p>
         </div>
-        <dl className="flex gap-6 text-right text-[13px]">
+        <dl className="flex gap-6 text-right text-[15px]">
           <div>
             <dt className="text-ink-500">Credit available</dt>
             <dd className="text-[18px] font-semibold tabular-nums text-graphite-900">{formatMoney(credit.availableMinor, account.billingCurrency)}</dd>
@@ -55,7 +55,7 @@ export default async function PartnerLayout({ children }: { children: React.Reac
         </dl>
       </header>
       {account.status === "SUSPENDED" ? (
-        <p role="status" className="mb-5 rounded-(--radius-md) border border-warning-200 bg-warning-50 px-4 py-3 text-[14px] text-warning-800">
+        <p role="status" className="mb-5 rounded-(--radius-md) border border-warning-200 bg-warning-50 px-4 py-3 text-[16px] text-warning-800">
           Your account is suspended. You can view your records but cannot place orders. Please contact TechZoid.
         </p>
       ) : null}
@@ -70,7 +70,7 @@ function Notice({ title, body, children }: { title: string; body: string; childr
     <div className="container-page py-16">
       <div className="mx-auto max-w-xl rounded-(--radius-lg) border border-line bg-white p-8 text-center">
         <h1 className="text-xl font-bold text-graphite-900">{title}</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{body}</p>
+        <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">{body}</p>
         {children ? <div className="mt-6">{children}</div> : null}
       </div>
     </div>

@@ -38,7 +38,7 @@ export function PriceDisclaimer({ className }: { className?: string }) {
   return (
     <p
       data-price-disclaimer
-      className={cn("mt-6 flex max-w-3xl items-start gap-2.5 text-[14px] leading-relaxed text-ink-700", className)}
+      className={cn("mt-6 flex max-w-3xl items-start gap-2.5 text-[16px] leading-relaxed text-ink-700", className)}
     >
       <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-700" />
       <span>

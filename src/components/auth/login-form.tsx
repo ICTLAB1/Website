@@ -55,7 +55,7 @@ function LoginField({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[14px] font-semibold text-[#101F3B]">
+      <label htmlFor={id} className="text-[16px] font-semibold text-[#101F3B]">
         {label}
         <span className="ml-0.5 text-danger-600" aria-hidden="true">
           *
@@ -73,13 +73,13 @@ function LoginField({
           describedBy: errorId,
           invalid: Boolean(message),
           className:
-            "h-12 w-full rounded-(--radius-md) border bg-white pl-11 pr-12 text-[15px] text-ink-900 placeholder:text-ink-500 " +
+            "h-12 w-full rounded-(--radius-md) border bg-white pl-11 pr-12 text-[16.5px] text-ink-900 placeholder:text-ink-500 " +
             "transition-colors hover:border-ink-300 focus:border-[#F47716] focus:outline-2 focus:outline-offset-0 focus:outline-[#F47716]/40 " +
             (message ? "border-danger-600" : "border-line-strong"),
         })}
       </div>
       {message ? (
-        <p id={errorId} className="text-[13px] font-medium text-danger-700">
+        <p id={errorId} className="text-[15px] font-medium text-danger-700">
           {message}
         </p>
       ) : null}
@@ -139,7 +139,7 @@ export function LoginForm({ next }: { next?: string }) {
           <FormError>
             {error}
             {correlationId ? (
-              <span className="mt-1 block font-mono text-[11px]">
+              <span className="mt-1 block font-mono text-[12.5px]">
                 Reference: {correlationId}
               </span>
             ) : null}
@@ -220,7 +220,7 @@ export function LoginForm({ next }: { next?: string }) {
         </LoginField>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 text-[14px] text-ink-700">
+          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 text-[16px] text-ink-700">
             <input
               ref={rememberRef}
               type="checkbox"
@@ -231,12 +231,12 @@ export function LoginForm({ next }: { next?: string }) {
           </label>
           <Link
             href="/forgot-password"
-            className="inline-flex min-h-11 items-center text-[14px] font-semibold text-[#b8480a] underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center text-[16px] font-semibold text-[#b8480a] underline-offset-2 hover:underline"
           >
             Forgot your password?
           </Link>
         </div>
-        <p className="-mt-3 text-[12px] text-ink-600">
+        <p className="-mt-3 text-[13.5px] text-ink-600">
           “Remember me” keeps your email address, not your password, in this
           browser only.
         </p>
@@ -244,7 +244,7 @@ export function LoginForm({ next }: { next?: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-12 w-full items-center justify-center rounded-(--radius-md) bg-[#F47716] px-6 text-[16px] font-bold text-[#101F3B] shadow-[0_10px_24px_-12px_rgba(244,119,22,0.9)] transition-colors hover:bg-[#ff8a33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101F3B] disabled:pointer-events-none disabled:opacity-60"
+          className="inline-flex h-12 w-full items-center justify-center rounded-(--radius-md) bg-[#F47716] px-6 text-[17.5px] font-bold text-[#101F3B] shadow-[0_10px_24px_-12px_rgba(244,119,22,0.9)] transition-colors hover:bg-[#ff8a33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101F3B] disabled:pointer-events-none disabled:opacity-60"
         >
           {pending ? "Signing in…" : "Sign in"}
         </button>

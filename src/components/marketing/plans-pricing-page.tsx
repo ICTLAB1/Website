@@ -57,7 +57,7 @@ function PlanCard({ product }: { product: Card }) {
   return (
     <li className="flex flex-col rounded-(--radius-lg) border border-line bg-white p-6">
       <h3 className="text-[1.2rem] font-bold text-graphite-900">{product.name}</h3>
-      <p className="mt-2 min-h-[3.5rem] text-[14px] leading-relaxed text-ink-600">{product.shortDescription}</p>
+      <p className="mt-2 min-h-[3.5rem] text-[16px] leading-relaxed text-ink-600">{product.shortDescription}</p>
 
       <div className="mt-4 border-t border-line pt-4">
         {best ? (
@@ -65,15 +65,15 @@ function PlanCard({ product }: { product: Card }) {
             {isAnnualPerUser(best.variant) ? (
               <p>
                 <span className="text-[1.9rem] font-bold text-graphite-900">{annualParts!.amount}</span>
-                <span className="ml-1.5 text-[14px] text-ink-700">{annualParts!.rest}</span>
+                <span className="ml-1.5 text-[16px] text-ink-700">{annualParts!.rest}</span>
               </p>
             ) : (
               <p>
                 <span className="text-[1.9rem] font-bold text-graphite-900">{formatMoney(best.price)}</span>
-                <span className="ml-1.5 text-[14px] text-ink-700">per user {termLabel(best.variant.termMonths)}</span>
+                <span className="ml-1.5 text-[16px] text-ink-700">per user {termLabel(best.variant.termMonths)}</span>
               </p>
             )}
-            <p className="mt-1 text-[14px]">
+            <p className="mt-1 text-[16px]">
               <ApproxPriceMarker />
               <span className="text-ink-700"> · {formatMoney(best.price + gst)} incl. {best.variant.gstRatePercent}% GST</span>
             </p>
@@ -98,7 +98,7 @@ function PlanCard({ product }: { product: Card }) {
       </div>
 
       {product.features.length > 0 ? (
-        <ul className="mt-5 space-y-2 border-t border-line pt-4 text-[14px] leading-snug text-ink-700">
+        <ul className="mt-5 space-y-2 border-t border-line pt-4 text-[16px] leading-snug text-ink-700">
           {product.features.slice(0, 6).map((feature) => (
             <li key={feature} className="flex gap-2">
               <span aria-hidden="true" className="mt-0.5 text-accent-700">✓</span>
@@ -135,7 +135,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
           <p className="mt-3 text-meta text-ink-500">
             Last updated <time dateTime={PLANS_UPDATED}>{formatDate(new Date(PLANS_UPDATED))}</time>
           </p>
-          <p className="mt-5 text-[17px] leading-relaxed text-ink-700">{page.intro}</p>
+          <p className="mt-5 text-[18.5px] leading-relaxed text-ink-700">{page.intro}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <ButtonLink href="/enquiry">Get a quotation</ButtonLink>
             <ButtonLink href={page.related[0]?.href ?? "/products"} variant="outline">
@@ -154,7 +154,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
             <h2 id={`group-${group.slugs[0]}`} className="text-[1.7rem] font-bold text-graphite-900">
               {group.heading}
             </h2>
-            <p className="mt-1 max-w-3xl text-[15px] text-ink-600">{group.blurb}</p>
+            <p className="mt-1 max-w-3xl text-[16.5px] text-ink-600">{group.blurb}</p>
             <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {cards.map((product) => (
                 <PlanCard key={product.slug} product={product} />
@@ -172,12 +172,12 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
         <dl className="mt-5 grid gap-4 sm:grid-cols-3">
           {page.choose.map((item) => (
             <div key={item.heading} className="rounded-(--radius-lg) border border-line bg-surface-muted p-5">
-              <dt className="text-[15px] font-semibold text-graphite-900">{item.heading}</dt>
-              <dd className="mt-2 text-[14px] leading-relaxed text-ink-600">{item.body}</dd>
+              <dt className="text-[16.5px] font-semibold text-graphite-900">{item.heading}</dt>
+              <dd className="mt-2 text-[16px] leading-relaxed text-ink-600">{item.body}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-4 text-[14px] text-ink-600">
+        <p className="mt-4 text-[16px] text-ink-600">
           Prices are indicative, exclude GST, and are confirmed on a written quotation that takes account of your quantity and
           licensing programme.
         </p>
@@ -190,7 +190,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
 
       <section className="mt-14 max-w-3xl">
         <h2 className="text-[1.3rem] font-bold text-graphite-900">Keep reading</h2>
-        <ul className="prose-content mt-3 text-[16px]">
+        <ul className="prose-content mt-3 text-[17.5px]">
           {page.related.map((link) => (
             <li key={link.href}>
               <Link href={link.href}>{link.label}</Link>

@@ -99,7 +99,7 @@ export function renderMarkdown(body: string): ReactNode[] {
       return (
         <blockquote
           key={index}
-          className="border-l-2 border-accent-600 pl-4 text-[15px] italic text-ink-600"
+          className="border-l-2 border-accent-600 pl-4 text-[16.5px] italic text-ink-600"
         >
           {renderInline(
             trimmed
@@ -180,5 +180,5 @@ export function renderMarkdown(body: string): ReactNode[] {
 
 /** Convenience wrapper carrying the shared prose styling. */
 export function Markdown({ body, className }: { body: string; className?: string }) {
-  return <div className={className ?? "prose-content text-[16px]"}>{renderMarkdown(body)}</div>;
+  return <div className={className ?? "prose-content text-[17.5px]"}>{renderMarkdown(body)}</div>;
 }

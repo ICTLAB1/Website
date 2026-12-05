@@ -83,9 +83,9 @@ export async function AnswerBlock({ path, inline = false }: { path: string; inli
     <section aria-label="Quick answer" className={inline ? "mt-6 max-w-3xl rounded-(--radius-lg) border border-line bg-surface-muted p-5" : "border-b border-line bg-white py-8"}>
       <div className={inline ? "" : "container-page max-w-4xl"}>
         <p className="text-label font-semibold uppercase tracking-[0.12em] text-accent-700">Quick answer</p>
-        <p className="mt-2 text-[17px] leading-relaxed text-graphite-900">{resolved[0]}</p>
+        <p className="mt-2 text-[18.5px] leading-relaxed text-graphite-900">{resolved[0]}</p>
         {entry.guide && guide ? (
-          <p className="mt-2 text-[15px]">
+          <p className="mt-2 text-[16.5px]">
             <Link href={`/blog/${guide.slug}`} className="font-medium text-accent-700 underline underline-offset-2">
               {entry.guide.label}
             </Link>
@@ -95,7 +95,7 @@ export async function AnswerBlock({ path, inline = false }: { path: string; inli
           {entry.qas.map((qa, index) => (
             <div key={qa.q}>
               <h2 className="text-[1.25rem] font-bold text-graphite-900">{qa.q}</h2>
-              <Markdown body={resolved[index + 1]!} className="prose-content mt-1 text-[16px]" />
+              <Markdown body={resolved[index + 1]!} className="prose-content mt-1 text-[17.5px]" />
             </div>
           ))}
         </div>

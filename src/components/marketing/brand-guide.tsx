@@ -31,14 +31,14 @@ export function BrandGuideSections({
   return (
     <div className="max-w-3xl pb-4">
       <h2 className="mt-12 text-[1.6rem] font-bold text-graphite-900">About {guide.displayName} for Indian businesses</h2>
-      <Markdown body={guide.intro} className="prose-content mt-4 text-[16px]" />
+      <Markdown body={guide.intro} className="prose-content mt-4 text-[17.5px]" />
 
       <h2 className={H2}>{guide.displayName} product lines we quote</h2>
       <ul className="mt-4 divide-y divide-line rounded-(--radius-lg) border border-line bg-white">
         {guide.lines.map((line) => (
           <li key={line.name} className="p-4">
-            <p className="text-[15px] font-semibold text-graphite-900">{line.name}</p>
-            <p className="mt-1 text-[14px] leading-relaxed text-ink-600">{line.use}</p>
+            <p className="text-[16.5px] font-semibold text-graphite-900">{line.name}</p>
+            <p className="mt-1 text-[16px] leading-relaxed text-ink-600">{line.use}</p>
           </li>
         ))}
       </ul>
@@ -46,7 +46,7 @@ export function BrandGuideSections({
       {hasCatalogue ? null : (
         <div className="mt-6 rounded-(--radius-lg) border border-line bg-surface-muted p-5">
           <h3 className="text-[1.05rem] font-semibold text-graphite-900">Get today&apos;s price</h3>
-          <p className="mt-1 text-[14px] leading-relaxed text-ink-600">
+          <p className="mt-1 text-[16px] leading-relaxed text-ink-600">
             {guide.displayName} is quoted on request rather than listed with a price. Send us the product, quantity and
             term and we return a written quotation with a GST invoice.
           </p>
@@ -57,13 +57,13 @@ export function BrandGuideSections({
       )}
 
       <h2 className={H2}>How to choose {guide.displayName} products</h2>
-      <Markdown body={guide.choose} className="prose-content mt-4 text-[16px]" />
+      <Markdown body={guide.choose} className="prose-content mt-4 text-[17.5px]" />
 
       <h2 className={H2}>How {guide.displayName} is bought in India</h2>
-      <Markdown body={guide.buying} className="prose-content mt-4 text-[16px]" />
+      <Markdown body={guide.buying} className="prose-content mt-4 text-[17.5px]" />
 
       <h2 className={H2}>Why buy {guide.displayName} from TechZoid</h2>
-      <ul className="prose-content mt-4 text-[16px]">
+      <ul className="prose-content mt-4 text-[17.5px]">
         <li>{guide.displayName} reseller: we quote and supply it alongside the rest of your software and hardware</li>
         <li>A GST invoice on every order, with the input credit usually claimable by GST-registered buyers</li>
         {certifications.length > 0 ? <li>{certifications.join(", ")} certified</li> : null}
@@ -75,7 +75,7 @@ export function BrandGuideSections({
       {guide.related.length > 0 ? (
         <>
           <h2 className={H2}>Keep reading</h2>
-          <ul className="prose-content mt-4 text-[16px]">
+          <ul className="prose-content mt-4 text-[17.5px]">
             {guide.related.map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>{link.label}</Link>

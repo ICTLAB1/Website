@@ -51,7 +51,7 @@ export function QuickFacts({
       <h2 id="quick-facts" className="text-[1.1rem] font-semibold text-graphite-900">
         {name}: quick facts
       </h2>
-      <dl className="mt-3 grid gap-x-6 gap-y-2 text-[15px] sm:grid-cols-[9rem_1fr]">
+      <dl className="mt-3 grid gap-x-6 gap-y-2 text-[16.5px] sm:grid-cols-[9rem_1fr]">
         {rows.map(([label, value]) => (
           <div key={label} className="contents">
             <dt className="font-medium text-ink-500">{label}</dt>
@@ -81,7 +81,7 @@ export function DirectAnswer({ name, shortDescription, priceLine }: { name: stri
       <h2 id="direct-answer" className="text-[1.1rem] font-semibold text-graphite-900">
         What is {name}?
       </h2>
-      <p className="mt-2 text-[16px] leading-relaxed text-graphite-900">{text}</p>
+      <p className="mt-2 text-[17.5px] leading-relaxed text-graphite-900">{text}</p>
     </section>
   );
 }

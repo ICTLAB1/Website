@@ -139,7 +139,7 @@ export default async function HardwarePage({ searchParams }: PageProps) {
               ? copy.heading
               : "Commercial computers for business and enterprise"}
           </h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-graphite-100">
+          <p className="mt-3 text-[16.5px] leading-relaxed text-graphite-100">
             {copy ? (
               copy.intro
             ) : (
@@ -242,7 +242,7 @@ export default async function HardwarePage({ searchParams }: PageProps) {
 
         <div className="mt-14 rounded-(--radius-lg) border border-line bg-surface-muted p-6 sm:p-8">
           <h2 className="text-[1.25rem]">Need bulk quantity?</h2>
-          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-600">
+          <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-ink-600">
             Volume requirements, staged delivery, standard-build configurations
             and asset tagging are handled on the quotation. Government and PSU
             procurement, including requirements that must be routed through the

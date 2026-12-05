@@ -60,7 +60,7 @@ export default async function ContactPage() {
       {photo ? (
         <PhotoHeader photo={photo}>
           <h1 className="text-3xl text-white sm:text-4xl">Talk to sales</h1>
-          <p className="mt-4 text-[16px] leading-relaxed text-graphite-100">
+          <p className="mt-4 text-[17.5px] leading-relaxed text-graphite-100">
             Tell us what you need. You do not need a finished product list — a
             seat count, a renewal date or a description of what you are trying
             to do is enough to start.
@@ -72,8 +72,8 @@ export default async function ContactPage() {
           <section aria-labelledby="contact-form-heading">
             <div className="mb-8 rounded-(--radius-lg) border border-shop-blue-600/20 bg-shop-blue-600/5 p-5 sm:p-6">
               <h2 className="text-[1.25rem] font-semibold text-shop-blue-700">Let&rsquo;s discuss your requirement</h2>
-              <p className="mt-1 text-[14px] text-ink-600">Tell us what you need and we will come back with a written quotation.</p>
-              <ul className="mt-4 grid gap-x-8 gap-y-2 text-[14px] text-ink-700 sm:grid-cols-2">
+              <p className="mt-1 text-[16px] text-ink-600">Tell us what you need and we will come back with a written quotation.</p>
+              <ul className="mt-4 grid gap-x-8 gap-y-2 text-[16px] text-ink-700 sm:grid-cols-2">
                 {[
                   `We reply within ${REPLY_WITHIN_LABEL}`,
                   "Partner pricing for teams",
@@ -100,13 +100,13 @@ export default async function ContactPage() {
                     key={channel.title}
                     className="rounded-(--radius-lg) border border-line bg-white p-5"
                   >
-                    <h2 className="text-[15px] font-semibold text-graphite-900">
+                    <h2 className="text-[16.5px] font-semibold text-graphite-900">
                       {channel.title}
                     </h2>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-ink-600">
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-ink-600">
                       {channel.body}
                     </p>
-                    <div className="mt-3 space-y-1.5 text-[13px]">
+                    <div className="mt-3 space-y-1.5 text-[15px]">
                       {channel.email ? (
                         <a
                           href={`mailto:${channel.email}`}
@@ -136,10 +136,10 @@ export default async function ContactPage() {
                 "Office", because naming a country there implies a network that
                 may not exist.
               */}
-                <h2 className="text-[15px] font-semibold text-graphite-900">
+                <h2 className="text-[16.5px] font-semibold text-graphite-900">
                   {config.secondaryEntity ? "India office" : "Office"}
                 </h2>
-                <address className="mt-2 text-[13px] not-italic leading-relaxed text-ink-600">
+                <address className="mt-2 text-[15px] not-italic leading-relaxed text-ink-600">
                   {config.formattedAddress}
                 </address>
                 {/*
@@ -148,7 +148,7 @@ export default async function ContactPage() {
                 the MCA, and a reader checking one is checking the other.
               */}
                 {config.primaryRegistrations.length > 0 ? (
-                  <dl className="mt-3 border-t border-line pt-3 font-mono text-[12px] text-ink-500">
+                  <dl className="mt-3 border-t border-line pt-3 font-mono text-[13.5px] text-ink-500">
                     {config.primaryRegistrations.map((entry) => (
                       <div key={entry.label} className="flex gap-2">
                         <dt>{entry.label}</dt>
@@ -164,14 +164,14 @@ export default async function ContactPage() {
 
             {config.secondaryEntity ? (
               <div className="rounded-(--radius-lg) border border-line bg-white p-5">
-                <h2 className="text-[15px] font-semibold text-graphite-900">
+                <h2 className="text-[16.5px] font-semibold text-graphite-900">
                   {config.secondaryEntity.name}
                 </h2>
-                <address className="mt-2 whitespace-pre-line text-[13px] not-italic leading-relaxed text-ink-600">
+                <address className="mt-2 whitespace-pre-line text-[15px] not-italic leading-relaxed text-ink-600">
                   {config.secondaryEntity.address}
                 </address>
                 {config.secondaryEntity.phone ? (
-                  <p className="mt-3 border-t border-line pt-3 text-[13px]">
+                  <p className="mt-3 border-t border-line pt-3 text-[15px]">
                     <a
                       href={`tel:${config.secondaryEntity.phone.replace(/[^+\d]/g, "")}`}
                       className="text-accent-700 hover:underline"
@@ -187,7 +187,7 @@ export default async function ContactPage() {
                 what a finance team actually checks this office against.
               */}
                 {config.secondaryEntity.registrations.length > 0 ? (
-                  <dl className="mt-3 border-t border-line pt-3 font-mono text-[12px] text-ink-500">
+                  <dl className="mt-3 border-t border-line pt-3 font-mono text-[13.5px] text-ink-500">
                     {config.secondaryEntity.registrations.map((entry) => (
                       <div key={entry.label} className="flex gap-2">
                         <dt className="shrink-0">{entry.label}</dt>
@@ -201,10 +201,10 @@ export default async function ContactPage() {
 
             {social.length > 0 ? (
               <div className="rounded-(--radius-lg) border border-line bg-white p-5">
-                <h2 className="text-[15px] font-semibold text-graphite-900">
+                <h2 className="text-[16.5px] font-semibold text-graphite-900">
                   Elsewhere
                 </h2>
-                <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
                   The same business, on the networks it posts to.
                 </p>
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -214,7 +214,7 @@ export default async function ContactPage() {
                         href={link.href}
                         target="_blank"
                         rel="me noopener noreferrer"
-                        className="inline-flex h-8 items-center rounded-(--radius-md) border border-line px-3 text-[13px] text-ink-600 transition-colors hover:border-graphite-900 hover:text-graphite-900"
+                        className="inline-flex h-8 items-center rounded-(--radius-md) border border-line px-3 text-[15px] text-ink-600 transition-colors hover:border-graphite-900 hover:text-graphite-900"
                       >
                         {link.name}
                       </a>
@@ -230,22 +230,22 @@ export default async function ContactPage() {
             would find only a sales form.
           */}
             <div className="rounded-(--radius-lg) border border-line bg-surface-muted p-5">
-              <h2 className="text-[15px] font-semibold text-graphite-900">
+              <h2 className="text-[16.5px] font-semibold text-graphite-900">
                 Already a customer?
               </h2>
-              <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
                 Existing orders, renewals, licence administration and technical
                 issues are handled by the support centre, where they are tracked
                 against your account.
               </p>
               {config.supportHours ? (
-                <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
                   {config.supportHours}
                 </p>
               ) : null}
               <Link
                 href="/support"
-                className="mt-3 inline-block text-[13px] font-medium text-accent-700 hover:underline"
+                className="mt-3 inline-block text-[15px] font-medium text-accent-700 hover:underline"
               >
                 Go to support
               </Link>

@@ -33,7 +33,7 @@ export default async function AccountQuotesPage() {
       {crmQuotations.length > 0 ? (
         <div className="mb-10">
           <h2 className="mb-2 text-[1.15rem]">Quotations from your account manager</h2>
-          <p className="mb-5 text-[14px] text-ink-600">
+          <p className="mb-5 text-[16px] text-ink-600">
             Prepared and sent by our sales team. They appear here as soon as they are sent.
           </p>
           <CrmQuotationsTable quotations={crmQuotations} href={(id) => `/account/quotes/crm/${id}`} />
@@ -42,7 +42,7 @@ export default async function AccountQuotesPage() {
       {quotes.length > 0 ? (
         <>
       <h2 className="mb-2 text-[1.15rem]">Quotations</h2>
-      <p className="mb-5 text-[14px] text-ink-600">
+      <p className="mb-5 text-[16px] text-ink-600">
         Open a quotation to review its lines and accept or decline it.
       </p>
       <TableWrap>
@@ -63,7 +63,7 @@ export default async function AccountQuotesPage() {
                 <Td>
                   <Link
                     href={`/account/quotes/${quote.reference}`}
-                    className="font-mono text-[13px] font-medium text-accent-700 hover:underline"
+                    className="font-mono text-[15px] font-medium text-accent-700 hover:underline"
                   >
                     {quote.reference}
                   </Link>

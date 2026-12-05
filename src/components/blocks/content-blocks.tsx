@@ -999,7 +999,7 @@ export function PlansBlock({
                       <p className="text-[1.5rem] font-semibold leading-none text-graphite-900">
                         {formatMoney(amount, variant.currency)}
                       </p>
-                      <p className="mt-1.5 text-[14px] leading-snug text-ink-700">
+                      <p className="mt-1.5 text-[16px] leading-snug text-ink-700">
                         {isAnnualPerUser(variant)
                           ? annualPriceParts(amount, variant.currency, seatUnit(product.brand.slug)).rest
                           : variant.seats > 1
@@ -1007,7 +1007,7 @@ export function PlansBlock({
                             : "per user"}{" "}
                         · {variant.name}
                       </p>
-                      <p className="mt-1 text-[14px]">
+                      <p className="mt-1 text-[16px]">
                         <ApproxPriceMarker />
                       </p>
                     </>

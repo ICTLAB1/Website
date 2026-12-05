@@ -403,7 +403,7 @@ export async function HomePage({
             <h2 id="home-brand-wall" className="text-[1.5rem] font-bold text-graphite-900 sm:text-[1.75rem]">
               Top brand authorised partner &amp; trusted reseller
             </h2>
-            <p className="mx-auto mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-600">
+            <p className="mx-auto mt-3 max-w-3xl text-[16.5px] leading-relaxed text-ink-600">
               Licensing, cloud, software and hardware from the publishers and manufacturers below, on one quotation and one purchase order.
             </p>
             <ul aria-label="Technology brands we supply" className="mt-8 grid grid-cols-3 items-center gap-x-4 gap-y-6 sm:grid-cols-4 lg:grid-cols-6">

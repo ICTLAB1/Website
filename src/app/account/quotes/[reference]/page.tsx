@@ -92,7 +92,7 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/account/quotes" className="text-[13px] text-accent-700 hover:underline">
+        <Link href="/account/quotes" className="text-[15px] text-accent-700 hover:underline">
           &larr; All quotations
         </Link>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -102,12 +102,12 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
         <p className="mt-3">
           <a
             href={`/account/quotes/${quote.reference}/pdf`}
-            className="inline-flex h-9 items-center rounded-(--radius-md) border border-line-strong px-3.5 text-[13px] font-medium text-graphite-900 hover:border-graphite-400"
+            className="inline-flex h-9 items-center rounded-(--radius-md) border border-line-strong px-3.5 text-[15px] font-medium text-graphite-900 hover:border-graphite-400"
           >
             Download PDF
           </a>
         </p>
-        <p className="mt-2 text-[13px] text-ink-500">
+        <p className="mt-2 text-[15px] text-ink-500">
           Issued {formatDate(quote.sentAt ?? quote.createdAt)}
           {quote.validUntil ? ` · valid until ${formatDate(quote.validUntil)}` : ""}
           {quote.enquiry ? ` · from enquiry ${quote.enquiry.reference}` : ""}
@@ -116,7 +116,7 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
 
       {versions.length > 1 ? (
         <section>
-          <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Versions</h3>
+          <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">Versions</h3>
           <QuoteVersions
             versions={versions}
             current={quote.reference}
@@ -135,7 +135,7 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
         * PDF leave it out on the same rule; see `lib/quote-currency.ts`.
         */}
       <section>
-        <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Quoted items</h3>
+        <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">Quoted items</h3>
         <TableWrap>
           <Table className="min-w-[38rem]">
             <thead>
@@ -154,7 +154,7 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
                   <Tr key={item.id}>
                     <Td className="font-medium text-graphite-900">
                       {item.productName}
-                      <span className="mt-0.5 block font-mono text-[11px] font-normal text-ink-500">
+                      <span className="mt-0.5 block font-mono text-[12.5px] font-normal text-ink-500">
                         {item.sku}
                       </span>
                     </Td>
@@ -166,7 +166,7 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
                       {formatMoney(item.lineTotalMinor, quote.currency)}
                     </Td>
                     {quote.taxMinor > 0 ? (
-                      <Td className="tabular-nums text-[13px]">
+                      <Td className="tabular-nums text-[15px]">
                         {item.gstRatePercent}% · {formatMoney(line.taxMinor, quote.currency)}
                       </Td>
                     ) : null}
@@ -177,7 +177,7 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
           </Table>
         </TableWrap>
 
-        <dl className="mt-5 ml-auto max-w-xs space-y-2 text-[13px]">
+        <dl className="mt-5 ml-auto max-w-xs space-y-2 text-[15px]">
           <div className="flex justify-between gap-3">
             <dt className="text-ink-500">Subtotal</dt>
             <dd className="tabular-nums">{formatMoney(quote.subtotalMinor, quote.currency)}</dd>
@@ -196,7 +196,7 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
               <dd className="tabular-nums">{formatMoney(quote.taxMinor, quote.currency)}</dd>
             </div>
           ) : null}
-          <div className="flex justify-between gap-3 border-t border-line pt-2 text-[15px] font-semibold text-graphite-900">
+          <div className="flex justify-between gap-3 border-t border-line pt-2 text-[16.5px] font-semibold text-graphite-900">
             <dt>Total</dt>
             <dd className="tabular-nums">{formatMoney(quote.totalMinor, quote.currency)}</dd>
           </div>
@@ -204,7 +204,7 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
       </section>
 
       <section className="max-w-2xl">
-        <h3 className="mb-4 text-[15px] font-semibold text-graphite-900">Questions on this quotation</h3>
+        <h3 className="mb-4 text-[16.5px] font-semibold text-graphite-900">Questions on this quotation</h3>
         <QuoteThread messages={quote.messages} staffLabel={config.tradingName} />
 
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
@@ -246,8 +246,8 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
 
       {quote.notes ? (
         <section className="rounded-(--radius-lg) border border-line bg-surface-muted p-5">
-          <h3 className="text-[15px] font-semibold text-graphite-900">Notes on this quotation</h3>
-          <p className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-ink-700">
+          <h3 className="text-[16.5px] font-semibold text-graphite-900">Notes on this quotation</h3>
+          <p className="mt-2 whitespace-pre-wrap text-[15px] leading-relaxed text-ink-700">
             {quote.notes}
           </p>
         </section>
@@ -255,8 +255,8 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
 
       {quote.orders.length > 0 ? (
         <section className="rounded-(--radius-lg) border border-success-600/30 bg-success-50 p-5">
-          <h3 className="text-[15px] font-semibold text-success-700">Order raised</h3>
-          <p className="mt-2 text-[13px] leading-relaxed text-ink-700">
+          <h3 className="text-[16.5px] font-semibold text-success-700">Order raised</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-700">
             This quotation has been accepted and order{" "}
             <Link href="/account/orders" className="font-mono text-accent-700 underline underline-offset-2">
               {quote.orders[0]!.reference}
@@ -266,8 +266,8 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
         </section>
       ) : decidable ? (
         <section className="max-w-xl rounded-(--radius-lg) border border-line bg-white p-5">
-          <h3 className="text-[15px] font-semibold text-graphite-900">Respond to this quotation</h3>
-          <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+          <h3 className="text-[16.5px] font-semibold text-graphite-900">Respond to this quotation</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
             Accepting raises an order against these prices. No payment is taken here — we invoice
             against your purchase order and confirm provisioning separately.
           </p>
@@ -286,7 +286,7 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
             </AccountForm>
 
             <div className="border-t border-line pt-5">
-              <p className="mb-3 text-[13px] text-ink-600">
+              <p className="mb-3 text-[15px] text-ink-600">
                 Not proceeding? Letting us know stops the follow-ups.
               </p>
               <AccountForm
@@ -302,17 +302,17 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
         </section>
       ) : (
         <section className="rounded-(--radius-lg) border border-line bg-surface-muted p-5">
-          <h3 className="text-[15px] font-semibold text-graphite-900">
+          <h3 className="text-[16.5px] font-semibold text-graphite-900">
             {expired ? "This quotation has expired" : "No action available"}
           </h3>
-          <p className="mt-2 text-[13px] leading-relaxed text-ink-600">
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
             {expired
               ? "Prices move, so quotations carry a validity period. Ask us to re-price it and we will issue a fresh quotation."
               : "This quotation has already been responded to."}
           </p>
           <Link
             href="/contact"
-            className="mt-3 inline-block text-[13px] font-medium text-accent-700 underline underline-offset-2"
+            className="mt-3 inline-block text-[15px] font-medium text-accent-700 underline underline-offset-2"
           >
             Request a new quotation
           </Link>

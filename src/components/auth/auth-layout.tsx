@@ -41,7 +41,7 @@ export function AuthLayout({
               aria-hidden="true"
               className="mt-4 block h-[3px] w-12 bg-career-orange"
             />
-            <p className="mt-4 text-[15px] leading-relaxed text-ink-600">
+            <p className="mt-4 text-[16.5px] leading-relaxed text-ink-600">
               {description}
             </p>
             <div className="mt-8">{children}</div>
@@ -79,7 +79,7 @@ export function AuthBenefits() {
       <h2 className="text-[1.3rem] font-bold text-white">
         Why create an account
       </h2>
-      <ul className="mt-6 space-y-4 text-[15px] leading-relaxed text-white/90">
+      <ul className="mt-6 space-y-4 text-[16.5px] leading-relaxed text-white/90">
         {[
           "Track every enquiry and quotation in one place, with their references.",
           "See your licence position and upcoming renewal dates across publishers.",
@@ -105,7 +105,7 @@ export function AuthBenefits() {
           </li>
         ))}
       </ul>
-      <p className="mt-6 border-t border-white/20 pt-5 text-[14px] text-white/80">
+      <p className="mt-6 border-t border-white/20 pt-5 text-[16px] text-white/80">
         You can request a quotation without an account.{" "}
         <Link
           href="/enquiry"

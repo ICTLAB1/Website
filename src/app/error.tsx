@@ -51,17 +51,17 @@ export default function GlobalError({
 
   return (
     <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
-      <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-danger-600">
+      <p className="text-[15px] font-semibold uppercase tracking-[0.14em] text-danger-600">
         Something went wrong
       </p>
       <h1 className="mt-3 text-3xl sm:text-4xl">We could not load this page</h1>
-      <p className="mt-4 max-w-lg text-[15px] text-ink-600">
+      <p className="mt-4 max-w-lg text-[16.5px] text-ink-600">
         The problem has been recorded. This often means the site was updated while this
         page was open, in which case reloading fixes it and nothing you submitted was
         lost. If it continues, quote the reference below when you contact us.
       </p>
       {error.digest ? (
-        <p className="mt-4 font-mono text-[12px] text-ink-500">Reference: {error.digest}</p>
+        <p className="mt-4 font-mono text-[13.5px] text-ink-500">Reference: {error.digest}</p>
       ) : null}
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Button onClick={() => window.location.reload()}>Reload the page</Button>

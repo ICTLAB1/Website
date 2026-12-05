@@ -129,13 +129,17 @@
   --text-subsection: 1.25rem;        /* Sub-heading inside a section (h3).    */
   --text-subsection--line-height: 1.3;
 
-  --text-lead: 1.0625rem;            /* Intro paragraph under a heading.      */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-lead: 1.1875rem;            /* Intro paragraph under a heading.      */
   --text-lead--line-height: 1.65;
-  --text-body: 0.9375rem;            /* Default running text.                 */
+  --text-body: 1.0625rem;            /* Default running text.                 */
   --text-body--line-height: 1.65;
-  --text-meta: 0.8125rem;            /* Secondary detail, card copy.          */
+  --text-meta: 0.9375rem;            /* Secondary detail, card copy.          */
   --text-meta--line-height: 1.6;
-  --text-label: 0.75rem;             /* Eyebrows, table headers, small print. */
+  --text-label: 0.8125rem;             /* Eyebrows, table headers, small print. */
   --text-label--line-height: 1.5;
 
   --radius-xs: 2px;

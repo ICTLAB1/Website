@@ -50,14 +50,14 @@ export async function LocalPageView({ page }: { page: LocalPage }) {
         <p className="mt-2 text-meta text-ink-500">
           Last updated <time dateTime={LOCAL_PAGES_UPDATED}>{formatDate(new Date(LOCAL_PAGES_UPDATED))}</time>
         </p>
-        <Markdown body={page.intro} className="prose-content mt-5 text-[17px]" />
+        <Markdown body={page.intro} className="prose-content mt-5 text-[18.5px]" />
       </header>
 
       <div className="mt-6 max-w-3xl">
         {page.sections.map((section) => (
           <section key={section.heading}>
             <h2 className="mt-10 text-[1.6rem] font-bold text-graphite-900">{section.heading}</h2>
-            <Markdown body={section.markdown} className="prose-content mt-4 text-[16px]" />
+            <Markdown body={section.markdown} className="prose-content mt-4 text-[17.5px]" />
           </section>
         ))}
       </div>
@@ -76,7 +76,7 @@ export async function LocalPageView({ page }: { page: LocalPage }) {
           Our Delhi office and who we serve
         </h2>
         <div className="mt-5 grid gap-8 lg:grid-cols-2">
-          <div className="text-[16px] leading-relaxed text-ink-700">
+          <div className="text-[17.5px] leading-relaxed text-ink-700">
             {address ? (
               <address className="not-italic">
                 <span className="font-semibold text-graphite-900">{config.entityName}</span>
@@ -109,7 +109,7 @@ export async function LocalPageView({ page }: { page: LocalPage }) {
       {page.related.length > 0 ? (
         <section className="mt-14 max-w-3xl">
           <h2 className="text-[1.3rem] font-bold text-graphite-900">Keep reading</h2>
-          <ul className="prose-content mt-3 text-[16px]">
+          <ul className="prose-content mt-3 text-[17.5px]">
             {page.related.map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>{link.label}</Link>

@@ -110,26 +110,26 @@ export function Field({
 
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-[13px] font-medium text-ink-800">
+      <label htmlFor={id} className="text-[15px] font-medium text-ink-800">
         {label}
         {required ? (
           <span className="ml-0.5 text-danger-600" aria-hidden="true">
             *
           </span>
         ) : (
-          <span className="ml-1.5 text-[12px] font-normal text-ink-500">(optional)</span>
+          <span className="ml-1.5 text-[13.5px] font-normal text-ink-500">(optional)</span>
         )}
       </label>
 
       {control}
 
       {hint ? (
-        <p id={hintId} className="text-[12px] text-ink-500 [overflow-wrap:anywhere]">
+        <p id={hintId} className="text-[13.5px] text-ink-500 [overflow-wrap:anywhere]">
           {hint}
         </p>
       ) : null}
       {message ? (
-        <p id={errorId} className="text-[12px] font-medium text-danger-700">
+        <p id={errorId} className="text-[13.5px] font-medium text-danger-700">
           {message}
         </p>
       ) : null}
@@ -195,7 +195,7 @@ export function Checkbox({
         className="mt-0.5 h-4 w-4 shrink-0 rounded-(--radius-xs) border-line-strong accent-[var(--color-accent-700)]"
         {...props}
       />
-      <label htmlFor={id} className="text-[13px] leading-snug text-ink-700">
+      <label htmlFor={id} className="text-[15px] leading-snug text-ink-700">
         {label}
       </label>
     </div>
@@ -215,7 +215,7 @@ export function FormError({ children }: { children: ReactNode }) {
        * deliberate line break being collapsed, which is what happened to the
        * first error on this site long enough to explain itself.
        */
-      className="whitespace-pre-line rounded-(--radius-md) border border-danger-600/30 bg-danger-50 px-4 py-3 text-[13px] leading-relaxed text-danger-700"
+      className="whitespace-pre-line rounded-(--radius-md) border border-danger-600/30 bg-danger-50 px-4 py-3 text-[15px] leading-relaxed text-danger-700"
     >
       {children}
     </div>
@@ -227,7 +227,7 @@ export function FormSuccess({ children }: { children: ReactNode }) {
   return (
     <div
       role="status"
-      className="rounded-(--radius-md) border border-success-600/30 bg-success-50 px-4 py-3 text-[13px] text-success-700"
+      className="rounded-(--radius-md) border border-success-600/30 bg-success-50 px-4 py-3 text-[15px] text-success-700"
     >
       {children}
     </div>
@@ -248,7 +248,7 @@ export function Fieldset({
   return (
     <fieldset className={cn("min-w-0", className)}>
       <legend className="text-sm font-semibold text-graphite-900">{legend}</legend>
-      {description ? <p className="mt-1 text-[13px] text-ink-500">{description}</p> : null}
+      {description ? <p className="mt-1 text-[15px] text-ink-500">{description}</p> : null}
       <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4">{children}</div>
     </fieldset>
   );

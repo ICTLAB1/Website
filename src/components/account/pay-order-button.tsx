@@ -82,7 +82,7 @@ export function PayOrderButton({
           </Button>
         ))}
       </div>
-      {error ? <p className="mt-1 text-[12px] text-danger-700">{error}</p> : null}
+      {error ? <p className="mt-1 text-[13.5px] text-danger-700">{error}</p> : null}
     </div>
   );
 }

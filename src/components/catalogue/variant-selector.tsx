@@ -221,7 +221,7 @@ export function VariantSelector({
                 </>
               ) : null}
             </div>
-            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[14px] text-ink-700">
+            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[16px] text-ink-700">
               <ApproxPriceMarker />
               {/* GST is named in rupees only — see lib/price-display. */}
               {annual

@@ -48,7 +48,7 @@ export default async function ServicesPage() {
             <h1 className="text-3xl leading-tight text-white sm:text-[2.5rem]">
               Services that make the licensing worth owning
             </h1>
-            <p className="mt-5 text-[16px] leading-relaxed text-graphite-200">
+            <p className="mt-5 text-[17.5px] leading-relaxed text-graphite-200">
               Software delivers nothing until it is deployed, adopted and kept
               running. These engagements cover the work between a purchase order
               and a system your organisation actually relies on.
@@ -75,13 +75,13 @@ export default async function ServicesPage() {
                   href={`/services/${service.slug}`}
                   className="group flex h-full flex-col rounded-(--radius-lg) border border-line bg-white p-5 transition-colors hover:border-graphite-300"
                 >
-                  <h3 className="text-[15px] font-semibold text-graphite-900 group-hover:text-accent-700">
+                  <h3 className="text-[16.5px] font-semibold text-graphite-900 group-hover:text-accent-700">
                     {service.name}
                   </h3>
-                  <p className="mt-2 flex-1 text-[13px] leading-relaxed text-ink-600">
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-600">
                     {service.summary}
                   </p>
-                  <span className="mt-4 text-[13px] font-medium text-accent-700">
+                  <span className="mt-4 text-[15px] font-medium text-accent-700">
                     Read more <span aria-hidden="true" className="arrow-shift">&rarr;</span>
                   </span>
                 </Link>

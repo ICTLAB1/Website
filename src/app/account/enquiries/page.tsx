@@ -45,7 +45,7 @@ export default async function AccountEnquiriesPage() {
                 <Td>
                   <Link
                     href={`/account/enquiries/${enquiry.reference}`}
-                    className="font-mono text-[13px] font-medium text-accent-700 hover:underline"
+                    className="font-mono text-[15px] font-medium text-accent-700 hover:underline"
                   >
                     {enquiry.reference}
                   </Link>

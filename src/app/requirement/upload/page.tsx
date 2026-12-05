@@ -46,12 +46,12 @@ export default async function RequirementUploadPage() {
 
       <header className="mb-10 max-w-3xl">
         <h1 className="text-3xl sm:text-4xl">Upload your requirement</h1>
-        <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
+        <p className="mt-4 text-[17.5px] leading-relaxed text-ink-600">
           Send the bill of quantities, tender schedule or requirement list you already have. We
           will read it, come back to you about anything that is ambiguous, and quote against what
           you actually asked for.
         </p>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
+        <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
           Would rather type it?{" "}
           <Link href="/requirement" className="text-accent-700 underline underline-offset-2">
             Describe the requirement instead

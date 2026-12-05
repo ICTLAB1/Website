@@ -84,7 +84,7 @@ export function ConfigurationTable({
 }) {
   if (configurations.length === 0) {
     return (
-      <p className="max-w-3xl text-[15px] leading-relaxed text-ink-600">
+      <p className="max-w-3xl text-[16.5px] leading-relaxed text-ink-600">
         Configurations for this model are confirmed on the quotation, against the specification
         you need.
       </p>
@@ -112,7 +112,7 @@ export function ConfigurationTable({
       */}
       <div className="scroll-x -mx-4 px-4 sm:mx-0 sm:px-0">
         <table
-          className="w-full border-collapse text-[13px]"
+          className="w-full border-collapse text-[15px]"
           style={{ minWidth: `${Math.min(9 + columns.length * 6, 72)}rem` }}
         >
           <caption className="sr-only">Available configurations of {productName}</caption>

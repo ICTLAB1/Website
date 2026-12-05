@@ -164,7 +164,7 @@ export async function CmsPage({ slug }: { slug: string }) {
       <RelatedGuides path={`/${slug}`} />
       {UAE_COUNTERPART[slug] ? (
         <section className="container-page border-t border-line py-8">
-          <p className="text-[15px] text-ink-600">
+          <p className="text-[16.5px] text-ink-600">
             Buying for a UAE office?{" "}
             <Link href={UAE_COUNTERPART[slug]!.href} className="text-accent-700 underline underline-offset-2 hover:text-accent-800">
               {UAE_COUNTERPART[slug]!.label}

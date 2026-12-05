@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * Every one is at least 44px tall.
  */
 const BASE =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-[0.5rem] px-6 text-[15px] font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-[0.5rem] px-6 text-[16.5px] font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none";
 
 const VARIANTS = {
   navy: "bg-career-navy text-white hover:bg-career-blue focus-visible:outline-career-blue",

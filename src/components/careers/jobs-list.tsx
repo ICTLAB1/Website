@@ -29,7 +29,7 @@ const ALL = "All";
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <li className="rounded-full bg-career-mist px-3 py-1 text-[13px] font-medium text-career-navy ring-1 ring-inset ring-career-navy/10">
+    <li className="rounded-full bg-career-mist px-3 py-1 text-[15px] font-medium text-career-navy ring-1 ring-inset ring-career-navy/10">
       {children}
     </li>
   );
@@ -62,7 +62,7 @@ function JobCard({ job }: { job: DisplayJob }) {
       </ul>
 
       {job.summary ? (
-        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-600">{job.summary}</p>
+        <p className="mt-3 max-w-3xl text-[16.5px] leading-relaxed text-ink-600">{job.summary}</p>
       ) : null}
 
       {job.postedLabel || job.applyByLabel ? (
@@ -84,7 +84,7 @@ function JobCard({ job }: { job: DisplayJob }) {
             aria-expanded={open}
             aria-controls={detailId}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[0.5rem] border border-career-navy/25 bg-white px-5 text-[15px] font-semibold text-career-navy transition-colors hover:border-career-navy hover:bg-career-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-career-blue sm:w-auto"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[0.5rem] border border-career-navy/25 bg-white px-5 text-[16.5px] font-semibold text-career-navy transition-colors hover:border-career-navy hover:bg-career-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-career-blue sm:w-auto"
           >
             {open ? "Hide details" : "View details"}
             <svg
@@ -105,8 +105,8 @@ function JobCard({ job }: { job: DisplayJob }) {
         <div id={detailId} hidden={!open} className="mt-5 grid gap-6 border-t border-line pt-5 md:grid-cols-2">
           {job.responsibilities.length > 0 ? (
             <div>
-              <h4 className="text-[15px] font-semibold text-career-navy">Responsibilities</h4>
-              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink-700">
+              <h4 className="text-[16.5px] font-semibold text-career-navy">Responsibilities</h4>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[16.5px] leading-relaxed text-ink-700">
                 {job.responsibilities.map((line, index) => (
                   <li key={`${index}-${line}`}>{line}</li>
                 ))}
@@ -115,8 +115,8 @@ function JobCard({ job }: { job: DisplayJob }) {
           ) : null}
           {job.requirements.length > 0 ? (
             <div>
-              <h4 className="text-[15px] font-semibold text-career-navy">Requirements</h4>
-              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink-700">
+              <h4 className="text-[16.5px] font-semibold text-career-navy">Requirements</h4>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[16.5px] leading-relaxed text-ink-700">
                 {job.requirements.map((line, index) => (
                   <li key={`${index}-${line}`}>{line}</li>
                 ))}
@@ -156,7 +156,7 @@ function Filter({
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-12 w-full rounded-[0.5rem] border border-career-navy/20 bg-white px-3 text-[15px] text-career-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-career-blue"
+        className="h-12 w-full rounded-[0.5rem] border border-career-navy/20 bg-white px-3 text-[16.5px] text-career-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-career-blue"
       >
         <option value={ALL}>{`All ${label.toLowerCase()}s`}</option>
         {options.map((option) => (
@@ -237,7 +237,7 @@ export function JobsList({ jobs }: { jobs: DisplayJob[]; departments?: string[] 
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by role, team or location"
-            className="h-12 w-full rounded-[0.5rem] border border-career-navy/20 bg-white pl-11 pr-4 text-[15px] text-career-navy placeholder:text-ink-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-career-blue"
+            className="h-12 w-full rounded-[0.5rem] border border-career-navy/20 bg-white pl-11 pr-4 text-[16.5px] text-career-navy placeholder:text-ink-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-career-blue"
           />
         </div>
 
@@ -264,7 +264,7 @@ export function JobsList({ jobs }: { jobs: DisplayJob[]; departments?: string[] 
               setExperience(ALL);
               setType(ALL);
             }}
-            className="mt-4 inline-flex min-h-11 items-center text-[14px] font-semibold text-career-blue underline underline-offset-4 hover:text-career-navy"
+            className="mt-4 inline-flex min-h-11 items-center text-[16px] font-semibold text-career-blue underline underline-offset-4 hover:text-career-navy"
           >
             Clear search and filters
           </button>
@@ -283,7 +283,7 @@ export function JobsList({ jobs }: { jobs: DisplayJob[]; departments?: string[] 
           ))}
         </ul>
       ) : (
-        <p className="rounded-[1rem] border border-dashed border-career-navy/25 p-6 text-[15px] text-ink-600">
+        <p className="rounded-[1rem] border border-dashed border-career-navy/25 p-6 text-[16.5px] text-ink-600">
           No positions match that search. Clear it to see all {jobs.length}.
         </p>
       )}

@@ -20,8 +20,8 @@ export default async function PartnerInvoices() {
   if (invoices.length === 0) return <EmptyState title="No invoices yet" description="TechZoid uploads each invoice against its order. You will be emailed when one is added." />;
   return (
     <div className="scroll-x rounded-(--radius-lg) border border-line bg-white">
-      <table className="w-full min-w-[680px] text-left text-[14px]">
-        <thead className="border-b border-line text-[12px] uppercase tracking-wide text-ink-500"><tr><th className="px-4 py-3">Invoice</th><th className="px-4 py-3">Date</th><th className="px-4 py-3">Order</th><th className="px-4 py-3">Customer</th><th className="px-4 py-3 text-right">Total</th><th className="px-4 py-3"></th></tr></thead>
+      <table className="w-full min-w-[680px] text-left text-[16px]">
+        <thead className="border-b border-line text-[13.5px] uppercase tracking-wide text-ink-500"><tr><th className="px-4 py-3">Invoice</th><th className="px-4 py-3">Date</th><th className="px-4 py-3">Order</th><th className="px-4 py-3">Customer</th><th className="px-4 py-3 text-right">Total</th><th className="px-4 py-3"></th></tr></thead>
         <tbody className="divide-y divide-line">
           {invoices.map((i) => (
             <tr key={i.id}>
