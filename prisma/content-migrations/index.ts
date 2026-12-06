@@ -34,6 +34,7 @@ import { remainingTargetPages } from "./2026-12-remaining-target-pages";
 import { microsoftFaqCorrections } from "./2026-12-microsoft-faq-corrections";
 import { googleWorkspaceLogo } from "./2026-12-google-workspace-logo";
 import { adobeSharpTiles } from "./2026-12-adobe-sharp-tiles";
+import { seqriteLogo } from "./2026-12-seqrite-logo";
 import { competitorGuides } from "./2026-12-competitor-guides";
 import { competitorKeywordPages } from "./2026-12-competitor-keyword-pages";
 import { rankingLinks } from "./2026-12-ranking-links";
@@ -323,6 +324,7 @@ export const contentMigrations: ContentMigration[] = [
   microsoftFaqCorrections,
   googleWorkspaceLogo,
   adobeSharpTiles,
+  seqriteLogo,
 ];
 
 export type { ContentMigration };
