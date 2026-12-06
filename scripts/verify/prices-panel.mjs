@@ -81,7 +81,7 @@ sql(`drop table _pp_bk`);
 
 // Anonymous visitors cannot reach it.
 const anon = await (await browser.newContext()).newPage();
-const r = await anon.goto(`${BASE}/admin/prices`, { waitUntil: "load" });
+await anon.goto(`${BASE}/admin/prices`, { waitUntil: "load" });
 check("an anonymous visitor is sent to sign in", /login/.test(anon.url()), anon.url());
 
 // Restore.
