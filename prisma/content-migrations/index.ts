@@ -36,6 +36,7 @@ import { googleWorkspaceLogo } from "./2026-12-google-workspace-logo";
 import { adobeSharpTiles } from "./2026-12-adobe-sharp-tiles";
 import { navGoogleWorkspace } from "./2026-12-nav-google-workspace";
 import { prompt18Guides } from "./2026-12-prompt-18-guides";
+import { navGoogleWorkspaceLinks } from "./2026-12-nav-google-workspace-links";
 import { seqriteLogo } from "./2026-12-seqrite-logo";
 import { competitorGuides } from "./2026-12-competitor-guides";
 import { competitorKeywordPages } from "./2026-12-competitor-keyword-pages";
@@ -328,6 +329,7 @@ export const contentMigrations: ContentMigration[] = [
   adobeSharpTiles,
   navGoogleWorkspace,
   prompt18Guides,
+  navGoogleWorkspaceLinks,
   seqriteLogo,
 ];
 
