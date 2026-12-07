@@ -10,13 +10,16 @@ describe("the /review page", () => {
     expect(JSON.stringify(metadata.robots)).toMatch(/"index":false|noindex/i);
   });
 
-  it("always has somewhere to send the customer", () => {
-    expect(googleReviewHref()).toMatch(/^https:\/\//);
-    if (GOOGLE_REVIEW_URL === "") expect(googleReviewHref()).toBe(GOOGLE_BUSINESS_PROFILE_URL);
-    else expect(googleReviewHref()).toBe(GOOGLE_REVIEW_URL);
+  it("sends the customer to the business's Google review link", () => {
+    expect(GOOGLE_REVIEW_URL).toBe("https://g.page/r/CabWioL1kTckEBM/review");
+    expect(googleReviewHref()).toBe(GOOGLE_REVIEW_URL);
   });
 
-  it("only accepts a real https link as the review address", () => {
-    if (GOOGLE_REVIEW_URL !== "") expect(GOOGLE_REVIEW_URL).toMatch(/^https:\/\/(g\.page\/r\/|search\.google\.com\/local\/writereview\?placeid=)/);
+  it("is a real Google review short link", () => {
+    expect(GOOGLE_REVIEW_URL).toMatch(/^https:\/\/g\.page\/r\/[A-Za-z0-9_-]+\/review$/);
+  });
+
+  it("still has the business listing to fall back on", () => {
+    expect(GOOGLE_BUSINESS_PROFILE_URL).toMatch(/^https:\/\/www\.google\.com\/maps/);
   });
 });

@@ -2,17 +2,13 @@
 export const GOOGLE_BUSINESS_PROFILE_URL = "https://www.google.com/maps?cid=2609714992727643814";
 
 /**
- * PLACEHOLDER - the owner must fill this in.
+ * The link that opens Google's "write a review" box straight away, supplied by the owner from the
+ * Google Business Profile ("Ask for reviews" short link). The /review page's button points here.
  *
- * The link that opens Google's "write a review" box straight away. Get it from the Google Business
- * Profile: Profile -> "Ask for reviews" -> copy the short link (it looks like https://g.page/r/XXXX/review),
- * or build it from the Place ID as https://search.google.com/local/writereview?placeid=<PLACE_ID>.
- * The Place ID is not in this repository and must not be guessed.
- *
- * While this is empty, the /review page sends people to the business's Google listing above, where
- * the "Write a review" button is shown, so the page works from the first day.
+ * If it is ever cleared, the /review page falls back to the business's Google listing above, where
+ * the "Write a review" button is shown.
  */
-export const GOOGLE_REVIEW_URL = "";
+export const GOOGLE_REVIEW_URL = "https://g.page/r/CabWioL1kTckEBM/review";
 
 /** Where the /review button points: the direct review link once set, otherwise the Google listing. */
 export function googleReviewHref(): string {

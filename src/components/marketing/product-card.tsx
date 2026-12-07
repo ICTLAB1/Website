@@ -18,7 +18,7 @@ import { ApproxPriceMarker } from "@/components/pricing/price-disclaimer";
 import { ListingBuy, type ListingOption } from "@/components/catalogue/listing-buy";
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { humanise } from "@/lib/utils";
-import { hardwareClassLabel, isHardware, isHardwareCategory } from "@/lib/catalogue/hardware";
+import { hardwareClassLabel, isHardware } from "@/lib/catalogue/hardware";
 import { productImageAlt } from "@/lib/catalogue/image-alt";
 import {
   DIRECT_PURCHASE_ENABLED,
@@ -154,7 +154,7 @@ export function ProductCard({
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={product.imageUrl} alt={productImageAlt(product)} className="tile-img h-full w-full object-contain" loading="lazy" decoding="async" />
           ) : (
-            <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} />
+            <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} productName={product.name} ratio="fill" />
           )}
         </div>
         <Link
@@ -209,14 +209,14 @@ export function ProductCard({
           />
         </div>
       ) : null}
-      {!hardware && isHardwareCategory(product.category?.slug) && !product.imageUrl ? (
+      {!hardware && !product.imageUrl ? (
         <div className="border-b border-line p-4">
-          <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} />
+          <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} productName={product.name} />
         </div>
       ) : null}
       {hardware && !hardwarePhoto.src ? (
         <div className="border-b border-line p-4">
-          <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} />
+          <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} productName={product.name} />
         </div>
       ) : null}
       {hardware && hardwarePhoto.src ? (
