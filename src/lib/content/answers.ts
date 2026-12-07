@@ -8,6 +8,7 @@
  * designation: this file never states a partner level of its own.
  */
 import { COMPETITOR_ANSWERS } from "./answers-competitor";
+import { PROMPT18_ANSWERS } from "./answers-prompt18";
 
 export type Answer = {
   brand: "adobe" | "autodesk" | "microsoft" | "zoho" | "multi";
@@ -231,6 +232,7 @@ const ANSWERS: Record<string, Answer> = {
     qas: [],
   },
   ...COMPETITOR_ANSWERS,
+  ...PROMPT18_ANSWERS,
 };
 
 export function answerFor(path: string): Answer | null {

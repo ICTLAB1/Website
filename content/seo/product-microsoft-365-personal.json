@@ -1,110 +1,110 @@
 {
- "slug": "microsoft-365-personal",
- "displayName": "Microsoft 365 Personal",
- "intro": "Microsoft 365 Personal is priced on request: the price is given on a written quotation, because the catalogue holds no price for it. It is Microsoft's subscription for one person using Office at home, with the desktop Word, Excel, PowerPoint and Outlook and 1 TB of OneDrive cloud storage, per Microsoft's current plan description.\n\nIt is meant for one individual, not for a household and not for a business. Send a request through the [enquiry form](/enquiry), say who will use it, and we reply in writing. To compare it with the household plan, see [Microsoft 365 Family](/products/microsoft-365-family).",
- "included": "Per Microsoft's current plan description, Microsoft 365 Personal gives one person:\n\n- The desktop Office apps: Word, Excel, PowerPoint and Outlook\n- 1 TB of OneDrive cloud storage\n- 1 user (the plan is for one person only)\n- Use across that person's devices, such as a PC, Mac, phone and tablet, signed in with a Microsoft account\n- Updates while the subscription is active\n\nIt does not give you anything an organisation depends on: no business email on your own domain, no admin console and no central user management. Those come with the Business plans. Microsoft changes app lists and allowances from time to time, so we confirm the current description when we quote.",
- "whoFor": "**A good fit:**\n\n- One person who wants current Word, Excel and PowerPoint for personal use at home\n- A student or job-seeker working on personal documents and CVs\n- A household member who wants their own cloud storage separate from others\n- Someone who prefers subscription updates over a one-time purchase\n\n**Probably not:**\n\n- Any company, partnership, school, trust or government office buying for staff\n- A freelancer or consultant using the software to earn income, until the licence terms are checked against that use\n- Two or more people who want to share one subscription, where the family plan is the nearer product\n- Anyone who wants to pay once and stop, where a perpetual Office 2024 edition suits better\n\nA simple test: if the person using it is doing the organisation's work, the organisation needs a business licence, not a personal one.",
- "vs": {
-  "alternative": "Microsoft 365 Family",
-  "alternativeSlug": "microsoft-365-family",
-  "intro": "Personal and Family are Microsoft's two home subscriptions. The apps are the same; the difference is how many people the subscription covers. Neither is a business plan.\n\nIf one person needs the apps, Personal is the plain fit. If several people in one household each need them, one Family subscription is usually tidier than several Personal ones. We confirm current terms when we quote.",
-  "rows": [
-   {
-    "label": "Users",
-    "thisProduct": "1 person",
-    "alternative": "Up to 6 people"
-   },
-   {
-    "label": "Cloud storage",
-    "thisProduct": "1 TB OneDrive for that person",
-    "alternative": "1 TB OneDrive per person"
-   },
-   {
-    "label": "Desktop apps",
-    "thisProduct": "Word, Excel, PowerPoint, Outlook",
-    "alternative": "Word, Excel, PowerPoint, Outlook"
-   },
-   {
-    "label": "Devices",
-    "thisProduct": "The person's PC, Mac, phone and tablet",
-    "alternative": "Each person's PC, Mac, phone and tablet"
-   },
-   {
-    "label": "Who it suits",
-    "thisProduct": "One person at home",
-    "alternative": "A household with several people who each need the apps"
-   },
-   {
-    "label": "Business use",
-    "thisProduct": "Not licensed for business use",
-    "alternative": "Not licensed for business use"
-   },
-   {
-    "label": "How it is bought here",
-    "thisProduct": "On a written quotation; no catalogue price",
-    "alternative": "On a written quotation; no catalogue price"
-   }
+  "slug": "microsoft-365-personal",
+  "displayName": "Microsoft 365 Personal",
+  "intro": "Microsoft 365 Personal is priced on request: the price is given on a written quotation, because the catalogue holds no price for it. It is Microsoft's subscription for one person using Office at home, with the desktop Word, Excel, PowerPoint and Outlook and 1 TB of OneDrive cloud storage, per Microsoft's current plan description.\n\nIt is meant for one individual, not for a household and not for a business. Send a request through the [enquiry form](/enquiry), say who will use it, and we reply in writing. To compare it with the household plan, see [Microsoft 365 Family](/products/microsoft-365-family).",
+  "included": "Per Microsoft's current plan description, Microsoft 365 Personal gives one person:\n\n- The desktop Office apps: Word, Excel, PowerPoint and Outlook\n- 1 TB of OneDrive cloud storage\n- 1 user (the plan is for one person only)\n- Use across that person's devices, such as a PC, Mac, phone and tablet, signed in with a Microsoft account\n- Updates while the subscription is active\n\nIt does not give you anything an organisation depends on: no business email on your own domain, no admin console and no central user management. Those come with the Business plans. Microsoft changes app lists and allowances from time to time, so we confirm the current description when we quote.",
+  "whoFor": "**A good fit:**\n\n- One person who wants current Word, Excel and PowerPoint for personal use at home\n- A student or job-seeker working on personal documents and CVs\n- A household member who wants their own cloud storage separate from others\n- Someone who prefers subscription updates over a one-time purchase\n\n**Probably not:**\n\n- Any company, partnership, school, trust or government office buying for staff\n- A freelancer or consultant using the software to earn income, until the licence terms are checked against that use\n- Two or more people who want to share one subscription, where the family plan is the nearer product\n- Anyone who wants to pay once and stop, where a perpetual Office 2024 edition suits better\n\nA simple test: if the person using it is doing the organisation's work, the organisation needs a business licence, not a personal one.",
+  "vs": {
+    "alternative": "Microsoft 365 Family",
+    "alternativeSlug": "microsoft-365-family",
+    "intro": "Personal and Family are Microsoft's two home subscriptions. The apps are the same; the difference is how many people the subscription covers. Neither is a business plan.\n\nIf one person needs the apps, Personal is the plain fit. If several people in one household each need them, one Family subscription is usually tidier than several Personal ones. We confirm current terms when we quote.",
+    "rows": [
+      {
+        "label": "Users",
+        "thisProduct": "1 person",
+        "alternative": "Up to 6 people"
+      },
+      {
+        "label": "Cloud storage",
+        "thisProduct": "1 TB OneDrive for that person",
+        "alternative": "1 TB OneDrive per person"
+      },
+      {
+        "label": "Desktop apps",
+        "thisProduct": "Word, Excel, PowerPoint, Outlook",
+        "alternative": "Word, Excel, PowerPoint, Outlook"
+      },
+      {
+        "label": "Devices",
+        "thisProduct": "The person's PC, Mac, phone and tablet",
+        "alternative": "Each person's PC, Mac, phone and tablet"
+      },
+      {
+        "label": "Who it suits",
+        "thisProduct": "One person at home",
+        "alternative": "A household with several people who each need the apps"
+      },
+      {
+        "label": "Business use",
+        "thisProduct": "Not licensed for business use",
+        "alternative": "Not licensed for business use"
+      },
+      {
+        "label": "How it is bought here",
+        "thisProduct": "On a written quotation; no catalogue price",
+        "alternative": "On a written quotation; no catalogue price"
+      }
+    ],
+    "verdict": "Choose Personal when one person will use it at home. Choose [Microsoft 365 Family](/products/microsoft-365-family) when up to six people in a household each need the apps. Choose neither for work that belongs to an organisation: use a Business plan, or a one-time edition such as [Office Home 2024](/products/microsoft-office-home-2024) where the licence terms suit your use."
+  },
+  "licensing": "A home subscription is tied to a Microsoft account, not to a single computer. In general, setting it up works like this:\n\n1. Sign in to a Microsoft account, or create one if the person does not have one. This account owns the subscription.\n2. Download and install the Office apps from that account's Microsoft 365 page on the PC or Mac.\n3. Open an app such as Word and sign in with the same account. The app activates and unlocks the subscription features.\n4. On a phone or tablet, install the app and sign in with the same account.\n5. Renewal is also by account: the subscription stays active while it is renewed, and the apps drop to a limited mode if it lapses. Microsoft sets the exact behaviour, so check its current terms.\n\nBecause the subscription belongs to the account, keep that sign-in safe and use an email address the person will still have in a year's time.\n\nThis is a home plan, not a business one. It is not licensed for organisational use, so a company, firm, school or government office should not buy it for staff. For business use, choose [Microsoft 365 Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium), which an administrator manages. If you are unsure which side of the line you fall on, describe your situation through the [enquiry form](/enquiry) before you pay. See also the wider [Microsoft 365 range](/microsoft-365) and our guide to [what Microsoft 365 is](/blog/what-is-microsoft-365-plans-apps-price-india).",
+  "licensingHeading": "How activation works",
+  "sysreq": "- A supported version of Windows or macOS for the desktop apps; check Microsoft's current list before buying\n- An internet connection to sign in, activate and keep the subscription valid\n- Enough free disk space for the apps, which is modest on any current business or home PC\n- A Microsoft account for the person who will own the subscription\n- Mobile and web access depends on the device and browser; confirm on Microsoft's published requirements page",
+  "faqs": [
+    {
+      "question": "How much does Microsoft 365 Personal cost in India?",
+      "answer": "We do not list a catalogue price for Microsoft 365 Personal, so the price is given on a written quotation with a GST invoice: contact us for current pricing using the quote button. It is a home plan for one person, and a company should buy a [Business plan](/microsoft-365) instead."
+    },
+    {
+      "question": "Is Office 365 a lifetime purchase or a subscription?",
+      "answer": "Microsoft 365, the successor to Office 365, is a subscription: it stays active while it is renewed. If you want to pay once and keep the apps, the one-time option is Office, for example [Office Home 2024](/products/microsoft-office-home-2024), which covers a single device and does not receive new features. For a team, see [Microsoft Office LTSC](/microsoft-office)."
+    },
+    {
+      "question": "What is the difference between Microsoft 365 Personal and Family?",
+      "answer": "Personal is for one person. [Family](/products/microsoft-365-family) is for a household of up to six people who share 2 TB of OneDrive storage, per Microsoft's current plan description. The apps are the same. See the comparison table above."
+    },
+    {
+      "question": "Does Microsoft 365 Personal include the desktop Office apps?",
+      "answer": "Yes. It includes the desktop Office apps for one person (Word, Excel, PowerPoint and Outlook), with mobile versions for a phone or tablet, plus cloud storage and connected benefits. Microsoft updates the AI and storage benefits of its home plans from time to time, so ask us for the current list."
+    },
+    {
+      "question": "Can I pay monthly?",
+      "answer": "Microsoft sells its home plans on monthly and yearly billing, and the choice is confirmed on the quotation. Ask for both when you send the enquiry form so you can compare them."
+    },
+    {
+      "question": "Do I get a GST invoice?",
+      "answer": "Yes. TechZoid issues a GST invoice on every order. Because the home plan is meant for personal use, note that a company should buy a Business plan instead; ask through the [enquiry form](/enquiry)."
+    }
   ],
-  "verdict": "Choose Personal when one person will use it at home. Choose [Microsoft 365 Family](/products/microsoft-365-family) when up to six people in a household each need the apps. Choose neither for work that belongs to an organisation: use a Business plan, or a one-time edition such as [Office Home 2024](/products/microsoft-office-home-2024) where the licence terms suit your use."
- },
- "licensing": "A home subscription is tied to a Microsoft account, not to a single computer. In general, setting it up works like this:\n\n1. Sign in to a Microsoft account, or create one if the person does not have one. This account owns the subscription.\n2. Download and install the Office apps from that account's Microsoft 365 page on the PC or Mac.\n3. Open an app such as Word and sign in with the same account. The app activates and unlocks the subscription features.\n4. On a phone or tablet, install the app and sign in with the same account.\n5. Renewal is also by account: the subscription stays active while it is renewed, and the apps drop to a limited mode if it lapses. Microsoft sets the exact behaviour, so check its current terms.\n\nBecause the subscription belongs to the account, keep that sign-in safe and use an email address the person will still have in a year's time.\n\nThis is a home plan, not a business one. It is not licensed for organisational use, so a company, firm, school or government office should not buy it for staff. For business use, choose [Microsoft 365 Business Basic](/products/microsoft-365-business-basic), [Business Standard](/products/microsoft-365-business-standard) or [Business Premium](/products/microsoft-365-business-premium), which an administrator manages. If you are unsure which side of the line you fall on, describe your situation through the [enquiry form](/enquiry) before you pay. See also the wider [Microsoft 365 range](/microsoft-365) and our guide to [what Microsoft 365 is](/blog/what-is-microsoft-365-plans-apps-price-india).",
- "licensingHeading": "How activation works",
- "sysreq": "- A supported version of Windows or macOS for the desktop apps; check Microsoft's current list before buying\n- An internet connection to sign in, activate and keep the subscription valid\n- Enough free disk space for the apps, which is modest on any current business or home PC\n- A Microsoft account for the person who will own the subscription\n- Mobile and web access depends on the device and browser; confirm on Microsoft's published requirements page",
- "faqs": [
-  {
-   "question": "How much does Microsoft 365 Personal cost in India?",
-   "answer": "We do not list a catalogue price for Microsoft 365 Personal, so the price is given on a written quotation with a GST invoice: contact us for current pricing using the quote button. It is a home plan for one person, and a company should buy a [Business plan](/microsoft-365) instead."
-  },
-  {
-   "question": "Is Office 365 a lifetime purchase or a subscription?",
-   "answer": "Microsoft 365, the successor to Office 365, is a subscription: it stays active while it is renewed. If you want to pay once and keep the apps, the one-time option is Office, for example [Office Home 2024](/products/microsoft-office-home-2024), which covers a single device and does not receive new features. For a team, see [Microsoft Office LTSC](/microsoft-office)."
-  },
-  {
-   "question": "What is the difference between Microsoft 365 Personal and Family?",
-   "answer": "Personal is for one person. [Family](/products/microsoft-365-family) is for a household of up to six people who share 2 TB of OneDrive storage, per Microsoft's current plan description. The apps are the same. See the comparison table above."
-  },
-  {
-   "question": "Does Microsoft 365 Personal include the desktop Office apps?",
-   "answer": "Yes. It includes the desktop Office apps for one person (Word, Excel, PowerPoint and Outlook), with mobile versions for a phone or tablet, plus cloud storage and connected benefits. Microsoft updates the AI and storage benefits of its home plans from time to time, so ask us for the current list."
-  },
-  {
-   "question": "Can I pay monthly?",
-   "answer": "Microsoft sells its home plans on monthly and yearly billing, and the choice is confirmed on the quotation. Ask for both when you send the enquiry form so you can compare them."
-  },
-  {
-   "question": "Do I get a GST invoice?",
-   "answer": "Yes. TechZoid issues a GST invoice on every order. Because the home plan is meant for personal use, note that a company should buy a Business plan instead; ask through the [enquiry form](/enquiry)."
-  }
- ],
- "related": [
-  "microsoft-365-family",
-  "microsoft-office-home-2024",
-  "microsoft-365-business-standard",
-  "microsoft-365-business-basic"
- ],
- "needsVerification": [
-  "Exact Office app list included in Personal (owner supplied Word, Excel, PowerPoint, Outlook); human to confirm against Microsoft's current plan description, including any extras such as Publisher/Access.",
-  "1 TB OneDrive storage allowance for Personal (owner supplied); confirm current figure.",
-  "Whether Microsoft's consumer terms allow any commercial/freelance use; text says not licensed for business use and defers on freelancers.",
-  "Whether Teams is bundled with Personal; text avoids a firm claim.",
-  "Activation steps (Microsoft account, install, sign in) and the limited-mode behaviour after lapse are general; confirm against Microsoft's current guidance.",
-  "Whether and how a switch from Personal to Family is allowed and what happens to the remaining term; text is hedged.",
-  "Whether Personal can be bought through TechZoid with a GST invoice in the form a buyer expects; site lists it as quote-only.",
-  "Current system requirements (Windows/macOS versions)."
- ],
- "seoTitle": "Microsoft 365 Personal Price in India 2026 | TechZoid",
- "seoDescription": "Microsoft 365 Personal price in India: a one-person home plan with Word, Excel, PowerPoint and 1 TB OneDrive, quoted in writing with a GST invoice on order.",
- "h1": "Microsoft 365 Personal price in India",
- "subheading": "A one-person home plan. Price on request, quoted in writing.",
- "whatIs": "Microsoft 365 Personal is Microsoft's subscription for one person using Office at home. Rather than buying Office once, you pay for as long as you want it, and the apps stay up to date while the subscription is active.\n\nPer Microsoft's current plan description it includes the desktop Office apps (Word, Excel, PowerPoint and Outlook) and 1 TB of OneDrive cloud storage. You sign in with a Microsoft account and use it across your own PC, Mac, phone and tablet.\n\nIt is a home plan for a single user. It is not the same as the Microsoft 365 Business plans that companies buy, and it is not licensed for business use.",
- "features": [
-  "Desktop Word, Excel, PowerPoint and Outlook, per Microsoft's current plan description",
-  "1 TB of OneDrive cloud storage for the one user",
-  "One user, signed in with their own Microsoft account",
-  "Use across the person's PC, Mac, phone and tablet",
-  "Updates for as long as the subscription is active",
-  "Home use only: not licensed for business use",
-  "Quoted in writing, with a GST invoice on order"
- ],
- "ownFaqsOnly": true
+  "related": [
+    "microsoft-365-family",
+    "microsoft-office-home-2024",
+    "microsoft-365-business-standard",
+    "microsoft-365-business-basic"
+  ],
+  "needsVerification": [
+    "Exact Office app list included in Personal (owner supplied Word, Excel, PowerPoint, Outlook); human to confirm against Microsoft's current plan description, including any extras such as Publisher/Access.",
+    "1 TB OneDrive storage allowance for Personal (owner supplied); confirm current figure.",
+    "Whether Microsoft's consumer terms allow any commercial/freelance use; text says not licensed for business use and defers on freelancers.",
+    "Whether Teams is bundled with Personal; text avoids a firm claim.",
+    "Activation steps (Microsoft account, install, sign in) and the limited-mode behaviour after lapse are general; confirm against Microsoft's current guidance.",
+    "Whether and how a switch from Personal to Family is allowed and what happens to the remaining term; text is hedged.",
+    "Whether Personal can be bought through TechZoid with a GST invoice in the form a buyer expects; site lists it as quote-only.",
+    "Current system requirements (Windows/macOS versions)."
+  ],
+  "seoTitle": "Microsoft 365 Personal Price in India 2026 | TechZoid",
+  "seoDescription": "Microsoft 365 Personal price in India: a one-person home plan with Word, Excel, PowerPoint and 1 TB OneDrive, quoted in writing with a GST invoice on order.",
+  "h1": "Microsoft 365 Personal subscription price in India",
+  "subheading": "A one-person home plan. Price on request, quoted in writing.",
+  "whatIs": "Microsoft 365 Personal is Microsoft's subscription for one person using Office at home. Rather than buying Office once, you pay for as long as you want it, and the apps stay up to date while the subscription is active.\n\nPer Microsoft's current plan description it includes the desktop Office apps (Word, Excel, PowerPoint and Outlook) and 1 TB of OneDrive cloud storage. You sign in with a Microsoft account and use it across your own PC, Mac, phone and tablet.\n\nIt is a home plan for a single user. It is not the same as the Microsoft 365 Business plans that companies buy, and it is not licensed for business use.",
+  "features": [
+    "Desktop Word, Excel, PowerPoint and Outlook, per Microsoft's current plan description",
+    "1 TB of OneDrive cloud storage for the one user",
+    "One user, signed in with their own Microsoft account",
+    "Use across the person's PC, Mac, phone and tablet",
+    "Updates for as long as the subscription is active",
+    "Home use only: not licensed for business use",
+    "Quoted in writing, with a GST invoice on order"
+  ],
+  "ownFaqsOnly": true
 }

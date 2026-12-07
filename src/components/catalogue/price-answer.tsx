@@ -1,3 +1,4 @@
+import { PriceSourceNote } from "@/components/marketing/page-upgrades";
 import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
 import { effectivePriceMinor, formatMoney, formatTerm, gstAmountMinor } from "@/lib/money";
 import { isAnnualPerUser, monthlyEquivalentMinor } from "@/lib/price-display";
@@ -84,6 +85,7 @@ export function VariantPriceTable({ name, variants }: { name: string; variants: 
           </tbody>
         </Table>
       </TableWrap>
+      <PriceSourceNote />
     </section>
   );
 }

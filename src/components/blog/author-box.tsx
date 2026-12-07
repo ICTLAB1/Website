@@ -3,7 +3,7 @@ import Link from "next/link";
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
 
 /** The byline credited on every article, and the name used for it in the article's schema. */
-export const AUTHOR_NAME = "TechZoid Licensing Team";
+export const AUTHOR_NAME = "TechZoid Technologies licensing team";
 
 /**
  * Who wrote the article, in a box under it.
