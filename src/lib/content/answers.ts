@@ -98,7 +98,7 @@ const ANSWERS: Record<string, Answer> = {
   "/microsoft-365": {
     brand: "microsoft",
     answer:
-      "Microsoft 365 is Microsoft's subscription for Office apps, business email, Teams and security. In India, Business Basic is {{annual:microsoft-365-business-basic}}, Business Standard is {{annual:microsoft-365-business-standard}} and Business Premium is {{annual:microsoft-365-business-premium}}, for organisations of up to 300 seats. TechZoid is {reseller}.",
+      "Microsoft 365 is Microsoft's subscription for Office apps, business email, Teams and security. In India, Business Basic is {{price:microsoft-365-business-basic}}, Business Standard is {{price:microsoft-365-business-standard}} and Business Premium is {{price:microsoft-365-business-premium}} per user per year, excluding 18% GST, for organisations of up to 300 seats. TechZoid is {reseller}.",
     qas: [
       { q: "How much does Microsoft 365 cost in India?", a: "The three Business plan prices are in the answer above. They are per user per year, GST is charged at 18% on top, and a written quotation confirms the final amount. Enterprise plans are on our [enterprise plans and pricing](/microsoft-365-enterprise-plans-and-pricing) page." },
       { q: "Which Microsoft 365 plan should a business choose?", a: "Basic gives web and mobile Office without the desktop apps. Standard adds the desktop apps. Premium adds device management and advanced threat protection. See the [business plans and pricing](/microsoft-365-business-plans-and-pricing) page." },
