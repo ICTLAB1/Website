@@ -1,4 +1,7 @@
 import { RelatedGuides } from "@/components/marketing/related-guides";
+import { CompareWith, WhyBuyTechZoid } from "@/components/marketing/page-upgrades";
+import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
+import { priceListReviewedLabel } from "@/lib/price-review";
 import Link from "next/link";
 
 import { prisma } from "@/lib/db";
@@ -39,11 +42,12 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
   const products = await getProductsBySlugs(guide.products.map((entry) => entry.slug));
   const bySlug = new Map(products.map((product) => [product.slug, product]));
 
-  const texts = [guide.intro, ...guide.sections.map((section) => section.markdown), ...guide.faqs.map((faq) => faq.answer)];
+  const guideFaqs = withBuyerFaqs(`/${guide.slug}`, guide.faqs);
+  const texts = [guide.intro, ...guide.sections.map((section) => section.markdown), ...guideFaqs.map((faq) => faq.answer)];
   const resolved = await resolvePriceTokens(texts);
   const intro = resolved[0]!;
   const sections = guide.sections.map((section, index) => ({ ...section, markdown: resolved[index + 1]! }));
-  const faqs = guide.faqs.map((faq, index) => ({ ...faq, answer: resolved[1 + guide.sections.length + index]! }));
+  const faqs = guideFaqs.map((faq, index) => ({ ...faq, answer: resolved[1 + guide.sections.length + index]! }));
 
   const brandRows = guide.brands && guide.brands.length > 0
     ? await prisma.brand.findMany({
@@ -113,7 +117,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
             const product = bySlug.get(entry.slug);
             return product ? product.variants.some((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) > 0) : false;
           })
-            ? "Prices exclude 18% GST. Prices are indicative and confirmed on a written quotation."
+            ? `Prices exclude 18% GST. Prices are indicative and confirmed on a written quotation. Source: TechZoid price list, last reviewed ${priceListReviewedLabel()}.`
             : "Hardware is quoted to your configuration and quantity, with a GST invoice. Ask for today's price on a written quotation."}
         </p>
         <TableWrap className="mt-5">
@@ -236,6 +240,9 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
           </ul>
         </section>
       ) : null}
+
+      <CompareWith path={`/${guide.slug}`} />
+      <WhyBuyTechZoid path={`/${guide.slug}`} />
 
       <section id="faq" className="mt-16 max-w-3xl scroll-mt-32">
         <h2 className="mb-6 text-[1.6rem] font-bold text-graphite-900">Frequently asked questions</h2>

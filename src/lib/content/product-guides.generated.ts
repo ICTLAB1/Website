@@ -97,7 +97,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "seoName": "Adobe Acrobat Pro",
     "seoTitle": "Acrobat Pro for Teams – India Price & Renewal | TechZoid",
     "seoDescription": "Adobe Acrobat Pro for Teams in India: annual named-user price excl. GST and what to check before renewing PDF software. Same-day quote with a GST invoice.",
-    "h1": "Adobe Acrobat Pro",
+    "h1": "Adobe Acrobat Pro for Teams price in India",
     "subheading": "Price and licence options in India, with a GST invoice",
     "whatIs": "Adobe Acrobat Pro is the full version of Adobe's PDF software. It lets you create PDFs, edit their text and images, combine and split files, fill and sign forms, protect documents with passwords and redact sensitive information.\n\nThe free Acrobat Reader only opens and annotates PDFs. Pro is for people who work on PDF documents, such as contracts, tender files and forms, rather than only reading them. The Teams edition adds an admin console and seats you can reassign between people.",
     "features": [
@@ -196,7 +196,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "seoName": "Adobe Creative Cloud for Teams",
     "seoTitle": "Adobe Creative Cloud Price India – Subscription | TechZoid",
     "seoDescription": "Adobe Creative Cloud subscription for teams in India: annual price per seat excl. GST, how the membership and plans work, GST invoice and same-day quote.",
-    "h1": "Adobe Creative Cloud Software",
+    "h1": "Adobe Creative Cloud All Apps for Teams price in India",
     "subheading": "Price and licence options in India, with a GST invoice",
     "whatIs": "Adobe Creative Cloud is Adobe's subscription for its creative applications, including Photoshop for images, Illustrator for vector artwork, InDesign for page layout, Premiere Pro and After Effects for video, Lightroom for photographs and Acrobat Pro for PDFs.\n\nThe All Apps plan gives each person the full set. The Teams edition is the business version: an admin console, seats you can reassign when staff change and one renewal date, instead of separate individual subscriptions for each person.",
     "features": [
@@ -295,7 +295,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "seoName": "Adobe Illustrator",
     "seoTitle": "Adobe Illustrator Price India – Subscription | TechZoid",
     "seoDescription": "Adobe Illustrator price in India: annual subscription per named user excl. GST, what is included, and how to buy for a design team. GST invoice, same-day quote.",
-    "h1": "Adobe Illustrator Software",
+    "h1": "Adobe Illustrator for Teams price in India",
     "subheading": "Price and licence options in India, with a GST invoice",
     "whatIs": "Adobe Illustrator is a vector graphics application. You draw with paths and shapes instead of pixels, so logos, icons, packaging artwork and signage stay sharp at any size, from a visiting card to a hoarding.\n\nIt is the standard tool for logos and brand artwork, and it sits beside Photoshop (photo and pixel editing) and InDesign (page layout) in the Adobe range. The Teams edition is the business version, with an admin console and seats you can reassign between people.",
     "features": [
@@ -2345,7 +2345,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     ],
     "seoTitle": "Microsoft 365 Personal Price in India 2026 | TechZoid",
     "seoDescription": "Microsoft 365 Personal price in India: a one-person home plan with Word, Excel, PowerPoint and 1 TB OneDrive, quoted in writing with a GST invoice on order.",
-    "h1": "Microsoft 365 Personal price in India",
+    "h1": "Microsoft 365 Personal subscription price in India",
     "subheading": "A one-person home plan. Price on request, quoted in writing.",
     "whatIs": "Microsoft 365 Personal is Microsoft's subscription for one person using Office at home. Rather than buying Office once, you pay for as long as you want it, and the apps stay up to date while the subscription is active.\n\nPer Microsoft's current plan description it includes the desktop Office apps (Word, Excel, PowerPoint and Outlook) and 1 TB of OneDrive cloud storage. You sign in with a Microsoft account and use it across your own PC, Mac, phone and tablet.\n\nIt is a home plan for a single user. It is not the same as the Microsoft 365 Business plans that companies buy, and it is not licensed for business use.",
     "features": [
@@ -3214,6 +3214,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "windows-server-2025-standard"
     ],
     "seoTitle": "Windows 11 Home to Pro Upgrade Cost India | TechZoid",
-    "seoDescription": "Windows 11 Home to Pro upgrade cost in India: the Upgrade price per device excl. GST, how the licence works, and a same-day GST-invoice quote for your fleet."
+    "seoDescription": "Windows 11 Home to Pro upgrade cost in India: the Upgrade price per device excl. GST, how the licence works, and a same-day GST-invoice quote for your fleet.",
+    "h1": "Windows 11 Pro price in India (Home to Pro upgrade)"
   }
 };

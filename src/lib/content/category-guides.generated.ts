@@ -708,10 +708,11 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "Google Workspace Business Starter"
       }
     ],
-    "title": "Business Email Hosting India – Microsoft, Zoho | TechZoid",
+    "title": "Business Email India – Microsoft, Google, Zoho | TechZoid",
     "description": "Business email hosting in India: Microsoft 365, Google Workspace and Zoho Mail compared on security and price. Supplied with a GST invoice. Get a quote today.",
     "brands": [
       "microsoft",
+      "google-workspace",
       "zoho"
     ]
   },

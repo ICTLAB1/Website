@@ -13,6 +13,9 @@ import { AUTHOR_NAME, AuthorBox } from "@/components/blog/author-box";
 import { GetInTouchCard } from "@/components/enquiry/get-in-touch-card";
 import { getSiteConfig } from "@/lib/site-config";
 import { Markdown } from "@/components/markdown";
+import { AnswerBlock } from "@/components/marketing/answer-block";
+import { CompareWith, WhyBuyTechZoid } from "@/components/marketing/page-upgrades";
+import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
 import { formatDate } from "@/lib/utils";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -66,8 +69,10 @@ export default async function BlogPostPage({ params }: PageProps) {
   // Questions written for this article, stored under the topic `blog:<slug>`.
   const rawFaqs = await getFaqsByTopic(`blog:${post.slug}`);
   // Prices in the article and its answers are tokens, resolved from the catalogue now.
-  const [body, ...answers] = await resolvePriceTokens([post.body, ...rawFaqs.map((faq) => faq.answer)]);
-  const faqs = rawFaqs.map((faq, index) => ({ ...faq, answer: answers[index]! }));
+  // The six buyer questions on the articles that carry them, after the article's own.
+  const allFaqs = withBuyerFaqs(`/blog/${post.slug}`, rawFaqs);
+  const [body, ...answers] = await resolvePriceTokens([post.body, ...allFaqs.map((faq) => faq.answer)]);
+  const faqs = allFaqs.map((faq, index) => ({ ...faq, answer: answers[index]! }));
   const config = await getSiteConfig();
 
   return (
@@ -92,14 +97,19 @@ export default async function BlogPostPage({ params }: PageProps) {
           <p className="mt-5 text-[15px] text-ink-500">
             <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
             {" · "}
-            Last updated <time dateTime={post.updatedAt.toISOString()}>{formatDate(post.updatedAt)}</time>
+            Last reviewed: <time dateTime={post.updatedAt.toISOString()}>{formatDate(post.updatedAt)}</time>
             {" · "}
             {post.readMinutes} min read
-            {post.author?.name ? ` · ${post.author.name}` : ""}
+            {` · By ${AUTHOR_NAME}`}
           </p>
         </header>
 
+        <AnswerBlock path={`/blog/${post.slug}`} inline />
+
         <Markdown body={body!} />
+
+        <CompareWith path={`/blog/${post.slug}`} className="mt-10" />
+        <WhyBuyTechZoid path={`/blog/${post.slug}`} className="mt-10" />
 
         {faqs.length > 0 ? (
           <section aria-labelledby="blog-faq" className="mt-12 border-t border-line pt-8">

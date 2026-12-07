@@ -24,7 +24,7 @@ const strip = (o) => { const rest = { ...o }; delete rest.needsVerification; ret
 // Search-result metadata for the category pages, written by hand rather than by the copywriter.
 const CATEGORY_META = {
   "business-email": {
-    title: "Business Email Hosting India – Microsoft, Zoho | TechZoid",
+    title: "Business Email India – Microsoft, Google, Zoho | TechZoid",
     description: "Business email hosting in India: Microsoft 365, Google Workspace and Zoho Mail compared on security and price. Supplied with a GST invoice. Get a quote today.",
   },
   "cad-software": {
@@ -90,7 +90,7 @@ const CATEGORY_BRANDS = {
   "data-centre-solutions": ["hpe", "dell", "cisco"],
   "web-application-firewall": ["fortinet"],
   "email-security": ["fortinet", "microsoft"],
-  "business-email": ["microsoft", "zoho"],
+  "business-email": ["microsoft", "google-workspace", "zoho"],
   "zero-trust-network-access": ["microsoft", "fortinet", "sonicwall"],
   "data-loss-prevention": ["microsoft", "fortinet"],
   "firewall-security": ["fortinet", "sophos", "sonicwall", "cisco"],

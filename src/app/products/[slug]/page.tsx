@@ -52,6 +52,8 @@ import {
 } from "@/lib/reviews";
 import { ReviewList } from "@/components/reviews/review-list";
 import { AnswerBlock } from "@/components/marketing/answer-block";
+import { CompareWith } from "@/components/marketing/page-upgrades";
+import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
 import { CustomerSay } from "@/components/reviews/customer-say";
 import { getSiteConfig } from "@/lib/site-config";
 import { QuickEnquiry } from "@/components/enquiry/quick-enquiry";
@@ -304,7 +306,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
    * question, so there is one FAQ list and one FAQPage block.
    */
   const baseFaqs = product.faqs.length > 0 ? product.faqs : product.brand.faqs;
-  const faqs = guide?.ownFaqsOnly
+  const ownFaqs = guide?.ownFaqsOnly
     ? guide.faqs
     : guide
     ? [
@@ -314,6 +316,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
         ),
       ]
     : baseFaqs;
+  // The six buyer questions (moving a licence, GST invoice, delivery, renewal, cancellation, devices) on the pages that carry them.
+  const faqs = withBuyerFaqs(`/products/${product.slug}`, ownFaqs);
   // A product's own FAQ rows may carry `{{price:slug}}` tokens, so a figure in an answer is the catalogue's.
   const resolvedAnswers = await resolvePriceTokens(faqs.map((faq) => faq.answer));
   const shownFaqs = faqs.map((faq, index) => ({ ...faq, answer: resolvedAnswers[index] ?? faq.answer }));
@@ -1162,6 +1166,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
           related={guideRelated.map((item) => ({ slug: item.slug, name: item.name }))}
         />
       ) : null}
+
+      <CompareWith path={`/products/${product.slug}`} />
 
       {faqs.length > 0 ? (
         <section id="faq" className="mt-16 max-w-3xl scroll-mt-32">
