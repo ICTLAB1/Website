@@ -107,3 +107,7 @@ remain the property of their owners. `seqrite.png` and `google-workspace.png` ca
 
 The same delivery supplied the Microsoft four-square mark, now `public/products/microsoft.png` and the
 mark on the Microsoft product tiles (`node scripts/replace-microsoft-mark.mjs`).
+
+## Adobe product tiles — supplied by the business, 8 December 2026
+
+The 19 Adobe product tiles in `public/products/tiles/` (Acrobat Pro, Standard and Studio; After Effects; Animate; Audition; Creative Cloud; Dreamweaver; Express; Firefly; Illustrator; InDesign; Lightroom; Photoshop; Premiere; Stock; Substance 3D) are rebuilt from the official stacked lockups in the supplied Adobe logo pack by `scripts/apply-adobe-lockups.mjs`. InCopy, Frame.io and AI Assistant for Acrobat are not in the pack and keep their existing tiles. The pack's "12-Month subscription" thumbnails are not used because they state a term our Teams listings do not.
