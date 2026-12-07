@@ -26,6 +26,7 @@ import {
   isHardware,
   isHardwareCategory,
 } from "@/lib/catalogue/hardware";
+import { productImageAlt } from "@/lib/catalogue/image-alt";
 import { isQuoteOnly } from "@/lib/catalogue/quote-only";
 import { resolveProductPhoto } from "@/lib/representative-image";
 import { getProductBySlug, getProductsBySlugs, getRelatedProducts } from "@/lib/queries/catalogue";
@@ -736,7 +737,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 <ProductPhoto
                   src={product.imageUrl}
                   formFactor={product.formFactor}
-                  alt={product.name}
+                  alt={productImageAlt(product)}
                   ratio="16/10"
                   sizes="(min-width: 1024px) 46rem, 92vw"
                   priority
@@ -772,7 +773,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={product.imageUrl}
-                  alt={`${product.brand.name} ${product.name} logo`}
+                  alt={productImageAlt(product)}
                   className="h-full w-full object-contain"
                   decoding="async"
                   fetchPriority="high"

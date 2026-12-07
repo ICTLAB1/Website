@@ -19,6 +19,7 @@ import { ListingBuy, type ListingOption } from "@/components/catalogue/listing-b
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { humanise } from "@/lib/utils";
 import { hardwareClassLabel, isHardware, isHardwareCategory } from "@/lib/catalogue/hardware";
+import { productImageAlt } from "@/lib/catalogue/image-alt";
 import {
   DIRECT_PURCHASE_ENABLED,
   isQuoteOnly,
@@ -151,7 +152,7 @@ export function ProductCard({
         <div className="flex h-44 w-full items-center justify-center rounded-(--radius-md) border border-line bg-white p-2">
           {product.imageUrl ? (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={product.imageUrl} alt={`${product.name} logo`} className="tile-img h-full w-full object-contain" loading="lazy" decoding="async" />
+            <img src={product.imageUrl} alt={productImageAlt(product)} className="tile-img h-full w-full object-contain" loading="lazy" decoding="async" />
           ) : (
             <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} />
           )}
@@ -201,7 +202,7 @@ export function ProductCard({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={product.imageUrl ?? ""}
-            alt={`${product.name} logo`}
+            alt={productImageAlt(product)}
             className="tile-img h-full w-full object-contain"
             loading="lazy"
             decoding="async"
@@ -223,7 +224,7 @@ export function ProductCard({
           <ProductPhoto
             src={product.imageUrl}
             formFactor={product.formFactor}
-            alt={product.name}
+            alt={productImageAlt(product)}
           />
         </div>
       ) : null}

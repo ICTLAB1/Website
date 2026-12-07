@@ -14,7 +14,7 @@
  * It runs after every deploy (see .github/workflows/deploy.yml). It never fails a deploy: a
  * network error is reported and the exit code stays 0 unless STRICT=1 is set.
  */
-const KEY = "376db28d2d32461d696447b385927d46";
+const KEY = "6e7f82b0cc3146f3ab0d8539694fa895";
 const SITE = (process.env.SITE ?? "https://techzoidtechnologies.com").replace(/\/$/, "");
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const BATCH = 10_000;

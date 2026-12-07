@@ -99,7 +99,7 @@ describe("the careers page's search metadata", () => {
     // The page's own sentence comes first and is kept whole; `buildMetadata` then
     // makes sure the description says India (see `lib/seo-copy`).
     expect(metadata.description).toBe(
-      "Join TechZoid Technologies, a Microsoft, Adobe and Autodesk partner in New Delhi, India. See open jobs in sales, pre-sales and operations and apply online.",
+      "Join TechZoid Technologies, a Microsoft, Adobe, Autodesk and Google Workspace licensing partner in New Delhi, India. See open jobs and apply online.",
     );
     expect(metadata.description).toMatch(/india/i);
     expect(String(metadata.description).length).toBeLessThanOrEqual(160);

@@ -1,6 +1,6 @@
 import { getAssistantConfig } from "@/lib/assistant/config";
 import { getSiteConfig } from "@/lib/site-config";
-import { ChatWidget } from "@/components/chat/chat-widget";
+import { ChatWidgetLazy } from "@/components/chat/chat-widget-lazy";
 
 /**
  * Renders the chat widget only when it can actually talk to someone.
@@ -28,7 +28,7 @@ export async function ChatWidgetGate() {
   if (!config) return null;
 
   return (
-    <ChatWidget
+    <ChatWidgetLazy
       assistantName={config.assistantName}
       salesEmail={site.email.sales}
       salesPhone={site.phone.sales}
