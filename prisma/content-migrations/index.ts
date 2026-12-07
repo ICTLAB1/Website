@@ -38,6 +38,7 @@ import { navGoogleWorkspace } from "./2026-12-nav-google-workspace";
 import { prompt18Guides } from "./2026-12-prompt-18-guides";
 import { navGoogleWorkspaceLinks } from "./2026-12-nav-google-workspace-links";
 import { deliveryWording } from "./2026-12-delivery-wording";
+import { suppliedBrandLogos } from "./2026-12-supplied-brand-logos";
 import { seqriteLogo } from "./2026-12-seqrite-logo";
 import { competitorGuides } from "./2026-12-competitor-guides";
 import { competitorKeywordPages } from "./2026-12-competitor-keyword-pages";
@@ -332,6 +333,7 @@ export const contentMigrations: ContentMigration[] = [
   prompt18Guides,
   navGoogleWorkspaceLinks,
   deliveryWording,
+  suppliedBrandLogos,
   seqriteLogo,
 ];
 

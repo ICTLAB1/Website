@@ -96,3 +96,14 @@ again; the same file explains why.
   the official colour is kept even where it is light against white.
 - Files here are served publicly and cached hard. Change the filename rather
   than the contents when replacing one, or browsers will keep the old image.
+
+## Supplied by the business, 8 December 2026
+
+`corel.png`, `hpe.png`, `sophos.png` and `sonicwall.png` were supplied by the business as finished
+artwork for brands that had none. Each is trimmed of its blank margin and resized to 560 px wide;
+`sophos.png` also had its pale background panel made transparent so it sits on a white card. They are the
+publishers' own marks, used descriptively to identify products the business supplies; the trademarks
+remain the property of their owners. `seqrite.png` and `google-workspace.png` came the same way earlier.
+
+The same delivery supplied the Microsoft four-square mark, now `public/products/microsoft.png` and the
+mark on the Microsoft product tiles (`node scripts/replace-microsoft-mark.mjs`).
