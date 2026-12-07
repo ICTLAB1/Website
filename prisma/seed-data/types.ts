@@ -49,10 +49,10 @@ export type ProductSeed = {
 
 /** Shared boilerplate so every product page carries consistent operational copy. */
 export const DELIVERY_SUBSCRIPTION =
-  "Subscriptions are provisioned into your tenant or publisher account, typically within one business day of a confirmed purchase order. Licence assignment and admin console access are handled with your IT team.";
+  "Delivery timeline confirmed on your quotation. Subscriptions are provisioned into your tenant or publisher account once your purchase order is confirmed. Licence assignment and admin console access are handled with your IT team.";
 
 export const DELIVERY_PERPETUAL =
-  "Perpetual licences are delivered electronically with the publisher's entitlement record and download links, typically within one business day of a confirmed purchase order.";
+  "Delivery timeline confirmed on your quotation. Perpetual licences are delivered electronically with the publisher's entitlement record and download links.";
 
 export const DELIVERY_HARDWARE =
   "Hardware is configured to the agreed bill of materials and shipped from the manufacturer or distributor. Lead times are confirmed in writing on the quotation before order placement.";

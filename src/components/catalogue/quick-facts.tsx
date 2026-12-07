@@ -43,7 +43,7 @@ export function QuickFacts({
   const rows: Array<[string, string]> = [
     ["Licence type", licences.length > 0 ? licences.join(", ") : "Confirmed on your quotation"],
     ["Billing", terms.length > 0 ? `${terms.join(" / ")} term, invoiced with GST` : "Invoiced with GST"],
-    ["Delivery", firstSentence(deliveryNotes, "Delivery timeline is confirmed on the quotation.")],
+    ["Delivery", firstSentence(deliveryNotes, "Delivery timeline confirmed on your quotation.")],
     ["Support", firstSentence(supportNotes, "Procurement support is included; deployment and managed support are available separately.")],
   ];
   return (

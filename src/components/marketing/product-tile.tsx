@@ -78,7 +78,7 @@ export function ProductTile({
             decoding="async"
           />
         ) : (
-          <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} />
+          <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} productName={product.name} />
         )}
         {saving ? (
           <span className="absolute left-3 top-3 rounded-full bg-danger-600 px-2 py-0.5 text-label font-semibold text-white">

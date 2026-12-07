@@ -747,7 +747,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   priority
                 />
               ) : (
-                <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} ratio="16/10" />
+                <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} productName={product.name} ratio="16/10" />
               )}
               {/*
                 Directly under the picture it qualifies, not at the foot of the
@@ -764,7 +764,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                own initial on the brand's accent colour. */
             isHardwareCategory(product.category.slug) && !isWideLogo(product.imageUrl) ? (
               <div className="mt-8 rounded-(--radius-lg) border border-line p-6">
-                <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} ratio="16/10" />
+                <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} productName={product.name} ratio="16/10" />
               </div>
             ) :
             product.imageUrl ? (
@@ -784,23 +784,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 />
               </div>
             ) : (
-            <div
-              className="mt-8 flex aspect-[16/7] items-center justify-center rounded-(--radius-lg) border border-line"
-              style={{ backgroundColor: `${product.brand.accentColor}0d` }}
-              role="img"
-              aria-label={`${product.brand.name} ${product.name}`}
-            >
-              <div className="text-center">
-                <span
-                  aria-hidden="true"
-                  className="mx-auto grid h-16 w-16 place-items-center rounded-(--radius-md) text-2xl font-bold text-white"
-                  style={{ backgroundColor: product.brand.accentColor }}
-                >
-                  {product.brand.name.charAt(0)}
-                </span>
-                <p className="mt-4 text-[16.5px] font-semibold text-graphite-900">{product.name}</p>
-                <p className="mt-1 text-[16.5px] text-ink-500">{product.brand.name}</p>
-              </div>
+            <div className="mt-8 rounded-(--radius-lg) border border-line p-6">
+              <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} productName={product.name} ratio="16/10" />
             </div>
             )
           )}
@@ -1014,7 +999,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                         </h3>
                         <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
                           {product.deliveryNotes ??
-                            "Delivery timelines are confirmed on the quotation."}
+                            "Delivery timeline confirmed on your quotation."}
                         </p>
                       </div>
                       <div className="rounded-(--radius-lg) border border-line p-5">

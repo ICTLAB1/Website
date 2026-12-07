@@ -14,8 +14,7 @@ export type BuyerFaq = { topic: "transfer" | "gst" | "delivery" | "renewal" | "c
 const GST_ANSWER =
   "Yes. TechZoid supplies every order with a GST invoice at 18% GST, and the price on the page is shown excluding GST. Input tax credit depends on the GSTIN and registered legal name on the invoice matching your records, so give us those details accurately when you order.";
 
-const DELIVERY_TIMING =
-  "TechZoid typically provisions subscriptions within one business day of a confirmed purchase order, and the timeline for your order is confirmed on the written quotation.";
+const DELIVERY_TIMING = "Delivery timeline confirmed on your quotation.";
 
 const ADOBE_RENEWAL =
   "Adobe business plans run on an annual term and, under Adobe's subscription terms, renew automatically on the annual renewal date until cancelled. For licences bought through Adobe's VIP Marketplace, Adobe's help says renewal is on by default on the anniversary date and has to be switched off through the reseller before that date, because unassigning users in the Admin Console does not stop it. TechZoid sends renewal reminders, and under its refund policy you stop a renewal by telling TechZoid at least fifteen days before the renewal date.";
@@ -101,7 +100,7 @@ export const BUYER_FAQS: Record<string, BuyerFaq[]> = {
       topic: "delivery",
       question: "How soon can I start using Microsoft 365 Personal after ordering?",
       answer:
-        "The delivery timeline is confirmed on the quotation. The subscription is attached to a Microsoft account rather than to a computer, so after it is supplied you sign in to the apps with that account and they activate.",
+        "Delivery timeline confirmed on your quotation. The subscription is attached to a Microsoft account rather than to a computer, so after it is supplied you sign in to the apps with that account and they activate.",
     },
     {
       topic: "renewal",
@@ -221,7 +220,7 @@ export const BUYER_FAQS: Record<string, BuyerFaq[]> = {
       topic: "delivery",
       question: "How quickly can our business email be live on our own domain?",
       answer:
-        "TechZoid confirms the delivery timeline on the quotation. With any of the three providers the licences are only part of the job: the domain has to be added and verified and the DNS records, including mail routing, pointed at the new service. Moving existing mailboxes is a separate cutover that we can handle.",
+        "Delivery timeline confirmed on your quotation. With any of the three providers the licences are only part of the job: the domain has to be added and verified and the DNS records, including mail routing, pointed at the new service. Moving existing mailboxes is a separate cutover that we can handle.",
     },
     {
       topic: "renewal",
