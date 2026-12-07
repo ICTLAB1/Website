@@ -17,7 +17,7 @@ import { resolvePriceTokens } from "@/lib/price-tokens";
 
 describe("prices in a passage with several yearly figures", () => {
   it("states the basis once, then gives plain figures", async () => {
-    const [text] = await resolvePriceTokens(["Basic is {{annual:basic}} and Standard is {{annual:standard}}."]);
+    const text = (await resolvePriceTokens(["Basic is {{annual:basic}} and Standard is {{annual:standard}}."]))[0]!;
     expect(text).toContain("₹2,040");
     expect(text).toContain("₹10,320");
     expect(text.match(/\+ GST/g)?.length).toBe(1);
@@ -25,7 +25,7 @@ describe("prices in a passage with several yearly figures", () => {
   });
 
   it("does not say GST twice when the sentence already says excluding GST", async () => {
-    const [text] = await resolvePriceTokens(["It costs {{annual:basic}} excluding GST."]);
+    const text = (await resolvePriceTokens(["It costs {{annual:basic}} excluding GST."]))[0]!;
     expect(text).not.toMatch(/\+ GST excluding GST/);
     expect(text).toMatch(/excluding GST/);
   });
