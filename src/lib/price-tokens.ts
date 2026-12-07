@@ -82,7 +82,10 @@ export async function resolvePriceTokens(texts: string[]): Promise<string[]> {
       const minor = kind === "gst" ? quote.exGstMinor + gstAmountMinor(quote.exGstMinor, quote.gstRate) : quote.exGstMinor;
       return formatMoney(minor);
       })
-      .replace(/ \+ GST( excluding GST)/g, "$1");
+      .replace(/ \+ GST/g, (match, offset: number, whole: string) =>
+        // A passage that already says "excluding GST" does not also need "+ GST" after each price.
+        /excluding (18% )?GST/i.test(whole) ? "" : match,
+      );
   });
 }
 

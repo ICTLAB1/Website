@@ -24,9 +24,12 @@ describe("prices in a passage with several yearly figures", () => {
     expect(text.match(/\/month/g)?.length).toBe(1);
   });
 
-  it("does not say GST twice when the sentence already says excluding GST", async () => {
-    const text = (await resolvePriceTokens(["It costs {{annual:basic}} excluding GST."]))[0]!;
-    expect(text).not.toMatch(/\+ GST excluding GST/);
-    expect(text).toMatch(/excluding GST/);
+  it("does not say GST twice when the passage already says excluding GST", async () => {
+    for (const source of ["It costs {{annual:basic}} excluding GST.", "It costs {{annual:basic}} in India, excluding GST, or more with tax."]) {
+      const text = (await resolvePriceTokens([source]))[0]!;
+      expect(text).not.toMatch(/\+ GST/);
+      expect(text).toMatch(/excluding GST/);
+      expect(text).toContain("/month");
+    }
   });
 });
