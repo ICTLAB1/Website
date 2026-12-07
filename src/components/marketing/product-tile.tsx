@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { BrandLogoFrame } from "@/components/catalogue/brand-logo-frame";
 import { RatingSummary } from "@/components/reviews/stars";
+import { productImageAlt } from "@/lib/catalogue/image-alt";
 import { isQuoteOnly } from "@/lib/catalogue/quote-only";
 import { discountPercent, effectivePriceMinor } from "@/lib/money";
 import {
@@ -69,7 +70,7 @@ export function ProductTile({
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
             src={product.imageUrl}
-            alt={`${product.name} logo`}
+            alt={productImageAlt(product)}
             width={400}
             height={260}
             className="tile-img h-full w-full object-contain"

@@ -58,7 +58,7 @@ export async function Header() {
           </nav>
           <p className="mx-auto hidden items-center gap-2 font-medium text-white xl:flex">
             <span aria-hidden="true" className="text-shop-amber-500">★</span>
-            Microsoft, Adobe &amp; Autodesk licensing partner in India
+            Microsoft, Adobe, Autodesk &amp; Google Workspace licensing partner
           </p>
           <HeaderContactLinks phone={config.phone.sales} display={config.phone.sales} />
           {!isProductPath(pathname) && (config.phone.sales || config.email.sales) ? (

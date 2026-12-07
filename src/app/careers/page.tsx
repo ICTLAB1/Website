@@ -38,7 +38,7 @@ export const metadata: Metadata = buildMetadata({
   // "| TechZoid" suffix would repeat what it already says.
   absoluteTitle: true,
   description:
-    "Join TechZoid Technologies, a Microsoft, Adobe and Autodesk partner in New Delhi. See open jobs in sales, pre-sales and operations and apply online.",
+    "Join TechZoid Technologies, a Microsoft, Adobe, Autodesk and Google Workspace licensing partner in New Delhi, India. See open jobs and apply online.",
   path: "/careers",
 });
 

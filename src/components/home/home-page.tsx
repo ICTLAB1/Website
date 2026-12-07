@@ -288,7 +288,7 @@ export async function HomePage({
         <div className="container-page relative py-12 lg:py-16">
           <div className="max-w-3xl">
             <h1 className="text-[2rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-[2.75rem]">
-              Microsoft, Adobe &amp; Autodesk Licensing Partner in India
+              Microsoft, Adobe, Autodesk &amp; Google Workspace Licensing Partner in India
             </h1>
             <p className="mt-3 text-[1.25rem] font-semibold leading-snug text-white sm:text-[1.5rem]">
               Find &amp; buy the right software for your business
