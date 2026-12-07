@@ -64,20 +64,26 @@ export function priceTokenSlugs(text: string): string[] {
 export async function resolvePriceTokens(texts: string[]): Promise<string[]> {
   const slugs = [...new Set(texts.flatMap(priceTokenSlugs))].sort();
   const quotes = await loadQuotes(slugs.join(","));
-  return texts.map((text) =>
-    text.replace(TOKEN, (_, kind: string, slug: string) => {
+  return texts.map((text) => {
+    // The first yearly price in a passage carries the full wording ("₹2,040 /user/year (≈ ₹170/month) + GST");
+    // later ones in the same passage are the plain figure, so the basis is stated once, not after every plan.
+    let annualSeen = 0;
+    return text
+      .replace(TOKEN, (_, kind: string, slug: string) => {
       const quote = quotes.get(slug);
       if (!quote) return NO_PRICE_TEXT;
       // `annual` is the one wording for a yearly per-user price. A figure that is not
       // an annual per-user price (a monthly-billed or one-time variant) gets no
       // monthly equivalent, only the price and "+ GST".
       if (kind === "annual") {
+        if (annualSeen++ > 0) return formatMoney(quote.exGstMinor);
         return quote.annual ? annualPriceText(quote.exGstMinor, "INR", quote.unit) : `${formatMoney(quote.exGstMinor)} + GST`;
       }
       const minor = kind === "gst" ? quote.exGstMinor + gstAmountMinor(quote.exGstMinor, quote.gstRate) : quote.exGstMinor;
       return formatMoney(minor);
-    }),
-  );
+      })
+      .replace(/ \+ GST( excluding GST)/g, "$1");
+  });
 }
 
 export async function resolvePriceToken(text: string): Promise<string> {
