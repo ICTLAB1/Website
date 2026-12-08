@@ -12,6 +12,9 @@ import { DIRECT_PURCHASE_ENABLED, isQuoteOnly } from "@/lib/catalogue/quote-only
 import { isDirectlyPurchasable } from "@/lib/catalogue/audience";
 import { PLANS_UPDATED, type PlansPage } from "@/lib/content/plans";
 import { prisma } from "@/lib/db";
+import { M365ComparisonTable, M365Extras } from "@/components/marketing/m365-plans-sections";
+import { loadPlanRows } from "@/lib/catalogue/plan-prices";
+import { M365_PLAN_ROWS } from "@/lib/content/m365-plans";
 import { effectivePriceMinor, formatMoney, gstAmountMinor } from "@/lib/money";
 import { annualPriceParts, isAnnualPerUser, seatUnit } from "@/lib/price-display";
 import { ApproxPriceMarker, PriceDisclaimer } from "@/components/pricing/price-disclaimer";
@@ -132,6 +135,19 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
   const url = absoluteUrl(`/${page.slug}`);
   const shown = slugs.map((slug) => bySlug.get(slug)).filter((product): product is Card => Boolean(product));
 
+  // The Microsoft 365 business page also carries the one table of every plan we sell.
+  const isM365 = page.slug === "microsoft-365-business-plans-and-pricing";
+  const planRows = isM365 ? await loadPlanRows(M365_PLAN_ROWS.map((plan) => plan.slug)) : null;
+  const listed = isM365
+    ? [...new Set([...M365_PLAN_ROWS.map((plan) => plan.slug), ...slugs])].filter(
+        (slug) => planRows!.has(slug) || bySlug.has(slug),
+      )
+    : [];
+  const listedNames = new Map<string, string>([
+    ...[...(planRows ?? new Map()).entries()].map(([slug, row]) => [slug, row.name] as [string, string]),
+    ...shown.map((product) => [product.slug, product.name] as [string, string]),
+  ]);
+
   return (
     <div className="container-page pb-16">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: page.breadcrumb }]} />
@@ -154,6 +170,8 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
   <GetInTouchCard subject={page.breadcrumb} source={`plans_${page.slug}`} phone={config.phone.sales} email={config.email.sales} />
       </div>
 
+      {planRows ? <M365ComparisonTable rows={planRows} /> : null}
+
       {page.groups.map((group) => {
         const cards = group.slugs.map((slug) => bySlug.get(slug)).filter((product): product is Card => Boolean(product));
         if (cards.length === 0) return null;
@@ -175,9 +193,9 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
 
       <section className="mt-16 max-w-4xl" aria-labelledby="which-plan">
         <h2 id="which-plan" className="text-[1.7rem] font-bold text-graphite-900">
-          Which one is right for you
+          {isM365 ? "Which plan should you choose?" : "Which one is right for you"}
         </h2>
-        <dl className="mt-5 grid gap-4 sm:grid-cols-3">
+        <dl className={`mt-5 grid gap-4 sm:grid-cols-2 ${page.choose.length >= 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
           {page.choose.map((item) => (
             <div key={item.heading} className="rounded-(--radius-lg) border border-line bg-surface-muted p-5">
               <dt className="text-[16.5px] font-semibold text-graphite-900">{item.heading}</dt>
@@ -190,6 +208,8 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
           licensing programme.
         </p>
       </section>
+
+      {isM365 ? <M365Extras /> : null}
 
       <section id="faq" className="mt-16 max-w-3xl scroll-mt-32">
         <h2 className="mb-6 text-[1.7rem] font-bold text-graphite-900">Frequently asked questions</h2>
@@ -214,11 +234,11 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
           "@context": "https://schema.org",
           "@type": "ItemList",
           name: page.h1,
-          itemListElement: shown.map((product, index) => ({
+          itemListElement: (isM365 ? listed : shown.map((product) => product.slug)).map((slug, index) => ({
             "@type": "ListItem",
             position: index + 1,
-            url: absoluteUrl(`/products/${product.slug}`),
-            name: product.name,
+            url: absoluteUrl(`/products/${slug}`),
+            name: listedNames.get(slug) ?? slug,
           })),
         }}
       />

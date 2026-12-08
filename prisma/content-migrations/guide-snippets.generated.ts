@@ -129,7 +129,7 @@ export const GUIDE_SNIPPETS: Record<string, { whatIs: string; features: string[]
   "microsoft-365-business-basic": {
     "whatIs": "Microsoft 365 Business Basic is Microsoft's entry business plan. It gives each person a business email address on your own domain, Microsoft Teams for chat and meetings, SharePoint for shared files and 1 TB of OneDrive storage.\n\nStaff use Word, Excel, PowerPoint and Outlook through the web and mobile apps. The installed desktop versions of those apps are not included; they start at Business Standard. Basic suits organisations of up to 300 seats whose people mainly need email, meetings and shared files.",
     "features": [
-      "Business email on your own domain, with a 50 GB mailbox",
+      "Business email on your own domain",
       "Teams meetings, chat and shared channels",
       "1 TB of OneDrive storage per user",
       "SharePoint team sites and shared libraries",
@@ -154,7 +154,7 @@ export const GUIDE_SNIPPETS: Record<string, { whatIs: string; features: string[]
     "whatIs": "Microsoft 365 Business Standard is the plan most offices choose. It gives each person the installed desktop versions of Word, Excel, PowerPoint and Outlook, plus business email on your own domain, Teams, SharePoint and 1 TB of OneDrive.\n\nIt is the same service as Business Basic with the desktop apps added, so people can work offline and use the full versions of the Office apps. It does not include the device-management and security features that Business Premium adds. It suits organisations of up to 300 seats.",
     "features": [
       "Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones per user",
-      "Business email on your own domain, with a 50 GB mailbox",
+      "Business email on your own domain",
       "Teams meetings, chat and shared channels",
       "1 TB of OneDrive storage per user",
       "SharePoint team sites and shared libraries",

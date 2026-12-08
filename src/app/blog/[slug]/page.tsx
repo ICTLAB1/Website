@@ -15,6 +15,7 @@ import { getSiteConfig } from "@/lib/site-config";
 import { Markdown } from "@/components/markdown";
 import { AnswerBlock } from "@/components/marketing/answer-block";
 import { CompareWith, WhyBuyTechZoid } from "@/components/marketing/page-upgrades";
+import { isM365Guide, M365PlansLink } from "@/components/marketing/m365-plans-link";
 import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
 import { formatDate } from "@/lib/utils";
 
@@ -60,6 +61,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
+/**
+ * Guides whose search is better answered by a product page, which is the main page for it. The guide keeps
+ * its own address and its own ranking; it opens with a link to the page that has the price.
+ */
+const MAIN_PAGE_NOTE: Record<string, { href: string; label: string }> = {
+  "windows-11-pro-upgrade-licence-price-in-india": {
+    href: "/products/windows-11-pro-upgrade",
+    label: "Windows 11 Pro Licence Price in India",
+  },
+};
+
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
@@ -104,6 +116,16 @@ export default async function BlogPostPage({ params }: PageProps) {
           </p>
         </header>
 
+        {MAIN_PAGE_NOTE[post.slug] ? (
+          <p className="mb-6 rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[16.5px] text-ink-700">
+            The current price and how to order are on{" "}
+            <Link href={MAIN_PAGE_NOTE[post.slug]!.href} className="font-medium text-accent-700 underline underline-offset-2">
+              {MAIN_PAGE_NOTE[post.slug]!.label}
+            </Link>
+            . This guide explains what the licence is and how to choose.
+          </p>
+        ) : null}
+
         <AnswerBlock path={`/blog/${post.slug}`} inline />
 
         <Markdown body={body!} />
@@ -121,6 +143,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           </section>
         ) : null}
+
+        {isM365Guide(post.slug) ? <M365PlansLink className="mt-10 border-t border-line pt-6" /> : null}
 
         {BLOG_SEE_ALSO[post.slug] ? <RelatedGuides inline slugs={BLOG_SEE_ALSO[post.slug]} heading="Read next" /> : null}
 
