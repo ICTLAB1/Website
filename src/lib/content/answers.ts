@@ -110,7 +110,7 @@ const ANSWERS: Record<string, Answer> = {
   "/products/microsoft-365-business-standard": {
     brand: "microsoft",
     answer:
-      "Microsoft 365 Business Standard gives desktop Office applications, business email and Teams to organisations of up to 300 seats. It costs {{annual:microsoft-365-business-standard}} in India, and it suits office staff who work in Word, Excel, PowerPoint and Outlook. TechZoid is {reseller}.",
+      "Microsoft 365 Business Standard includes the installed desktop versions of Word, Excel, PowerPoint and Outlook, plus business email on your own domain, Microsoft Teams and 1 TB of OneDrive storage per user. It suits office staff who work in those apps all day, including offline; if people only need email and the web apps, Business Basic costs less. It is for organisations of up to 300 users. It costs {{annual:microsoft-365-business-standard}}, excluding GST, or {{gst:microsoft-365-business-standard}} including 18% GST, per user per year on an annual commitment billed yearly.",
     qas: [
       { q: "How much does Microsoft 365 Business Standard cost in India?", a: "{{annual:microsoft-365-business-standard}}, or {{gst:microsoft-365-business-standard}} per user per year including 18% GST. The price is indicative and fixed by a written quotation." },
       { q: "What is the difference between Business Basic and Business Standard?", a: "Business Basic ({{annual:microsoft-365-business-basic}}) has web and mobile Office only. Business Standard adds the installed desktop Office applications." },
@@ -159,7 +159,7 @@ const ANSWERS: Record<string, Answer> = {
   "/products/windows-11-pro-upgrade": {
     brand: "microsoft",
     answer:
-      "The Windows 11 Pro upgrade licence upgrades a device that already runs Windows 11 Home to Pro. It costs {{price:windows-11-pro-upgrade}} per device in India (one-time, perpetual, excluding GST), and it suits businesses that need domain join, BitLocker and Group Policy. TechZoid is {reseller}.",
+      "Windows 11 Pro costs {{price:windows-11-pro-upgrade}} per device in India, excluding GST, or {{gst:windows-11-pro-upgrade}} including 18% GST. That is the upgrade licence in our catalogue: a one-time, perpetual licence that takes a device running Windows 11 Home up to Pro, with domain join, BitLocker and Group Policy. Microsoft sells Windows through retail, preinstalled (OEM) and commercial licensing channels, and this is a commercial licence for organisations; a full Windows 11 Pro licence for a PC with no qualifying Windows is quoted on request.",
     qas: [
       { q: "How much does the Windows 11 Pro upgrade cost in India?", a: "{{price:windows-11-pro-upgrade}} per device excluding GST, or {{gst:windows-11-pro-upgrade}} including 18% GST. The price is indicative and fixed by a written quotation." },
       { q: "What is the difference between the upgrade and a full licence?", a: "The upgrade moves a device that already has Windows 11 Home to Pro. A full Windows 11 Pro licence is for a device with no qualifying Windows licence, and is quoted on request." },

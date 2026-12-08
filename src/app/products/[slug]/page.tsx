@@ -52,6 +52,9 @@ import {
 } from "@/lib/reviews";
 import { ReviewList } from "@/components/reviews/review-list";
 import { AnswerBlock } from "@/components/marketing/answer-block";
+import { isM365Product, M365PlansLink } from "@/components/marketing/m365-plans-link";
+import { M365ThreePlanTable } from "@/components/marketing/m365-plans-sections";
+import { loadPlanRows } from "@/lib/catalogue/plan-prices";
 import { CompareWith } from "@/components/marketing/page-upgrades";
 import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
 import { CustomerSay } from "@/components/reviews/customer-say";
@@ -293,6 +296,12 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const parentCategory = product.category.parent;
   const hardware = isHardware(product);
 
+  // Business Basic and Business Standard show the three Business plans side by side, priced from the catalogue.
+  const threePlanRows =
+    product.slug === "microsoft-365-business-basic" || product.slug === "microsoft-365-business-standard"
+      ? await loadPlanRows(["microsoft-365-business-basic", "microsoft-365-business-standard", "microsoft-365-business-premium"])
+      : null;
+
   /*
    * The product's own FAQs, or the brand's as a fallback — never both.
    *
@@ -459,6 +468,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               : {}),
             // The basis the range is quoted on, stated once for the aggregate.
             valueAddedTaxIncluded: false,
+            url: absoluteUrl(`/products/${product.slug}`),
             offerCount: pricedVariants.length,
             availability: schemaAvailability,
             seller: { "@type": "Organization", name: config.entityName },
@@ -487,6 +497,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
               ).toFixed(2),
               priceCurrency: variant.currency,
               availability: schemaAvailability,
+              // The page this offer is for: a crawler can tie each price to the page that states it.
+              url: absoluteUrl(`/products/${product.slug}`),
               /*
                * The same figure again, with its basis attached. `price` stays
                * because Google reads it; the specification is what says the
@@ -655,6 +667,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               <ProductGuideIntro guide={guide} />
               <ProductGuideWhatIs guide={guide} />
               <GuidePriceBlock variants={product.variants} productName={guide.displayName} />
+              {threePlanRows ? <M365ThreePlanTable rows={threePlanRows} current={product.slug} /> : null}
             </>
           ) : (
             <>
@@ -1172,6 +1185,12 @@ export default async function ProductDetailPage({ params }: PageProps) {
               answer: faq.answer,
             }))}
           />
+        </section>
+      ) : null}
+
+      {isM365Product(product.slug) ? (
+        <section className="mt-10 border-t border-line pt-6">
+          <M365PlansLink />
         </section>
       ) : null}
 

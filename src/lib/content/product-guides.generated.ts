@@ -1846,13 +1846,13 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "microsoft-365-business-basic": {
     "slug": "microsoft-365-business-basic",
     "displayName": "Microsoft 365 Business Basic",
-    "seoTitle": "Microsoft 365 Basic Price in India 2026 | TechZoid",
-    "seoDescription": "Microsoft 365 Business Basic price in India: yearly and monthly cost per user excluding and including 18% GST, what is included and how to get a quote.",
+    "seoTitle": "Microsoft 365 Business Basic Price in India | TechZoid",
+    "seoDescription": "Microsoft 365 Business Basic price in India per user, excluding and including 18% GST, what the plan includes and who it suits. Get a GST-invoiced quote.",
     "h1": "Microsoft 365 Business Basic price in India",
     "subheading": "Yearly and monthly price per user, excluding and including GST",
     "whatIs": "Microsoft 365 Business Basic is Microsoft's entry business plan. It gives each person a business email address on your own domain, Microsoft Teams for chat and meetings, SharePoint for shared files and 1 TB of OneDrive storage.\n\nStaff use Word, Excel, PowerPoint and Outlook through the web and mobile apps. The installed desktop versions of those apps are not included; they start at Business Standard. Basic suits organisations of up to 300 seats whose people mainly need email, meetings and shared files.",
     "features": [
-      "Business email on your own domain, with a 50 GB mailbox",
+      "Business email on your own domain",
       "Teams meetings, chat and shared channels",
       "1 TB of OneDrive storage per user",
       "SharePoint team sites and shared libraries",
@@ -1860,8 +1860,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "Administration through the Microsoft 365 admin centre",
       "Up to 300 seats per tenant"
     ],
-    "intro": "Microsoft 365 Business Basic costs {{annual:microsoft-365-business-basic}} in India, excluding GST, or {{gst:microsoft-365-business-basic}} per year including 18% GST, on an annual commitment billed yearly. That includes email on your own domain, Teams, SharePoint, 1 TB of OneDrive per user and the web and mobile Office apps, without the installed desktop apps. Prices are indicative; a written quotation fixes the figure.\n\nMicrosoft 365 Business Basic is the entry business plan: email on your own domain, Teams, SharePoint, 1 TB of OneDrive per user and the web and mobile Office apps. It does not include the installed desktop Office apps. It suits organisations of up to 300 seats whose staff mainly need email, meetings and shared files.",
-    "included": "Business Basic gives each licensed person:\n\n- Business email on your own domain, with a 50 GB mailbox\n- Teams meetings, chat and shared channels\n- 1 TB of OneDrive storage\n- SharePoint team sites and shared libraries\n- Web and mobile versions of Word, Excel, PowerPoint and Outlook\n- Administration through the Microsoft 365 admin centre\n\nThe installed desktop Office apps are not included, and neither are the device-management and security features of Business Premium. Our [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium) sets all three side by side.",
+    "intro": "Microsoft 365 Business Basic costs {{annual:microsoft-365-business-basic}} in India, excluding GST, or {{gst:microsoft-365-business-basic}} per year including 18% GST, on an annual commitment billed yearly. Prices are indicative; a written quotation fixes the figure.\n\nIt is one of three Business plans that share a 300-user ceiling. The table further down sets Basic, Standard and Premium side by side, and [Microsoft 365 plans and prices](/microsoft-365-business-plans-and-pricing) compares every plan we sell.",
+    "included": "Business Basic gives each licensed person:\n\n- Business email on your own domain\n- Teams meetings, chat and shared channels\n- 1 TB of OneDrive storage\n- SharePoint team sites and shared libraries\n- Web and mobile versions of Word, Excel, PowerPoint and Outlook\n- Administration through the Microsoft 365 admin centre\n\nThe installed desktop Office apps are not included, and neither are the device-management and security features of Business Premium. Our [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium) sets all three side by side.",
     "whoFor": "**A good fit:**\n\n- Frontline, field and shop-floor staff who read mail, join Teams calls and open the occasional document\n- Branch or warehouse users who share devices\n- Companies that already own desktop Office another way, for example volume licences, and only want email, Teams and storage\n- Part-time or seasonal staff you add and remove as demand changes\n\n**Probably not:**\n\n- Anyone who works in large Excel workbooks all day; the web version does not do everything the desktop app does\n- People who need to work offline in Word, Excel or PowerPoint\n- Staff on personal phones handling confidential data, where device management and protection matter; look at Business Premium\n\nIf someone complains about the web apps within the first week, they were not a Basic user.",
     "vs": {
       "alternative": "Microsoft 365 Business Standard",
@@ -1880,8 +1880,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
         },
         {
           "label": "Business email on your own domain",
-          "thisProduct": "Yes, 50 GB mailbox",
-          "alternative": "Yes, 50 GB mailbox"
+          "thisProduct": "Yes",
+          "alternative": "Yes"
         },
         {
           "label": "Teams",
@@ -2054,22 +2054,22 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "microsoft-365-business-standard": {
     "slug": "microsoft-365-business-standard",
     "displayName": "Microsoft 365 Business Standard",
-    "seoTitle": "Office 365 Business Standard Price in India 2026 | TechZoid",
-    "seoDescription": "Office 365 Business Standard is now Microsoft 365 Business Standard. Price per user in India excl. GST, what's included, and a same-day quote with GST invoice.",
+    "seoTitle": "Microsoft 365 Business Standard Price in India | TechZoid",
+    "seoDescription": "Microsoft 365 Business Standard price in India per user, excluding and including 18% GST, what the plan includes and who it suits. Get a GST-invoiced quote.",
     "h1": "Microsoft 365 Business Standard price in India",
     "subheading": "Yearly and monthly price per user, excluding and including GST",
     "whatIs": "Microsoft 365 Business Standard is the plan most offices choose. It gives each person the installed desktop versions of Word, Excel, PowerPoint and Outlook, plus business email on your own domain, Teams, SharePoint and 1 TB of OneDrive.\n\nIt is the same service as Business Basic with the desktop apps added, so people can work offline and use the full versions of the Office apps. It does not include the device-management and security features that Business Premium adds. It suits organisations of up to 300 seats.",
     "features": [
       "Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones per user",
-      "Business email on your own domain, with a 50 GB mailbox",
+      "Business email on your own domain",
       "Teams meetings, chat and shared channels",
       "1 TB of OneDrive storage per user",
       "SharePoint team sites and shared libraries",
       "Web and mobile versions of the Office apps",
       "Up to 300 seats per tenant"
     ],
-    "intro": "Microsoft 365 Business Standard costs {{annual:microsoft-365-business-standard}} in India, excluding GST, or {{gst:microsoft-365-business-standard}} per year including 18% GST, on an annual commitment billed yearly. That adds the installed desktop Word, Excel, PowerPoint and Outlook to business email, Teams, SharePoint and 1 TB of OneDrive per user. Prices are indicative; a written quotation fixes the figure.\n\nMicrosoft 365 Business Standard adds the installed desktop Office apps to business email, Teams, SharePoint and 1 TB of OneDrive per user. It is the usual choice for office staff in finance, sales, HR, operations and administration, in organisations of up to 300 seats.\n\nMicrosoft previously sold this plan as Office 365 Business Premium, which is why searches for “Office 365 Business Standard” and “M365 Business Standard” land on this page. Microsoft's plan documentation lists Microsoft 365 Business Standard as formerly Office 365 Business Premium.",
-    "included": "Business Standard gives each licensed person:\n\n- Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones\n- Business email on your own domain, with a 50 GB mailbox\n- Teams meetings, chat and shared channels\n- 1 TB of OneDrive storage\n- SharePoint team sites and shared libraries\n- Web and mobile versions of the Office apps\n- Administration through the Microsoft 365 admin centre\n\nIt does not include Intune device management, conditional access, Defender for Office 365 or information protection labelling. Those are in Business Premium. Our [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium) shows all three together.",
+    "intro": "Microsoft 365 Business Standard costs {{annual:microsoft-365-business-standard}} in India, excluding GST, or {{gst:microsoft-365-business-standard}} per year including 18% GST, on an annual commitment billed yearly. Prices are indicative; a written quotation fixes the figure.\n\nIt is one of three Business plans that share a 300-user ceiling. The table further down sets Basic, Standard and Premium side by side, and [Microsoft 365 plans and prices](/microsoft-365-business-plans-and-pricing) compares every plan we sell.",
+    "included": "Business Standard gives each licensed person:\n\n- Installed Word, Excel, PowerPoint and Outlook on up to five PCs or Macs, five tablets and five phones\n- Business email on your own domain\n- Teams meetings, chat and shared channels\n- 1 TB of OneDrive storage\n- SharePoint team sites and shared libraries\n- Web and mobile versions of the Office apps\n- Administration through the Microsoft 365 admin centre\n\nIt does not include Intune device management, conditional access, Defender for Office 365 or information protection labelling. Those are in Business Premium. Our [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium) shows all three together.",
     "whoFor": "**A good fit:**\n\n- Office-based staff in finance, sales, HR, operations and administration\n- Anyone who exchanges tender documents, bids and financial models in prescribed formats with larger companies or government departments\n- Consultants and professionals who work offline at client sites or while travelling\n- Small firms that want one plan for nearly everyone\n\n**Probably not:**\n\n- Frontline staff who only need email and Teams; [Business Basic](/products/microsoft-365-business-basic) costs less\n- People on personal phones, finance approvers and anyone handling client confidential data, where device management and protection matter; look at Business Premium\n\nIf you are unsure which plan to start with, Standard is the safe middle.",
     "vs": {
       "alternative": "Microsoft 365 Business Premium",
@@ -3213,8 +3213,8 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "microsoft-365-e3",
       "windows-server-2025-standard"
     ],
-    "seoTitle": "Windows 11 Home to Pro Upgrade Cost India | TechZoid",
-    "seoDescription": "Windows 11 Home to Pro upgrade cost in India: the Upgrade price per device excl. GST, how the licence works, and a same-day GST-invoice quote for your fleet.",
-    "h1": "Windows 11 Pro price in India (Home to Pro upgrade)"
+    "seoTitle": "Windows 11 Pro Licence Price in India | TechZoid",
+    "seoDescription": "Windows 11 Pro licence price in India per device, excluding and including 18% GST, how it upgrades Windows 11 Home, and how to get a GST-invoiced quote.",
+    "h1": "Windows 11 Pro Licence Price in India"
   }
 };

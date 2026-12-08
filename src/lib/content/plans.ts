@@ -1,4 +1,5 @@
 import type { Faq } from "./guides";
+import { M365_CHOOSE, M365_FAQS } from "./m365-plans";
 
 /**
  * The "plans and pricing" pages: each plan as a card with its price, what it includes
@@ -30,18 +31,18 @@ export type PlansPage = {
   related: Array<{ href: string; label: string }>;
 };
 
-export const PLANS_UPDATED = "2026-11-25";
+export const PLANS_UPDATED = "2026-12-09";
 
 export const PLANS_PAGES: Record<string, PlansPage> = {
   "microsoft-365-business-plans-and-pricing": {
     slug: "microsoft-365-business-plans-and-pricing",
-    title: "Microsoft 365 Business Plans & Pricing India | TechZoid",
+    title: "Microsoft 365 Plans & Prices in India (2026) | TechZoid",
     description:
-      "Microsoft 365 business plans in India: Basic, Standard and Premium for up to 300 users, with prices excl. GST. GST invoice supplied. Get a quote today.",
-    h1: "Microsoft 365 Business Plans and Pricing",
-    breadcrumb: "Microsoft 365 business plans",
+      "Compare every Microsoft 365 plan we sell in India: Business Basic, Standard, Premium, Apps, E3, E5 and Copilot. Prices per user excl. and incl. GST.",
+    h1: "Microsoft 365 plans and prices in India",
+    breadcrumb: "Microsoft 365 plans and prices",
     intro:
-      "Microsoft 365 Business plans are for organisations of up to 300 seats. They differ in three ways: whether staff get the installed Office applications, whether devices are managed, and how much security protection is built in. The prices below are per user, excluding GST, taken from our catalogue, and are indicative until a written quotation confirms them.",
+      "Microsoft 365 plans differ in three ways: whether people get the installed Office apps, how much device management and security is built in, and how many users the plan allows. The table below sets every plan we sell side by side, with the price from our catalogue. Prices are per user, excluding GST, and are indicative until a written quotation confirms them.",
     groups: [
       {
         heading: "Business plans",
@@ -59,48 +60,14 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
         slugs: ["microsoft-365-apps-for-business", "microsoft-365-copilot"],
       },
     ],
-    choose: [
-      { heading: "Business Basic", body: "Web and mobile Office, business email and Teams, without the installed desktop applications. For staff who work mostly in the browser or on a phone." },
-      { heading: "Business Standard", body: "Adds the installed desktop Office applications. The usual choice for office staff who work in Word, Excel, PowerPoint and Outlook all day." },
-      { heading: "Business Premium", body: "Standard plus device management, advanced threat protection and information protection. For organisations that want to manage laptops and protect data without buying separate tools." },
-    ],
-    faqs: [
-      {
-        question: "What is the difference between Business Basic, Standard and Premium?",
-        answer:
-          "Business Basic gives web and mobile Office, business email and Teams, without the installed desktop applications. Business Standard adds the installed desktop applications. Business Premium adds device management, advanced threat protection and information protection on top of Standard.",
-      },
-      {
-        question: "Is there a limit on the number of users?",
-        answer:
-          "Microsoft 365 Business plans are for organisations of up to 300 seats. Above that, the enterprise plans apply; they are on our [Microsoft 365 enterprise plans and pricing](/microsoft-365-enterprise-plans-and-pricing) page.",
-      },
-      {
-        question: "How much does Microsoft 365 Business Premium cost in India?",
-        answer:
-          "Business Premium is {{price:microsoft-365-business-premium}} per user per year excluding GST, which is {{gst:microsoft-365-business-premium}} including 18% GST. The price is indicative and fixed by a written quotation.",
-      },
-      {
-        question: "Can we mix different plans in one organisation?",
-        answer:
-          "Yes. Plans are assigned per user, so a company can put desk staff on Standard or Premium and occasional users on Basic. We quote the mix on one quotation.",
-      },
-      {
-        question: "Do you charge GST, and can we claim it?",
-        answer:
-          "Every order is invoiced with 18% GST. GST-registered buyers can usually claim it as input credit; give us your registered entity name and GSTIN before the invoice is raised.",
-      },
-      {
-        question: "How do I buy?",
-        answer:
-          "Ask for a written quotation, or use Buy now where a plan offers it. We accept orders against your purchase order, and we help with activation and with assigning seats.",
-      },
-      { question: "What is the difference between Microsoft Office 365 business plans and Microsoft 365?", answer: "Microsoft renamed its business plans Microsoft 365 in 2020, so the business plans on this page are the successors to the Office 365 business plans. They add device management and security options on top of the Office apps and online services. Compare Basic, Standard and Premium above." },
-    ],
+    choose: [...M365_CHOOSE],
+    faqs: [...M365_FAQS],
     related: [
+      { href: "/microsoft-365-price-list", label: "Microsoft 365 price list" },
       { href: "/microsoft-365", label: "Microsoft 365: plans compared in detail" },
       { href: "/microsoft-365-enterprise-plans-and-pricing", label: "Microsoft 365 enterprise plans and pricing" },
       { href: "/blog/microsoft-365-business-basic-vs-standard-vs-premium", label: "Basic vs Standard vs Premium, explained" },
+      { href: "/blog/microsoft-office-ltsc-2024-vs-microsoft-365", label: "Microsoft 365 or Office 2024: which to buy" },
       { href: "/microsoft", label: "All Microsoft products" },
     ],
   },
