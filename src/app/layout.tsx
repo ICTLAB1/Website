@@ -107,6 +107,15 @@ export const metadata: Metadata = {
    */
   formatDetection: { telephone: true, address: false, email: false },
   robots: { index: true, follow: true },
+  /*
+   * Google Search Console ownership, as the `google-site-verification` meta tag.
+   *
+   * In the root layout so it is on every page, the homepage included: Next merges
+   * layout metadata into each route's, and no route here sets `verification` of its own.
+   * Search Console checks the homepage; leaving it on all pages costs nothing and means a
+   * redesigned homepage cannot silently drop it.
+   */
+  verification: { google: "l4L_taa9qI45_jCBYwsxjUvP-60ufuMIp377QHoidqM" },
 };
 
 /**
