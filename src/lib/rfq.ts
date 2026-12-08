@@ -80,6 +80,18 @@ export const requirementSchema = z.object({
   contactDesignation: text(120).optional(),
   /** The ad the visitor arrived from, kept so sales can see which campaign an enquiry came from. */
   attribution: attributionSchema.optional(),
+  /**
+   * What the international landing page asks beyond the common fields. Shown in the
+   * sales email beside the lead source, and written into the summary every screen reads.
+   */
+  international: z
+    .object({
+      country: text(80),
+      customerType: text(40),
+      currency: text(20),
+      users: text(20),
+    })
+    .optional(),
 });
 
 export type Requirement = z.infer<typeof requirementSchema>;

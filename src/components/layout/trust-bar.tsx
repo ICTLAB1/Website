@@ -70,14 +70,27 @@ function badgeSize(path: string | null | undefined): { width?: number; height?: 
   return (path && BADGE_SIZES[path]) || {};
 }
 
-export async function TrustBar() {
-  const [certifications, badges, config] = await Promise.all([
+/**
+ * `only` narrows the band to the evidence a particular page names. The international landing
+ * page shows the Microsoft and Adobe badges and ISO 27001, and none of the Indian registrations
+ * or the "Offices" link; every other page shows the whole band.
+ */
+export async function TrustBar({
+  only,
+}: {
+  only?: { badges: readonly string[]; standards: readonly RegExp[] };
+} = {}) {
+  const [allCertifications, allBadges, config] = await Promise.all([
     currentCertifications(),
     currentPartnerBadges(),
     getSiteConfig(),
   ]);
 
-  const offices = config.secondaryEntity ? ["India", "UAE"] : [];
+  const badges = only ? allBadges.filter((badge) => only.badges.includes(badge.slug)) : allBadges;
+  const certifications = only
+    ? allCertifications.filter((certification) => only.standards.some((pattern) => pattern.test(certification.standard)))
+    : allCertifications;
+  const offices = !only && config.secondaryEntity ? ["India", "UAE"] : [];
 
   if (certifications.length === 0 && badges.length === 0 && offices.length === 0) return null;
 

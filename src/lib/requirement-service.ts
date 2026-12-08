@@ -123,6 +123,18 @@ export function describeLine(line: RequirementLine): string {
   return `${line.quantity} × ${line.description}${brands}${detail}${note}`;
 }
 
+/** Country, customer type, currency and users, for a lead from the international page. */
+export function internationalLines(requirement: Requirement): string[] {
+  const info = requirement.international;
+  if (!info) return [];
+  return [
+    `Country: ${info.country}`,
+    `Customer type: ${info.customerType}`,
+    `Preferred currency: ${info.currency}`,
+    `Number of users: ${info.users}`,
+  ];
+}
+
 /** The whole requirement as text, for the columns and emails that hold text. */
 export function describeRequirement(requirement: Requirement): string {
   const parts = [requirement.lines.map((line) => `• ${describeLine(line)}`).join("\n")];
@@ -136,6 +148,8 @@ export function describeRequirement(requirement: Requirement): string {
 
   if (facts.length > 0) parts.push(facts.join("\n"));
   if (requirement.context) parts.push(requirement.context);
+  const international = internationalLines(requirement);
+  if (international.length > 0) parts.push(international.join("\n"));
   const campaign = attributionLines(requirement.attribution);
   if (campaign.length > 0) parts.push(campaign.join("\n"));
 
@@ -156,6 +170,7 @@ async function notify(
     text: [
       `Requirement reference: ${reference}`,
       ...leadSourceRecord(requirement.attribution).lines,
+      ...internationalLines(requirement),
       "",
       `Company:   ${contact.companyName}`,
       `Contact:   ${contact.contactName}`,

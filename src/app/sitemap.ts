@@ -164,6 +164,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
+  // The international landing page for overseas buyers and resellers (/global). It is a route file,
+  // not a CMS page or a menu entry, so it has to be named here. No `lastModified`: nothing records one.
+  add({ url: canonical("/global"), changeFrequency: "monthly", priority: 0.8 });
+
   // The Delhi / NCR pages, with the date they were last revised.
   for (const route of LOCAL_PAGE_ROUTES) {
     add({ url: canonical(route), lastModified: new Date(LOCAL_PAGES_UPDATED), changeFrequency: "monthly", priority: 0.7 });

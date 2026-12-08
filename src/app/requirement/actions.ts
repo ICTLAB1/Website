@@ -11,6 +11,7 @@ import { clientIp } from "@/lib/auth/request";
 import { hit, LIMITS } from "@/lib/auth/rate-limit";
 import { recordAudit } from "@/lib/audit";
 import { createRequirement } from "@/lib/requirement-service";
+import { globalLeadSchema, globalLines, hasCountryCode, readGlobalLead, type GlobalLead } from "@/lib/global-lead";
 import {
   REQUIREMENT_LINE_SLOTS,
   requirementSchema,
@@ -183,6 +184,26 @@ export async function submitRequirement(
    * of the ones every form gets.
    */
   const formKind = formData.get("form");
+
+  /*
+   * The international landing page's form (`/global`). It asks different
+   * questions — country, who is asking, which publishers, a band of users,
+   * a currency — so it is read and checked here, before the generic checks
+   * that expect a product line and a number.
+   */
+  let global: GlobalLead | null = null;
+  if (formKind === "global") {
+    const parsed = globalLeadSchema.safeParse(readGlobalLead(formData));
+    const errors: Record<string, string[]> = parsed.success ? {} : fieldErrorsOf(parsed.error);
+    if (!hasCountryCode(contact.data.contactPhone)) {
+      errors.contactPhone = ["Include your country code, for example +971 50 123 4567."];
+    }
+    if (!parsed.success || Object.keys(errors).length > 0) {
+      return { status: "error", message: "Please correct the highlighted fields.", fieldErrors: errors };
+    }
+    global = parsed.data;
+  }
+
   // The landing form and the compact one both ask for a real number of users.
   const bulk = formKind === "bulk";
   const landing = formKind === "landing" || formKind === "quick" || bulk;
@@ -204,9 +225,11 @@ export async function submitRequirement(
     };
   }
 
-  const lines = Array.from({ length: REQUIREMENT_LINE_SLOTS }, (_, index) =>
-    readLine(formData, index),
-  ).filter((line) => line !== null);
+  const lines = global
+    ? globalLines(global)
+    : Array.from({ length: REQUIREMENT_LINE_SLOTS }, (_, index) => readLine(formData, index)).filter(
+        (line) => line !== null,
+      );
 
   if (lines.length === 0) {
     return {
@@ -221,7 +244,16 @@ export async function submitRequirement(
     deliveryLocation: String(formData.get("deliveryLocation") ?? "").trim() || undefined,
     requiredBy: String(formData.get("requiredBy") ?? "").trim() || undefined,
     budgetNote: String(formData.get("budgetNote") ?? "").trim() || undefined,
-    context: bulk ? bulkContext(formData, contact.data.gstin) : String(formData.get("context") ?? "").trim() || undefined,
+    context: global
+      ? global.message
+        ? `Message:\n${global.message}`
+        : undefined
+      : bulk
+        ? bulkContext(formData, contact.data.gstin)
+        : String(formData.get("context") ?? "").trim() || undefined,
+    international: global
+      ? { country: global.country, customerType: global.customerType, currency: global.currency, users: global.users }
+      : undefined,
     contactDesignation: designation || undefined,
     attribution: attributionFromForm(formData),
   });
@@ -233,7 +265,7 @@ export async function submitRequirement(
     };
   }
 
-  const result = await createRequirement(requirement.data, contact.data, {
+  const result = await createRequirement(requirement.data, global ? { ...contact.data, country: global.country } : contact.data, {
     // Never from the form: the organisation comes from the session or not at all.
     userId: user?.id ?? null,
     companyId: user?.companyId ?? null,
