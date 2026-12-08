@@ -55,6 +55,40 @@ export const FACET_DISALLOW = [
 ] as const;
 
 /**
+ * The URLs that only ever waste a crawl, blocked whatever else is on the page.
+ *
+ * Search Console (page indexing, 4 December) listed 256,912 URLs "excluded by
+ * noindex", almost all of them `/buy?sku=…` and `/products?<filter>`. A
+ * `noindex` is read only after the fetch, so it does not save the fetch.
+ *
+ * - **`/buy`** is the order form. It is `noindex`, needs a SKU and is reached
+ *   from a "Buy now" button; there is one URL per SKU and nothing on it to rank.
+ *   Written as `/buy$`, `/buy?` and `/buy/` rather than a bare `/buy` so a
+ *   future page whose path merely starts with those letters is not caught.
+ * - **`/products?`** — every filtered or paged view of the catalogue. Each one
+ *   is `noindex` (see `generateMetadata` on the page), canonicalises to
+ *   `/products`, and the products themselves are in the sitemap, so nothing is
+ *   discovered only through a filtered view.
+ * - **`?sku=`, `?brand=`, `?sort=`, `?page=`** on any path.
+ *
+ * Not blocked: `/products`, `/products/<slug>`, `/brands/<slug>`, `/_next/`,
+ * the sitemap and the merchant feed, and the `/hardware?family=` landing pages.
+ */
+export const CRAWL_WASTE_DISALLOW = [
+  "/buy$",
+  "/buy?",
+  "/buy/",
+  "/products?",
+  "/*?sku=",
+  "/*?brand=",
+  "/*?sort=",
+  "/*?page=",
+] as const;
+
+/** Paths under a blocked prefix that a crawler is nevertheless welcome to fetch. */
+export const CRAWL_ALLOW = ["/api/merchant-feed.xml"] as const;
+
+/**
  * Whether a robots.txt `Disallow` pattern matches a path-and-query, using the
  * rules Google documents: a prefix match, `*` for any run of characters, and
  * `$` to anchor the end.
@@ -71,7 +105,9 @@ export function robotsPatternMatches(pattern: string, target: string): boolean {
 
 /** Whether any of the facet rules asks a crawler to skip this URL. */
 export function isFacetBlocked(target: string): boolean {
-  return FACET_DISALLOW.some((pattern) => robotsPatternMatches(pattern, target));
+  return [...FACET_DISALLOW, ...CRAWL_WASTE_DISALLOW].some((pattern) =>
+    robotsPatternMatches(pattern, target),
+  );
 }
 
 /**

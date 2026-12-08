@@ -8,6 +8,7 @@ import {
   analyticsEnabled,
 } from "@/lib/analytics";
 import { META_CSP, META_ENABLED } from "@/lib/meta";
+import { brandPageExists, brandSlugToRedirect, isSameSiteNavigation } from "@/lib/brand-redirect";
 
 /**
  * Request proxy: security headers and Content Security Policy.
@@ -167,7 +168,7 @@ function isRetired(pathname: string): boolean {
   return RETIRED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const isDevelopment = process.env.NODE_ENV === "development";
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const { pathname, search } = request.nextUrl;
@@ -191,6 +192,22 @@ export function proxy(request: NextRequest) {
         },
       },
     );
+  }
+
+  /*
+   * `/products?brand=x` is the brand page's duplicate; send a crawler to the
+   * original. See `brandSlugToRedirect` for the conditions.
+   */
+  const brandSlug = brandSlugToRedirect(pathname, request.nextUrl.searchParams);
+  if (
+    brandSlug &&
+    !isSameSiteNavigation(request.headers, request.headers.get("host")) &&
+    (await brandPageExists(brandSlug).catch(() => false))
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/brands/${brandSlug}`;
+    url.search = "";
+    return NextResponse.redirect(url, 301);
   }
 
   /*

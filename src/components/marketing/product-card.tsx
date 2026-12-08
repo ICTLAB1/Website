@@ -436,6 +436,8 @@ export function ProductCard({
                     {" · "}
                     <Link
                       href={`/buy?sku=${encodeURIComponent(variant!.sku)}`}
+                      rel="nofollow"
+                      prefetch={false}
                       className="font-medium text-accent-700 underline underline-offset-2"
                     >
                       Buy now

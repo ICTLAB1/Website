@@ -34,6 +34,14 @@ describe("what is blocked", () => {
     "/hardware?family=servers&sort=price-asc",
     "/hardware?brand=dell",
     "/hardware?form=RACK_SERVER",
+    "/buy",
+    "/buy?sku=ADSK-MEC-1Y",
+    "/buy/confirmed",
+    "/products?brand=autodesk",
+    "/products?category=software",
+    "/products?page=2",
+    "/blog?sku=x",
+    "/hardware?page=2",
   ])("%s", (url) => {
     expect(isFacetBlocked(url)).toBe(true);
   });
@@ -42,15 +50,18 @@ describe("what is blocked", () => {
 describe("what must stay crawlable", () => {
   it.each([
     "/products",
-    "/products?page=2",
-    "/products?category=software",
-    "/products?brand=microsoft",
     "/hardware",
     "/hardware?family=laptops",
     "/hardware?family=desktops",
     "/hardware?family=servers",
     "/brands/microsoft",
     "/products/autocad",
+    "/products/adobe-photoshop-teams",
+    "/brands/adobe",
+    "/buyers-guide",
+    "/api/merchant-feed.xml",
+    "/sitemap.xml",
+    "/_next/static/chunks/app.js",
     "/blog/autocad-subscription-price-in-india",
   ])("%s", (url) => {
     expect(isFacetBlocked(url)).toBe(false);

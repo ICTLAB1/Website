@@ -9,6 +9,7 @@
  */
 import { COMPETITOR_ANSWERS } from "./answers-competitor";
 import { PROMPT18_ANSWERS } from "./answers-prompt18";
+import { GUIDE_ANSWERS } from "./answers-guides";
 
 export type Answer = {
   brand: "adobe" | "autodesk" | "microsoft" | "zoho" | "multi";
@@ -233,6 +234,7 @@ const ANSWERS: Record<string, Answer> = {
   },
   ...COMPETITOR_ANSWERS,
   ...PROMPT18_ANSWERS,
+  ...GUIDE_ANSWERS,
 };
 
 export function answerFor(path: string): Answer | null {

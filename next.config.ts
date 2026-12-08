@@ -35,7 +35,13 @@ import type { NextConfig } from "next";
  * table keeps them from drifting apart.
  */
 
-export type LegacyRedirect = { source: string; destination: string; statusCode: 301 };
+export type LegacyRedirect = {
+  source: string;
+  destination: string;
+  statusCode: 301;
+  /** Next's own `missing` condition, for a rule that applies only when a query parameter is absent. */
+  missing?: Array<{ type: "query"; key: string }>;
+};
 
 
 /** `/product-page/<slug>` → current page. Slugs already ruled on in next.config.ts are not repeated. */
@@ -148,6 +154,26 @@ export const legacyRedirects: LegacyRedirect[] = [
   permanent("/ar/refund", "/refund-policy"),
   permanent("/cloud", "/services/cloud"),
   permanent("/ar/cloud", "/services/cloud"),
+
+  /*
+   * The 404s Search Console listed on 4 December 2026 (page indexing, "Not found").
+   *
+   * - `/brands/asus`, `/brands/amd` and `/brands/citrix`: brands with no products
+   *   and no hub page, so the brand page answers 404 by design (see
+   *   `getLiveBrandSlugs`). Their replacement is the brands index. No page is
+   *   made for them.
+   * - `/buy` with no SKU: the order form needs a SKU, so a bare `/buy` can only be
+   *   a visitor looking for the catalogue. `/buy?sku=…` is not touched.
+   * - `/members` and `/adobe/adobe-software-solutions`: pages of the old Wix site.
+   *
+   * www addresses are answered in one hop by Caddy, which re-issues these.
+   */
+  permanent("/brands/asus", "/brands"),
+  permanent("/brands/amd", "/brands"),
+  permanent("/brands/citrix", "/brands"),
+  { source: "/buy", destination: "/products", statusCode: 301, missing: [{ type: "query", key: "sku" }] },
+  permanent("/members", "/"),
+  permanent("/adobe/adobe-software-solutions", "/adobe"),
 
   // The per-role pages of the old in-site job board. Jobs now live in the HR
   // portal; the roles that were listed here have no page of their own any more,

@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
 import { appUrl } from "@/lib/env";
-import { FACET_DISALLOW } from "@/lib/crawl-rules";
+import {
+  CRAWL_ALLOW,
+  CRAWL_WASTE_DISALLOW,
+  FACET_DISALLOW,
+} from "@/lib/crawl-rules";
 
 /**
  * Crawl directives.
@@ -31,7 +35,11 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        /*
+         * The merchant feed sits under the blocked `/api/`; the longer, more
+         * specific `Allow` wins under Google's rules, so it stays fetchable.
+         */
+        allow: ["/", ...CRAWL_ALLOW],
         disallow: [
           "/admin",
           "/admin/",
@@ -60,6 +68,8 @@ export default function robots(): MetadataRoute.Robots {
            * `generateMetadata`.
            */
           ...FACET_DISALLOW,
+          // The order form and every filtered, sorted or paged view; see `CRAWL_WASTE_DISALLOW`.
+          ...CRAWL_WASTE_DISALLOW,
         ],
       },
     ],

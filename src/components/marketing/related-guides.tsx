@@ -84,6 +84,96 @@ GUIDES["/autocad"]!.push("best-cad-software-india");
 GUIDES["/microsoft-365"]!.push("microsoft-365-business-standard-price-in-india", "what-is-microsoft-365-plans-apps-price-india");
 GUIDES["/price-list"]!.push("what-is-a-digital-licence");
 
+/*
+ * Inbound links for the guides Search Console lists as "crawled, currently not indexed".
+ *
+ * A guide that three pages point at reads as unimportant. Each topic below names the
+ * guides and the product and hub pages a reader of those guides would also be on; every
+ * listed page gets every listed guide, so each guide ends up linked from five or more
+ * relevant pages besides the blog index and the footer. Slugs that are not published (or
+ * pages that do not exist) are skipped, so a mistake here shows nothing rather than a 404.
+ */
+const TOPICS: Array<{ guides: string[]; pages: string[] }> = [
+  {
+    guides: ["microsoft-365-business-basic-price-in-india", "microsoft-365-business-standard-price-in-india", "microsoft-365-business-premium-price-in-india"],
+    pages: ["/microsoft", "/microsoft-365", "/microsoft-365/business-standard", "/microsoft-365/business-premium", "/services/microsoft-365", "/microsoft-partner-delhi", "/products/microsoft-365-business-basic", "/products/microsoft-365-business-standard", "/products/microsoft-365-business-premium"],
+  },
+  {
+    guides: ["microsoft-365-e3-vs-e5-for-indian-businesses", "microsoft-365-business-premium-security-you-already-own"],
+    pages: ["/microsoft-365-enterprise-plans-and-pricing", "/microsoft", "/microsoft-365/business-premium", "/services/microsoft-365", "/services/cybersecurity", "/products/microsoft-365-e3", "/products/microsoft-365-e5", "/products/microsoft-365-business-premium", "/solutions/security-compliance"],
+  },
+  {
+    guides: ["microsoft-365-basic-vs-business-basic-vs-personal-vs-family", "what-is-microsoft-365-plans-apps-price-india"],
+    pages: ["/microsoft", "/microsoft-365", "/microsoft-office", "/products/microsoft-365-personal", "/products/microsoft-365-family", "/products/microsoft-365-business-basic", "/microsoft-365-business-plans-and-pricing"],
+  },
+  {
+    guides: ["windows-10-end-of-support-upgrade-to-windows-11-pro-india", "windows-11-pro-upgrade-licence-price-in-india", "windows-11-pro-versus-enterprise-for-business"],
+    pages: ["/microsoft", "/microsoft-licensing", "/products/windows-11-pro-upgrade", "/products/windows-11-enterprise-e3", "/services/endpoint-management", "/services/licence-management", "/business-laptops", "/enterprise-it-hardware"],
+  },
+  {
+    guides: ["perpetual-versus-subscription-software-licensing", "what-to-check-before-a-software-renewal", "common-software-licensing-mistakes", "what-is-a-digital-licence"],
+    pages: ["/microsoft-licensing", "/adobe-licensing", "/autodesk-licensing", "/services/licence-management", "/services/software-asset-management", "/microsoft-office", "/microsoft-office-ltsc", "/adobe", "/autodesk", "/enterprise"],
+  },
+  {
+    guides: ["windows-server-2025-core-licence-price-in-india", "windows-server-2025-licensing-explained"],
+    pages: ["/windows-server", "/sql-server", "/microsoft-licensing", "/data-centre-solutions", "/enterprise-it-hardware", "/services/azure", "/products/windows-server-2025-standard", "/products/windows-server-2025-datacenter"],
+  },
+  {
+    guides: ["what-a-microsoft-csp-reseller-does-and-how-to-choose-one", "csp-vs-enterprise-agreement-which-microsoft-licensing-model"],
+    pages: ["/microsoft-csp", "/microsoft", "/microsoft-partner-delhi", "/microsoft-licensing", "/services/it-procurement", "/services/licence-management", "/enterprise"],
+  },
+  {
+    guides: ["zoho-mail-price-plans-and-setup-india", "zoho-pricing-in-india-how-it-works"],
+    pages: ["/zoho", "/zoho-mail", "/zoho-workplace", "/zoho-books", "/zoho-crm", "/business-email", "/services/email-migration", "/products/zoho-mail", "/products/zoho-workplace"],
+  },
+  {
+    guides: ["what-is-business-email-hosting-india", "secure-business-email-providers-india"],
+    pages: ["/business-email", "/email-security", "/zoho-mail", "/google-workspace", "/services/email-migration", "/microsoft-365", "/services/cybersecurity"],
+  },
+  {
+    guides: ["microsoft-365-versus-google-workspace-for-indian-smes", "teams-vs-google-meet-vs-zoom-for-business"],
+    pages: ["/google-workspace", "/microsoft-365", "/business-email", "/services/microsoft-365", "/solutions/modern-workplace", "/brands/google-workspace"],
+  },
+  {
+    guides: ["best-video-editing-software-for-business-india"],
+    pages: ["/video-editing-software", "/adobe-premiere-pro", "/adobe-after-effects", "/adobe-creative-cloud", "/adobe", "/maya", "/solutions/design-engineering", "/industries/media-creative", "/products/adobe-premiere-pro-teams"],
+  },
+  {
+    guides: ["adobe-premiere-pro-price-in-india", "adobe-creative-cloud-price-in-india", "adobe-creative-cloud-subscription-plans-for-business-india"],
+    pages: ["/adobe", "/adobe-creative-cloud", "/adobe-plans-and-pricing", "/adobe-licensing", "/video-editing-software", "/products/adobe-creative-cloud-all-apps-teams", "/products/adobe-premiere-pro-teams"],
+  },
+  {
+    guides: ["maya-vs-3ds-max-which-autodesk-tool-to-buy"],
+    pages: ["/maya", "/autodesk", "/autodesk-licensing", "/autodesk-plans-and-pricing", "/solutions/design-engineering", "/industries/media-creative", "/products/autodesk-maya", "/products/autodesk-3ds-max"],
+  },
+  {
+    guides: ["what-is-cad-software-types-and-uses-india", "best-cad-software-india"],
+    pages: ["/cad-software", "/autocad", "/autodesk", "/bim-software", "/architecture-software", "/fusion-360", "/solutions/design-engineering", "/products/autodesk-fusion"],
+  },
+  {
+    guides: ["best-architecture-software-india", "revit-vs-autocad"],
+    pages: ["/architecture-software", "/bim-software", "/revit", "/autodesk", "/solutions/architecture-construction", "/industries/aec", "/products/autodesk-revit"],
+  },
+  {
+    guides: ["business-laptop-buying-guide-india", "best-hp-business-laptops-india"],
+    pages: ["/business-laptops", "/hardware", "/enterprise-it-hardware", "/brands/hp", "/brands/lenovo", "/brands/acer", "/products/hp-255-g10"],
+  },
+  {
+    guides: ["top-10-cloud-computing-services-india", "planning-a-cloud-migration-that-does-not-cost-more"],
+    pages: ["/services/cloud", "/services/azure", "/services/aws", "/services/google-cloud", "/solutions/cloud-transformation", "/solutions/technology", "/data-centre-solutions", "/services/backup-disaster-recovery"],
+  },
+  {
+    guides: ["top-firewall-brands-india-fortinet-sophos-sonicwall-cisco", "how-to-choose-business-firewall-hardware-india"],
+    pages: ["/firewall-security", "/web-application-firewall", "/zero-trust-network-access", "/services/managed-firewall-services", "/services/cybersecurity", "/solutions/security-compliance", "/brands/fortinet", "/brands/sophos", "/brands/sonicwall", "/brands/cisco"],
+  },
+];
+for (const { guides, pages } of TOPICS) {
+  for (const page of pages) {
+    const list = (GUIDES[page] ??= []);
+    for (const guide of guides) if (!list.includes(guide)) list.push(guide);
+  }
+}
+
 /**
  * "Read next" under an article: the guides that answer the question after this
  * one. Chosen by hand for the posts that otherwise end a reader's path.

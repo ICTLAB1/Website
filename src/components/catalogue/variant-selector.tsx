@@ -314,6 +314,8 @@ export function VariantSelector({
           {canBuyDirect ? (
             <ButtonLink
               href={`/buy?sku=${encodeURIComponent(selected.sku)}`}
+              rel="nofollow"
+              prefetch={false}
               size="lg"
               fullWidth
             >

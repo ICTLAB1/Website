@@ -109,7 +109,7 @@ async function firstMatch(pathname: string): Promise<Rule | undefined> {
 async function answer(pathname: string) {
   const rule = await firstMatch(pathname);
   if (rule) return { status: rule.statusCode ?? 308, to: rule.destination };
-  const response = proxy(new NextRequest(`https://techzoidtechnologies.com${pathname}`));
+  const response = await proxy(new NextRequest(`https://techzoidtechnologies.com${pathname}`));
   return { status: response.status, to: null as string | null };
 }
 
