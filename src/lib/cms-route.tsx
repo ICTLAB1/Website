@@ -84,7 +84,7 @@ export async function cmsMetadata(
  * and the landing page at about 46, so the product page is the one to keep ranking: the landing page's
  * canonical points to it, and the landing page opens with a link to it. The landing page stays at its address.
  */
-const MAIN_PAGE_FOR: Record<string, { href: string; label: string }> = {
+export const MAIN_PAGE_FOR: Record<string, { href: string; label: string }> = {
   "microsoft-365/business-standard": {
     href: "/products/microsoft-365-business-standard",
     label: "Microsoft 365 Business Standard price in India",
