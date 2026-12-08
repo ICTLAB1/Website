@@ -1,3 +1,4 @@
+import { cleanQuery } from "@/lib/catalogue-params";
 import { PhotoHeader } from "@/components/marketing/page-photo";
 import { photoForPath } from "@/lib/page-photos";
 import type { Metadata } from "next";
@@ -17,10 +18,12 @@ export const metadata: Metadata = buildMetadata({
   path: "/blog",
 });
 
-type PageProps = { searchParams: Promise<{ category?: string }> };
+type PageProps = { searchParams: Promise<{ category?: string | string[] }> };
 
 export default async function BlogIndexPage({ searchParams }: PageProps) {
-  const params = await searchParams;
+  const raw = await searchParams;
+  // `?category=%00` or a repeated `?category=a&category=b` used to reach the database as given and answered 500.
+  const params = { category: cleanQuery(raw.category) };
   const [categories, posts] = await Promise.all([
     getPostCategories(),
     getPublishedPosts({ category: params.category }),

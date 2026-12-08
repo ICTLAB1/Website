@@ -158,6 +158,8 @@ export function BrandShelfClient({
                           {product.buyHref ? (
                             <Link
                               href={product.buyHref}
+                              rel="nofollow"
+                              prefetch={false}
                               className="inline-flex min-h-11 flex-1 items-center justify-center rounded-(--radius-md) bg-accent-700 px-3 text-[16px] font-semibold text-white hover:bg-accent-800"
                             >
                               Buy now

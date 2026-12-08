@@ -90,7 +90,6 @@ const getSitemapRows = cached(
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = appUrl();
-  const now = new Date();
 
   const [rows, cmsPages, navPaths, unservedPages] = await Promise.all([
     getSitemapRows(),
@@ -133,12 +132,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const hasClientLogos = (await publishedClientLogos()).some((logo) => safeClientLogo(logo.logoUrl));
 
+  /*
+   * No `lastModified` here. These were all stamped with the moment the sitemap was
+   * requested, which is a claim that every one of them changed today, every day.
+   * Google learns to ignore a `lastmod` that is never true, and then ignores the
+   * true ones too. A page below that has a real date (a CMS page, a product, a
+   * post) gets it from the loop that knows it; the listing pages get theirs from
+   * the newest item they list, at the end of this function; the rest say nothing,
+   * which is honest.
+   */
   for (const route of navPaths) {
     if (EXCLUDED.has(route) || unserved.has(route)) continue;
     if (route === "/clients" && !hasClientLogos) continue;
     add({
       url: canonical(route),
-      lastModified: now,
       changeFrequency: route === "/" ? "daily" : "weekly",
       priority: route === "/" ? 1 : route === "/products" ? 0.9 : 0.7,
     });
@@ -245,6 +252,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * redirects to `/careers` (see `next.config.ts`); a redirecting URL has no
    * place in a sitemap. `/careers` itself is listed with the other static pages.
    */
+
+  /**
+   * A listing page changes when the newest thing it lists does.
+   * Only for listings that are in the sitemap already; this never adds a URL.
+   */
+  const newest = (dates: Date[]) =>
+    dates.length ? new Date(Math.max(...dates.map((date) => date.getTime()))) : undefined;
+  const dateListing = (path: string, date: Date | undefined) => {
+    const entry = bySitemapUrl.get(canonical(path));
+    if (entry && date) entry.lastModified = date;
+  };
+  dateListing("/products", newest(products.map((product) => product.updatedAt)));
+  dateListing("/brands", newest(brands.map((brand) => brand.updatedAt)));
+  dateListing("/services", newest(services.map((service) => service.updatedAt)));
+  dateListing("/blog", newest(posts.map((post) => post.updatedAt)));
 
   return [...bySitemapUrl.values()];
 }

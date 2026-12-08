@@ -31,7 +31,9 @@ export default async function BuyPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const raw = Array.isArray(params.sku) ? params.sku[0] : params.sku;
   const sku = raw?.trim().toUpperCase();
-  if (!sku || sku.length > 64) notFound();
+  // A SKU is letters, digits and a few separators. Anything else (a NUL byte, say) is not one,
+  // and used to reach the database as given and answer 500.
+  if (!sku || sku.length > 64 || !/^[A-Z0-9][A-Z0-9._/-]*$/.test(sku)) notFound();
 
   const variant = await prisma.productVariant.findFirst({
     where: {

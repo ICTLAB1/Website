@@ -6,6 +6,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ButtonLink } from "@/components/ui/button";
 import { CatalogueListing } from "@/components/catalogue/catalogue-listing";
 import {
+  cleanQuery,
   parseCatalogueParams,
   type RawSearchParams,
 } from "@/lib/catalogue-params";
@@ -18,7 +19,7 @@ export async function generateMetadata({
   searchParams,
 }: PageProps): Promise<Metadata> {
   const params = await searchParams;
-  const query = Array.isArray(params.q) ? params.q[0] : params.q;
+  const query = cleanQuery(params.q);
   const hasFilters = Object.keys(params).some(
     (key) => key !== "page" && params[key],
   );

@@ -39,6 +39,27 @@ function toArray(value: string | string[] | undefined): string[] {
     .slice(0, 20);
 }
 
+/**
+ * Free text from the address bar, made safe to hand to the database.
+ *
+ * `?q=%00` decodes to a NUL byte, which Postgres refuses ("invalid byte sequence"),
+ * and the listing answered 500 — Search Console reported 82 of those. Control
+ * characters are never part of a search, so they become spaces; a lone surrogate
+ * (a broken `%ED%A0%80`-style sequence) is replaced with U+FFFD for the same reason.
+ */
+export function cleanQuery(value: string | string[] | undefined): string | undefined {
+  const raw = Array.isArray(value) ? value[0] : value;
+  if (typeof raw !== "string") return undefined;
+  return (
+    raw
+      .replace(/[\u0000-\u001F\u007F]/g, " ")
+      .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "\uFFFD")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 100) || undefined
+  );
+}
+
 /** Rupees in the URL, paise internally. */
 function toPriceMinor(value: string | string[] | undefined): number | undefined {
   const raw = Array.isArray(value) ? value[0] : value;
@@ -49,14 +70,13 @@ function toPriceMinor(value: string | string[] | undefined): number | undefined 
 }
 
 export function parseCatalogueParams(params: RawSearchParams): CatalogueFilters {
-  const rawQuery = Array.isArray(params.q) ? params.q[0] : params.q;
   const rawPage = Array.isArray(params.page) ? params.page[0] : params.page;
   const rawSort = Array.isArray(params.sort) ? params.sort[0] : params.sort;
 
   const page = Number(rawPage ?? 1);
 
   return {
-    q: rawQuery?.trim().slice(0, 100) || undefined,
+    q: cleanQuery(params.q),
     brand: toArray(params.brand),
     category: toArray(params.category),
     licenceType: toArray(params.licence).map((value) => value.toUpperCase().replace(/-/g, "_")),

@@ -89,7 +89,13 @@ function PlanCard({ product }: { product: Card }) {
 
       <div className="mt-4 flex flex-col gap-2">
         {canBuy ? (
-          <ButtonLink href={`/buy?sku=${encodeURIComponent(best!.variant.sku)}`}>Buy now</ButtonLink>
+          <ButtonLink
+            href={`/buy?sku=${encodeURIComponent(best!.variant.sku)}`}
+            rel="nofollow"
+            prefetch={false}
+          >
+            Buy now
+          </ButtonLink>
         ) : (
           <ButtonLink href="/enquiry">Get a quote</ButtonLink>
         )}
