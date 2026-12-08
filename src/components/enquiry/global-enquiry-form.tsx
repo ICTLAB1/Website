@@ -70,7 +70,11 @@ export function GlobalEnquiryForm() {
   }, []);
 
   useEffect(() => {
-    if (state.status === "success") thanksRef.current?.focus();
+    if (state.status === "success") {
+      // The form collapses to a short message; bring the message to the visitor rather than leaving them looking at the footer.
+      thanksRef.current?.scrollIntoView({ block: "center" });
+      thanksRef.current?.focus({ preventScroll: true });
+    }
   }, [state.status]);
 
   const bind = (name: string) => ({
