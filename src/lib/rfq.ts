@@ -48,6 +48,8 @@ export const requirementLineSchema = z.object({
    * it. See the bill-of-quantities upload.
    */
   needsReview: z.boolean().optional().default(false),
+  /** The quantity is not known yet (a band of users, say): describe the line without "N ×" in front. */
+  omitQuantity: z.boolean().optional(),
 });
 
 export type RequirementLine = z.infer<typeof requirementLineSchema>;

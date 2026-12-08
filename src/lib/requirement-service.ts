@@ -120,7 +120,8 @@ export function describeLine(line: RequirementLine): string {
   const detail = specs.length > 0 ? ` — ${specs.join(", ")}` : "";
   const note = line.note ? ` — ${line.note}` : "";
 
-  return `${line.quantity} × ${line.description}${brands}${detail}${note}`;
+  const quantity = line.omitQuantity ? "" : `${line.quantity} × `;
+  return `${quantity}${line.description}${brands}${detail}${note}`;
 }
 
 /** Country, customer type, currency and users, for a lead from the international page. */

@@ -15,10 +15,19 @@ import {
  */
 
 describe("the country menu", () => {
-  it("lists the 37 campaign countries once each, then Other", () => {
+  it("lists the 37 campaign countries once each, in the business's groups, then Other", () => {
     const countries = GLOBAL_COUNTRY_GROUPS.flatMap((group) => group.countries);
     expect(countries).toHaveLength(37);
     expect(new Set(countries).size).toBe(37);
+    expect(GLOBAL_COUNTRY_GROUPS.map((group) => group.countries.length)).toEqual([6, 13, 15, 3]);
+    expect(GLOBAL_COUNTRY_GROUPS[1]!.countries).toEqual([
+      "Nigeria", "Kenya", "South Africa", "Ghana", "Egypt", "Tanzania", "Uganda", "Rwanda",
+      "Ethiopia", "Morocco", "Zambia", "Botswana", "Mauritius",
+    ]);
+    expect(GLOBAL_COUNTRY_GROUPS[2]!.countries).toEqual([
+      "United Kingdom", "Ireland", "Germany", "France", "Netherlands", "Belgium", "Spain", "Italy",
+      "Sweden", "Norway", "Denmark", "Finland", "Switzerland", "Austria", "Poland",
+    ]);
     expect(GLOBAL_COUNTRIES.at(-1)).toBe("Other");
     expect(GLOBAL_COUNTRIES).toHaveLength(38);
   });
@@ -174,7 +183,8 @@ describe("a submission from the international page", () => {
     expect(text).toContain("Country: Nigeria");
     expect(text).toContain("Customer type: Reseller or IT partner");
     expect(text).toContain("Preferred currency: USD");
-    expect(text).toContain("Microsoft licences");
+    expect(text).toContain("• Microsoft licences — Users: 5–20");
+    expect(text).not.toMatch(/\d+ ×/);
     expect(text).toContain("Users: 5–20");
     // Nothing in the email asks for or mentions Indian tax details for an overseas lead.
     expect(text).not.toMatch(/GSTIN/);

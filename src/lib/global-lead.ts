@@ -15,9 +15,8 @@ import { z } from "zod";
 /**
  * The countries the Google Ads campaign targets, for the "Country" menu.
  *
- * 37 of them, grouped as the page groups them. This is the campaign's list as
- * it was described (GCC, Africa, UK/Europe, US, Canada, Australia); if the
- * campaign's targeting changes, change it here and nowhere else.
+ * 37 of them, grouped as the page groups them, exactly as the business supplied them.
+ * If the campaign's targeting changes, change it here and nowhere else.
  */
 export const GLOBAL_COUNTRY_GROUPS: ReadonlyArray<{ label: string; countries: readonly string[] }> = [
   { label: "GCC", countries: ["United Arab Emirates", "Saudi Arabia", "Qatar", "Oman", "Kuwait", "Bahrain"] },
@@ -31,10 +30,12 @@ export const GLOBAL_COUNTRY_GROUPS: ReadonlyArray<{ label: string; countries: re
       "Egypt",
       "Tanzania",
       "Uganda",
+      "Rwanda",
       "Ethiopia",
       "Morocco",
       "Zambia",
-      "Rwanda",
+      "Botswana",
+      "Mauritius",
     ],
   },
   {
@@ -45,18 +46,16 @@ export const GLOBAL_COUNTRY_GROUPS: ReadonlyArray<{ label: string; countries: re
       "Germany",
       "France",
       "Netherlands",
+      "Belgium",
       "Spain",
       "Italy",
       "Sweden",
       "Norway",
       "Denmark",
-      "Belgium",
-      "Switzerland",
-      "Poland",
-      "Portugal",
-      "Austria",
       "Finland",
-      "Czechia",
+      "Switzerland",
+      "Austria",
+      "Poland",
     ],
   },
   { label: "North America and Australia", countries: ["United States", "Canada", "Australia"] },
@@ -129,8 +128,10 @@ export function readGlobalLead(formData: FormData): unknown {
 export function globalLines(lead: GlobalLead) {
   return lead.products.map((product) => ({
     description: `${product} licences`,
-    // The users band is a range, not a count; the quantity is for the quotation to settle.
+    // The users band is a range, not a count; the quantity is for the quotation to settle,
+    // so the line is written without a "1 ×" in front of it.
     quantity: 1,
+    omitQuantity: true,
     brands: [] as string[],
     note: `Users: ${lead.users}`,
     needsReview: false,
