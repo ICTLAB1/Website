@@ -27,12 +27,25 @@ const TITLE = "Microsoft, Adobe & Autodesk Licensing Worldwide | TechZoid Techno
 const DESCRIPTION =
   "Genuine Microsoft, Adobe and Autodesk licences for businesses worldwide, with deployment and renewals from offices in India and the UAE. Get a quote.";
 
-export const metadata: Metadata = buildMetadata({
+const base = buildMetadata({
   title: TITLE,
   absoluteTitle: true,
   description: DESCRIPTION,
+  // Used as written: the usual tail ("Supplied in India with a GST invoice…") is the wrong thing to say here.
+  finalDescription: true,
   path: "/global",
 });
+
+/*
+ * The title is the one the brief gives, in full. `buildMetadata` fits titles to sixty characters,
+ * which would cut "TechZoid Technologies" down to "TechZoid"; this one is deliberately longer.
+ */
+export const metadata: Metadata = {
+  ...base,
+  title: { absolute: TITLE },
+  openGraph: { ...base.openGraph, title: TITLE },
+  twitter: { ...base.twitter, title: TITLE },
+};
 
 /**
  * The one line under each region. Wording to be confirmed by the business before this
