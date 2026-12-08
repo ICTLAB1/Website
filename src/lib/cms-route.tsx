@@ -23,6 +23,7 @@ import { getPage } from "@/lib/queries/pages";
 import { resolveBlocks } from "@/lib/blocks/resolve";
 import { absoluteUrl, buildMetadata } from "@/lib/seo";
 import { M365PlansLink } from "@/components/marketing/m365-plans-link";
+import { RESELLER_PAGE_FOR } from "@/lib/content/reseller-india";
 
 /** The UAE page that counterparts an India hub, so each is linked in both directions. */
 const UAE_COUNTERPART: Record<string, { href: string; label: string }> = {
@@ -198,6 +199,17 @@ export async function CmsPage({ slug }: { slug: string }) {
       {["microsoft", "microsoft-365", "microsoft-csp"].includes(slug) ? (
         <section className="container-page border-t border-line py-8">
           <M365PlansLink />
+        </section>
+      ) : null}
+      {RESELLER_PAGE_FOR[slug] ? (
+        <section className="container-page border-t border-line py-8">
+          <p className="text-[16.5px] text-ink-600">
+            Buying for an office anywhere in India?{" "}
+            <Link href={RESELLER_PAGE_FOR[slug]!.href} className="text-accent-700 underline underline-offset-2 hover:text-accent-800">
+              {RESELLER_PAGE_FOR[slug]!.label}
+            </Link>
+            .
+          </p>
         </section>
       ) : null}
       <RelatedGuides path={`/${slug}`} />

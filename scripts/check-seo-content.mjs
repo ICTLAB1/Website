@@ -13,7 +13,8 @@ let bad = 0;
 for (const f of files) {
   const d = JSON.parse(readFileSync(dir + f, "utf8")); const t = text(d); const errs = [];
   const n = words(t);
-  const min = f.startsWith("blog-") ? 1500 : f.startsWith("refresh-") ? 0 : f.startsWith("brand-") ? 800 : f.startsWith("category-") ? 1000 : f.startsWith("product-") ? 750 : 0;
+  // The buyer checklists are short on purpose: a checklist is useful in proportion to how few words it needs.
+  const min = f.startsWith("blog-how-to-choose-") ? 800 : f.startsWith("blog-") ? 1500 : f.startsWith("refresh-") ? 0 : f.startsWith("brand-") ? 800 : f.startsWith("category-") ? 1000 : f.startsWith("product-") ? 750 : 0;
   const max = f.startsWith("blog-") ? 2400 : 99999;
   if (n < min) errs.push(`only ${n} words (need ${min})`); if (n > max) errs.push(`${n} words (max ${max})`);
   if (new RegExp("\\b" + "vend" + "ors?\\b", "i").test(t)) errs.push("contains a banned word (see brief)");

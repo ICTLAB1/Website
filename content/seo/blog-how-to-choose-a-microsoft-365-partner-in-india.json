@@ -1,0 +1,41 @@
+{
+  "slug": "how-to-choose-a-microsoft-365-partner-in-india",
+  "title": "How to Choose a Microsoft 365 Partner in India (2026 Checklist)",
+  "excerpt": "A buyer's checklist for choosing a Microsoft 365 partner in India: checking partner status, GST invoice, licence ownership, renewal pricing, support and red flags.",
+  "category": "Guides",
+  "tags": [
+    "microsoft 365 partner india",
+    "microsoft csp partner",
+    "how to choose a reseller",
+    "microsoft 365",
+    "gst invoice"
+  ],
+  "readMinutes": 6,
+  "body": "Buying Microsoft 365 licences through a reseller is a normal way to buy in India, and it works well when the seller is who they say they are. This checklist is for the person who has to sign off the purchase. Each point is something you can check yourself in a few minutes, before you pay.\n\n## 1. Check the partner status yourself\n\nDo not rely on a logo on the seller's website. Microsoft lists its partners in a partner directory on microsoft.com, and a partner can also tell you the partner ID it trades under. Search for the company name, check that the entry matches the legal name on the quotation, and note which designation or level it shows.\n\nIf the seller says it is a partner and you cannot find it, ask them where it is listed. A genuine partner can usually tell you in a sentence. If the answer is vague, treat that as information.\n\n## 2. Ask for a proper GST invoice\n\nThe invoice should show the seller's legal name, GSTIN, the product name, the quantity, the term, the GST amount and your company's own GSTIN. A GST invoice in your company's name is what lets you claim input credit, so ask what the invoice will look like before you pay, not after.\n\nBe careful with sellers who offer a lower price only if there is no invoice, or an invoice from a different company than the one you paid.\n\n## 3. Find out whose licence it is\n\nMicrosoft 365 licences live in a tenant, which is your company's own space in Microsoft's cloud, tied to your domain. Whoever sells you the subscription, the tenant and the data in it should be yours, and you should have global administrator access. Ask the seller to confirm that in writing, and ask what happens if you later move to another partner. A Microsoft CSP partner can bill you for the subscription, but the tenant should not belong to them.\n\nAsk the seller in writing: which account holds the licence, who is the administrator, and what happens to the licence if you stop buying through them.\n\n## 4. Ask what renewal costs\n\nMicrosoft 365 is a subscription. There is no \"lifetime\" Microsoft 365 licence, so a seller offering one at a low price is not selling what the name suggests. It may be a key for an older Office version, a key meant for a different region or use, or something that stops working. Ask exactly which product and which version the key is for.\n\n## 5. Ask what support you get\n\nFind out who you call when a user cannot sign in, a seat needs to move to a new employee, or a renewal date is close. Ask for a phone number or email that is answered, and ask whether support is part of the price or charged separately. A seller who disappears after the payment leaves you to deal with the publisher on your own.\n\n## 6. Red flags\n\nAsk whether you can pay monthly or annually, what happens to the price at renewal, and whether the price is fixed for the term. Microsoft changes its list prices from time to time, so ask when a quotation expires.\n\n- A licence assigned to a tenant you do not control, with no administrator access for you.\n- A seller who asks you to share one account's login among your staff.\n\n- A price far below what the publisher lists, with no explanation of why.\n- Payment only to a personal account, or a seller who will not put the quotation in writing.\n- Pressure to pay today to \"hold\" the price.\n- No GSTIN, or a GSTIN that does not match the name on the invoice.\n\n## A short list to take to the seller\n\n1. Where can I confirm your partner status on the publisher's own site?\n2. Will the invoice carry GST and my company's GSTIN?\n3. Which account holds the licence, and who is the administrator?\n4. What will the renewal cost, and who reminds me before it is due?\n5. Who do I call for support, and is it included?\n\nIf you want to see how one supplier answers these, read our page on [Microsoft 365 partner in India](/microsoft-365-partner-india). Use the same questions with any seller you are considering, and compare the answers rather than the price alone.\n",
+  "faqs": [
+    {
+      "question": "How do I check a Microsoft 365 partner?",
+      "answer": "Look the company up in Microsoft's partner directory on microsoft.com, check the name against the quotation and invoice, and ask the seller for its partner ID."
+    },
+    {
+      "question": "Is there a lifetime Microsoft 365 licence?",
+      "answer": "No. Microsoft 365 is sold as a subscription. A low-priced \"lifetime\" key is probably for something else, such as an older Office version, and may stop working."
+    },
+    {
+      "question": "Who should own the Microsoft 365 tenant?",
+      "answer": "Your company should. You should hold global administrator access, whoever bills you for the subscription."
+    },
+    {
+      "question": "Can I pay monthly?",
+      "answer": "Ask the seller. Billing options depend on the plan and the term, and they should be stated on the quotation."
+    },
+    {
+      "question": "What should the invoice show?",
+      "answer": "The seller's legal name and GSTIN, your company's GSTIN, the plan, quantity, term and the GST amount, so that you can claim input credit."
+    },
+    {
+      "question": "What if I want to change partner later?",
+      "answer": "Ask this before you buy. Because the tenant is yours, moving the subscription to another partner should not mean moving your data."
+    }
+  ]
+}

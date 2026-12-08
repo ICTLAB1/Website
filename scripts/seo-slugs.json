@@ -494,7 +494,10 @@
     "best-architecture-software-india",
     "adobe-premiere-pro-price-in-india",
     "teams-vs-google-meet-vs-zoom-for-business",
-    "best-hp-business-laptops-india"
+    "best-hp-business-laptops-india",
+    "how-to-choose-an-autodesk-reseller-in-india",
+    "how-to-choose-a-microsoft-365-partner-in-india",
+    "how-to-choose-a-google-workspace-reseller-in-india"
   ],
   "newRoutes": [
     "/google-workspace",
@@ -534,6 +537,9 @@
     "/hardware",
     "/review",
     "/microsoft-365-business-plans-and-pricing",
-    "/microsoft-365-price-list"
+    "/microsoft-365-price-list",
+    "/autodesk-reseller-india",
+    "/microsoft-365-partner-india",
+    "/google-workspace-reseller-india"
   ]
 }

@@ -32,7 +32,9 @@ import { resolveProductPhoto } from "@/lib/representative-image";
 import { getProductBySlug, getProductsBySlugs, getRelatedProducts } from "@/lib/queries/catalogue";
 import { effectivePriceMinor } from "@/lib/money";
 import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
-import { productDescription, productTitle } from "@/lib/seo-copy";
+import { productTitle } from "@/lib/seo-copy";
+import { currentPartnerLabel } from "@/lib/brand-partner";
+import { priceSnippet } from "@/lib/catalogue/price-snippet";
 import { hreflangFor } from "@/lib/hreflang";
 import { brandHubPath } from "@/lib/brand-hubs";
 import { ConsumerPlanSections } from "@/components/catalogue/consumer-plan-sections";
@@ -52,6 +54,7 @@ import {
 } from "@/lib/reviews";
 import { ReviewList } from "@/components/reviews/review-list";
 import { AnswerBlock } from "@/components/marketing/answer-block";
+import { ProductQuickAnswer } from "@/components/marketing/product-quick-answer";
 import { isM365Product, M365PlansLink } from "@/components/marketing/m365-plans-link";
 import { M365ThreePlanTable } from "@/components/marketing/m365-plans-sections";
 import { loadPlanRows } from "@/lib/catalogue/plan-prices";
@@ -138,22 +141,14 @@ export async function generateMetadata({
       : PRODUCT_GUIDES[product.slug]
       ? productTitle(PRODUCT_GUIDES[product.slug]!.seoName ?? PRODUCT_GUIDES[product.slug]!.displayName, "software", { year: 2026 })
       : productTitle(name, kind),
-    /*
-     * An authored `seoDescription` stays (and `buildMetadata` makes sure it says
-     * India, GST invoice and the call to action). Without one the description is
-     * composed from the product's name and its own sentence — see
-     * `productDescription`. It never states a feature the record does not.
-     */
-    finalDescription: Boolean(PRODUCT_GUIDES[product.slug]?.seoDescription) || Boolean(PRODUCT_TITLE_OVERRIDES[product.slug] && product.seoDescription?.trim()),
-    description: PRODUCT_GUIDES[product.slug]?.seoDescription
-      ? PRODUCT_GUIDES[product.slug]!.seoDescription!
-      : product.seoDescription?.trim()
-      ? product.seoDescription.trim()
-      : productDescription({
-          name: PRODUCT_GUIDES[product.slug]?.seoName ?? PRODUCT_GUIDES[product.slug]?.displayName ?? product.name,
-          shortDescription: product.shortDescription,
-          kind,
-        }),
+    // The price in the snippet, from the catalogue: "<Product> price in India: ₹X /user/year + 18% GST. ..."
+    finalDescription: true,
+    description: priceSnippet(
+      product,
+      PRODUCT_GUIDES[product.slug]?.seoName ?? PRODUCT_GUIDES[product.slug]?.displayName ?? name,
+      kind,
+      Boolean(currentPartnerLabel(product.brand)),
+    ),
     path: `/products/${product.slug}`,
     languages: hreflangFor(`/products/${product.slug}`),
     keywords: [...product.keywords, product.brand.name, product.name],
@@ -295,6 +290,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   const parentCategory = product.category.parent;
   const hardware = isHardware(product);
+  // Every product page opens with a short answer: the written one where there is one, else this one.
+  const generatedAnswer = answerFor(`/products/${product.slug}`) ? null : (
+    <ProductQuickAnswer product={{ ...product, brandName: product.brand.name, categorySlug: product.category.slug }} />
+  );
 
   // Business Basic and Business Standard show the three Business plans side by side, priced from the catalogue.
   const threePlanRows =
@@ -655,7 +654,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             three sentences (what it is, who it is for, then the price line), so
             the catalogue's one-liner is not repeated above it.
           */}
-          {guide?.whatIs && !hardware ? null : (
+          {(guide?.whatIs && !hardware) || !answerFor(`/products/${product.slug}`) ? null : (
             <p className="mt-4 max-w-2xl text-[17.5px] leading-relaxed text-ink-600">
               {product.shortDescription}
             </p>
@@ -664,6 +663,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           {guide?.whatIs && !hardware ? (
             <>
               <AnswerBlock path={`/products/${product.slug}`} inline />
+              {generatedAnswer}
               <ProductGuideIntro guide={guide} />
               <ProductGuideWhatIs guide={guide} />
               <GuidePriceBlock variants={product.variants} productName={guide.displayName} />
@@ -672,6 +672,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
           ) : (
             <>
               <AnswerBlock path={`/products/${product.slug}`} inline />
+              {/* Every product page opens with a short answer: the written one where there is one, else this. */}
+              {generatedAnswer}
               {guide && !hardware ? (
                 <>
                   <GuidePriceBlock variants={product.variants} productName={guide.displayName} />
