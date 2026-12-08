@@ -40,6 +40,7 @@ import { navGoogleWorkspaceLinks } from "./2026-12-nav-google-workspace-links";
 import { deliveryWording } from "./2026-12-delivery-wording";
 import { suppliedBrandLogos } from "./2026-12-supplied-brand-logos";
 import { footerM365PriceList } from "./2026-12-footer-m365-price-list";
+import { resellerIndiaLinks } from "./2026-12-reseller-india-links";
 import { seqriteLogo } from "./2026-12-seqrite-logo";
 import { competitorGuides } from "./2026-12-competitor-guides";
 import { competitorKeywordPages } from "./2026-12-competitor-keyword-pages";
@@ -336,6 +337,7 @@ export const contentMigrations: ContentMigration[] = [
   deliveryWording,
   suppliedBrandLogos,
   footerM365PriceList,
+  resellerIndiaLinks,
   seqriteLogo,
 ];
 

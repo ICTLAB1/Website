@@ -24,6 +24,7 @@ import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import { BrandShelf, hasBrandShelf } from "@/components/marketing/brand-shelf";
 import { AnswerBlock } from "@/components/marketing/answer-block";
+import { RESELLER_PAGE_FOR } from "@/lib/content/reseller-india";
 import { BrandGuideSections } from "@/components/marketing/brand-guide";
 import { currentCertifications } from "@/lib/queries/certifications";
 import { BRAND_GUIDES } from "@/lib/content/guides";
@@ -388,6 +389,15 @@ export default async function BrandPage({ params }: PageProps) {
         ) : null}
         <div className="min-w-0">
         {guide ? <AnswerBlock path={`/brands/${brand.slug}`} inline /> : null}
+        {RESELLER_PAGE_FOR[brand.slug] ? (
+          <p className="mt-4 text-[16.5px] text-ink-600">
+            Buying from anywhere in India?{" "}
+            <Link href={RESELLER_PAGE_FOR[brand.slug]!.href} className="font-medium text-accent-700 underline underline-offset-2">
+              {RESELLER_PAGE_FOR[brand.slug]!.label}
+            </Link>
+            .
+          </p>
+        ) : null}
         {guide ? (
           <BrandGuideSections
             guide={guide}

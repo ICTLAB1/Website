@@ -171,6 +171,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The Microsoft 365 price list is a route file, not a CMS page or a menu entry.
   add({ url: canonical("/microsoft-365-price-list"), changeFrequency: "weekly", priority: 0.8 });
 
+  // The three "reseller in India" pages are route files, so they are named here.
+  for (const route of ["/autodesk-reseller-india", "/microsoft-365-partner-india", "/google-workspace-reseller-india"]) {
+    add({ url: canonical(route), lastModified: new Date("2026-12-08"), changeFrequency: "monthly", priority: 0.8 });
+  }
+
   // The Delhi / NCR pages, with the date they were last revised.
   for (const route of LOCAL_PAGE_ROUTES) {
     add({ url: canonical(route), lastModified: new Date(LOCAL_PAGES_UPDATED), changeFrequency: "monthly", priority: 0.7 });

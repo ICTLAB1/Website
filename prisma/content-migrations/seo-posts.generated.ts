@@ -338,6 +338,129 @@ export const SEO_POSTS: SeoPost[] = [
     ]
   },
   {
+    "slug": "how-to-choose-a-google-workspace-reseller-in-india",
+    "title": "How to Choose a Google Workspace Reseller in India (2026 Checklist)",
+    "excerpt": "A buyer's checklist for choosing a Google Workspace reseller in India: how to check partner status, GST invoice, account ownership, renewal pricing, support and red flags.",
+    "category": "Guides",
+    "tags": [
+      "google workspace reseller india",
+      "google workspace partner",
+      "how to choose a reseller",
+      "google workspace",
+      "gst invoice"
+    ],
+    "readMinutes": 6,
+    "body": "Buying Google Workspace licences through a reseller is a normal way to buy in India, and it works well when the seller is who they say they are. This checklist is for the person who has to sign off the purchase. Each point is something you can check yourself in a few minutes, before you pay.\n\n## 1. Check the partner status yourself\n\nDo not rely on a logo on the seller's website. Google lists its partners in a partner directory on Google Cloud's website, and that is the place to check. Search for the company name, check that the entry matches the legal name on the quotation, and note which designation or level it shows.\n\nIf the seller says it is a partner and you cannot find it, ask them where it is listed. A genuine partner can usually tell you in a sentence. If the answer is vague, treat that as information.\n\n## 2. Ask for a proper GST invoice\n\nThe invoice should show the seller's legal name, GSTIN, the product name, the quantity, the term, the GST amount and your company's own GSTIN. A GST invoice in your company's name is what lets you claim input credit, so ask what the invoice will look like before you pay, not after.\n\nBe careful with sellers who offer a lower price only if there is no invoice, or an invoice from a different company than the one you paid.\n\n## 3. Find out whose licence it is\n\nA Google Workspace account is created for your domain and managed from an admin console. Ask who will hold the super administrator login. It should be your company, with the seller as a second administrator at most if you want their help. Ask also who owns the billing relationship, and what happens to your mail and files if you stop buying through the seller.\n\nAsk the seller in writing: which account holds the licence, who is the administrator, and what happens to the licence if you stop buying through them.\n\n## 4. Ask what renewal costs\n\nGoogle Workspace is sold per user on a subscription. A \"lifetime\" Google Workspace offer at a price far below the per-user rate is a warning sign: it may be a trial that expires, an account on someone else's domain, or an education or non-profit account used outside its terms. Ask who owns the account and for how long it is valid.\n\n## 5. Ask what support you get\n\nFind out who you call when a user cannot sign in, a seat needs to move to a new employee, or a renewal date is close. Ask for a phone number or email that is answered, and ask whether support is part of the price or charged separately. A seller who disappears after the payment leaves you to deal with the publisher on your own.\n\n## 6. Red flags\n\nAsk what the renewal will cost per user, whether the plan or term can be changed mid-way, and how the seller handles adding or removing users. Google Workspace is priced per user, so the cost moves as your headcount does.\n\n- An account created on the seller's own domain instead of yours.\n- A very long free trial offered as a \"lifetime\" plan.\n\n- A price far below what the publisher lists, with no explanation of why.\n- Payment only to a personal account, or a seller who will not put the quotation in writing.\n- Pressure to pay today to \"hold\" the price.\n- No GSTIN, or a GSTIN that does not match the name on the invoice.\n\n## A short list to take to the seller\n\n1. Where can I confirm your partner status on the publisher's own site?\n2. Will the invoice carry GST and my company's GSTIN?\n3. Which account holds the licence, and who is the administrator?\n4. What will the renewal cost, and who reminds me before it is due?\n5. Who do I call for support, and is it included?\n\nIf you want to see how one supplier answers these, read our page on [Google Workspace reseller in India](/google-workspace-reseller-india). Use the same questions with any seller you are considering, and compare the answers rather than the price alone.\n",
+    "faqs": [
+      {
+        "question": "How do I check a Google Workspace reseller?",
+        "answer": "Look the company up in the partner directory on Google Cloud's website, check the name against the quotation, and ask the seller where it is listed if you cannot find it."
+      },
+      {
+        "question": "Who should be the super administrator?",
+        "answer": "Your company. Ask the seller to confirm in writing that the super administrator login is yours."
+      },
+      {
+        "question": "Is a lifetime Google Workspace offer genuine?",
+        "answer": "Google Workspace is a per-user subscription, so a lifetime offer at a very low price should be questioned. Ask who owns the account and how long it is valid."
+      },
+      {
+        "question": "Should I get a GST invoice?",
+        "answer": "Yes. Ask for an invoice with your company's GSTIN so you can claim input credit."
+      },
+      {
+        "question": "What should I ask about migration?",
+        "answer": "Ask whether the seller will move your existing mail and files, what is included in the price, and who does the work."
+      },
+      {
+        "question": "What should I ask about support?",
+        "answer": "Ask who you call for sign-in problems or when a user leaves, and whether support is included in the price."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-choose-a-microsoft-365-partner-in-india",
+    "title": "How to Choose a Microsoft 365 Partner in India (2026 Checklist)",
+    "excerpt": "A buyer's checklist for choosing a Microsoft 365 partner in India: checking partner status, GST invoice, licence ownership, renewal pricing, support and red flags.",
+    "category": "Guides",
+    "tags": [
+      "microsoft 365 partner india",
+      "microsoft csp partner",
+      "how to choose a reseller",
+      "microsoft 365",
+      "gst invoice"
+    ],
+    "readMinutes": 6,
+    "body": "Buying Microsoft 365 licences through a reseller is a normal way to buy in India, and it works well when the seller is who they say they are. This checklist is for the person who has to sign off the purchase. Each point is something you can check yourself in a few minutes, before you pay.\n\n## 1. Check the partner status yourself\n\nDo not rely on a logo on the seller's website. Microsoft lists its partners in a partner directory on microsoft.com, and a partner can also tell you the partner ID it trades under. Search for the company name, check that the entry matches the legal name on the quotation, and note which designation or level it shows.\n\nIf the seller says it is a partner and you cannot find it, ask them where it is listed. A genuine partner can usually tell you in a sentence. If the answer is vague, treat that as information.\n\n## 2. Ask for a proper GST invoice\n\nThe invoice should show the seller's legal name, GSTIN, the product name, the quantity, the term, the GST amount and your company's own GSTIN. A GST invoice in your company's name is what lets you claim input credit, so ask what the invoice will look like before you pay, not after.\n\nBe careful with sellers who offer a lower price only if there is no invoice, or an invoice from a different company than the one you paid.\n\n## 3. Find out whose licence it is\n\nMicrosoft 365 licences live in a tenant, which is your company's own space in Microsoft's cloud, tied to your domain. Whoever sells you the subscription, the tenant and the data in it should be yours, and you should have global administrator access. Ask the seller to confirm that in writing, and ask what happens if you later move to another partner. A Microsoft CSP partner can bill you for the subscription, but the tenant should not belong to them.\n\nAsk the seller in writing: which account holds the licence, who is the administrator, and what happens to the licence if you stop buying through them.\n\n## 4. Ask what renewal costs\n\nMicrosoft 365 is a subscription. There is no \"lifetime\" Microsoft 365 licence, so a seller offering one at a low price is not selling what the name suggests. It may be a key for an older Office version, a key meant for a different region or use, or something that stops working. Ask exactly which product and which version the key is for.\n\n## 5. Ask what support you get\n\nFind out who you call when a user cannot sign in, a seat needs to move to a new employee, or a renewal date is close. Ask for a phone number or email that is answered, and ask whether support is part of the price or charged separately. A seller who disappears after the payment leaves you to deal with the publisher on your own.\n\n## 6. Red flags\n\nAsk whether you can pay monthly or annually, what happens to the price at renewal, and whether the price is fixed for the term. Microsoft changes its list prices from time to time, so ask when a quotation expires.\n\n- A licence assigned to a tenant you do not control, with no administrator access for you.\n- A seller who asks you to share one account's login among your staff.\n\n- A price far below what the publisher lists, with no explanation of why.\n- Payment only to a personal account, or a seller who will not put the quotation in writing.\n- Pressure to pay today to \"hold\" the price.\n- No GSTIN, or a GSTIN that does not match the name on the invoice.\n\n## A short list to take to the seller\n\n1. Where can I confirm your partner status on the publisher's own site?\n2. Will the invoice carry GST and my company's GSTIN?\n3. Which account holds the licence, and who is the administrator?\n4. What will the renewal cost, and who reminds me before it is due?\n5. Who do I call for support, and is it included?\n\nIf you want to see how one supplier answers these, read our page on [Microsoft 365 partner in India](/microsoft-365-partner-india). Use the same questions with any seller you are considering, and compare the answers rather than the price alone.\n",
+    "faqs": [
+      {
+        "question": "How do I check a Microsoft 365 partner?",
+        "answer": "Look the company up in Microsoft's partner directory on microsoft.com, check the name against the quotation and invoice, and ask the seller for its partner ID."
+      },
+      {
+        "question": "Is there a lifetime Microsoft 365 licence?",
+        "answer": "No. Microsoft 365 is sold as a subscription. A low-priced \"lifetime\" key is probably for something else, such as an older Office version, and may stop working."
+      },
+      {
+        "question": "Who should own the Microsoft 365 tenant?",
+        "answer": "Your company should. You should hold global administrator access, whoever bills you for the subscription."
+      },
+      {
+        "question": "Can I pay monthly?",
+        "answer": "Ask the seller. Billing options depend on the plan and the term, and they should be stated on the quotation."
+      },
+      {
+        "question": "What should the invoice show?",
+        "answer": "The seller's legal name and GSTIN, your company's GSTIN, the plan, quantity, term and the GST amount, so that you can claim input credit."
+      },
+      {
+        "question": "What if I want to change partner later?",
+        "answer": "Ask this before you buy. Because the tenant is yours, moving the subscription to another partner should not mean moving your data."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-choose-an-autodesk-reseller-in-india",
+    "title": "How to Choose an Autodesk Reseller in India (2026 Checklist)",
+    "excerpt": "A buyer's checklist for choosing an Autodesk reseller in India: how to check partner status, GST invoice, licence ownership, renewal pricing, support and red flags.",
+    "category": "Guides",
+    "tags": [
+      "autodesk reseller india",
+      "autodesk reseller",
+      "how to choose a reseller",
+      "autocad",
+      "gst invoice"
+    ],
+    "readMinutes": 6,
+    "body": "Buying Autodesk licences through a reseller is a normal way to buy in India, and it works well when the seller is who they say they are. This checklist is for the person who has to sign off the purchase. Each point is something you can check yourself in a few minutes, before you pay.\n\n## 1. Check the partner status yourself\n\nDo not rely on a logo on the seller's website. Autodesk publishes a partner locator on its own website, and that is the place to check. Search for the company name, check that the entry matches the legal name on the quotation, and note which designation or level it shows.\n\nIf the seller says it is a partner and you cannot find it, ask them where it is listed. A genuine partner can usually tell you in a sentence. If the answer is vague, treat that as information.\n\n## 2. Ask for a proper GST invoice\n\nThe invoice should show the seller's legal name, GSTIN, the product name, the quantity, the term, the GST amount and your company's own GSTIN. A GST invoice in your company's name is what lets you claim input credit, so ask what the invoice will look like before you pay, not after.\n\nBe careful with sellers who offer a lower price only if there is no invoice, or an invoice from a different company than the one you paid.\n\n## 3. Find out whose licence it is\n\nAutodesk subscriptions are assigned to named users, not to machines. Each person signs in with their own Autodesk account, and the subscription follows them if they change computers. So the question is which account the seats sit in. Ideally your company is the account holder, and you can reassign a seat when someone leaves.\n\nAsk the seller in writing: which account holds the licence, who is the administrator, and what happens to the licence if you stop buying through them.\n\n## 4. Ask what renewal costs\n\nAutodesk sells its current products by subscription. A \"lifetime\" key for a current version of AutoCAD, Revit or Civil 3D, sold at a price far below a subscription, is a warning sign. It may be an old licence, a resold key or a licence that Autodesk can deactivate. Ask the seller exactly what you are buying and for which version.\n\n## 5. Ask what support you get\n\nFind out who you call when a user cannot sign in, a seat needs to move to a new employee, or a renewal date is close. Ask for a phone number or email that is answered, and ask whether support is part of the price or charged separately. A seller who disappears after the payment leaves you to deal with the publisher on your own.\n\n## 6. Red flags\n\nRenewal is where a cheap first-year deal can turn expensive. Ask what the renewal will cost at the same quantity, whether the price is fixed for the term, and who tracks the renewal date. A seat that lapses in the middle of a submission costs more than any discount.\n\n- A key or serial number sent in a message instead of a seat assigned to your own Autodesk account.\n- One account shared between several staff to save cost, which does not fit named-user licensing.\n\n- A price far below what the publisher lists, with no explanation of why.\n- Payment only to a personal account, or a seller who will not put the quotation in writing.\n- Pressure to pay today to \"hold\" the price.\n- No GSTIN, or a GSTIN that does not match the name on the invoice.\n\n## A short list to take to the seller\n\n1. Where can I confirm your partner status on the publisher's own site?\n2. Will the invoice carry GST and my company's GSTIN?\n3. Which account holds the licence, and who is the administrator?\n4. What will the renewal cost, and who reminds me before it is due?\n5. Who do I call for support, and is it included?\n\nIf you want to see how one supplier answers these, read our page on [Autodesk reseller in India](/autodesk-reseller-india). Use the same questions with any seller you are considering, and compare the answers rather than the price alone.\n",
+    "faqs": [
+      {
+        "question": "How do I check if an Autodesk reseller is genuine?",
+        "answer": "Look the company up in Autodesk's own partner locator on autodesk.com and check that the name matches the one on the quotation and invoice. If you cannot find it, ask the seller where it is listed."
+      },
+      {
+        "question": "Why is a \"lifetime\" AutoCAD key a red flag?",
+        "answer": "Autodesk sells current products by subscription, so a lifetime key for a current version at a very low price may be an old, resold or unsupported licence. Ask exactly what is being sold and for which version."
+      },
+      {
+        "question": "Should the invoice carry GST?",
+        "answer": "Yes. A GST invoice with your company's GSTIN is what lets you claim input credit. Ask to see the invoice format before you pay."
+      },
+      {
+        "question": "Who should own the Autodesk account?",
+        "answer": "Your company should hold the account that the subscriptions are assigned to, with an administrator you can name, so that you can reassign a seat when a person leaves."
+      },
+      {
+        "question": "What should I ask about renewal?",
+        "answer": "Ask what the renewal will cost at the same quantity, whether the price is fixed for the term, and who reminds you before the date."
+      },
+      {
+        "question": "Is the cheapest quote the best one?",
+        "answer": "Not on its own. Compare partner status, invoice, licence ownership, renewal terms and support as well as the price."
+      }
+    ]
+  },
+  {
     "slug": "how-to-choose-business-firewall-hardware-india",
     "title": "How to Choose Business Firewall Hardware in India: A Buyer's Guide",
     "excerpt": "What a business firewall does, how to size one, what its licences cover, and what to send for a Fortinet, Sophos, SonicWall or Cisco written quote in India.",
