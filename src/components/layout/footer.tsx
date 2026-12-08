@@ -1,4 +1,5 @@
 import { MobileContactBar } from "@/components/contact/product-contact";
+import { headers } from "next/headers";
 import Link from "next/link";
 
 import { facetRel } from "@/lib/crawl-rules";
@@ -17,6 +18,15 @@ export async function Footer() {
   // /clients exists only while a customer logo is published; until then its link is left out.
   const hasClientLogos = (await publishedClientLogos()).some((logo) => safeClientLogo(logo.logoUrl));
   const year = new Date().getFullYear();
+  /*
+   * The international page names no Indian tax registration anywhere on it, and
+   * the footer is part of the page. The GSTIN is the Indian company's, printed under
+   * its address for Indian buyers; a buyer in another country has no use for it.
+   */
+  const international = ((await headers()).get("x-pathname") ?? "") === "/global";
+  const primaryRegistrations = international
+    ? config.primaryRegistrations.filter((entry) => !/gst|gem/i.test(entry.label))
+    : config.primaryRegistrations;
 
   return (
     <>
@@ -81,9 +91,9 @@ export async function Footer() {
                   </dt>
                   <dd className="text-white/80">
                     {config.formattedAddress}
-                    {config.primaryRegistrations.length > 0 ? (
+                    {primaryRegistrations.length > 0 ? (
                       <span className="mt-1 block font-mono text-label text-white/70">
-                        {config.primaryRegistrations
+                        {primaryRegistrations
                           .map((entry) => `${entry.label} ${entry.value}`)
                           .join(" · ")}
                       </span>
@@ -222,6 +232,10 @@ export async function Footer() {
               <span aria-hidden="true">|</span>
               <Link href="/ae" hrefLang="en-AE" lang="en-AE" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
                 UAE
+              </Link>
+              <span aria-hidden="true">|</span>
+              <Link href="/global" hrefLang="en" lang="en" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
+                Global
               </Link>
             </p>
           </div>

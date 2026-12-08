@@ -30,7 +30,12 @@ import type { RequirementState } from "@/lib/rfq";
  * counted, which is not a gap this could close: the tag that would count them
  * needs JavaScript too.
  */
-export function useRequirementConversion(state: RequirementState, form: string): void {
+export function useRequirementConversion(
+  state: RequirementState,
+  form: string,
+  /** False for a page that confirms on the spot and has no reason to send the visitor to /thank-you. */
+  redirect = true,
+): void {
   const reference = state.status === "success" ? state.reference : undefined;
   const router = useRouter();
 
@@ -39,6 +44,6 @@ export function useRequirementConversion(state: RequirementState, form: string):
     pushConversion(CONVERSION_EVENTS.quoteFormSubmit, reference, { form });
     // Counted first, then on to the thank-you page: the reference is already
     // remembered for it, and the page confirms what happens next.
-    router.push("/thank-you");
-  }, [reference, form, router]);
+    if (redirect) router.push("/thank-you");
+  }, [reference, form, router, redirect]);
 }

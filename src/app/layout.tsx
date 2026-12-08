@@ -149,9 +149,10 @@ export default async function RootLayout({
    * own sidebar and its own sign-out, so the public header, trust bar, campaign
    * banner and footer are left off it. The proxy sets the path on every request.
    */
-  const staffArea = ((await headers()).get("x-pathname") ?? "").startsWith(
-    "/admin",
-  );
+  const path = (await headers()).get("x-pathname") ?? "";
+  const staffArea = path.startsWith("/admin");
+  // The international page puts its own strip under its opening, with only the badges that page names.
+  const ownTrustStrip = path === "/global";
 
   return (
     <html lang="en-IN" className={`${inter.variable} ${interRupee.variable}`}>
@@ -179,7 +180,7 @@ export default async function RootLayout({
               and this is not, so the band introduces the page once and then
               gets out of the way as the reader scrolls.
             */}
-            {staffArea ? null : <TrustBar />}
+            {staffArea || ownTrustStrip ? null : <TrustBar />}
             {staffArea ? null : <CampaignGate />}
             <main id="main-content" className="flex-1">
               {children}

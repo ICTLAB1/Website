@@ -9,7 +9,7 @@
 
 /** Pages a paid click lands on, and the product pages under /products. */
 const PRODUCT_PATH =
-  /^\/(products\/[^/]+|microsoft(-[a-z0-9-]+)?(\/[^/]+)?|windows-server|sql-server|office(-[a-z0-9-]+)?|adobe(-[a-z0-9-]+)?|autocad|autodesk(-[a-z0-9-]+)?|revit|maya|fusion(-360)?|aec-collection|zoho(-[a-z0-9-]+)?|dynamics-365|azure|enterprise-it-hardware|corporate-it-solutions)\/?$/;
+  /^\/(global|products\/[^/]+|microsoft(-[a-z0-9-]+)?(\/[^/]+)?|windows-server|sql-server|office(-[a-z0-9-]+)?|adobe(-[a-z0-9-]+)?|autocad|autodesk(-[a-z0-9-]+)?|revit|maya|fusion(-360)?|aec-collection|zoho(-[a-z0-9-]+)?|dynamics-365|azure|enterprise-it-hardware|corporate-it-solutions)\/?$/;
 
 export function isProductPath(pathname: string | null | undefined): boolean {
   return PRODUCT_PATH.test(pathname ?? "");
@@ -27,11 +27,14 @@ export function isProductPath(pathname: string | null | undefined): boolean {
  */
 export function currencySwitcherApplies(pathname: string | null | undefined): boolean {
   const path = pathname ?? "";
+  // The international page quotes in USD or AED on request and shows no price at all.
+  if (path === "/global") return false;
   if (path === "/products" || path.startsWith("/products/")) return true;
   return !isProductPath(path);
 }
 
 const KNOWN_NAMES: Record<string, string> = {
+  global: "Microsoft, Adobe and Autodesk licences",
   "microsoft-365": "Microsoft 365",
   microsoft: "Microsoft software",
   "windows-server": "Windows Server",

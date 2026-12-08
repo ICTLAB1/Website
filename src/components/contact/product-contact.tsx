@@ -162,7 +162,19 @@ export function MobileContactBar({ phone }: { phone: string | null }) {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 p-2 backdrop-blur md:hidden"
       >
         <ul className="mx-auto flex max-w-md gap-2">
-          {tel ? (
+          {pathname === "/global" ? (
+            /*
+              The international page's sticky bar asks for a quote rather than a call: a
+              visitor in another country is not about to dial an Indian number from an advert.
+              It scrolls to the form (`#quote`), which the page's own quote buttons also do, so
+              the click is counted as the same quote-button click.
+            */
+            <li className="flex-1">
+              <a href="#quote" className="flex h-11 items-center justify-center rounded-(--radius-md) bg-accent-700 text-[16.5px] font-semibold text-white">
+                Get a quote
+              </a>
+            </li>
+          ) : tel ? (
             <li className="flex-1">
               <a href={tel} data-product={product} className="flex h-11 items-center justify-center gap-2 rounded-(--radius-md) bg-accent-700 text-[16.5px] font-semibold text-white">
                 <PhoneIcon />
