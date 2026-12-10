@@ -15,3 +15,22 @@ describe("Windows 11 Pro article prices", () => {
     expect(fixWindowsPrices(ok)).toBe(ok);
   });
 });
+
+import { renderToStaticMarkup } from "react-dom/server";
+import { createElement } from "react";
+
+import { GuidePriceBlock } from "@/components/catalogue/product-guide";
+
+describe("the price block on a one-time licence", () => {
+  const upgrade = { termMonths: null, licenceType: "VOLUME", name: "Per device, perpetual upgrade", listPriceMinor: 1_420_000, salePriceMinor: null, gstRatePercent: 18 };
+  const full = { ...upgrade, name: "Windows 11 Pro, full licence", listPriceMinor: 0 };
+
+  it("says Price, with the one-time price, not Price on request or a yearly row", () => {
+    const html = renderToStaticMarkup(createElement(GuidePriceBlock, { variants: [upgrade, full], productName: "Windows 11 Pro" }));
+    expect(html).toContain(">Price<");
+    expect(html).toContain("14,200");
+    expect(html).toContain("16,756");
+    expect(html).not.toContain("Price on request");
+    expect(html).not.toContain("Annual (1 year)");
+  });
+});
