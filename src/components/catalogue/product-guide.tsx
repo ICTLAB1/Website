@@ -21,6 +21,7 @@ import { resolvePriceTokens } from "@/lib/price-tokens";
 type Variant = {
   termMonths: number | null;
   licenceType?: string;
+  name?: string;
   listPriceMinor: number;
   salePriceMinor: number | null;
   gstRatePercent: number;
@@ -45,7 +46,7 @@ function variantForTerm(variants: Variant[], months: number): Variant | null {
 export function GuidePriceBlock({ variants, productName }: { variants: Variant[]; productName: string }) {
   // A perpetual licence is paid once: it has no yearly price to show, and no "per month" line.
   const pricedVariants = variants.filter((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) > 0);
-  const oneTime = pricedVariants.length === 1 && pricedVariants[0]!.termMonths == null && pricedVariants[0]!.licenceType === "PERPETUAL" ? pricedVariants[0]! : null;
+  const oneTime = pricedVariants.length === 1 && pricedVariants[0]!.termMonths == null && (pricedVariants[0]!.licenceType === "PERPETUAL" || /perpetual|one-time/i.test(pricedVariants[0]!.name ?? "")) ? pricedVariants[0]! : null;
   const rows = oneTime ? [] : TERMS.flatMap((term) => {
     const variant = variantForTerm(variants, term.months);
     return variant ? [{ term, variant }] : [];
