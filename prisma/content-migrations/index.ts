@@ -43,6 +43,7 @@ import { footerM365PriceList } from "./2026-12-footer-m365-price-list";
 import { resellerIndiaLinks } from "./2026-12-reseller-india-links";
 import { seqriteLogo } from "./2026-12-seqrite-logo";
 import { pagePurposes } from "./2026-12-page-purposes";
+import { windows11ProPrices } from "./2026-12-windows-11-pro-prices";
 import { competitorGuides } from "./2026-12-competitor-guides";
 import { competitorKeywordPages } from "./2026-12-competitor-keyword-pages";
 import { rankingLinks } from "./2026-12-ranking-links";
@@ -341,6 +342,7 @@ export const contentMigrations: ContentMigration[] = [
   resellerIndiaLinks,
   seqriteLogo,
   pagePurposes,
+  windows11ProPrices,
 ];
 
 export type { ContentMigration };

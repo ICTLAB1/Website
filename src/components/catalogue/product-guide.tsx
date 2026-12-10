@@ -20,6 +20,7 @@ import { resolvePriceTokens } from "@/lib/price-tokens";
 
 type Variant = {
   termMonths: number | null;
+  licenceType?: string;
   listPriceMinor: number;
   salePriceMinor: number | null;
   gstRatePercent: number;
@@ -42,7 +43,10 @@ function variantForTerm(variants: Variant[], months: number): Variant | null {
 }
 
 export function GuidePriceBlock({ variants, productName }: { variants: Variant[]; productName: string }) {
-  const rows = TERMS.flatMap((term) => {
+  // A perpetual licence is paid once: it has no yearly price to show, and no "per month" line.
+  const pricedVariants = variants.filter((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) > 0);
+  const oneTime = pricedVariants.length === 1 && pricedVariants[0]!.termMonths == null && pricedVariants[0]!.licenceType === "PERPETUAL" ? pricedVariants[0]! : null;
+  const rows = oneTime ? [] : TERMS.flatMap((term) => {
     const variant = variantForTerm(variants, term.months);
     return variant ? [{ term, variant }] : [];
   });
@@ -56,7 +60,23 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
       <h2 id="guide-price" className="text-[1.1rem] font-semibold text-graphite-900">
         {productName} price in India
       </h2>
-      {rows.length === 0 ? (
+      {oneTime ? (
+        (() => {
+          const exGst = effectivePriceMinor(oneTime.listPriceMinor, oneTime.salePriceMinor);
+          const gst = gstAmountMinor(exGst, oneTime.gstRatePercent);
+          return (
+            <>
+              <p className="mt-2 text-label font-semibold uppercase tracking-[0.1em] text-ink-500">Price</p>
+              <p className="mt-1 text-[1.4rem] font-bold text-graphite-900">
+                {formatMoney(exGst)} <span className="text-meta font-medium text-ink-600">per device, one-time, excluding GST</span>
+              </p>
+              <p className="mt-1 text-meta text-ink-600">
+                {formatMoney(exGst + gst)} including {oneTime.gstRatePercent}% GST.
+              </p>
+            </>
+          );
+        })()
+      ) : rows.length === 0 ? (
         <>
           <p className="mt-2 text-[17.5px] font-semibold text-graphite-900">Price on request</p>
           <p className="mt-1 text-meta text-ink-600">This product is quoted in writing, with a GST invoice on order.</p>
@@ -121,7 +141,7 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
         Prices are indicative and confirmed on a written quotation, which takes account of your quantity and licensing
         programme.
       </p>
-      {rows.length > 0 ? <PriceSourceNote className="mt-2 text-label leading-relaxed text-ink-500" /> : null}
+      {rows.length > 0 || oneTime ? <PriceSourceNote className="mt-2 text-label leading-relaxed text-ink-500" /> : null}
     </section>
   );
 }
