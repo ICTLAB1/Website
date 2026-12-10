@@ -81,13 +81,13 @@ export const POST_EDITS: PostEdit[] = [
     excerpt:
       "Adobe Creative Cloud price in India for a business: what the per-seat figure covers, what changes it and what GST adds. Genuine licences. Get a quote today.",
   },
-  // The three Microsoft 365 plan articles: each now explains its plan, and the product page owns the price.
+  // The three Microsoft 365 plan articles: Standard and Premium explain how to buy; Basic explains the plan, and the product page owns the price.
   {
     slug: "microsoft-365-business-standard-price-in-india",
     fromTitle: "Microsoft 365 Business Standard: three ways to buy it",
-    title: "Is Microsoft 365 Business Standard worth it? Features explained",
+    title: "Microsoft 365 Business Standard: How to Buy and License It",
     excerpt:
-      "Is Microsoft 365 Business Standard worth it? What the plan is for and the three ways to buy it. Supplied in India with a GST invoice. Get a quote today.",
+      "How to buy and license Microsoft 365 Business Standard: the three ways to buy it and how each commitment works. GST invoice supplied. Get a quote today.",
   },
   {
     slug: "microsoft-365-business-basic-price-in-india",
@@ -99,9 +99,9 @@ export const POST_EDITS: PostEdit[] = [
   {
     slug: "microsoft-365-business-premium-price-in-india",
     fromTitle: "Microsoft 365 Business Premium: how to pay across the year",
-    title: "Microsoft 365 Business Premium security features explained",
+    title: "Microsoft 365 Business Premium: How to Buy and Pay",
     excerpt:
-      "Microsoft 365 Business Premium for businesses that want built-in security, and the two ways to pay for it. Supplied in India with a GST invoice. Get a quote today.",
+      "How to buy Microsoft 365 Business Premium: the two ways to pay for the plan and how each commitment works. GST invoice supplied. Get a quote today.",
   },
 ];
 

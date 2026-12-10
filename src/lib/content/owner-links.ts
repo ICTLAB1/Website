@@ -20,7 +20,7 @@ export const OWNER_LINKS: Record<string, OwnerLink> = {
   "/blog/microsoft-365-business-standard-price-in-india": {
     href: "/products/microsoft-365-business-standard",
     phrase: "Microsoft 365 Business Standard price in India",
-    lead: "This guide looks at whether Business Standard is worth it and how it can be bought. For the cost per user, see",
+    lead: "This guide covers how to buy and license Business Standard. For the cost per user, see",
     tail: ".",
   },
   "/blog/microsoft-365-business-basic-price-in-india": {
@@ -32,7 +32,7 @@ export const OWNER_LINKS: Record<string, OwnerLink> = {
   "/blog/microsoft-365-business-premium-price-in-india": {
     href: "/products/microsoft-365-business-premium",
     phrase: "Microsoft 365 Business Premium price in India",
-    lead: "This guide looks at Business Premium and the two ways to pay for it. For the cost per user, see",
+    lead: "This guide covers how to buy Business Premium and the two ways to pay for it. For the cost per user, see",
     tail: ".",
   },
 

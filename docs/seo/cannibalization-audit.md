@@ -83,9 +83,9 @@ Two things stand out: for AutoCAD and Creative Cloud the page chosen as owner do
 | `/microsoft-365-price-list` | Microsoft 365 Price List India (2026) – All Plans | Microsoft 365 Price List – Every Plan We Sell |
 | `/microsoft-365` | Microsoft 365 India – Plans for Business & Home | Microsoft 365 Licensing from a CSP Partner |
 | `/products/microsoft-365-business-premium` | Microsoft 365 Premium – Price & Licence in India | Microsoft 365 Business Premium Price in India |
-| `/blog/microsoft-365-business-standard-price-in-india` | Microsoft 365 Business Standard: three ways to buy it | Is Microsoft 365 Business Standard worth it? Features explained |
+| `/blog/microsoft-365-business-standard-price-in-india` | Microsoft 365 Business Standard: three ways to buy it | Microsoft 365 Business Standard: How to Buy and License It |
 | `/blog/microsoft-365-business-basic-price-in-india` | Microsoft 365 Business Basic: is it the right plan? | Microsoft 365 Business Basic: what you get and limits |
-| `/blog/microsoft-365-business-premium-price-in-india` | Microsoft 365 Business Premium: how to pay across the year | Microsoft 365 Business Premium security features explained |
+| `/blog/microsoft-365-business-premium-price-in-india` | Microsoft 365 Business Premium: how to pay across the year | Microsoft 365 Business Premium: How to Buy and Pay |
 | `/blog/autocad-subscription-price-in-india` | AutoCAD subscription explained | AutoCAD Price in India: Subscription Plans Explained |
 | `/products/autocad` | AutoCAD Price in India 2026 – Buy Genuine Licence | AutoCAD 2026 Subscription – Get a Quote |
 | `/autocad` | Buy AutoCAD Licence \| AutoCAD Reseller in India | Buy AutoCAD Licence — Autodesk Reseller |
