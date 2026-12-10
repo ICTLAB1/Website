@@ -27,9 +27,9 @@ export function M365PlansLink({ className }: { className?: string }) {
     <p className={cn("text-[16.5px] leading-relaxed text-ink-700", className)}>
       Choosing between plans?{" "}
       <Link href={M365_PLANS_PATH} className="font-medium text-accent-700 underline underline-offset-2 hover:text-accent-800">
-        Microsoft 365 plans and prices
+        Compare Microsoft 365 Business plans
       </Link>{" "}
-      compares every plan with its price per user, what it includes and who it suits.
+      sets every plan side by side: what it includes, who it suits and the price per user.
     </p>
   );
 }

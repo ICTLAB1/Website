@@ -96,11 +96,11 @@ GUIDES["/price-list"]!.push("what-is-a-digital-licence");
 const TOPICS: Array<{ guides: string[]; pages: string[] }> = [
   {
     guides: ["microsoft-365-business-basic-price-in-india", "microsoft-365-business-standard-price-in-india", "microsoft-365-business-premium-price-in-india"],
-    pages: ["/microsoft", "/microsoft-365", "/microsoft-365/business-standard", "/microsoft-365/business-premium", "/services/microsoft-365", "/microsoft-partner-delhi", "/products/microsoft-365-business-basic", "/products/microsoft-365-business-standard", "/products/microsoft-365-business-premium"],
+    pages: ["/microsoft", "/microsoft-365", "/services/microsoft-365", "/microsoft-partner-delhi", "/products/microsoft-365-business-basic", "/products/microsoft-365-business-standard", "/products/microsoft-365-business-premium"],
   },
   {
     guides: ["microsoft-365-e3-vs-e5-for-indian-businesses", "microsoft-365-business-premium-security-you-already-own"],
-    pages: ["/microsoft-365-enterprise-plans-and-pricing", "/microsoft", "/microsoft-365/business-premium", "/services/microsoft-365", "/services/cybersecurity", "/products/microsoft-365-e3", "/products/microsoft-365-e5", "/products/microsoft-365-business-premium", "/solutions/security-compliance"],
+    pages: ["/microsoft-365-enterprise-plans-and-pricing", "/microsoft", "/services/microsoft-365", "/services/cybersecurity", "/products/microsoft-365-e3", "/products/microsoft-365-e5", "/products/microsoft-365-business-premium", "/solutions/security-compliance"],
   },
   {
     guides: ["microsoft-365-basic-vs-business-basic-vs-personal-vs-family", "what-is-microsoft-365-plans-apps-price-india"],

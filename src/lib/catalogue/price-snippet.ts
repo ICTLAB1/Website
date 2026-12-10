@@ -17,6 +17,19 @@ type SnippetProduct = {
   variants: { listPriceMinor: number; salePriceMinor: number | null; gstRatePercent: number; termMonths: number | null; seats: number; name: string }[];
 } & Parameters<typeof isQuoteOnly>[0];
 
+/** "₹1,07,000 /user/year + 18% GST", or "quote on request": the catalogue price as the snippet words it. */
+export function priceLabel(product: SnippetProduct): string {
+  const best = isQuoteOnly(product)
+    ? undefined
+    : product.variants
+        .map((variant) => ({ variant, price: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) }))
+        .filter((entry) => entry.price > 0)
+        .sort((a, b) => a.price - b.price)[0];
+  return best
+    ? `${formatMoney(best.price)}${isAnnualPerUser(best.variant) ? " /user/year" : ""} + ${best.variant.gstRatePercent}% GST`
+    : "quote on request";
+}
+
 export function priceSnippet(product: SnippetProduct, displayName: string, kind: "software" | "hardware", partner: boolean): string {
   const best = isQuoteOnly(product)
     ? undefined

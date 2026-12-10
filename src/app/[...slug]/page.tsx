@@ -1,9 +1,9 @@
 import { hreflangFor } from "@/lib/hreflang";
 import type { Metadata } from "next";
 
-import { CmsPage, MAIN_PAGE_FOR } from "@/lib/cms-route";
+import { CmsPage } from "@/lib/cms-route";
 import { getPage } from "@/lib/queries/pages";
-import { absoluteUrl, buildMetadata } from "@/lib/seo";
+import { buildMetadata } from "@/lib/seo";
 
 /**
  * CMS pages.
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     });
   }
 
-  const metadata = buildMetadata({
+  return buildMetadata({
     title: page.title,
     description: page.description,
     // Written to 150–160 characters for the plain product-name searches.
@@ -65,9 +65,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     keywords: page.keywords,
     languages: hreflangFor(`/${page.slug}`),
   });
-  // A landing page whose main page for the same search is a product page points its canonical there.
-  const main = MAIN_PAGE_FOR[page.slug];
-  return main ? { ...metadata, alternates: { ...metadata.alternates, canonical: absoluteUrl(main.href) } } : metadata;
 }
 
 export default async function CmsPageRoute({ params }: PageProps) {

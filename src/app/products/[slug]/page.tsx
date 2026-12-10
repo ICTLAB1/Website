@@ -34,7 +34,8 @@ import { effectivePriceMinor } from "@/lib/money";
 import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { productTitle } from "@/lib/seo-copy";
 import { currentPartnerLabel } from "@/lib/brand-partner";
-import { priceSnippet } from "@/lib/catalogue/price-snippet";
+import { OwnerLink } from "@/components/marketing/owner-link";
+import { priceLabel, priceSnippet } from "@/lib/catalogue/price-snippet";
 import { hreflangFor } from "@/lib/hreflang";
 import { brandHubPath } from "@/lib/brand-hubs";
 import { ConsumerPlanSections } from "@/components/catalogue/consumer-plan-sections";
@@ -91,6 +92,16 @@ type PageProps = { params: Promise<{ slug: string }> };
  * Autodesk Construction Cloud landing page is titled as a guide, so the product
  * page, which has the price, is titled for the price.
  */
+/**
+ * Product pages that are not the main page for their "price in India" search describe what the page is for.
+ * The price is still the catalogue's; the words around it say "subscription" and "buy" rather than "price in India".
+ */
+const PURPOSE_DESCRIPTIONS: Record<string, (price: string) => string> = {
+  autocad: (price) => `AutoCAD 2026 subscription from TechZoid: ${price}. Written quote, GST invoice, renewals handled. Get a quote today.`,
+  "adobe-creative-cloud-all-apps-teams": (price) =>
+    `Creative Cloud All Apps for Teams: ${price}. Buy the licence with a GST invoice and renewals handled by TechZoid.`,
+};
+
 const PRODUCT_TITLE_OVERRIDES: Record<string, string> = {
   "autodesk-construction-cloud": "Autodesk Construction Cloud – Price & Licence | TechZoid",
   "windows-server-2025-standard": "Windows Server 2025 Price in India – Standard | TechZoid",
@@ -143,7 +154,9 @@ export async function generateMetadata({
       : productTitle(name, kind),
     // The price in the snippet, from the catalogue: "<Product> price in India: ₹X /user/year + 18% GST. ..."
     finalDescription: true,
-    description: priceSnippet(
+    description: PURPOSE_DESCRIPTIONS[product.slug]
+      ? PURPOSE_DESCRIPTIONS[product.slug]!(priceLabel(product))
+      : priceSnippet(
       product,
       PRODUCT_GUIDES[product.slug]?.seoName ?? PRODUCT_GUIDES[product.slug]?.displayName ?? name,
       kind,
@@ -637,6 +650,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               {guide ? (guide.h1 ?? `${guide.seoName ?? guide.displayName} – Price in India`) : product.name}
             </h1>
           </div>
+          <OwnerLink path={`/products/${product.slug}`} className="mt-3 max-w-2xl" />
           {guide?.subheading ? (
             <p className="mt-2 max-w-2xl text-lead font-medium text-ink-600">{guide.subheading}</p>
           ) : null}

@@ -39,6 +39,16 @@ export function formatMoney(
   }).format(value);
 }
 
+/**
+ * Whether a page shows a struck-through list price and a "Save N%" badge.
+ *
+ * Off. A page that shows "₹10,690, Save 13%" in its price box while the rest of the page, the search snippet
+ * and the structured data say ₹9,200 + 18% GST reads as two prices, to Google and to a buyer. Every page now
+ * shows the one price in the product data. The list price stays in the data, so this can be turned back on
+ * for a product whose list price is a real, published one.
+ */
+export const SHOW_LIST_PRICE_DISCOUNTS = false;
+
 /** Effective unit price: the sale price when set and genuinely lower. */
 export function effectivePriceMinor(
   listPriceMinor: number,

@@ -165,7 +165,7 @@ export function M365ThreePlanTable({ rows, current }: { rows: Map<string, PlanRo
         </Link>
         , or see{" "}
         <Link href="/microsoft-365-business-plans-and-pricing" className="text-accent-700 underline underline-offset-2">
-          Microsoft 365 plans and prices
+          Compare Microsoft 365 Business plans
         </Link>{" "}
         for every plan we sell.
       </p>

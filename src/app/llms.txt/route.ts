@@ -61,7 +61,7 @@ export async function GET() {
     {
       heading: "Product price pages",
       links: [
-        { title: "AutoCAD price in India", path: "/products/autocad", note: "Annual subscription per user, excluding GST." },
+        { title: "AutoCAD 2026 subscription: get a quote", path: "/products/autocad", note: "Annual subscription per user, excluding GST." },
         { title: "AutoCAD LT price in India", path: "/products/autocad-lt", note: "The 2D drafting subscription." },
         { title: "Revit price in India", path: "/products/revit", note: "BIM modelling subscription." },
         { title: "Microsoft 365 Business Basic price", path: "/products/microsoft-365-business-basic" },

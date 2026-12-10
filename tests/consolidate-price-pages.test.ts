@@ -41,9 +41,15 @@ describe("the six price-search product pages", () => {
   it.each(PRICE_PAGES)("%s: price title, 'price in India' H1, six FAQs, only its own", (slug) => {
     const guide = PRODUCT_GUIDES[slug]!;
     // Titles end "Price in India"; the Microsoft 365 plan pages drop the year so the title stays the plan name plus the search.
-    expect(guide.seoTitle).toMatch(/Price in India/);
+    // AutoCAD's "price in India" search is owned by the guide, so its product page is titled for the quote instead.
+    if (slug === "autocad") {
+      expect(guide.seoTitle).toBe("AutoCAD 2026 Subscription – Get a Quote | TechZoid");
+      expect(guide.h1).toBe("AutoCAD 2026 subscription: get a quote");
+    } else {
+      expect(guide.seoTitle).toMatch(/Price in India/);
+      expect(guide.h1).toMatch(/price in India$/);
+    }
     expect(guide.seoTitle!.length).toBeLessThanOrEqual(60);
-    expect(guide.h1).toMatch(/price in India$/);
     expect(guide.faqs).toHaveLength(6);
     expect(guide.ownFaqsOnly).toBe(true);
     expect(guide.faqs.map((faq) => faq.question)).toContain("Can I pay monthly?");

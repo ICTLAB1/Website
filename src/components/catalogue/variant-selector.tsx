@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AddToEnquiryButton } from "@/components/enquiry/add-to-enquiry-button";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { discountPercent, effectivePriceMinor, formatMoney, formatTerm, gstAmountMinor } from "@/lib/money";
+import { SHOW_LIST_PRICE_DISCOUNTS, discountPercent, effectivePriceMinor, formatMoney, formatTerm, gstAmountMinor } from "@/lib/money";
 import {
   showInclusive,
   annualPriceParts,
@@ -70,7 +70,7 @@ export function VariantSelector({
     statesTaxSeparately(display) && isAnnualPerUser(selected)
       ? annualPriceParts(unitPrice, selected.currency, seatUnit(brandName.toLowerCase()))
       : null;
-  const saving = discountPercent(selected.listPriceMinor, selected.salePriceMinor);
+  const saving = SHOW_LIST_PRICE_DISCOUNTS ? discountPercent(selected.listPriceMinor, selected.salePriceMinor) : null;
   /*
    * A restricted price cannot be bought here.
    *

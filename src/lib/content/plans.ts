@@ -36,11 +36,11 @@ export const PLANS_UPDATED = "2026-12-09";
 export const PLANS_PAGES: Record<string, PlansPage> = {
   "microsoft-365-business-plans-and-pricing": {
     slug: "microsoft-365-business-plans-and-pricing",
-    title: "Microsoft 365 Plans & Prices in India (2026) | TechZoid",
+    title: "Compare Microsoft 365 Business Plans | TechZoid",
     description:
-      "Compare every Microsoft 365 plan we sell in India: Business Basic, Standard, Premium, Apps, E3, E5 and Copilot. Prices per user excl. and incl. GST.",
-    h1: "Microsoft 365 plans and prices in India",
-    breadcrumb: "Microsoft 365 plans and prices",
+      "Compare Microsoft 365 Business Basic, Standard and Premium, and the other plans we sell, side by side: apps, email, Teams, OneDrive, user limit and who each suits.",
+    h1: "Compare Microsoft 365 Business plans",
+    breadcrumb: "Compare Microsoft 365 Business plans",
     intro:
       "Microsoft 365 plans differ in three ways: whether people get the installed Office apps, how much device management and security is built in, and how many users the plan allows. The table below sets every plan we sell side by side, with the price from our catalogue. Prices are per user, excluding GST, and are indicative until a written quotation confirms them.",
     groups: [
@@ -144,11 +144,11 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
   },
   "adobe-plans-and-pricing": {
     slug: "adobe-plans-and-pricing",
-    title: "Adobe Creative Cloud and Acrobat Plans and Pricing in India | TechZoid",
+    title: "Compare Adobe Plans for Business | TechZoid",
     description:
-      "Adobe Creative Cloud, single-app and Acrobat plans for teams, with prices excluding GST and a GST invoice. Named-user licences. Get a quote today.",
-    h1: "Adobe Plans and Pricing",
-    breadcrumb: "Adobe plans and pricing",
+      "Compare Adobe Creative Cloud, single-app and Acrobat plans for business teams: named-user licences, what each plan covers and which to choose. Get a quote today.",
+    h1: "Compare Adobe plans for business",
+    breadcrumb: "Compare Adobe plans for business",
     intro:
       "Adobe's business subscriptions are licensed per named user. The prices below are per user, excluding GST, taken from our catalogue, and are indicative until a written quotation confirms them. Where a plan shows no price, ask for today's price.",
     groups: [

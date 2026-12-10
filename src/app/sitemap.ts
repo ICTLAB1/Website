@@ -33,6 +33,9 @@ export const dynamic = "force-dynamic";
 
 const EXCLUDED = new Set(["/search", "/enquiry", "/track-order"]);
 
+/** Pages that now redirect permanently (see `redirects()` in next.config.ts): a redirect does not belong in a sitemap. */
+const REDIRECTED = new Set(["/microsoft-365/business-standard", "/microsoft-365/business-premium"]);
+
 /** The catalogue rows the sitemap needs, cached under the tags that own them. */
 const getSitemapRows = cached(
   async () => {
@@ -113,6 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const add = (entry: MetadataRoute.Sitemap[number]) => {
     const existing = bySitemapUrl.get(entry.url);
     const path = entry.url.slice(base.length) || "/";
+    if (REDIRECTED.has(path)) return;
     const languages = hreflangFor(path);
     bySitemapUrl.set(entry.url, {
       ...entry,

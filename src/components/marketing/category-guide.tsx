@@ -32,7 +32,7 @@ import { formatDate } from "@/lib/utils";
  */
 /** The price pages a category page points at by their price-search names. */
 const PRICE_ANCHORS: Array<{ slug: string; label: string }> = [
-  { slug: "autocad", label: "AutoCAD price in India" },
+  { slug: "autocad", label: "AutoCAD 2026 subscription quote" },
   { slug: "autocad-lt", label: "AutoCAD LT price in India" },
   { slug: "revit", label: "Revit price in India" },
 ];

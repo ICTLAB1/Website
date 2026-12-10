@@ -5,7 +5,7 @@ import Link from "next/link";
 import { RevealGroup } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { AddToEnquiryButton } from "@/components/enquiry/add-to-enquiry-button";
-import { discountPercent, effectivePriceMinor, formatTerm } from "@/lib/money";
+import { SHOW_LIST_PRICE_DISCOUNTS, discountPercent, effectivePriceMinor, formatTerm } from "@/lib/money";
 import {
   annualPriceParts,
   isAnnualPerUser,
@@ -70,9 +70,10 @@ export function ProductCard({
   const price = variant
     ? effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor)
     : 0;
-  const saving = variant
-    ? discountPercent(variant.listPriceMinor, variant.salePriceMinor)
-    : null;
+  const saving =
+    SHOW_LIST_PRICE_DISCOUNTS && variant
+      ? discountPercent(variant.listPriceMinor, variant.salePriceMinor)
+      : null;
   const hardware = isHardware(product);
   const hardwarePhoto = resolveProductPhoto(product);
 

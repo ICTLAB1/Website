@@ -17,7 +17,7 @@
   },
   {
    "heading": "Where Microsoft 365 already helps",
-   "markdown": "Many organisations already own part of this without knowing it. Microsoft 365 Business Premium includes Entra ID P1 and Intune, so conditional access and device management are available once they are switched on and configured. Larger Microsoft 365 plans include more. Check what your current licences contain before buying separate products. See [Microsoft 365 Business Premium](/microsoft-365/business-premium) and our overview of [Microsoft 365 plans and prices](/microsoft-365)."
+   "markdown": "Many organisations already own part of this without knowing it. Microsoft 365 Business Premium includes Entra ID P1 and Intune, so conditional access and device management are available once they are switched on and configured. Larger Microsoft 365 plans include more. Check what your current licences contain before buying separate products. See [Microsoft 365 Business Premium](/products/microsoft-365-business-premium) and our overview of [Microsoft 365 plans and prices](/microsoft-365)."
   },
   {
    "heading": "A sensible order to do it in",
@@ -99,7 +99,7 @@
    "label": "Firewall security in India"
   },
   {
-   "href": "/microsoft-365/business-premium",
+   "href": "/products/microsoft-365-business-premium",
    "label": "Microsoft 365 Business Premium"
   },
   {
