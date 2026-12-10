@@ -147,7 +147,7 @@ export function VariantSelector({
                   <span className="shrink-0 text-right text-meta font-semibold text-graphite-900">
                     {!quoteOnly && price > 0
                       ? showPrice(price, variant.gstRatePercent, display)
-                      : "On enquiry"}
+                      : "Price on request"}
                   </span>
                 </label>
               );
