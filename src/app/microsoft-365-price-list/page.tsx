@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { OwnerLink } from "@/components/marketing/owner-link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { loadPlanRows, lastChange, type PlanRow } from "@/lib/catalogue/plan-prices";
 import { formatMoney } from "@/lib/money";
@@ -14,9 +15,9 @@ import { formatDate } from "@/lib/utils";
  * product pages, and "Last updated" is the catalogue's own last change to these plans, not a date
  * typed here. A plan we list no price for says Get a quote.
  */
-const TITLE = "Microsoft 365 Price List India (2026) – All Plans | TechZoid";
+const TITLE = "Microsoft 365 Price List – Every Plan We Sell | TechZoid";
 const DESCRIPTION =
-  "Microsoft 365 price list for India: every plan we sell with its yearly price per user excluding and including 18% GST, and a link to buy or get a quote.";
+  "The Microsoft 365 price list: every plan we sell with its yearly price per user excluding and including 18% GST, and a link to buy or get a quote.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -67,11 +68,12 @@ export default async function Microsoft365PriceListPage() {
         ]}
       />
       <header className="max-w-3xl">
-        <h1 className="text-3xl leading-tight sm:text-[2.4rem]">Microsoft 365 price list for India</h1>
-        <p className="mt-4 text-[17.5px] leading-relaxed text-ink-700">
-          Every Microsoft 365 plan we sell, per user per year. To compare what the plans include, see{" "}
+        <h1 className="text-3xl leading-tight sm:text-[2.4rem]">Microsoft 365 price list: every plan we sell</h1>
+        <OwnerLink path="/microsoft-365-price-list" className="mt-4" />
+        <p className="mt-3 text-[17.5px] leading-relaxed text-ink-700">
+          Every plan below is shown per user per year. To compare what the plans include, see{" "}
           <Link href="/microsoft-365-business-plans-and-pricing" className="text-accent-700 underline underline-offset-2">
-            Microsoft 365 plans and prices
+            Compare Microsoft 365 Business plans
           </Link>
           .
         </p>

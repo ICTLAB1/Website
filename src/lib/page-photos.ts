@@ -165,8 +165,6 @@ export const PAGE_PHOTOS: Record<string, SitePhoto> = {
   "/microsoft-csp": PHOTOS.workplace,
   "/microsoft-office": PHOTOS.workplace,
   "/microsoft-office-ltsc": PHOTOS.workplace,
-  "/microsoft-365/business-standard": PHOTOS.workplace,
-  "/microsoft-365/business-premium": PHOTOS.workplace,
   "/windows-server": PHOTOS.datacentre,
   "/sql-server": PHOTOS.datacentre,
   "/adobe": PHOTOS.design,

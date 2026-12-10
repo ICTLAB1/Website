@@ -6,10 +6,10 @@ import { PLANS_PAGES } from "@/lib/content/plans";
 describe("the Microsoft 365 plans and prices page", () => {
   const page = PLANS_PAGES["microsoft-365-business-plans-and-pricing"]!;
 
-  it("has the title and H1 the brief gives, and a title under 60 characters", () => {
-    expect(page.title).toBe("Microsoft 365 Plans & Prices in India (2026) | TechZoid");
+  it("is titled as a comparison page, not as the price-in-India page, under 60 characters", () => {
+    expect(page.title).toBe("Compare Microsoft 365 Business Plans | TechZoid");
     expect(page.title.length).toBeLessThan(60);
-    expect(page.h1).toBe("Microsoft 365 plans and prices in India");
+    expect(page.h1).toBe("Compare Microsoft 365 Business plans");
   });
 
   it("has eight buyer questions and four 'which plan' sections", () => {

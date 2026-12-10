@@ -276,6 +276,24 @@ const nextConfig: NextConfig = {
       },
 
       /*
+       * The two Microsoft 365 landing pages that were copies of their product pages.
+       *
+       * `/microsoft-365/business-standard` and `/business-premium` answered the same search as the product page
+       * for the same plan, and their canonical already pointed at it. Google was shown two pages for one
+       * question. They now redirect (permanently) to the product page, which is the one that carries the price.
+       */
+      {
+        source: "/microsoft-365/business-standard",
+        destination: "/products/microsoft-365-business-standard",
+        statusCode: 301,
+      },
+      {
+        source: "/microsoft-365/business-premium",
+        destination: "/products/microsoft-365-business-premium",
+        statusCode: 301,
+      },
+
+      /*
        * The Adobe products the channel price-list import added twice.
        *
        * `2026-10-adobe-withdraw-imported` archives the imported copy of each

@@ -30,7 +30,8 @@ describe("pages written for the plain product name", () => {
   it.each(PLAIN_NAME_PRODUCTS.map((guide) => [guide.slug, guide] as const))("%s: title, description and headings are in range", (_slug, guide) => {
     expect(guide.seoTitle, "seoTitle").toBeTruthy();
     expect(guide.seoTitle!.length).toBeLessThanOrEqual(60);
-    expect(guide.seoTitle).toMatch(/India/);
+    // These two product pages are titled for what they do, because a guide owns their "price in India" search.
+    if (!["autocad", "adobe-creative-cloud-all-apps-teams"].includes(guide.slug)) expect(guide.seoTitle).toMatch(/India/);
     expect(guide.seoDescription, "seoDescription").toBeTruthy();
     expect(guide.seoDescription!.length).toBeGreaterThanOrEqual(150);
     expect(guide.seoDescription!.length).toBeLessThanOrEqual(160);

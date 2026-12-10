@@ -21,8 +21,9 @@ import { BrandShelf } from "@/components/marketing/brand-shelf";
 import { DocumentDates } from "@/components/marketing/document-dates";
 import { getPage } from "@/lib/queries/pages";
 import { resolveBlocks } from "@/lib/blocks/resolve";
-import { absoluteUrl, buildMetadata } from "@/lib/seo";
 import { M365PlansLink } from "@/components/marketing/m365-plans-link";
+import { OwnerLink } from "@/components/marketing/owner-link";
+import { buildMetadata } from "@/lib/seo";
 import { RESELLER_PAGE_FOR } from "@/lib/content/reseller-india";
 
 /** The UAE page that counterparts an India hub, so each is linked in both directions. */
@@ -65,36 +66,14 @@ export async function cmsMetadata(
     });
   }
 
-  const metadata = buildMetadata({
+  return buildMetadata({
     title: page.title,
     description: page.description,
     path,
     keywords: page.keywords,
     languages: hreflangFor(path),
   });
-  // A landing page and a product page that answer the same search: the product page is the main one.
-  const main = MAIN_PAGE_FOR[slug];
-  return main ? { ...metadata, alternates: { ...metadata.alternates, canonical: absoluteUrl(main.href) } } : metadata;
 }
-
-/**
- * Pages whose main page for the same search is a product page.
- *
- * `/microsoft-365/business-standard` and the Business Standard product page both answer "Microsoft 365
- * Business Standard". Search Console (last three months) has the product page at about position 28 for it
- * and the landing page at about 46, so the product page is the one to keep ranking: the landing page's
- * canonical points to it, and the landing page opens with a link to it. The landing page stays at its address.
- */
-export const MAIN_PAGE_FOR: Record<string, { href: string; label: string }> = {
-  "microsoft-365/business-standard": {
-    href: "/products/microsoft-365-business-standard",
-    label: "Microsoft 365 Business Standard price in India",
-  },
-  "microsoft-365/business-premium": {
-    href: "/products/microsoft-365-business-premium",
-    label: "Microsoft 365 Business Premium price in India",
-  },
-};
 
 /**
  * Which CMS pages end with the enquiry form.
@@ -153,17 +132,6 @@ export async function CmsPage({ slug }: { slug: string }) {
           <Breadcrumb items={page.breadcrumb} />
         </div>
       ) : null}
-      {MAIN_PAGE_FOR[slug] ? (
-        <div className="container-page">
-          <p className="rounded-(--radius-md) border border-line bg-surface-muted px-4 py-3 text-[16.5px] text-ink-700">
-            Looking for the price? See{" "}
-            <Link href={MAIN_PAGE_FOR[slug]!.href} className="font-medium text-accent-700 underline underline-offset-2">
-              {MAIN_PAGE_FOR[slug]!.label}
-            </Link>
-            , with the plan&apos;s cost per user, what it includes and how to buy.
-          </p>
-        </div>
-      ) : null}
       <BlockRenderer
         blocks={page.blocks}
         resolved={resolved}
@@ -180,6 +148,7 @@ export async function CmsPage({ slug }: { slug: string }) {
         afterHero={
           <>
             <DocumentDates page={page} />
+            <OwnerLink path={`/${slug}`} className="container-page mt-6" />
             <AnswerBlock path={`/${slug}`} />
             <BrandShelf slug={slug} />
             {slug === "microsoft-365" ? <M365PlanPicker /> : null}

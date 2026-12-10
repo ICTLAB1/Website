@@ -4,7 +4,7 @@ import { BrandLogoFrame } from "@/components/catalogue/brand-logo-frame";
 import { RatingSummary } from "@/components/reviews/stars";
 import { productImageAlt } from "@/lib/catalogue/image-alt";
 import { isQuoteOnly } from "@/lib/catalogue/quote-only";
-import { discountPercent, effectivePriceMinor } from "@/lib/money";
+import { SHOW_LIST_PRICE_DISCOUNTS, discountPercent, effectivePriceMinor } from "@/lib/money";
 import {
   annualPriceParts,
   isAnnualPerUser,
@@ -41,7 +41,7 @@ export function ProductTile({
   const quoteOnly = isQuoteOnly(product);
   const unit = variant ? effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) : 0;
   const priced = !quoteOnly && variant != null && unit > 0;
-  const saving = priced && variant ? discountPercent(variant.listPriceMinor, variant.salePriceMinor) : null;
+  const saving = SHOW_LIST_PRICE_DISCOUNTS && priced && variant ? discountPercent(variant.listPriceMinor, variant.salePriceMinor) : null;
 
   let amount = "";
   let rest = "";

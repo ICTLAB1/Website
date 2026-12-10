@@ -2,6 +2,7 @@ import { AnswerBlock } from "@/components/marketing/answer-block";
 import { RelatedGuides } from "@/components/marketing/related-guides";
 import Link from "next/link";
 
+import { OwnerLink } from "@/components/marketing/owner-link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { FaqList } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
@@ -158,7 +159,8 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
           <p className="mt-3 text-meta text-ink-500">
             Last updated <time dateTime={PLANS_UPDATED}>{formatDate(new Date(PLANS_UPDATED))}</time>
           </p>
-          <p className="mt-5 text-[18.5px] leading-relaxed text-ink-700">{page.intro}</p>
+          <OwnerLink path={`/${page.slug}`} className="mt-5 text-[18.5px]" />
+          <p className="mt-4 text-[18.5px] leading-relaxed text-ink-700">{page.intro}</p>
           <AnswerBlock path={`/${page.slug}`} inline />
           <div className="mt-6 flex flex-wrap gap-3">
             <ButtonLink href="/enquiry">Get a quotation</ButtonLink>

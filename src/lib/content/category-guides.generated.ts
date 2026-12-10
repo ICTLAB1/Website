@@ -1231,7 +1231,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       },
       {
         "heading": "Where DLP already exists in Microsoft 365",
-        "markdown": "Microsoft 365 includes data loss prevention through its compliance tools, and the capability depends on the plan. In general terms:\n\n- **Microsoft 365 Business Premium** includes DLP for email and for documents stored in Microsoft's cloud services, together with the device management and identity controls that support it.\n- **Microsoft 365 E3** includes DLP across those services, with more compliance tools than the business plans, and no limit on the number of users.\n- **Microsoft 365 E5** adds more, including DLP on endpoints, so that rules can apply to what is done on a laptop, as well as more advanced compliance and insider-risk tools.\n\nThe exact list changes, so check Microsoft's current plan comparison for the capability you need. We can compare your current licences against your requirement before you buy anything extra. See [Microsoft 365 Business Premium](/microsoft-365/business-premium) for the plan most small and mid-sized organisations compare first."
+        "markdown": "Microsoft 365 includes data loss prevention through its compliance tools, and the capability depends on the plan. In general terms:\n\n- **Microsoft 365 Business Premium** includes DLP for email and for documents stored in Microsoft's cloud services, together with the device management and identity controls that support it.\n- **Microsoft 365 E3** includes DLP across those services, with more compliance tools than the business plans, and no limit on the number of users.\n- **Microsoft 365 E5** adds more, including DLP on endpoints, so that rules can apply to what is done on a laptop, as well as more advanced compliance and insider-risk tools.\n\nThe exact list changes, so check Microsoft's current plan comparison for the capability you need. We can compare your current licences against your requirement before you buy anything extra. See [Microsoft 365 Business Premium](/products/microsoft-365-business-premium) for the plan most small and mid-sized organisations compare first."
       },
       {
         "heading": "DLP in email security and on firewalls",
@@ -2037,7 +2037,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       },
       {
         "heading": "Where Microsoft 365 already helps",
-        "markdown": "Many organisations already own part of this without knowing it. Microsoft 365 Business Premium includes Entra ID P1 and Intune, so conditional access and device management are available once they are switched on and configured. Larger Microsoft 365 plans include more. Check what your current licences contain before buying separate products. See [Microsoft 365 Business Premium](/microsoft-365/business-premium) and our overview of [Microsoft 365 plans and prices](/microsoft-365)."
+        "markdown": "Many organisations already own part of this without knowing it. Microsoft 365 Business Premium includes Entra ID P1 and Intune, so conditional access and device management are available once they are switched on and configured. Larger Microsoft 365 plans include more. Check what your current licences contain before buying separate products. See [Microsoft 365 Business Premium](/products/microsoft-365-business-premium) and our overview of [Microsoft 365 plans and prices](/microsoft-365)."
       },
       {
         "heading": "A sensible order to do it in",
@@ -2119,7 +2119,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "Firewall security in India"
       },
       {
-        "href": "/microsoft-365/business-premium",
+        "href": "/products/microsoft-365-business-premium",
         "label": "Microsoft 365 Business Premium"
       },
       {

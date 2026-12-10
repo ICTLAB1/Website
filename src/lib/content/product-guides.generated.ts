@@ -194,10 +194,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "slug": "adobe-creative-cloud-all-apps-teams",
     "displayName": "Adobe Creative Cloud All Apps for Teams",
     "seoName": "Adobe Creative Cloud for Teams",
-    "seoTitle": "Adobe Creative Cloud Price India – Subscription | TechZoid",
+    "seoTitle": "Creative Cloud All Apps for Teams – Buy Licence | TechZoid",
     "seoDescription": "Adobe Creative Cloud subscription for teams in India: annual price per seat excl. GST, how the membership and plans work, GST invoice and same-day quote.",
-    "h1": "Adobe Creative Cloud All Apps for Teams price in India",
-    "subheading": "Price and licence options in India, with a GST invoice",
+    "h1": "Creative Cloud All Apps for Teams: buy a licence",
+    "subheading": "Buy the licence with a GST invoice",
     "whatIs": "Adobe Creative Cloud is Adobe's subscription for its creative applications, including Photoshop for images, Illustrator for vector artwork, InDesign for page layout, Premiere Pro and After Effects for video, Lightroom for photographs and Acrobat Pro for PDFs.\n\nThe All Apps plan gives each person the full set. The Teams edition is the business version: an admin console, seats you can reassign when staff change and one renewal date, instead of separate individual subscriptions for each person.",
     "features": [
       "Photoshop, Illustrator and InDesign for image, vector and layout work",
@@ -849,10 +849,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "autocad": {
     "slug": "autocad",
     "displayName": "AutoCAD",
-    "seoTitle": "AutoCAD Price in India 2026 – Buy Genuine Licence | TechZoid",
-    "seoDescription": "AutoCAD price in India: yearly and monthly cost per user excluding and including 18% GST, what the subscription includes and how to get a written quote.",
-    "h1": "AutoCAD price in India",
-    "subheading": "Yearly and monthly price per user, excluding and including GST",
+    "seoTitle": "AutoCAD 2026 Subscription – Get a Quote | TechZoid",
+    "seoDescription": "AutoCAD 2026 subscription: yearly and monthly cost per user excluding and including 18% GST, what it includes and how to get a written quote from TechZoid.",
+    "h1": "AutoCAD 2026 subscription: get a quote",
+    "subheading": "Written quote, GST invoice and renewals handled",
     "whatIs": "AutoCAD is Autodesk's computer-aided design (CAD) software. Engineers, architects, designers and draughtspeople use it to draw plans, sections, details and layouts, and to save them as DWG files, the drawing format most of the building and engineering industry exchanges.\n\nFull AutoCAD does 2D drafting and also 3D design. It adds industry toolsets for architecture, mechanical, electrical, MEP, mapping, plant design and raster images, and it can be customised and automated for repeat production work. AutoCAD LT is the lighter 2D-only product.",
     "features": [
       "2D drafting, dimensioning and annotation",
@@ -1946,9 +1946,9 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "microsoft-365-business-premium": {
     "slug": "microsoft-365-business-premium",
     "displayName": "Microsoft 365 Business Premium",
-    "seoTitle": "Microsoft 365 Premium – Price & Licence in India | TechZoid",
+    "seoTitle": "Microsoft 365 Business Premium Price in India | TechZoid",
     "seoDescription": "Microsoft 365 Business Premium adds device management and security to desktop Office apps. See the licence price in India, with a GST invoice or quotation.",
-    "h1": "Microsoft 365 Business Premium Plan",
+    "h1": "Microsoft 365 Business Premium price in India",
     "subheading": "Price and licence options in India, with a GST invoice",
     "whatIs": "Microsoft 365 Business Premium is the top plan in the Business range. It has the same applications and services as Business Standard: desktop Office apps, business email, Teams, SharePoint and 1 TB of OneDrive per user.\n\nWhat it adds is control. Intune manages and can remotely wipe devices, Entra ID P1 adds conditional access, Defender for Office 365 checks attachments and links, and Azure Information Protection labels documents. It suits organisations of up to 300 seats that want to manage laptops and protect data without buying separate tools.",
     "features": [
