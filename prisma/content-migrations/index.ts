@@ -44,6 +44,7 @@ import { resellerIndiaLinks } from "./2026-12-reseller-india-links";
 import { seqriteLogo } from "./2026-12-seqrite-logo";
 import { pagePurposes } from "./2026-12-page-purposes";
 import { windows11ProPrices } from "./2026-12-windows-11-pro-prices";
+import { windows11ProFullQuote } from "./2026-12-windows-11-pro-full-quote";
 import { competitorGuides } from "./2026-12-competitor-guides";
 import { competitorKeywordPages } from "./2026-12-competitor-keyword-pages";
 import { rankingLinks } from "./2026-12-ranking-links";
@@ -343,6 +344,7 @@ export const contentMigrations: ContentMigration[] = [
   seqriteLogo,
   pagePurposes,
   windows11ProPrices,
+  windows11ProFullQuote,
 ];
 
 export type { ContentMigration };
