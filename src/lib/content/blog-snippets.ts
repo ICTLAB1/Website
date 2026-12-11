@@ -101,7 +101,7 @@ export async function blogSnippet(slug: string): Promise<{ description: string; 
   }
   const credential = credentialFor(products[0]!.brand);
   return {
-    description: composeSnippet(entry.lead(prices), credential, null),
+    description: composeSnippet(entry.lead(prices), credential, "Genuine licences, supplied in India."),
     ...(entry.titles ? { title: entry.titles(prices).find((t) => t.length <= 60) ?? entry.titles(prices).at(-1)! } : {}),
   };
 }

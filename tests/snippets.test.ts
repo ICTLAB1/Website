@@ -14,6 +14,20 @@ import { SEO_POSTS } from "../prisma/content-migrations/seo-posts.generated";
 const variant = (list: number, term: number | null = 12) => ({ listPriceMinor: list, salePriceMinor: null, gstRatePercent: 18, termMonths: term, seats: 1, name: "Annual commitment, billed yearly" });
 const priced = (name: string, list: number) => ({ name, variants: [variant(list)] }) as never;
 
+import { credentialFor } from "@/lib/catalogue/price-snippet";
+
+describe("the credential in the trust line", () => {
+  const confirmed = { partnerPublic: true, partnerConfirmedAt: new Date() };
+  it("names the brand when the stored label does not", () => {
+    expect(credentialFor({ slug: "microsoft", name: "Microsoft", partnerLabel: "Solutions Partner", ...confirmed })).toBe("Microsoft Solutions Partner");
+    expect(credentialFor({ slug: "adobe", name: "Adobe", partnerLabel: "Adobe Certified Reseller", ...confirmed })).toBe("Adobe Certified Reseller");
+  });
+  it("is plain 'Autodesk reseller' for Autodesk and nothing for a brand with no designation", () => {
+    expect(credentialFor({ slug: "autodesk", name: "Autodesk" })).toBe("Autodesk reseller");
+    expect(credentialFor({ slug: "zoho", name: "Zoho" })).toBeNull();
+  });
+});
+
 describe("every meta description is 120 to 160 characters and every title at most 60", () => {
   it("product descriptions, for names of any length, with and without a price or a partner", () => {
     const names = ["AutoCAD", "Microsoft 365 Business Standard", "Cisco Catalyst IR1800 Rugged Series Routers", "Microsoft Defender for Office 365 Plan 1", "Windows Server 2025 Remote Desktop Services Device CAL"];
@@ -47,7 +61,7 @@ describe("every meta description is 120 to 160 characters and every title at mos
   it("blog snippets: each lead plus its tail fits for realistic prices", () => {
     const price = { full: "₹1,07,000 /user/year + 18% GST", amount: "₹1,07,000" };
     for (const [slug, entry] of Object.entries(BLOG_SNIPPETS)) {
-      const text = composeSnippet(entry.lead(entry.products.map(() => price)), "Microsoft Solutions Partner", null);
+      const text = composeSnippet(entry.lead(entry.products.map(() => price)), null, "Genuine licences, supplied in India.");
       expect(text.length, slug).toBeGreaterThanOrEqual(120);
       expect(text.length, slug).toBeLessThanOrEqual(160);
       for (const title of entry.titles?.(entry.products.map(() => price)) ?? []) expect(fitTitle(title).length, title).toBeLessThanOrEqual(60);
