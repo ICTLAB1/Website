@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { isHeldBackFromSearch } from "@/lib/content/index-readiness";
+import { ProductDepthSection } from "@/components/catalogue/product-depth";
+import { PRODUCT_DEPTH, buyLine } from "@/lib/content/product-depth";
 import { RelatedGuides } from "@/components/marketing/related-guides";
 import { BrandLogoFrame } from "@/components/catalogue/brand-logo-frame";
 import { isWideLogo } from "@/lib/product-logos";
@@ -180,6 +183,8 @@ export async function generateMetadata({
           credentialFor(product.brand),
         ),
     path: `/products/${product.slug}`,
+    // Model-name pages with no stored specification ask not to be indexed yet (see index-readiness.ts).
+    noIndex: isHeldBackFromSearch(product.slug) ? "thin" : undefined,
     languages: hreflangFor(`/products/${product.slug}`),
     keywords: [...product.keywords, product.brand.name, product.name],
   });
@@ -219,7 +224,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
     product.id,
     product.categoryId,
     product.brandId,
-    4,
+    6,
   );
   const config = await getSiteConfig();
   // The publisher's programme badge, only while the brand record may state it.
@@ -1195,6 +1200,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
           categoryLink={categoryLink}
           brandLink={{ href: brandHubPath(product.brand.slug), label: `${product.brand.name} reseller in India` }}
           related={guideRelated.map((item) => ({ slug: item.slug, name: item.name }))}
+        />
+      ) : null}
+
+      {PRODUCT_DEPTH[product.slug] ? (
+        <ProductDepthSection
+          name={product.name}
+          depth={PRODUCT_DEPTH[product.slug]!}
+          buyLine={buyLine(product.variants[0], priceLabel(product))}
         />
       ) : null}
 

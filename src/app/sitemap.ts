@@ -1,3 +1,4 @@
+import { isHeldBackFromSearch } from "@/lib/content/index-readiness";
 import { LOCAL_PAGES_UPDATED, LOCAL_PAGE_ROUTES } from "@/lib/content/local-pages";
 import { BRAND_GUIDES, GUIDES_UPDATED, GUIDE_ROUTES, PRODUCT_GUIDES } from "@/lib/content/guides";
 import type { MetadataRoute } from "next";
@@ -201,6 +202,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   for (const product of products) {
+    // Pages asked not to be indexed do not belong in the sitemap (see index-readiness.ts).
+    if (isHeldBackFromSearch(product.slug)) continue;
     add({
       url: `${base}/products/${product.slug}`,
       // A product with a written guide was revised on the guide's date at the earliest.
