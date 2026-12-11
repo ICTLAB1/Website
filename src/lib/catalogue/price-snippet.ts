@@ -105,6 +105,8 @@ export function priceTitle(phrase: string, product: SnippetProduct, year = 2026)
  */
 export function credentialFor(brand: (PartnerFields & { slug: string; name?: string }) | null | undefined): string | null {
   const label = currentPartnerLabel(brand);
+  // A bare "Partner" says nothing about what kind, so it is not printed in a search result ("Zoho Partner" is not a designation).
+  if (label && label.trim().toLowerCase() === "partner") return null;
   // The stored label can be just "Solutions Partner"; in a search result it needs the brand: "Microsoft Solutions Partner".
   if (label) return brand?.name && !label.toLowerCase().includes(brand.name.toLowerCase()) ? `${brand.name} ${label}` : label;
   return brand?.slug === "autodesk" ? "Autodesk reseller" : null;

@@ -25,6 +25,8 @@ describe("the credential in the trust line", () => {
   it("is plain 'Autodesk reseller' for Autodesk and nothing for a brand with no designation", () => {
     expect(credentialFor({ slug: "autodesk", name: "Autodesk" })).toBe("Autodesk reseller");
     expect(credentialFor({ slug: "zoho", name: "Zoho" })).toBeNull();
+    // A stored label that is only "Partner" is not printed: "Zoho Partner" names no designation.
+    expect(credentialFor({ slug: "zoho", name: "Zoho", partnerLabel: "Partner", ...confirmed })).toBeNull();
   });
 });
 
