@@ -23,7 +23,7 @@ import { getSiteConfig } from "@/lib/site-config";
  * way (see `GlobalEnquiryForm`).
  */
 
-const TITLE = "Microsoft, Adobe & Autodesk Licensing Worldwide | TechZoid Technologies";
+const TITLE = "Microsoft, Adobe & Autodesk Licensing Worldwide | TechZoid";
 const DESCRIPTION =
   "Genuine Microsoft, Adobe and Autodesk licences for businesses worldwide, with deployment and renewals from offices in India and the UAE. Get a quote.";
 
