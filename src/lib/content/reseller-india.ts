@@ -78,7 +78,7 @@ export const RESELLER_INDIA: Record<string, ResellerIndiaPage> = {
     brand: "microsoft",
     title: "Microsoft 365 Partner in India – CSP | TechZoid",
     description:
-      "Microsoft 365 partner in India: Business Basic, Standard, Premium, E3 and E5 supplied through CSP billing. Written quotes, GST invoice, renewals. All-India delivery.",
+      "Microsoft 365 partner in India: Business Basic, Standard, Premium, E3 and E5 supplied through CSP billing. Written quotes, GST invoice, renewals.",
     h1: "Microsoft 365 Partner in India",
     supplies:
       "TechZoid supplies Microsoft 365 plans (Business Basic, Standard and Premium, Apps for business, E3 and E5, and Copilot) through Microsoft's Cloud Solution Provider programme, with a written quotation, a GST invoice, set-up help and renewals tracked for you.",

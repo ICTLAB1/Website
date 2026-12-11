@@ -103,6 +103,9 @@ export function priceTitle(phrase: string, product: SnippetProduct, year = 2026)
  * (Microsoft Solutions Partner, Adobe Certified Reseller), and for Autodesk the plain "Autodesk reseller" the site
  * already uses everywhere. No designation for any other brand: the line is then "GST invoice · Delhi.".
  */
-export function credentialFor(brand: (PartnerFields & { slug: string }) | null | undefined): string | null {
-  return currentPartnerLabel(brand) ?? (brand?.slug === "autodesk" ? "Autodesk reseller" : null);
+export function credentialFor(brand: (PartnerFields & { slug: string; name?: string }) | null | undefined): string | null {
+  const label = currentPartnerLabel(brand);
+  // The stored label can be just "Solutions Partner"; in a search result it needs the brand: "Microsoft Solutions Partner".
+  if (label) return brand?.name && !label.toLowerCase().includes(brand.name.toLowerCase()) ? `${brand.name} ${label}` : label;
+  return brand?.slug === "autodesk" ? "Autodesk reseller" : null;
 }
