@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Fetches every URL in a site's sitemap and fails if two indexable pages share a <title>,
+ * Fetches every URL in a site's sitemap and fails if two indexable pages share a <title>, if a title is over 60
+ * characters or a description is outside 120-160,
  * if a sitemap URL redirects, or if a page's canonical points at a different page.
  *
  *   node scripts/check-duplicate-titles.mjs https://techzoidtechnologies.com
@@ -32,6 +33,9 @@ async function worker() {
     if (canonical && new URL(canonical, base).pathname.replace(/\/$/, "") !== new URL(url).pathname.replace(/\/$/, "")) {
       problems.push(`${url} has a canonical pointing at ${canonical}`);
     }
+    const description = decode(/<meta name="description" content="([^"]*)"/i.exec(html)?.[1] ?? "").trim();
+    if (title.length > 60) problems.push(`${url} has a title of ${title.length} characters (limit 60)`);
+    if (description.length < 120 || description.length > 160) problems.push(`${url} has a description of ${description.length} characters (should be 120-160)`);
     const list = titles.get(title) ?? [];
     list.push(url);
     titles.set(title, list);

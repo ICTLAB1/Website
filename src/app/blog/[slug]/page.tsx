@@ -16,6 +16,7 @@ import { Markdown } from "@/components/markdown";
 import { AnswerBlock } from "@/components/marketing/answer-block";
 import { CompareWith, WhyBuyTechZoid } from "@/components/marketing/page-upgrades";
 import { isM365Guide, M365PlansLink } from "@/components/marketing/m365-plans-link";
+import { blogSnippet } from "@/lib/content/blog-snippets";
 import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
 import { formatDate } from "@/lib/utils";
 
@@ -48,11 +49,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     });
   }
 
+  // Articles about a priced product get the product, its catalogue price, a trust line and an action.
+  const snippet = await blogSnippet(post.slug);
   return buildMetadata({
-    title: post.title,
-    description: post.excerpt,
-    // Written to 150–160 characters for the "what is Microsoft 365" searches (the merged article).
-    finalDescription: post.slug === "what-is-microsoft-365-plans-apps-price-india" && post.excerpt.length >= 150 && post.excerpt.length <= 160,
+    title: snippet?.title ?? post.title,
+    description: snippet?.description ?? post.excerpt,
+    finalDescription: Boolean(snippet),
     path: `/blog/${post.slug}`,
     type: "article",
     publishedTime: post.publishedAt,

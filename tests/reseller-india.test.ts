@@ -2,28 +2,30 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { RESELLER_INDIA } from "@/lib/content/reseller-india";
-import { priceSnippet, SNIPPET_MAX } from "@/lib/catalogue/price-snippet";
+import { priceSnippet, SNIPPET_MAX, SNIPPET_MIN } from "@/lib/catalogue/price-snippet";
 import { productQuickAnswer } from "@/components/marketing/product-quick-answer";
 
 const variant = (list: number) => ({ listPriceMinor: list, salePriceMinor: null, gstRatePercent: 18, termMonths: 12, seats: 1, name: "Annual commitment, billed yearly" });
 const base = { name: "AutoCAD", variants: [variant(2_400_000)] } as never;
 
 describe("price in the product meta description", () => {
-  it("follows the pattern and stays under 155 characters", () => {
-    const text = priceSnippet(base, "AutoCAD", "software", true);
-    expect(text.length).toBeLessThan(155);
+  it("answers first, then a trust line, then an action, within 140 to 155 characters", () => {
+    const text = priceSnippet(base, "AutoCAD", "software", "Autodesk Authorised Reseller");
+    expect(text.length).toBeGreaterThanOrEqual(SNIPPET_MIN);
+    expect(text.length).toBeLessThanOrEqual(SNIPPET_MAX);
     expect(text).toMatch(/^AutoCAD price in India: ₹[\d,]+ \/user\/year \+ 18% GST\./);
-    expect(text).toContain("authorised partner");
-    expect(text).toContain("Get a quote from TechZoid.");
-    expect(SNIPPET_MAX).toBeLessThan(155);
+    expect(text).toContain("Autodesk Authorised Reseller · GST invoice · Delhi.");
+    expect(text).toMatch(/Get a written quote today\.$/);
   });
-  it("leaves out 'authorised partner' where the site states no partner designation", () => {
-    expect(priceSnippet(base, "AutoCAD", "software", false)).not.toContain("authorised partner");
+  it("names no partner designation where the site states none", () => {
+    const text = priceSnippet(base, "AutoCAD", "software", null);
+    expect(text).toContain("GST invoice · Delhi.");
+    expect(text).not.toMatch(/Partner|Reseller/);
   });
-  it("says quote on request without a price, and shortens a long name instead of overflowing", () => {
-    const text = priceSnippet({ name: "x", variants: [] } as never, "Cisco Catalyst IR1800 Rugged Series Routers", "hardware", false);
-    expect(text).toContain("quote on request");
-    expect(text.length).toBeLessThan(155);
+  it("says price on request without a price, and shortens a long name instead of overflowing", () => {
+    const text = priceSnippet({ name: "x", variants: [] } as never, "Cisco Catalyst IR1800 Rugged Series Routers", "hardware", null);
+    expect(text).toContain("price on request");
+    expect(text.length).toBeLessThanOrEqual(SNIPPET_MAX);
   });
 });
 

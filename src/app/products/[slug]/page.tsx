@@ -33,9 +33,8 @@ import { getProductBySlug, getProductsBySlugs, getRelatedProducts } from "@/lib/
 import { effectivePriceMinor } from "@/lib/money";
 import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { productTitle } from "@/lib/seo-copy";
-import { currentPartnerLabel } from "@/lib/brand-partner";
 import { OwnerLink } from "@/components/marketing/owner-link";
-import { priceLabel, priceSnippet } from "@/lib/catalogue/price-snippet";
+import { composeSnippet, credentialFor, priceLabel, priceTitle, priceSnippet } from "@/lib/catalogue/price-snippet";
 import { hreflangFor } from "@/lib/hreflang";
 import { brandHubPath } from "@/lib/brand-hubs";
 import { ConsumerPlanSections } from "@/components/catalogue/consumer-plan-sections";
@@ -96,16 +95,32 @@ type PageProps = { params: Promise<{ slug: string }> };
  * Product pages that are not the main page for their "price in India" search describe what the page is for.
  * The price is still the catalogue's; the words around it say "subscription" and "buy" rather than "price in India".
  */
-const PURPOSE_DESCRIPTIONS: Record<string, (price: string) => string> = {
-  autocad: (price) => `AutoCAD 2026 subscription from TechZoid: ${price}. Written quote, GST invoice, renewals handled. Get a quote today.`,
-  "adobe-creative-cloud-all-apps-teams": (price) =>
-    `Creative Cloud All Apps for Teams: ${price}. Buy the licence with a GST invoice and renewals handled by TechZoid.`,
+const PURPOSE_LEADS: Record<string, (price: string) => string> = {
+  autocad: (price) => `AutoCAD 2026 subscription: ${price}.`,
+  "adobe-creative-cloud-all-apps-teams": (price) => `Creative Cloud All Apps for Teams: ${price}.`,
+};
+
+/**
+ * Pages whose title opens with the search phrase and then the stored price (or the year where it does not fit):
+ * "Windows Server 2025 Standard Price in India: ₹12,523 + GST | TechZoid". Only pages whose title was not changed in
+ * the cannibalization release (#151), which Google is still settling.
+ */
+const PRICE_TITLE_PHRASES: Record<string, string> = {
+  "windows-server-2025-standard": "Windows Server 2025 Standard",
+  "windows-server-2025-datacenter": "Windows Server 2025 Datacenter",
+  "windows-server-2025-essentials": "Windows Server 2025 Essentials",
+  "microsoft-office-ltsc-professional-plus-2024": "Office LTSC Professional Plus 2024",
+  "microsoft-office-ltsc-standard-2024": "Office LTSC Standard 2024",
+  "adobe-acrobat-pro-teams": "Adobe Acrobat Pro for Teams",
+  "adobe-acrobat-standard-teams": "Adobe Acrobat Standard for Teams",
+  "adobe-acrobat-studio": "Adobe Acrobat Studio",
+  "microsoft-365-personal": "Microsoft 365 Personal",
+  "microsoft-365-business-basic": "Microsoft 365 Business Basic",
+  "microsoft-365-business-standard": "Microsoft 365 Business Standard",
 };
 
 const PRODUCT_TITLE_OVERRIDES: Record<string, string> = {
   "autodesk-construction-cloud": "Autodesk Construction Cloud – Price & Licence | TechZoid",
-  "windows-server-2025-standard": "Windows Server 2025 Price in India – Standard | TechZoid",
-  "windows-server-2025-datacenter": "Windows Server 2025 Price in India – Datacenter | TechZoid",
   "visio-plan-1": "Visio Plan 1 vs Plan 2 – Price & Features India | TechZoid",
   "visio-plan-2": "Visio Plan 2 vs Plan 1 – Price & Features India | TechZoid",
   "autodesk-arnold": "Arnold Rendering License Options – India | TechZoid",
@@ -145,7 +160,9 @@ export async function generateMetadata({
      * was one pattern for the catalogue.
      */
     absoluteTitle: true,
-    title: PRODUCT_TITLE_OVERRIDES[product.slug]
+    title: PRICE_TITLE_PHRASES[product.slug]
+      ? priceTitle(PRICE_TITLE_PHRASES[product.slug]!, product)
+      : PRODUCT_TITLE_OVERRIDES[product.slug]
       ? PRODUCT_TITLE_OVERRIDES[product.slug]!
       : PRODUCT_GUIDES[product.slug]?.seoTitle
       ? PRODUCT_GUIDES[product.slug]!.seoTitle!
@@ -154,14 +171,14 @@ export async function generateMetadata({
       : productTitle(name, kind),
     // The price in the snippet, from the catalogue: "<Product> price in India: ₹X /user/year + 18% GST. ..."
     finalDescription: true,
-    description: PURPOSE_DESCRIPTIONS[product.slug]
-      ? PURPOSE_DESCRIPTIONS[product.slug]!(priceLabel(product))
+    description: PURPOSE_LEADS[product.slug]
+      ? composeSnippet(PURPOSE_LEADS[product.slug]!(priceLabel(product)), credentialFor(product.brand), "Renewals handled by TechZoid.")
       : priceSnippet(
-      product,
-      PRODUCT_GUIDES[product.slug]?.seoName ?? PRODUCT_GUIDES[product.slug]?.displayName ?? name,
-      kind,
-      Boolean(currentPartnerLabel(product.brand)),
-    ),
+          product,
+          PRODUCT_GUIDES[product.slug]?.seoName ?? PRODUCT_GUIDES[product.slug]?.displayName ?? name,
+          kind,
+          credentialFor(product.brand),
+        ),
     path: `/products/${product.slug}`,
     languages: hreflangFor(`/products/${product.slug}`),
     keywords: [...product.keywords, product.brand.name, product.name],
