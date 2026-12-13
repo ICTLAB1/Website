@@ -45,7 +45,7 @@ describe("product pages that are allowed into the index", () => {
 
 describe("model-name pages with nothing stored beyond a label", () => {
   it("are held back from search and so are not in the written-up set", () => {
-    expect(HELD_BACK_FROM_SEARCH.size).toBeGreaterThan(30);
+    expect(HELD_BACK_FROM_SEARCH.size).toBeGreaterThan(140);
     for (const slug of HELD_BACK_FROM_SEARCH) {
       expect(PRODUCT_DEPTH[slug], `${slug} is both held back and written up`).toBeUndefined();
       expect(isHeldBackFromSearch(slug)).toBe(true);
