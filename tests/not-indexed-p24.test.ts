@@ -29,9 +29,10 @@ describe("product pages that are allowed into the index", () => {
     }
   });
 
-  it("keep the publisher's address beside the facts", () => {
+  it("keep the source beside the facts: the publisher's address, or the catalogue build list", () => {
     for (const [slug, depth] of Object.entries(PRODUCT_DEPTH)) {
-      expect(depth.sourceUrl, slug).toMatch(/^https:\/\/[a-z.]*microsoft\.com\//);
+      if (depth.sourceUrl) expect(depth.sourceUrl, slug).toMatch(/^https:\/\/[a-z.-]+\.(microsoft|sonicwall|sophos)\.com\//);
+      else expect(depth.sourceNote, `${slug} has neither a source address nor a source note`).toMatch(/catalogue/i);
     }
   });
 
@@ -91,6 +92,9 @@ describe("buyLine", () => {
   it("states licence, term and price as the catalogue holds them", () => {
     expect(buyLine({ licenceType: "SUBSCRIPTION_ANNUAL", termMonths: 12 }, "price on request")).toBe(
       "a 1-year named-user subscription, quoted on request",
+    );
+    expect(buyLine({ licenceType: "HARDWARE", termMonths: null }, "price on request")).toBe(
+      "a configured-to-order build, quoted on request to your configuration and quantity",
     );
     expect(buyLine({ licenceType: "PERPETUAL", termMonths: null }, "₹100 + 18% GST")).toBe(
       "a one-time licence, listed at ₹100 + 18% GST",
