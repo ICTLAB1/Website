@@ -316,3 +316,11 @@ Found by the same measure (under 60 words of their own on the live page) and tre
 - `/products/fortinet-fortigate-rugged-70g`
 - `/products/fortinet-fortiswitch-rugged-108f`
 - `/products/fortinet-fortiswitch-rugged-216f`
+
+## Third round: the 7 remaining hardware pages and the 9 thin pages found by the second audit
+
+All 16 now have an "About" section in `src/lib/content/product-depth.ts`, with the source kept beside the text.
+
+- **From the build list in our own catalogue (8 HP pages):** HP 255 G10, HP 245 G10, HP 240R G10, HP 250R G10, HP Pro Small Form Factor 280 G9, HP ProDesk 2 Small Form Factor G1i, HP Pro 400 G9 Small Form Factor and HP ProDesk 2 Tower G1a. Every statement comes from the part-number list supplied by TechZoid (`prisma/seed-data/hardware/*.json`, checked 24 November 2026). The pages already showed this data in tables; the new text explains it.
+- **From the vendor's own pages (7 pages):** Defender for Business and Intune Plan 1 (Microsoft Learn), SonicWall SMA, SonicWave and Switch (sonicwall.com), Sophos Switch and Sophos XGS (sophos.com). Dynamics 365 Finance was already done in the first round.
+- **Nothing held back in this round:** every page had enough confirmed material.

@@ -69,11 +69,17 @@ export function ProductDepthSection({
         </Link>
       </p>
       <p className="mt-3 text-[13px] text-ink-500">
-        Product details paraphrased from{" "}
-        <a href={depth.sourceUrl} rel="noopener noreferrer" target="_blank" className="underline underline-offset-2">
-          the publisher&rsquo;s product page
-        </a>
-        .
+        {depth.sourceUrl ? (
+          <>
+            Product details paraphrased from{" "}
+            <a href={depth.sourceUrl} rel="noopener noreferrer" target="_blank" className="underline underline-offset-2">
+              the publisher&rsquo;s product page
+            </a>
+            .
+          </>
+        ) : (
+          "Build details taken from the build list held in our own catalogue."
+        )}
       </p>
     </section>
   );
