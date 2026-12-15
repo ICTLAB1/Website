@@ -108,3 +108,11 @@ describe("FAQs open and close", () => {
     expect(source).not.toMatch(/<h2[^>]*>\{qa\.q\}/);
   });
 });
+
+describe("Customer reviews block", () => {
+  it("renders nothing when a product has no reviews", async () => {
+    const { ReviewList } = await import("@/components/reviews/review-list");
+    expect(ReviewList({ reviews: [], summary: { average: null, count: 0, distribution: {} } as never })).toBeNull();
+    expect(readFileSync("src/components/reviews/review-list.tsx", "utf8")).not.toContain("No reviews for this yet");
+  });
+});
