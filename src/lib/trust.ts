@@ -19,3 +19,6 @@ export const GOOGLE_RATING = {
 export function googleRatingLabel(): string {
   return `${GOOGLE_RATING.rating.toFixed(1)}★ on Google, ${GOOGLE_RATING.reviews} reviews`;
 }
+
+/** The year the company was founded, as the owner stated it. It matches the year in the company registration number. */
+export const FOUNDED_YEAR = 2021;
