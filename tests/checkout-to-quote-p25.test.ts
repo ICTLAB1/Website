@@ -1,0 +1,102 @@
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+import { TESTIMONIALS, type Testimonial } from "@/data/testimonials";
+import { BUY_BUTTON_LABEL, ONLINE_CHECKOUT_ENABLED, buyHref, quoteHrefForBuyParams } from "@/lib/checkout";
+import { testimonialsFor } from "@/lib/testimonials";
+import { GOOGLE_RATING, googleRatingLabel } from "@/lib/trust";
+
+function sourceFiles(dir: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) sourceFiles(path, out);
+    else if (/\.(ts|tsx)$/.test(name)) out.push(path);
+  }
+  return out;
+}
+
+describe("online checkout is switched off in one place", () => {
+  it("is off, and the button says Get price & buy", () => {
+    expect(ONLINE_CHECKOUT_ENABLED).toBe(false);
+    expect(BUY_BUTTON_LABEL).toBe("Get price & buy");
+  });
+
+  it("no page or component shows the words 'Buy now' while it is off", () => {
+    const offenders: string[] = [];
+    for (const file of sourceFiles("src")) {
+      if (file.endsWith("src/lib/checkout.ts")) continue;
+      for (const [index, line] of readFileSync(file, "utf8").split("\n").entries()) {
+        const trimmed = line.trim();
+        const isComment = trimmed.startsWith("*") || trimmed.startsWith("//") || trimmed.startsWith("/*");
+        if (!isComment && /buy now/i.test(line)) offenders.push(`${file}:${index + 1}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("sends the product, SKU and quantity to the quote form", () => {
+    expect(buyHref("MS-365-BP")).toBe("/enquiry?sku=MS-365-BP");
+    expect(buyHref("MS-365-BP", 5)).toBe("/enquiry?sku=MS-365-BP&qty=5");
+    expect(buyHref("A B", 1)).toBe("/enquiry?sku=A+B");
+  });
+
+  it("goes to checkout only when it is switched on", () => {
+    expect(buyHref("X1", 3, true)).toMatch(/^\/buy\?sku=X1/);
+  });
+
+  it("keeps the visitor's choices when an old /buy link is opened", () => {
+    expect(quoteHrefForBuyParams({ sku: "X1", qty: "4" })).toBe("/enquiry?sku=X1&qty=4");
+    expect(quoteHrefForBuyParams({})).toBe("/enquiry");
+  });
+
+  it("the /buy page and the orders endpoint both honour the setting", () => {
+    expect(readFileSync("src/app/buy/page.tsx", "utf8")).toMatch(/if \(!ONLINE_CHECKOUT_ENABLED\) redirect\(/);
+    expect(readFileSync("src/app/api/orders/route.ts", "utf8")).toMatch(/!ONLINE_CHECKOUT_ENABLED/);
+  });
+});
+
+describe("What customers say", () => {
+  const sample: Testimonial = {
+    quote: "Sample words",
+    personName: "A Person",
+    jobTitle: "Role",
+    company: "Co",
+    city: "City",
+    productBought: "Product",
+    date: "2026-01-01",
+    permissionConfirmed: true,
+    productSlug: "autocad",
+    brandSlug: "autodesk",
+  };
+
+  it("ships with no quotes, so no page shows the block", () => {
+    expect(TESTIMONIALS).toEqual([]);
+    expect(testimonialsFor({ productSlug: "autocad", brandSlug: "autodesk" })).toEqual([]);
+  });
+
+  it("shows a quote only when permission is confirmed", () => {
+    expect(testimonialsFor({ brandSlug: "autodesk" }, [{ ...sample, permissionConfirmed: false }])).toEqual([]);
+    expect(testimonialsFor({ brandSlug: "autodesk" }, [sample])).toHaveLength(1);
+  });
+
+  it("matches by product or brand and not otherwise", () => {
+    expect(testimonialsFor({ productSlug: "autocad" }, [sample])).toHaveLength(1);
+    expect(testimonialsFor({ brandSlug: "adobe" }, [sample])).toEqual([]);
+    expect(testimonialsFor({ productSlug: "revit" }, [sample])).toEqual([]);
+  });
+
+  it("adds no Review or star-rating markup", () => {
+    for (const file of ["src/components/reviews/customer-say.tsx", "src/lib/testimonials.ts", "src/data/testimonials.ts"]) {
+      expect(readFileSync(file, "utf8")).not.toMatch(/"@type"|aggregateRating|ratingValue/);
+    }
+  });
+});
+
+describe("Google rating line", () => {
+  it("reads its numbers from the single setting and links to the Google reviews", () => {
+    expect(googleRatingLabel()).toContain(String(GOOGLE_RATING.rating));
+    expect(googleRatingLabel()).toContain(String(GOOGLE_RATING.reviews));
+    expect(GOOGLE_RATING.url).toMatch(/^https:\/\//);
+  });
+});

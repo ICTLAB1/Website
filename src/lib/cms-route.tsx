@@ -1,3 +1,4 @@
+import { CustomerSay } from "@/components/reviews/customer-say";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/marketing/related-guides";
 import { hreflangFor } from "@/lib/hreflang";
@@ -156,6 +157,11 @@ export async function CmsPage({ slug }: { slug: string }) {
           </>
         }
       />
+
+      {/* Real customer quotes, with permission, on the main Microsoft, Adobe and Autodesk pages. Nothing shows without one. */}
+      {["microsoft", "microsoft-365", "adobe", "autodesk"].includes(slug) ? (
+        <CustomerSay brandSlug={slug === "microsoft-365" ? "microsoft" : slug} className="container-page border-t border-line py-10" />
+      ) : null}
 
       {/* The company pages that say who the business is and what it is accredited for. */}
       {["about", "enterprise", "microsoft", "adobe", "autodesk"].includes(slug) ? <PartnerShowcase /> : null}

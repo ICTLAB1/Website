@@ -1,4 +1,5 @@
-import { REPLY_WITHIN_LABEL } from "@/lib/reply-time";
+import { REPLY_WITHIN_LABEL, WORKING_HOURS_LABEL } from "@/lib/reply-time";
+import { telHref, whatsappHref } from "@/lib/product-context";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -28,6 +29,8 @@ export default async function EnquirySubmittedPage({ searchParams }: PageProps) 
   const reference =
     raw && /^ENQ-\d{4}-[A-Z0-9]{6}$/.test(raw) ? raw : null;
   const config = await getSiteConfig();
+  const wa = whatsappHref(config.phone.sales, "my quote request", "/enquiry/submitted");
+  const phoneHref = telHref(config.phone.sales);
 
   return (
     <div className="container-page flex min-h-[60vh] items-center py-16">
@@ -51,8 +54,8 @@ export default async function EnquirySubmittedPage({ searchParams }: PageProps) 
         ) : null}
 
         <p className="mt-6 text-[16.5px] leading-relaxed text-ink-600">
-          Thank you. Our team is reviewing your requirement and will contact you within {REPLY_WITHIN_LABEL},
-          then follow with a written, itemised quotation. We have sent a confirmation to the email address you gave us
+          Thank you. Our team is reviewing your requirement and will reply within working hours ({WORKING_HOURS_LABEL}),
+          normally within {REPLY_WITHIN_LABEL}, with a written, itemised quotation. Nothing has been charged or ordered. We have sent a confirmation to the email address you gave us
           {reference ? " with this reference" : ""}.
         </p>
 
@@ -76,28 +79,21 @@ export default async function EnquirySubmittedPage({ searchParams }: PageProps) 
           </ol>
         </div>
 
-        {config.email.sales || config.phone.sales ? (
-          <p className="mt-6 text-[16px] text-ink-600">
-            Need it sooner? Contact us
-            {config.phone.sales ? (
-              <>
-                {" on "}
-                <a href={`tel:${config.phone.sales.replace(/\s/g, "")}`} className="font-medium text-accent-700 underline underline-offset-2">
-                  {config.phone.sales}
-                </a>
-              </>
-            ) : null}
-            {config.email.sales ? (
-              <>
-                {config.phone.sales ? " or " : " at "}
-                <a href={`mailto:${config.email.sales}`} className="font-medium text-accent-700 underline underline-offset-2">
-                  {config.email.sales}
-                </a>
-              </>
-            ) : null}
-            {reference ? " quoting your reference." : "."}
-          </p>
-        ) : null}
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {wa ? (
+            <ButtonLink href={wa} variant="outline">
+              Message us on WhatsApp
+            </ButtonLink>
+          ) : null}
+          {phoneHref && config.phone.sales ? (
+            <ButtonLink href={phoneHref} variant="outline">
+              Call {config.phone.sales}
+            </ButtonLink>
+          ) : null}
+        </div>
+        <p className="mt-3 text-[15px] text-ink-500">
+          Open {WORKING_HOURS_LABEL}.{reference ? " Please quote your reference." : ""}
+        </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/products">Continue browsing</ButtonLink>

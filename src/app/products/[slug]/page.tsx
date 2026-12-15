@@ -1248,7 +1248,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
         than after the invitation to go and look at something else.
       */}
       <ReviewList reviews={reviews} summary={rating} />
-      <CustomerSay productSlug={product.slug} className="container-page py-10" />
+      <CustomerSay productSlug={product.slug} brandSlug={product.brand.slug} className="container-page py-10" />
 
       {/*
         The same short form the landing pages end with, naming this product.

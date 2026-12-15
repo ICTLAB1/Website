@@ -11,6 +11,7 @@ import { beginPayment } from "@/lib/payments/service";
 import { directOrderSchema, fieldErrorsOf } from "@/lib/validation";
 import { recordAudit } from "@/lib/audit";
 import { logger } from "@/lib/logger";
+import { ONLINE_CHECKOUT_ENABLED } from "@/lib/checkout";
 
 /**
  * Direct purchase endpoint.
@@ -24,6 +25,11 @@ export const POST = withErrorHandling("orders.createDirect", async (request: Req
   if (csrfFailure) {
     logger.warn("order_csrf_rejected", { reason: csrfFailure });
     return jsonError("forbidden", "Your session has expired. Please reload the page and try again.");
+  }
+
+  // No online ordering while `ONLINE_CHECKOUT_ENABLED` is off; the visitor is pointed at the quote request.
+  if (!ONLINE_CHECKOUT_ENABLED) {
+    return jsonError("forbidden", "Online ordering is not open yet. Please request a quote and we will reply within working hours.");
   }
 
   const ip = ipFromRequest(request);

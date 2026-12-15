@@ -1,3 +1,4 @@
+import { BUY_BUTTON_LABEL, buyHref } from "@/lib/checkout";
 import { BrandLogoFrame } from "@/components/catalogue/brand-logo-frame";
 import { resolveProductPhoto } from "@/lib/representative-image";
 import { isDirectlyPurchasable } from "@/lib/catalogue/audience";
@@ -436,12 +437,12 @@ export function ProductCard({
                   <>
                     {" · "}
                     <Link
-                      href={`/buy?sku=${encodeURIComponent(variant!.sku)}`}
+                      href={buyHref(variant!.sku)}
                       rel="nofollow"
                       prefetch={false}
                       className="font-medium text-accent-700 underline underline-offset-2"
                     >
-                      Buy now
+                      {BUY_BUTTON_LABEL}
                     </Link>
                   </>
                 ) : null}

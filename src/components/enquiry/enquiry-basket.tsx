@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { AttributionFields } from "@/components/analytics/attribution-fields";
 import { attributionFromForm } from "@/lib/attribution";
-import { useBasket } from "@/components/enquiry/basket-provider";
+import { useBasket, type BasketLine } from "@/components/enquiry/basket-provider";
 import { RequirementForm } from "@/components/enquiry/requirement-form";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/form";
 import { CONVERSION_EVENTS } from "@/lib/analytics";
 import { pushConversion } from "@/lib/analytics-events";
-import { formatMoney } from "@/lib/money";
+import { formatMoney, gstAmountMinor } from "@/lib/money";
 import { postJson } from "@/lib/csrf-client";
 import { cn } from "@/lib/utils";
 
@@ -44,11 +44,28 @@ type FieldErrors = Record<string, string[]>;
 
 export function EnquiryBasket({
   prefill,
+  preset,
 }: {
   prefill: { contactName: string; contactEmail: string; companyName: string; phone: string };
+  /** The product, SKU and quantity a visitor chose with "Get price & buy", resolved on the server. */
+  preset?: { line: Omit<BasketLine, "quantity">; quantity: number } | null;
 }) {
-  const { lines, setQuantity, setNote, remove, clear, ready, totalQuantity } = useBasket();
+  const { lines, upsert, setQuantity, setNote, remove, clear, ready, totalQuantity } = useBasket();
   const router = useRouter();
+
+  /*
+   * "Get price & buy" arrives here with the choice in the address. It goes into the basket once, at the
+   * quantity the visitor chose, and the address is then cleaned so a refresh does not add it again.
+   */
+  const presetApplied = useRef(false);
+  const [arrivedWith, setArrivedWith] = useState<string | null>(null);
+  useEffect(() => {
+    if (!ready || !preset || presetApplied.current) return;
+    presetApplied.current = true;
+    upsert(preset.line, preset.quantity);
+    setArrivedWith(preset.line.sku);
+    router.replace("/enquiry", { scroll: false });
+  }, [ready, preset, upsert, router]);
 
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -60,6 +77,11 @@ export function EnquiryBasket({
     0,
   );
   const hasQuoteOnly = lines.some((line) => line.unitPriceMinor === null);
+  const indicativeGst = lines.reduce(
+    (sum, line) => sum + gstAmountMinor((line.unitPriceMinor ?? 0) * line.quantity, line.gstRatePercent ?? 18),
+    0,
+  );
+  const chosen = lines.find((line) => line.sku === arrivedWith) ?? null;
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -82,7 +104,18 @@ export function EnquiryBasket({
       country: String(form.get("country") ?? "India"),
       city: String(form.get("city") ?? ""),
       ...(userCountRaw ? { userCount: Number(userCountRaw) } : {}),
-      requirements: String(form.get("requirements") ?? ""),
+      requirements: [
+        String(form.get("requirements") ?? "").trim(),
+        // What the visitor saw when they asked, so the quotation can be checked against it. Indicative, not a quote.
+        chosen && chosen.unitPriceMinor !== null
+          ? `Asked through "Get price & buy": ${chosen.quantity} x ${chosen.productName} (${chosen.sku}). Indicative subtotal shown: ${formatMoney(chosen.unitPriceMinor * chosen.quantity, chosen.currency)} + GST ${formatMoney(gstAmountMinor(chosen.unitPriceMinor * chosen.quantity, chosen.gstRatePercent ?? 18), chosen.currency)}.`
+          : chosen
+            ? `Asked through "Get price & buy": ${chosen.quantity} x ${chosen.productName} (${chosen.sku}). No price was shown for it.`
+            : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n")
+        .slice(0, 4000),
       timeline: String(form.get("timeline") ?? "EXPLORING"),
       website: String(form.get("website") ?? ""),
       attribution: attributionFromForm(form),
@@ -173,6 +206,12 @@ export function EnquiryBasket({
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
       <div className="min-w-0">
         {/* ------------------------------------------------ basket lines */}
+        {chosen ? (
+          <p className="mb-6 rounded-(--radius-md) border border-accent-700/30 bg-accent-50 p-4 text-[16px] leading-relaxed text-graphite-900">
+            You chose {chosen.quantity} &times; {chosen.productName}. Send the form below and we reply with a written quotation
+            for it. Nothing is charged or ordered by sending it.
+          </p>
+        ) : null}
         <section aria-labelledby="basket-heading" className="mb-10">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 id="basket-heading" className="text-[1.25rem]">
@@ -435,12 +474,24 @@ export function EnquiryBasket({
                 {indicativeTotal > 0 ? formatMoney(indicativeTotal) : "—"}
               </dd>
             </div>
+            {indicativeTotal > 0 ? (
+              <>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-ink-500">Indicative GST</dt>
+                  <dd className="font-medium tabular-nums text-graphite-900">{formatMoney(indicativeGst)}</dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-ink-500">Indicative total incl. GST</dt>
+                  <dd className="font-semibold tabular-nums text-graphite-900">{formatMoney(indicativeTotal + indicativeGst)}</dd>
+                </div>
+              </>
+            ) : null}
           </dl>
           <div className="border-t border-line bg-surface-muted px-5 py-4">
             <p className="text-[13.5px] leading-relaxed text-ink-600">
               {hasQuoteOnly
                 ? "Some items in this enquiry are quoted against configuration, so no subtotal can be shown for them."
-                : "Indicative only, excluding GST."}{" "}
+                : "Indicative only: the subtotal is before GST, and the GST line is added for your reference."}{" "}
               Final pricing is confirmed on the written quotation.
             </p>
           </div>

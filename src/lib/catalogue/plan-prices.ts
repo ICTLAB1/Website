@@ -1,3 +1,4 @@
+import { buyHref } from "@/lib/checkout";
 import "server-only";
 
 import { isDirectlyPurchasable } from "@/lib/catalogue/audience";
@@ -55,7 +56,7 @@ export async function loadPlanRows(slugs: readonly string[]): Promise<Map<string
       annualPerUser: best ? isAnnualPerUser(best.variant) : false,
       buyHref:
         best && DIRECT_PURCHASE_ENABLED && product.purchaseMode !== "ENQUIRY" && isDirectlyPurchasable(best.variant.audience)
-          ? `/buy?sku=${encodeURIComponent(best.variant.sku)}`
+          ? buyHref(best.variant.sku)
           : null,
       updatedAt: product.updatedAt,
     });

@@ -1,5 +1,6 @@
 "use client";
 
+import { BUY_BUTTON_LABEL, buyHref } from "@/lib/checkout";
 import { useState } from "react";
 import { AddToEnquiryButton } from "@/components/enquiry/add-to-enquiry-button";
 import { ButtonLink } from "@/components/ui/button";
@@ -313,13 +314,13 @@ export function VariantSelector({
               independently of what this component decides to render. */}
           {canBuyDirect ? (
             <ButtonLink
-              href={`/buy?sku=${encodeURIComponent(selected.sku)}`}
+              href={buyHref(selected.sku, quantity)}
               rel="nofollow"
               prefetch={false}
               size="lg"
               fullWidth
             >
-              Buy now
+              {BUY_BUTTON_LABEL}
             </ButtonLink>
           ) : null}
           <ButtonLink

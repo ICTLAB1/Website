@@ -6,3 +6,6 @@
 export const REPLY_WITHIN_HOURS = 24;
 
 export const REPLY_WITHIN_LABEL = REPLY_WITHIN_HOURS === 24 ? "one working day" : `${REPLY_WITHIN_HOURS} hours`;
+
+/** Our working hours, stated on every thank-you screen. One place to change. */
+export const WORKING_HOURS_LABEL = "Monday to Saturday, 10 AM to 7 PM IST";
