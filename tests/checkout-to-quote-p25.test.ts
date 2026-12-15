@@ -116,3 +116,11 @@ describe("Customer reviews block", () => {
     expect(readFileSync("src/components/reviews/review-list.tsx", "utf8")).not.toContain("No reviews for this yet");
   });
 });
+
+describe("Company details", () => {
+  it("states the founding year the owner gave", async () => {
+    const { FOUNDED_YEAR } = await import("@/lib/trust");
+    expect(FOUNDED_YEAR).toBe(2021);
+    expect(readFileSync("src/components/marketing/why-us-band.tsx", "utf8")).toContain("FOUNDED_YEAR");
+  });
+});
