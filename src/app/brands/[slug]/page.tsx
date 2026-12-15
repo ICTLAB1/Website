@@ -29,8 +29,7 @@ import { BrandGuideSections } from "@/components/marketing/brand-guide";
 import { currentCertifications } from "@/lib/queries/certifications";
 import { BRAND_GUIDES } from "@/lib/content/guides";
 import { metaDescription } from "@/lib/seo-description";
-import { testimonialsForBrand } from "@/lib/queries/reviews";
-import { Testimonials } from "@/components/reviews/testimonials";
+import { CustomerSay } from "@/components/reviews/customer-say";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -182,7 +181,7 @@ export default async function BrandPage({ params }: PageProps) {
   // A brand with no product and no hub page has nothing to show: 404 rather than a noindexed page that stays linked.
   if (!(await getLiveBrandSlugs()).includes(brand.slug)) notFound();
 
-  const [categories, featured, allServices, hardware, config, shape, quotes] = await Promise.all([
+  const [categories, featured, allServices, hardware, config, shape] = await Promise.all([
     getBrandCategories(brand.id),
     prisma.product.findMany({
       where: { brandId: brand.id, status: "ACTIVE", deletedAt: null },
@@ -194,7 +193,6 @@ export default async function BrandPage({ params }: PageProps) {
     getBrandHardware(brand.slug),
     getSiteConfig(),
     getBrandCatalogueShape(brand.id),
-    testimonialsForBrand(brand.slug),
   ]);
 
   /*
@@ -546,15 +544,7 @@ export default async function BrandPage({ params }: PageProps) {
           </section>
         ) : null}
 
-        {quotes.length > 0 ? (
-          <section className="border-t border-line py-14">
-            <Testimonials
-              items={quotes}
-              heading={`What customers say about ${brand.name} through us`}
-              description="Published with their permission."
-            />
-          </section>
-        ) : null}
+        <CustomerSay brandSlug={brand.slug} className="border-t border-line py-14" />
 
         {faqItems.length > 0 ? (
           <section id="faq" className="max-w-3xl scroll-mt-32 border-t border-line py-14">

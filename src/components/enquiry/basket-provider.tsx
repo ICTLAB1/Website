@@ -32,6 +32,8 @@ export type BasketLine = {
   /** Display-only snapshot in minor units. Never trusted server-side. */
   unitPriceMinor: number | null;
   currency: string;
+  /** Display-only, for the indicative GST. Never trusted server-side. */
+  gstRatePercent?: number | null;
   quantity: number;
   note?: string;
 };
@@ -127,6 +129,8 @@ type BasketContextValue = {
   /** False during server render and hydration, true once the store is live. */
   ready: boolean;
   add: (line: Omit<BasketLine, "quantity">, quantity?: number) => void;
+  /** Puts the line in the basket at exactly this quantity (an existing line is set, not added to). */
+  upsert: (line: Omit<BasketLine, "quantity">, quantity: number) => void;
   setQuantity: (sku: string, quantity: number) => void;
   setNote: (sku: string, note: string) => void;
   remove: (sku: string) => void;
@@ -153,6 +157,20 @@ export function BasketProvider({ children }: { children: ReactNode }) {
       const next = [...current];
       const existing = next[index]!;
       next[index] = { ...existing, quantity: clampQuantity(existing.quantity + safeQuantity) };
+      write(next);
+      return;
+    }
+    if (current.length >= MAX_LINES) return;
+    write([...current, { ...line, quantity: safeQuantity }]);
+  }, []);
+
+  const upsert = useCallback((line: Omit<BasketLine, "quantity">, quantity: number) => {
+    const safeQuantity = clampQuantity(quantity);
+    const current = readSnapshot();
+    const index = current.findIndex((entry) => entry.sku === line.sku);
+    if (index >= 0) {
+      const next = [...current];
+      next[index] = { ...next[index]!, ...line, quantity: safeQuantity };
       write(next);
       return;
     }
@@ -188,13 +206,14 @@ export function BasketProvider({ children }: { children: ReactNode }) {
       totalQuantity: lines.reduce((sum, line) => sum + line.quantity, 0),
       ready,
       add,
+      upsert,
       setQuantity,
       setNote,
       remove,
       clear,
       has: (sku: string) => lines.some((line) => line.sku === sku),
     }),
-    [lines, ready, add, setQuantity, setNote, remove, clear],
+    [lines, ready, add, upsert, setQuantity, setNote, remove, clear],
   );
 
   return <BasketContext.Provider value={value}>{children}</BasketContext.Provider>;

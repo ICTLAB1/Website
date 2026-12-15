@@ -1,4 +1,4 @@
-import { REPLY_WITHIN_LABEL } from "@/lib/reply-time";
+import { REPLY_WITHIN_LABEL, WORKING_HOURS_LABEL } from "@/lib/reply-time";
 import type { Metadata } from "next";
 
 import { ThankYouTracker } from "@/components/analytics/thank-you-tracker";
@@ -47,7 +47,7 @@ export default async function ThankYouPage() {
         <ThankYouTracker />
 
         <p className="mt-6 text-[16.5px] leading-relaxed text-ink-600">
-          We have your details, and we have emailed you a confirmation. We will contact you within {REPLY_WITHIN_LABEL}, then follow with a written quotation. Need it sooner? Write
+          We have your details, and we have emailed you a confirmation. We reply within working hours ({WORKING_HOURS_LABEL}), normally within {REPLY_WITHIN_LABEL}, with a written quotation. Need it sooner? Write
           to us at{" "}
           <a
             href={`mailto:${email}`}

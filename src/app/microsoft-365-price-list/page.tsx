@@ -1,3 +1,4 @@
+import { BUY_BUTTON_LABEL } from "@/lib/checkout";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -117,7 +118,7 @@ export default async function Microsoft365PriceListPage() {
                       prefetch={false}
                       className="font-medium text-accent-700 underline underline-offset-2"
                     >
-                      Buy now
+                      {BUY_BUTTON_LABEL}
                     </Link>
                   ) : (
                     <Link href="/enquiry" rel="nofollow" className="font-medium text-accent-700 underline underline-offset-2">

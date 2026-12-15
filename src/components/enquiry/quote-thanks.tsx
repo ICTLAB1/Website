@@ -1,3 +1,4 @@
+import { WORKING_HOURS_LABEL } from "@/lib/reply-time";
 import { telHref } from "@/lib/product-context";
 
 /**
@@ -9,7 +10,7 @@ export function QuoteThanks({ phone }: { phone?: string | null }) {
   const tel = telHref(phone);
   return (
     <p className="mt-4 text-body leading-relaxed text-graphite-900">
-      Thanks! Our licensing team will call you within one working day.
+      Thanks! Our licensing team will call you within working hours ({WORKING_HOURS_LABEL}), normally within one working day.
       {phone && tel ? (
         <>
           {" "}Need it faster? Call{" "}

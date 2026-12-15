@@ -1,3 +1,4 @@
+import { buyHref } from "@/lib/checkout";
 import Link from "next/link";
 
 import { BrandShelfClient, type ShelfGroup, type ShelfProduct } from "@/components/marketing/brand-shelf-client";
@@ -153,7 +154,7 @@ function toShelfProduct(product: ProductListItem, group: string): ShelfProduct {
     price: best ? formatMoney(best.price) : null,
     term: best ? termLabel(best.variant.termMonths) : null,
     gstIncl: best ? formatMoney(best.price + gstAmountMinor(best.price, best.variant.gstRatePercent)) : null,
-    buyHref: canBuy ? `/buy?sku=${encodeURIComponent(best!.variant.sku)}` : null,
+    buyHref: canBuy ? buyHref(best!.variant.sku) : null,
   };
 }
 

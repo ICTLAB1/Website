@@ -1,3 +1,5 @@
+import { CustomerSay } from "@/components/reviews/customer-say";
+import { BUY_BUTTON_LABEL, buyHref } from "@/lib/checkout";
 import { AnswerBlock } from "@/components/marketing/answer-block";
 import { RelatedGuides } from "@/components/marketing/related-guides";
 import Link from "next/link";
@@ -94,11 +96,11 @@ function PlanCard({ product }: { product: Card }) {
       <div className="mt-4 flex flex-col gap-2">
         {canBuy ? (
           <ButtonLink
-            href={`/buy?sku=${encodeURIComponent(best!.variant.sku)}`}
+            href={buyHref(best!.variant.sku)}
             rel="nofollow"
             prefetch={false}
           >
-            Buy now
+            {BUY_BUTTON_LABEL}
           </ButtonLink>
         ) : (
           <ButtonLink href="/enquiry">Get a quote</ButtonLink>
@@ -228,6 +230,11 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
           ))}
         </ul>
       </section>
+
+      <CustomerSay
+        brandSlug={page.slug.startsWith("adobe") ? "adobe" : page.slug.startsWith("autodesk") ? "autodesk" : "microsoft"}
+        className="container-page border-t border-line py-10"
+      />
 
       <QuickEnquiry contained={false} subject={page.h1} source="category_page" heading="Get a quotation" />
 

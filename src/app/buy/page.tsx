@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { BuyNowForm } from "@/components/catalogue/buy-now-form";
@@ -9,6 +9,7 @@ import { getSessionUser } from "@/lib/auth/session";
 import { effectivePriceMinor } from "@/lib/money";
 import { buildMetadata } from "@/lib/seo";
 import { availablePaymentGateways } from "@/lib/payments/config";
+import { ONLINE_CHECKOUT_ENABLED, quoteHrefForBuyParams } from "@/lib/checkout";
 
 export const metadata: Metadata = buildMetadata({
   title: "Place an order",
@@ -17,7 +18,7 @@ export const metadata: Metadata = buildMetadata({
   noIndex: true,
 });
 
-type PageProps = { searchParams: Promise<{ sku?: string | string[] }> };
+type PageProps = { searchParams: Promise<{ sku?: string | string[]; qty?: string | string[]; quantity?: string | string[] }> };
 
 /**
  * Direct purchase.
@@ -29,6 +30,11 @@ type PageProps = { searchParams: Promise<{ sku?: string | string[] }> };
  */
 export default async function BuyPage({ searchParams }: PageProps) {
   const params = await searchParams;
+  /*
+   * Until online payment exists, a visitor who lands here (an old link, a bookmark, a search result)
+   * goes to the quote request for the same SKU, with the quantity they had chosen. See `lib/checkout`.
+   */
+  if (!ONLINE_CHECKOUT_ENABLED) redirect(quoteHrefForBuyParams(params));
   const raw = Array.isArray(params.sku) ? params.sku[0] : params.sku;
   const sku = raw?.trim().toUpperCase();
   // A SKU is letters, digits and a few separators. Anything else (a NUL byte, say) is not one,
