@@ -26,8 +26,8 @@ const AUTOCAD: Answer = {
   answer:
     "AutoCAD is Autodesk's software for 2D drafting and 3D design, sold as a named-user subscription. It costs {{annual:autocad}} in India (1-year subscription), and it suits architects, engineers, drafters and construction teams. TechZoid is {reseller}.",
   qas: [
-    { q: "How much does AutoCAD cost in India?", a: "AutoCAD is {{annual:autocad}}, or {{gst:autocad}} including 18% GST. The price is indicative and fixed by a written quotation." },
-    { q: "Which is better, AutoCAD or AutoCAD LT?", a: "It depends on the work. AutoCAD LT ({{annual:autocad-lt}}) covers 2D drafting and documentation. AutoCAD ({{annual:autocad}}) adds 3D modelling and the industry toolsets. If your team only drafts in 2D, LT is usually enough." },
+    { q: "How much does AutoCAD cost in India?", a: "The price is in the Quick answer at the top of this page. GST is charged at 18% on top, and a written quotation confirms the final amount." },
+    { q: "Which is better, AutoCAD or AutoCAD LT?", a: "It depends on the work. AutoCAD LT covers 2D drafting and documentation. AutoCAD adds 3D modelling and the industry toolsets. If your team only drafts in 2D, LT is usually enough." },
     { q: "Is AutoCAD a subscription or a one-time purchase?", a: "AutoCAD is a named-user subscription, not a one-time purchase. A seat is assigned to a person and can be reassigned when they leave." },
   ],
   guide: { slug: "autocad-subscription-price-in-india", label: "AutoCAD price in India: the full price guide" },
@@ -38,8 +38,8 @@ const REVIT: Answer = {
   answer:
     "Revit is Autodesk's building information modelling (BIM) software for architecture, structural and MEP design. It costs {{annual:revit}} in India, and it suits architects, structural and MEP engineers and construction teams. TechZoid is {reseller}.",
   qas: [
-    { q: "How much does Revit cost in India?", a: "Revit is {{annual:revit}}, or {{gst:revit}} including 18% GST. The price is indicative and fixed by a written quotation." },
-    { q: "Which is better, Revit or AutoCAD?", a: "Revit is for BIM: one model from which plans, sections and schedules are produced. AutoCAD ({{annual:autocad}}) is for drafting. Many practices use both; our [Revit vs AutoCAD](/blog/revit-vs-autocad) article explains the choice." },
+    { q: "How much does Revit cost in India?", a: "The price is in the Quick answer at the top of this page. GST is charged at 18% on top, and a written quotation confirms the final amount." },
+    { q: "Which is better, Revit or AutoCAD?", a: "Revit is for BIM: one model from which plans, sections and schedules are produced. AutoCAD is for drafting. Many practices use both; our [Revit vs AutoCAD](/blog/revit-vs-autocad) article explains the choice." },
     { q: "Is Revit a subscription or a one-time purchase?", a: "Revit is a named-user subscription, not a one-time purchase." },
   ],
 };
@@ -52,8 +52,8 @@ const ANSWERS: Record<string, Answer> = {
     answer:
       "AutoCAD LT is the 2D drafting and documentation version of AutoCAD, sold as an annual named-user subscription. It costs {{annual:autocad-lt}} in India, and it suits teams that draft in 2D. TechZoid is {reseller}.",
     qas: [
-      { q: "How much does AutoCAD LT cost in India?", a: "AutoCAD LT is {{annual:autocad-lt}}, or {{gst:autocad-lt}} including 18% GST. The price is indicative and fixed by a written quotation." },
-      { q: "Which is better, AutoCAD LT or AutoCAD?", a: "AutoCAD LT covers 2D drafting and documentation and costs less. AutoCAD ({{annual:autocad}}) adds 3D modelling and the industry toolsets. Choose LT if your team only drafts in 2D; our [AutoCAD vs AutoCAD LT](/blog/autocad-vs-autocad-lt) article explains the difference." },
+      { q: "How much does AutoCAD LT cost in India?", a: "The price is in the Quick answer at the top of this page. GST is charged at 18% on top, and a written quotation confirms the final amount." },
+      { q: "Which is better, AutoCAD LT or AutoCAD?", a: "AutoCAD LT covers 2D drafting and documentation and costs less. AutoCAD adds 3D modelling and the industry toolsets. Choose LT if your team only drafts in 2D; our [AutoCAD vs AutoCAD LT](/blog/autocad-vs-autocad-lt) article explains the difference." },
       { q: "Is AutoCAD LT a subscription?", a: "Yes. It is sold as an annual named-user subscription, not a one-time purchase." },
     ],
     guide: { slug: "autocad-subscription-price-in-india", label: "AutoCAD price in India: the full price guide" },
@@ -112,9 +112,9 @@ const ANSWERS: Record<string, Answer> = {
     answer:
       "Microsoft 365 Business Standard includes the installed desktop versions of Word, Excel, PowerPoint and Outlook, plus business email on your own domain, Microsoft Teams and 1 TB of OneDrive storage per user. It suits office staff who work in those apps all day, including offline; if people only need email and the web apps, Business Basic costs less. It is for organisations of up to 300 users. It costs {{annual:microsoft-365-business-standard}}, excluding GST, or {{gst:microsoft-365-business-standard}} including 18% GST, per user per year on an annual commitment billed yearly.",
     qas: [
-      { q: "How much does Microsoft 365 Business Standard cost in India?", a: "{{annual:microsoft-365-business-standard}}, or {{gst:microsoft-365-business-standard}} per user per year including 18% GST. The price is indicative and fixed by a written quotation." },
-      { q: "What is the difference between Business Basic and Business Standard?", a: "Business Basic ({{annual:microsoft-365-business-basic}}) has web and mobile Office only. Business Standard adds the installed desktop Office applications." },
-      { q: "Which is better, Business Standard or Business Premium?", a: "Premium ({{annual:microsoft-365-business-premium}}) adds device management, advanced threat protection and information protection to Standard. Choose Premium if you want to manage laptops and protect data without separate tools." },
+      { q: "How much does Microsoft 365 Business Standard cost in India?", a: "The price is in the Quick answer at the top of this page. GST is charged at 18% on top, and a written quotation confirms the final amount." },
+      { q: "What is the difference between Business Basic and Business Standard?", a: "Business Basic has web and mobile Office only. Business Standard adds the installed desktop Office applications." },
+      { q: "Which is better, Business Standard or Business Premium?", a: "Premium adds device management, advanced threat protection and information protection to Standard. Choose Premium if you want to manage laptops and protect data without separate tools." },
     ],
   },
   "/products/microsoft-office-ltsc-professional-plus-2024": {
@@ -122,7 +122,7 @@ const ANSWERS: Record<string, Answer> = {
     answer:
       "Office LTSC Professional Plus 2024 is Microsoft's volume-licensed, one-time-purchase Office suite for organisations. It costs {{price:microsoft-office-ltsc-professional-plus-2024}} per licence in India, excluding GST, and it suits organisations that want a fixed Office version without a subscription. TechZoid is {reseller}.",
     qas: [
-      { q: "How much does Office LTSC Professional Plus 2024 cost in India?", a: "{{price:microsoft-office-ltsc-professional-plus-2024}} per licence excluding GST, or {{gst:microsoft-office-ltsc-professional-plus-2024}} including 18% GST. The price is indicative and fixed by a written quotation." },
+      { q: "How much does Office LTSC Professional Plus 2024 cost in India?", a: "The price is in the Quick answer at the top of this page. GST is charged at 18% on top, and a written quotation confirms the final amount." },
       { q: "Which is better, Office LTSC or Microsoft 365?", a: "Office LTSC is bought once and stays on a fixed version. Microsoft 365 is a subscription that adds email, Teams and cloud services and keeps updating. Our [Office 2024 vs Microsoft 365](/blog/microsoft-office-ltsc-2024-vs-microsoft-365) article explains the choice." },
       { q: "Is Office LTSC a subscription?", a: "No. It is a perpetual, volume-licensed purchase." },
     ],
@@ -141,8 +141,8 @@ const ANSWERS: Record<string, Answer> = {
     answer:
       "Zoho Workplace is Zoho's business email and collaboration suite. It costs {{annual:zoho-workplace}} in India on the Standard plan (annual billing), and it suits small and mid-sized businesses that want email with office apps in one subscription.",
     qas: [
-      { q: "How much does Zoho Workplace cost in India?", a: "Zoho Workplace Standard is {{annual:zoho-workplace}}, or {{gst:zoho-workplace}} including 18% GST. The price is indicative and fixed by a written quotation." },
-      { q: "What is the difference between Zoho Mail and Zoho Workplace?", a: "Zoho Mail is business email, from {{annual:zoho-mail}}. Zoho Workplace adds Zoho's office and collaboration applications to the email." },
+      { q: "How much does Zoho Workplace cost in India?", a: "The price is in the Quick answer at the top of this page. GST is charged at 18% on top, and a written quotation confirms the final amount." },
+      { q: "What is the difference between Zoho Mail and Zoho Workplace?", a: "Zoho Mail is business email. Zoho Workplace adds Zoho's office and collaboration applications to the email." },
     ],
     guide: { slug: "zoho-pricing-in-india-how-it-works", label: "Zoho pricing in India: how it works" },
   },
@@ -151,7 +151,7 @@ const ANSWERS: Record<string, Answer> = {
     answer:
       "Zoho Workplace is Zoho's business email and collaboration suite. It costs {{annual:zoho-workplace}} in India on the Standard plan (annual billing), and it suits small and mid-sized businesses that want email with office apps in one subscription.",
     qas: [
-      { q: "How much does Zoho Workplace cost in India?", a: "Zoho Workplace Standard is {{annual:zoho-workplace}}, or {{gst:zoho-workplace}} including 18% GST. The price is indicative and fixed by a written quotation." },
+      { q: "How much does Zoho Workplace cost in India?", a: "The price is in the Quick answer at the top of this page. GST is charged at 18% on top, and a written quotation confirms the final amount." },
       { q: "Is Zoho Workplace billed monthly or annually?", a: "The Zoho prices in our catalogue are annual, per user. Ask for a quotation if you want a different term." },
     ],
     guide: { slug: "zoho-pricing-in-india-how-it-works", label: "Zoho pricing in India: how it works" },
@@ -161,7 +161,7 @@ const ANSWERS: Record<string, Answer> = {
     answer:
       "Windows 11 Pro costs {{price:windows-11-pro-upgrade}} per device in India, excluding GST, or {{gst:windows-11-pro-upgrade}} including 18% GST. That is the upgrade licence in our catalogue: a one-time, perpetual licence that takes a device running Windows 11 Home up to Pro, with domain join, BitLocker and Group Policy. Microsoft sells Windows through retail, preinstalled (OEM) and commercial licensing channels, and this is a commercial licence for organisations; a full Windows 11 Pro licence for a PC with no qualifying Windows is quoted on request.",
     qas: [
-      { q: "How much does the Windows 11 Pro upgrade cost in India?", a: "{{price:windows-11-pro-upgrade}} per device excluding GST, or {{gst:windows-11-pro-upgrade}} including 18% GST. The price is indicative and fixed by a written quotation." },
+      { q: "How much does the Windows 11 Pro upgrade cost in India?", a: "The price is in the Quick answer at the top of this page. GST is charged at 18% on top, and a written quotation confirms the final amount." },
       { q: "What is the difference between the upgrade and a full licence?", a: "The upgrade moves a device that already has Windows 11 Home to Pro. A full Windows 11 Pro licence is for a device with no qualifying Windows licence, and is quoted on request." },
     ],
     guide: { slug: "windows-11-pro-upgrade-licence-price-in-india", label: "Windows licence cost in India: the full price guide" },

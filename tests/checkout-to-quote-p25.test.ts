@@ -100,3 +100,11 @@ describe("Google rating line", () => {
     expect(GOOGLE_RATING.url).toMatch(/^https:\/\//);
   });
 });
+
+describe("FAQs open and close", () => {
+  it("the Quick answer box shows its questions as dropdowns, not plain headings", () => {
+    const source = readFileSync("src/components/marketing/answer-block.tsx", "utf8");
+    expect(source).toContain("FaqAccordion");
+    expect(source).not.toMatch(/<h2[^>]*>\{qa\.q\}/);
+  });
+});

@@ -135,9 +135,11 @@ export function FaqAccordion({ items }: { items: FaqEntry[] }) {
               className={"faq-panel" + (expanded ? " faq-panel-open" : "")}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 pr-12 text-sm leading-relaxed text-ink-600">
-                  {item.answer}
-                </p>
+                {item.content ? (
+                  <div className="px-5 pb-5 pr-12 text-sm leading-relaxed text-ink-600">{item.content}</div>
+                ) : (
+                  <p className="px-5 pb-5 pr-12 text-sm leading-relaxed text-ink-600">{item.answer}</p>
+                )}
               </div>
             </div>
           </div>

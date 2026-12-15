@@ -1,8 +1,15 @@
+import type { ReactNode } from "react";
+
 import { appUrl } from "@/lib/env";
 import { jsonLdHtml } from "@/lib/seo";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 
-export type FaqEntry = { question: string; answer: string };
+export type FaqEntry = {
+  question: string;
+  answer: string;
+  /** Formatted answer (for example with links) shown instead of the plain text. The plain text stays the source for markup. */
+  content?: ReactNode;
+};
 
 /**
  * A list of questions and answers, plus its `FAQPage` structured data.

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { Markdown } from "@/components/markdown";
 import { answerFor } from "@/lib/content/answers";
 import { publicVariantWhere } from "@/lib/catalogue/audience";
@@ -91,14 +92,17 @@ export async function AnswerBlock({ path, inline = false }: { path: string; inli
             </Link>
           </p>
         ) : null}
-        <div className="mt-6 space-y-5">
-          {entry.qas.map((qa, index) => (
-            <div key={qa.q}>
-              <h2 className="text-[1.25rem] font-bold text-graphite-900">{qa.q}</h2>
-              <Markdown body={resolved[index + 1]!} className="prose-content mt-1 text-[17.5px]" />
-            </div>
-          ))}
-        </div>
+        {entry.qas.length > 0 ? (
+          <div className="mt-6">
+            <FaqAccordion
+              items={entry.qas.map((qa, index) => ({
+                question: qa.q,
+                answer: resolved[index + 1]!,
+                content: <Markdown body={resolved[index + 1]!} className="prose-content text-[16px]" />,
+              }))}
+            />
+          </div>
+        ) : null}
       </div>
     </section>
     </>
