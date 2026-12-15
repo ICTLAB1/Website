@@ -18,13 +18,11 @@ type Review = {
 /**
  * The reviews on a product page.
  *
- * ## What it says when there are none
+ * ## It renders nothing when there are none
  *
- * Something, and something true. The obvious alternative — render nothing —
- * leaves a reader unable to tell an unreviewed product from a site with no
- * reviews anywhere, and the second is a worse impression than the first. It
- * also says who can write one, because "only customers who bought it" is the
- * reason there are few and is worth a reader knowing.
+ * No heading and no "no reviews yet" box, the same rule as "What customers say":
+ * a block with nothing in it is not shown. It appears on its own once the first
+ * review has been approved.
  *
  * ## The distribution bars
  *
@@ -33,6 +31,7 @@ type Review = {
  * there to read instead.
  */
 export function ReviewList({ reviews, summary }: { reviews: Review[]; summary: Aggregate }) {
+  if (reviews.length === 0 || summary.average === null) return null;
   return (
     <section id="reviews" className="mt-16 scroll-mt-32">
       <SectionHeader
@@ -42,15 +41,7 @@ export function ReviewList({ reviews, summary }: { reviews: Review[]; summary: A
         className="mb-6"
       />
 
-      {summary.average === null ? (
-        <div className="rounded-(--radius-lg) border border-line bg-surface-muted p-6">
-          <p className="text-[16.5px] text-ink-600">
-            No reviews for this yet. Reviews here are open only to customers who bought the
-            product from us, so there are fewer of them than on a marketplace — and every one
-            of them is from somebody who paid for it.
-          </p>
-        </div>
-      ) : (
+      {summary.average !== null ? (
         <>
           <div className="mb-8 flex flex-col gap-6 rounded-(--radius-lg) border border-line bg-surface-muted p-6 sm:flex-row sm:items-center sm:gap-10">
             <div className="flex shrink-0 flex-col gap-1.5">
@@ -155,7 +146,7 @@ export function ReviewList({ reviews, summary }: { reviews: Review[]; summary: A
             ))}
           </ul>
         </>
-      )}
+      ) : null}
     </section>
   );
 }
