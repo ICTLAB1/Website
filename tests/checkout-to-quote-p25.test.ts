@@ -124,3 +124,9 @@ describe("Company details", () => {
     expect(readFileSync("src/components/marketing/why-us-band.tsx", "utf8")).toContain("FOUNDED_YEAR");
   });
 });
+
+describe("Contact page", () => {
+  it("shows the sales email only, not the separate enterprise address", () => {
+    expect(readFileSync("src/app/contact/page.tsx", "utf8")).not.toContain("config.email.enterprise");
+  });
+});
