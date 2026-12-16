@@ -39,7 +39,8 @@ export default async function ContactPage() {
     {
       title: "Enterprise procurement",
       body: "Multi-brand sourcing, consolidated quotations and volume licensing.",
-      email: config.email.enterprise ?? config.email.sales,
+      // The sales address only. The separate enterprise address in the settings is not shown on this page.
+      email: config.email.sales,
       phone: config.phone.sales,
     },
   ];
