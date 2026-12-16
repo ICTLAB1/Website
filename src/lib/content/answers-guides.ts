@@ -300,7 +300,7 @@ export const GUIDE_ANSWERS: Record<string, Answer> = {
   "/blog/microsoft-365-business-basic-price-in-india": {
     brand: "multi",
     answer:
-      "Microsoft 365 Business Basic includes the web and mobile versions of the Office apps (Word, Excel and PowerPoint), business email on your own domain, Microsoft Teams and 1 TB of OneDrive storage per user. It does not include the desktop apps, so it suits teams that work in a browser or on a phone and mainly need email, meetings and file storage; if people need the desktop apps, look at Business Standard. It is for organisations of up to 300 users. In India it costs {{annual:microsoft-365-business-basic}}, excluding GST, on an annual commitment billed yearly. With 18% GST that is {{gst:microsoft-365-business-basic}} per user per year. GST is invoiced separately and is creditable for a registered business.",
+      "Microsoft 365 Business Basic includes the web and mobile versions of the Office apps (Word, Excel and PowerPoint), business email on your own domain, Microsoft Teams and 1 TB of OneDrive storage per user. It does not include the desktop apps, so it suits teams that work in a browser or on a phone and mainly need email, meetings and file storage; if people need the desktop apps, look at Business Standard. It is for organisations of up to 300 users. GST is invoiced separately and is creditable for a registered business.",
     qas: [],
   },
   "/blog/best-cad-software-india": {

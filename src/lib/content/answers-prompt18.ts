@@ -5,7 +5,7 @@ export const PROMPT18_ANSWERS: Record<string, Answer> = {
   "/blog/what-is-microsoft-365-plans-apps-price-india": {
     brand: "microsoft",
     answer:
-      "Microsoft 365 is Microsoft's subscription for the Office apps, business email, Teams and cloud storage. In India, Business Basic is {{price:microsoft-365-business-basic}}, Business Standard is {{price:microsoft-365-business-standard}} and Business Premium is {{price:microsoft-365-business-premium}} per user per year, excluding GST, for organisations of up to 300 seats. TechZoid is {reseller}.",
+      "Microsoft 365 is Microsoft's subscription for the Office apps, business email, Teams and cloud storage. TechZoid is {reseller}.",
     qas: [],
   },
   "/blog/best-architecture-software-india": {
@@ -17,7 +17,7 @@ export const PROMPT18_ANSWERS: Record<string, Answer> = {
   "/blog/adobe-premiere-pro-price-in-india": {
     brand: "adobe",
     answer:
-      "Premiere Pro for Teams costs {{annual:adobe-premiere-pro-teams}} in India, excluding GST, per named user on an annual subscription. It suits teams whose editors mainly cut video; Creative Cloud All Apps is worth pricing when editors also use other Adobe applications. TechZoid is {reseller} and quotes with a GST invoice.",
+      "Premiere Pro for Teams suits teams whose editors mainly cut video; Creative Cloud All Apps is worth pricing when editors also use other Adobe applications. TechZoid is {reseller} and quotes with a GST invoice.",
     qas: [],
   },
   "/blog/teams-vs-google-meet-vs-zoom-for-business": {

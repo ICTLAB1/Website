@@ -130,3 +130,14 @@ describe("Contact page", () => {
     expect(readFileSync("src/app/contact/page.tsx", "utf8")).not.toContain("config.email.enterprise");
   });
 });
+
+describe("Quick answers state no prices", () => {
+  it("no Quick answer or its questions use a price token", () => {
+    for (const file of ["answers", "answers-competitor", "answers-guides", "answers-prompt18"]) {
+      const lines = readFileSync(`src/lib/content/${file}.ts`, "utf8")
+        .split("\n")
+        .filter((line) => !line.trim().startsWith("*") && !line.trim().startsWith("//"));
+      expect(lines.filter((line) => /\{\{(annual|price|gst):/.test(line))).toEqual([]);
+    }
+  });
+});
