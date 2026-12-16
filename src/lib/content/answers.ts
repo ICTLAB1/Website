@@ -24,9 +24,9 @@ export type Answer = {
 const AUTOCAD: Answer = {
   brand: "autodesk",
   answer:
-    "AutoCAD is Autodesk's software for 2D drafting and 3D design, sold as a named-user subscription. It costs {{annual:autocad}} in India (1-year subscription), and it suits architects, engineers, drafters and construction teams. TechZoid is {reseller}.",
+    "AutoCAD is Autodesk's software for 2D drafting and 3D design, sold as a named-user subscription. It suits architects, engineers, drafters and construction teams. TechZoid is {reseller}.",
   qas: [
-    { q: "How much does AutoCAD cost in India?", a: "The price is in the Quick answer at the top of this page. GST is charged at 18% on top, and a written quotation confirms the final amount." },
+    { q: "How much does AutoCAD cost in India?", a: "Ask for a written quotation for the current price. GST is charged at 18% on top, and the quotation confirms the final amount." },
     { q: "Which is better, AutoCAD or AutoCAD LT?", a: "It depends on the work. AutoCAD LT covers 2D drafting and documentation. AutoCAD adds 3D modelling and the industry toolsets. If your team only drafts in 2D, LT is usually enough." },
     { q: "Is AutoCAD a subscription or a one-time purchase?", a: "AutoCAD is a named-user subscription, not a one-time purchase. A seat is assigned to a person and can be reassigned when they leave." },
   ],
