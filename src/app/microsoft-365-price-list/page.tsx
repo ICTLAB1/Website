@@ -1,3 +1,4 @@
+import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import { BUY_BUTTON_LABEL } from "@/lib/checkout";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -61,6 +62,7 @@ export default async function Microsoft365PriceListPage() {
 
   return (
     <div className="container-page pb-16">
+      <MicrosoftPriceNotice />
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
