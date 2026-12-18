@@ -41,3 +41,10 @@ describe("Microsoft products from the supplied price file", () => {
     expect(heldBack.length).toBeGreaterThan(300);
   });
 });
+
+describe("Moving existing Microsoft prices to the supplied file", () => {
+  it("is registered after the migration that lists the missing products", () => {
+    const ids = contentMigrations.map((migration) => migration.id);
+    expect(ids.indexOf("2026-12-microsoft-unit-sell-prices")).toBeGreaterThan(ids.indexOf("2026-12-microsoft-unit-sell-list"));
+  });
+});
