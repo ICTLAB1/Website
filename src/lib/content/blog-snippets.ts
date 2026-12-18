@@ -112,3 +112,11 @@ export async function blogSnippet(slug: string): Promise<{ description: string; 
     ...(entry.titles ? { title: entry.titles(prices).find((t) => t.length <= 60) ?? entry.titles(prices).at(-1)! } : {}),
   };
 }
+
+/**
+ * Search-result titles for articles whose heading is longer than a title tag should be (Prompt 27). The heading
+ * stays on the page; this is the title in the search result, under sixty characters and ending "| TechZoid".
+ */
+export const BLOG_META_TITLES: Record<string, string> = {
+  "secure-business-email-providers-india": "Most Secure Business Email India | TechZoid",
+};

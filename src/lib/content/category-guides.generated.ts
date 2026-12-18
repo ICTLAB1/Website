@@ -538,8 +538,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
   },
   "business-email": {
     "slug": "business-email",
-    "h1": "Business Email in India: Microsoft 365 Exchange vs Google Workspace vs Zoho Mail",
-    "intro": "Business email is the one service every employee uses all day and nobody wants to think about. It needs to run on your own domain, stay reachable on every phone and laptop, keep spam and impersonation out, and cost something you can predict. In India the choice usually comes down to three options: Microsoft 365 with Exchange Online, Google Workspace, and Zoho Mail.\n\nThe three are not interchangeable. Microsoft 365 bundles email with the Office applications, Teams and device security, so it suits organisations that already work in Word, Excel and Outlook. Google Workspace suits teams that live in a browser and share documents live. Zoho Mail is the lighter option for companies that only need dependable email on their own domain without paying for a wider suite.\n\nThis page sets out what each one gives you, how they differ on security and migration, and how to buy them with a GST invoice. Prices are shown where they are in our catalogue and are indicative until a written quotation confirms them. Where a product is quoted rather than listed, the table says so.",
+    "h1": "Business email hosting in India: Microsoft 365, Google Workspace or Zoho Mail",
+    "intro": "Business email hosting is the service every employee uses all day and nobody wants to think about. It needs to run on your own domain, stay reachable on every phone and laptop, keep spam and impersonation out, and cost something you can predict. For Indian companies the choice among business email services usually comes down to three email hosting platforms: Microsoft 365 with Exchange Online, Google Workspace, and Zoho Mail.\n\nThe three are not interchangeable. Microsoft 365 bundles email with the Office applications, Teams and device security, so it suits organisations that already work in Word, Excel and Outlook. Google Workspace suits teams that live in a browser and share documents live. Zoho Mail is the lighter option for companies that only need dependable email on their own domain without paying for a wider suite.\n\nThis page sets out what each one gives you, how they differ on security and migration, and how to buy them with a GST invoice. Prices are shown where they are in our catalogue and are indicative until a written quotation confirms them. Where a product is quoted rather than listed, the table says so.",
     "sections": [
       {
         "heading": "What business email actually includes",
@@ -556,6 +556,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "heading": "Zoho Mail",
         "markdown": "[Zoho Mail](/products/zoho-mail) is ad-free business email hosting on your own domain, with calendars, contacts and shared mailboxes, and none of the wider application suite. It uses standard mail protocols, so desktop clients and phones connect without special software.\n\nIt suits organisations that need professional email but already have their document and collaboration tools settled, and it is one of the lower-cost options for domain-based email. It is not a replacement for Teams, SharePoint or a full office suite, and it is the wrong choice if you want those bundled in."
+      },
+      {
+        "heading": "Mailbox size on each plan",
+        "markdown": "Mailbox size is set by the plan, so compare it plan by plan rather than brand by brand. These are the figures on each brand's own pages when we checked in December 2026, and the brands change them, so confirm on the quotation.\n\n- **Microsoft 365 Business Basic, Standard and Premium:** a 100 GB user mailbox, according to Microsoft's Exchange Online limits page. An archive mailbox is also included: 50 GB on Basic and Standard, and on Business Premium it starts at 100 GB and can expand when auto-expanding archiving is switched on. Microsoft notes that limits can differ depending on how long an organisation has been enrolled in the service.\n- **Google Workspace:** Google's pricing page lists 30 GB of storage per user on Business Starter, 2 TB on Business Standard and 5 TB on Business Plus.\n- **Zoho Mail:** Zoho's pricing page lists a Mail Lite plan starting at 5 GB per user and a Mail Premium plan with 50 GB of mail storage plus 50 GB of retention storage per user.\n\nWe supply Microsoft 365 and Zoho Mail, and Google Workspace through a partner on request. Ask for a written quotation with the number of mailboxes and we will confirm the plan and mailbox size in writing."
       },
       {
         "heading": "Which one should you choose?",
@@ -708,8 +712,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "Google Workspace Business Starter"
       }
     ],
-    "title": "Business Email India – Microsoft, Google, Zoho | TechZoid",
-    "description": "Business email hosting in India: Microsoft 365, Google Workspace and Zoho Mail compared on security and price. Supplied with a GST invoice. Get a quote today.",
+    "title": "Business Email Hosting India – Compared | TechZoid",
+    "description": "Business email hosting in India: Microsoft 365, Google Workspace and Zoho Mail compared on mailbox size, migration help and GST invoice. Get a quote.",
     "brands": [
       "microsoft",
       "google-workspace",
@@ -1332,8 +1336,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
   },
   "email-security": {
     "slug": "email-security",
-    "h1": "Email Security in India: Fortinet FortiMail and Microsoft Defender for Office 365",
-    "intro": "Email is still the way most attacks begin. A message that looks like it came from a supplier, a bank or a colleague asks for a payment, a password or a click, and one person acting on it can cost a company far more than the price of the security that would have stopped it. Basic spam filtering catches the obvious junk. Business email security is about the messages that are written to get past it.\n\nThis guide explains the layers of email protection, how the built-in filtering in your email service differs from an added security product, what we list from Fortinet and Microsoft, and what to decide before asking for a quotation. It is written for the IT head or business owner who has had a phishing scare, or who is choosing email protection for the first time.\n\nA plain note on availability: Fortinet FortiMail and the Microsoft Defender for Office 365 plans are listed on this site without a website price, and are quoted to your number of mailboxes and your licence term. A written quotation fixes the price. Send the details through the [enquiry form](/enquiry). If you are still choosing where your email is hosted, read our article on [secure business email providers in India](/blog/secure-business-email-providers-india).",
+    "h1": "Secure email hosting and email security in India: FortiMail and Microsoft Defender for Office 365",
+    "intro": "Secure email hosting starts with the email service itself, and then adds a layer for the messages written to get past its filters. A message that looks like it came from a supplier, a bank or a colleague asks for a payment, a password or a click, and one person acting on it can cost a company far more than the price of the security that would have stopped it. A secure email service for business needs more than basic spam filtering, which catches only the obvious junk.\n\nThis guide explains the layers of email protection, how the built-in filtering in your email service differs from an added security product, what we list from Fortinet and Microsoft, and what to decide before asking for a quotation. It is written for the IT head or business owner who has had a phishing scare, or who is choosing email protection for the first time.\n\nA plain note on availability: Fortinet FortiMail and the Microsoft Defender for Office 365 plans are listed on this site without a website price, and are quoted to your number of mailboxes and your licence term. A written quotation fixes the price. Send the details through the [enquiry form](/enquiry). If you are still choosing where your email is hosted, read our article on [secure business email providers in India](/blog/secure-business-email-providers-india).",
     "sections": [
       {
         "heading": "What email security protects against",
@@ -1393,6 +1397,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       }
     ],
     "faqs": [
+      {
+        "question": "What is secure email hosting for a business?",
+        "answer": "Secure email hosting is business email on your own domain where the provider encrypts mail, filters spam and phishing, and gives you admin controls such as multi-factor sign-in. Which of those controls come with the plan differs by provider and by plan, so check the plan rather than the brand. Our [business email comparison](/business-email) and the article on [the most secure business email providers in India](/blog/secure-business-email-providers-india) set Microsoft 365, Google Workspace and Zoho Mail side by side."
+      },
       {
         "question": "Do you list FortiMail and Defender for Office 365 with prices?",
         "answer": "No. They are listed without a website price and are quoted to your number of mailboxes and your licence term. A written quotation fixes the price. Send your requirement through the enquiry page."
@@ -1456,8 +1464,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "Google Workspace plans"
       }
     ],
-    "title": "Email Security India – Secure Business Email | TechZoid",
-    "description": "Email security for Indian businesses: FortiMail and Defender for Office 365 compared for secure business email. GST invoice supplied. Get a quote today.",
+    "title": "Secure Email Hosting & Email Security India | TechZoid",
+    "description": "Secure email hosting and email security for Indian businesses: FortiMail and Defender for Office 365 compared. GST invoice supplied. Get a quote today.",
     "brands": [
       "fortinet",
       "microsoft"

@@ -19,6 +19,9 @@ export type EasySearchMeta = {
 const withCredential = (text: string, credential: string | null) => (credential ? `${text} ${credential}.` : text);
 
 export const EASY_SEARCH_META: Record<string, EasySearchMeta> = {
+  // Prompt 27, E1: the Zoho product pages own the price searches; the landing pages own the plain product names.
+  "zoho-mail": { title: "Zoho Mail Price in India – Per User | TechZoid", h1: "Zoho Mail price in India per user" },
+  "zoho-workplace": { title: "Zoho Workplace Price in India – Per User | TechZoid", h1: "Zoho Workplace price in India per user" },
   // Part C: pages already at positions 11-18. Their descriptions come from the catalogue snippet.
   "visio-plan-1": {
     title: "Microsoft Visio Plan 1 Price & Features India | TechZoid",

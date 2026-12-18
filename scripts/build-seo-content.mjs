@@ -24,8 +24,8 @@ const strip = (o) => { const rest = { ...o }; delete rest.needsVerification; ret
 // Search-result metadata for the category pages, written by hand rather than by the copywriter.
 const CATEGORY_META = {
   "business-email": {
-    title: "Business Email India – Microsoft, Google, Zoho | TechZoid",
-    description: "Business email hosting in India: Microsoft 365, Google Workspace and Zoho Mail compared on security and price. Supplied with a GST invoice. Get a quote today.",
+    title: "Business Email Hosting India – Compared | TechZoid",
+    description: "Business email hosting in India: Microsoft 365, Google Workspace and Zoho Mail compared on mailbox size, migration help and GST invoice. Get a quote.",
   },
   "cad-software": {
     title: "CAD Software Price India – Which to Buy | TechZoid",
@@ -52,8 +52,8 @@ const CATEGORY_META = {
     description: "Web application firewall for Indian businesses: how a WAF works, WAF vs network firewall, and Fortinet FortiWeb quoted with a GST invoice. Get a quote.",
   },
   "email-security": {
-    title: "Email Security India – Secure Business Email | TechZoid",
-    description: "Email security for Indian businesses: FortiMail and Defender for Office 365 compared for secure business email. GST invoice supplied. Get a quote today.",
+    title: "Secure Email Hosting & Email Security India | TechZoid",
+    description: "Secure email hosting and email security for Indian businesses: FortiMail and Defender for Office 365 compared. GST invoice supplied. Get a quote today.",
   },
   "zero-trust-network-access": {
     title: "Zero Trust Network Access (ZTNA) in India – Identity & Secure Remote Access | Guide",

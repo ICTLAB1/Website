@@ -17,7 +17,7 @@ import { AnswerBlock } from "@/components/marketing/answer-block";
 import { CompareWith, WhyBuyTechZoid } from "@/components/marketing/page-upgrades";
 import { RelatedPages } from "@/components/marketing/related-pages";
 import { isM365Guide, M365PlansLink } from "@/components/marketing/m365-plans-link";
-import { blogSnippet } from "@/lib/content/blog-snippets";
+import { BLOG_META_TITLES, blogSnippet } from "@/lib/content/blog-snippets";
 import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
 import { formatDate } from "@/lib/utils";
 
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // Articles about a priced product get the product, its catalogue price, a trust line and an action.
   const snippet = await blogSnippet(post.slug);
   return buildMetadata({
-    title: snippet?.title ?? post.title,
+    title: BLOG_META_TITLES[post.slug] ?? snippet?.title ?? post.title,
     description: snippet?.description ?? post.excerpt,
     finalDescription: Boolean(snippet),
     path: `/blog/${post.slug}`,
