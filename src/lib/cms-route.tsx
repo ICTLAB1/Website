@@ -1,3 +1,4 @@
+import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import { CustomerSay } from "@/components/reviews/customer-say";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/marketing/related-guides";
@@ -128,6 +129,7 @@ export async function CmsPage({ slug }: { slug: string }) {
 
   return (
     <>
+      {badgeBrand === "microsoft" ? <MicrosoftPriceNotice /> : null}
       {page.breadcrumb.length > 0 ? (
         <div className="container-page">
           <Breadcrumb items={page.breadcrumb} />

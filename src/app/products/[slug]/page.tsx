@@ -1,3 +1,4 @@
+import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import type { ReactNode } from "react";
 import { isHeldBackFromSearch } from "@/lib/content/index-readiness";
 import { ProductDepthSection } from "@/components/catalogue/product-depth";
@@ -580,6 +581,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   return (
     <div className="container-page pb-16">
+      {product.brand.slug === "microsoft" ? <MicrosoftPriceNotice /> : null}
       {/* The product's own name, read by the call/WhatsApp links and the click events. */}
       <span hidden data-product-name={product.name} />
       <Breadcrumb

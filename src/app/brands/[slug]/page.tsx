@@ -1,3 +1,4 @@
+import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import { BrandProductIndex } from "@/components/marketing/brand-product-index";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -270,6 +271,7 @@ export default async function BrandPage({ params }: PageProps) {
 
   return (
     <div className="pb-16">
+      {brand.slug === "microsoft" ? <MicrosoftPriceNotice /> : null}
       <div className="container-page">
         <Breadcrumb
           items={[

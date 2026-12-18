@@ -1,3 +1,4 @@
+import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import { CustomerSay } from "@/components/reviews/customer-say";
 import { BUY_BUTTON_LABEL, buyHref } from "@/lib/checkout";
 import { AnswerBlock } from "@/components/marketing/answer-block";
@@ -231,6 +232,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
         </ul>
       </section>
 
+      {page.slug.startsWith("microsoft") ? <MicrosoftPriceNotice /> : null}
       <CustomerSay
         brandSlug={page.slug.startsWith("adobe") ? "adobe" : page.slug.startsWith("autodesk") ? "autodesk" : "microsoft"}
         className="container-page border-t border-line py-10"
