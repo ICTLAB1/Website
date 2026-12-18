@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { replacePriceTables } from "../prisma/content-migrations/2026-12-consolidate-price-pages";
 import { PRODUCT_GUIDES } from "@/lib/content/guides";
+import { EASY_SEARCH_META } from "@/lib/content/easy-search-seo";
 
 const SENTENCE = "See the [AutoCAD price in India](/products/autocad) page.";
 
@@ -42,18 +43,20 @@ describe("the six price-search product pages", () => {
     const guide = PRODUCT_GUIDES[slug]!;
     // Titles end "Price in India"; the Microsoft 365 plan pages drop the year so the title stays the plan name plus the search.
     // AutoCAD's "price in India" search is owned by the guide, so its product page is titled for the quote instead.
-    if (slug === "autocad") {
-      expect(guide.seoTitle).toBe("AutoCAD 2026 Subscription – Get a Quote | TechZoid");
-      expect(guide.h1).toBe("AutoCAD 2026 subscription: get a quote");
-    } else {
+    // Prompt 26 rewrote the title, H1 and FAQ list of these pages for the searches they target
+    // (see tests/easy-search-pages.test.ts); the rules below are for the rest.
+    const rewritten = slug in EASY_SEARCH_META;
+    if (!rewritten) {
       expect(guide.seoTitle).toMatch(/Price in India/);
       expect(guide.h1).toMatch(/price in India$/);
     }
     expect(guide.seoTitle!.length).toBeLessThanOrEqual(60);
-    expect(guide.faqs).toHaveLength(6);
     expect(guide.ownFaqsOnly).toBe(true);
-    expect(guide.faqs.map((faq) => faq.question)).toContain("Can I pay monthly?");
-    expect(guide.faqs.map((faq) => faq.question.toLowerCase()).some((q) => q.includes("gst invoice"))).toBe(true);
+    if (["autocad", "autocad-lt", "revit", "microsoft-365-business-standard"].includes(slug)) {
+      expect(guide.faqs).toHaveLength(6);
+      expect(guide.faqs.map((faq) => faq.question)).toContain("Can I pay monthly?");
+      expect(guide.faqs.map((faq) => faq.question.toLowerCase()).some((q) => q.includes("gst invoice"))).toBe(true);
+    }
   });
 
   it("opens the priced pages with the yearly price, the monthly price and the GST-inclusive price", () => {
@@ -73,7 +76,7 @@ describe("the six price-search product pages", () => {
   it("asks the questions people search for", () => {
     const questions = (slug: string) => PRODUCT_GUIDES[slug]!.faqs.map((faq) => faq.question);
     expect(questions("autocad")).toEqual(expect.arrayContaining(["Is AutoCAD free?", "Can I buy AutoCAD for lifetime?", "What is the difference between AutoCAD and AutoCAD LT?"]));
-    expect(questions("microsoft-365-business-basic")).toContain("How much does Microsoft 365 cost per user in India?");
+    expect(questions("microsoft-365-business-basic")).toContain("How much does Microsoft 365 Business Basic cost in India?");
   });
 
   it("has no two of the six sharing a title, description or H1", () => {

@@ -257,9 +257,15 @@ const SAME_SUBJECT: Record<BuyerFaq["topic"], RegExp> = {
   devices: /how many (devices|computers|pcs)|devices? can i use/i,
 };
 
-export function withBuyerFaqs<T extends { question: string; answer: string }>(path: string, own: T[]): Array<{ question: string; answer: string }> {
-  const buyer = BUYER_FAQS[path];
-  if (!buyer) return own;
+export function withBuyerFaqs<T extends { question: string; answer: string }>(
+  path: string,
+  own: T[],
+  /** Keep only these buyer topics, for a page that shows a short FAQ list. */
+  topics?: ReadonlyArray<BuyerFaq["topic"]>,
+): Array<{ question: string; answer: string }> {
+  const all = BUYER_FAQS[path];
+  if (!all) return own;
+  const buyer = topics ? topics.map((topic) => all.find((faq) => faq.topic === topic)).filter((faq): faq is BuyerFaq => Boolean(faq)) : all;
   const kept = own.filter((faq) => !buyer.some((b) => SAME_SUBJECT[b.topic].test(faq.question)));
   return [...kept, ...buyer.map(({ question, answer }) => ({ question, answer }))];
 }

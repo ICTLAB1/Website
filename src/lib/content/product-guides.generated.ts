@@ -674,9 +674,9 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "autocad-lt": {
     "slug": "autocad-lt",
     "displayName": "AutoCAD LT",
-    "seoTitle": "AutoCAD LT Price in India 2026 – Genuine Licence | TechZoid",
+    "seoTitle": "AutoCAD LT Price in India – 2D CAD Software | TechZoid",
     "seoDescription": "AutoCAD LT price in India: yearly and monthly cost per user excluding and including 18% GST, what the 2D subscription includes and how to get a quote.",
-    "h1": "AutoCAD LT price in India",
+    "h1": "AutoCAD LT price in India: 2D CAD software subscription",
     "subheading": "Yearly and monthly price per user, excluding and including GST",
     "whatIs": "AutoCAD LT is Autodesk's 2D drafting software. You use it to draw, dimension and annotate plans, sections, details and layouts, and to save them as DWG files, the drawing format most architects, engineers and contractors exchange.\n\nIt is the lighter, lower-cost sibling of full AutoCAD. It covers drafting and documentation, and leaves out 3D modelling, the industry toolsets and automation, which full AutoCAD adds. If your team produces and marks up 2D drawings all day, LT is usually the product to look at first.",
     "features": [
@@ -687,7 +687,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "Named-user annual subscription",
       "Does not include 3D modelling or industry toolsets"
     ],
-    "intro": "AutoCAD LT costs {{annual:autocad-lt}} in India, excluding GST, or {{gst:autocad-lt}} per year including 18% GST. That is the 1-year named-user subscription for 2D drafting and documentation, without 3D modelling or the industry toolsets. Prices are indicative; a written quotation fixes the figure.\n\nAutoCAD LT is Autodesk's 2D drafting and documentation software. It is aimed at architecture and interior studios, civil and MEP drawing offices, and contractors whose work is plans, sections, details and layouts rather than 3D modelling.",
+    "intro": "AutoCAD LT costs {{annual:autocad-lt}} in India, excluding GST, or {{gst:autocad-lt}} per year including 18% GST. That is the 1-year named-user subscription for 2D CAD software: drafting and documentation, without 3D modelling or the industry toolsets. Prices are indicative; a written quotation fixes the figure.\n\nAutoCAD LT is Autodesk's 2D drafting and documentation software. It is aimed at architecture and interior studios, civil and MEP drawing offices, and contractors whose work is plans, sections, details and layouts rather than 3D modelling.",
     "included": "Our catalogue describes AutoCAD LT as cost-effective 2D CAD software for drafting, drawing and documentation. In practical terms a subscription gives one named person:\n\n- 2D drafting, dimensioning and annotation in the familiar AutoCAD environment\n- Drawing and documentation output for plans, details and layouts\n- DWG-based work, so files can be exchanged with consultants who use AutoCAD\n- A one-year annual commitment, billed yearly, assigned to a named user\n\nWe do not list a feature-by-feature sheet for LT in our catalogue, so ask us for the current Autodesk feature comparison if a specific command or file format matters to you.",
     "whoFor": "**A good fit:**\n\n- A two-to-ten person architectural or interior studio that issues drawings but models in another tool\n- A structural detailing or MEP drawing office producing 2D shop and installation drawings\n- A site engineer or planner who needs to open, edit and plot drawings without a full design licence\n- An institution or training centre teaching 2D drafting fundamentals\n\n**Probably not:**\n\n- Anyone who builds 3D solid or surface models inside the drawing\n- Teams that rely on the industry toolsets (Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D, Raster Design)\n- Offices that automate drawing production through customisation and scripting\n\nA useful test: list what each person did in the software last month. If it was all 2D, LT is a serious candidate.",
     "vs": {
@@ -849,9 +849,9 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "autocad": {
     "slug": "autocad",
     "displayName": "AutoCAD",
-    "seoTitle": "AutoCAD 2026 Subscription – Get a Quote | TechZoid",
+    "seoTitle": "AutoCAD Software – Subscription for India | TechZoid",
     "seoDescription": "AutoCAD 2026 subscription: yearly and monthly cost per user excluding and including 18% GST, what it includes and how to get a written quote from TechZoid.",
-    "h1": "AutoCAD 2026 subscription: get a quote",
+    "h1": "AutoCAD software subscription for India",
     "subheading": "Written quote, GST invoice and renewals handled",
     "whatIs": "AutoCAD is Autodesk's computer-aided design (CAD) software. Engineers, architects, designers and draughtspeople use it to draw plans, sections, details and layouts, and to save them as DWG files, the drawing format most of the building and engineering industry exchanges.\n\nFull AutoCAD does 2D drafting and also 3D design. It adds industry toolsets for architecture, mechanical, electrical, MEP, mapping, plant design and raster images, and it can be customised and automated for repeat production work. AutoCAD LT is the lighter 2D-only product.",
     "features": [
@@ -862,7 +862,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "DWG files for exchange with consultants and contractors",
       "Named-user annual subscription"
     ],
-    "intro": "AutoCAD costs {{annual:autocad}} in India, excluding GST, or {{gst:autocad}} per year including 18% GST. That is the 1-year named-user subscription, with 2D drafting, 3D modelling, the seven industry toolsets and the web and mobile apps. Prices are indicative; a written quotation fixes the figure.\n\nAutoCAD is Autodesk's CAD software for 2D drafting and 3D design. It is bought by architecture, engineering and design firms, and by drawing offices that need the industry toolsets or automation as well as plain drafting.",
+    "intro": "AutoCAD software costs {{annual:autocad}} in India, excluding GST, or {{gst:autocad}} per year including 18% GST. That is the 1-year named-user subscription, with 2D drafting, 3D modelling, the seven industry toolsets and the web and mobile apps. Prices are indicative; a written quotation fixes the figure.\n\nAutoCAD is Autodesk's CAD software for 2D drafting and 3D design. It is bought by architecture, engineering and design firms, and by drawing offices that need the industry toolsets or automation as well as plain drafting.",
     "included": "Our catalogue describes AutoCAD as the full Autodesk CAD product. In practical terms a subscription gives one named person:\n\n- 2D drafting, dimensioning and annotation\n- 3D modelling and design\n- The seven industry toolsets: Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D and Raster Design\n- Customisation and automation for production workflows\n- A one-year annual commitment, billed yearly, assigned to a named user\n\nWe do not list a command-by-command sheet in our catalogue, so ask us for the current Autodesk feature list if a specific tool or file format matters to you.",
     "whoFor": "**A good fit:**\n\n- Multi-discipline design and engineering firms that draw in 2D and also model in 3D\n- Teams that use the Architecture, Mechanical, Electrical, MEP, Map 3D, Plant 3D or Raster Design toolsets\n- Drawing offices that automate repeat drawing production through customisation\n- The one or two seats in a drafting office that need more than LT offers\n\n**Probably not:**\n\n- A drafting office whose work is entirely 2D plans, sections and details; look at [AutoCAD LT](/products/autocad-lt)\n- Teams that have moved to model-based design and need building models rather than drawings; look at [Revit](/products/revit)\n\nA useful test: list what each person did in the software last month. If it included 3D, a toolset or automation, they need full AutoCAD.",
     "vs": {
@@ -1846,9 +1846,9 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "microsoft-365-business-basic": {
     "slug": "microsoft-365-business-basic",
     "displayName": "Microsoft 365 Business Basic",
-    "seoTitle": "Microsoft 365 Business Basic Price in India | TechZoid",
+    "seoTitle": "Microsoft 365 Business Basic Price India | TechZoid",
     "seoDescription": "Microsoft 365 Business Basic price in India per user, excluding and including 18% GST, what the plan includes and who it suits. Get a GST-invoiced quote.",
-    "h1": "Microsoft 365 Business Basic price in India",
+    "h1": "Microsoft 365 Business Basic subscription price in India",
     "subheading": "Yearly and monthly price per user, excluding and including GST",
     "whatIs": "Microsoft 365 Business Basic is Microsoft's entry business plan. It gives each person a business email address on your own domain, Microsoft Teams for chat and meetings, SharePoint for shared files and 1 TB of OneDrive storage.\n\nStaff use Word, Excel, PowerPoint and Outlook through the web and mobile apps. The installed desktop versions of those apps are not included; they start at Business Standard. Basic suits organisations of up to 300 seats whose people mainly need email, meetings and shared files.",
     "features": [
@@ -1860,7 +1860,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "Administration through the Microsoft 365 admin centre",
       "Up to 300 seats per tenant"
     ],
-    "intro": "Microsoft 365 Business Basic costs {{annual:microsoft-365-business-basic}} in India, excluding GST, or {{gst:microsoft-365-business-basic}} per year including 18% GST, on an annual commitment billed yearly. Prices are indicative; a written quotation fixes the figure.\n\nIt is one of three Business plans that share a 300-user ceiling. The table further down sets Basic, Standard and Premium side by side, and [Microsoft 365 plans and prices](/microsoft-365-business-plans-and-pricing) compares every plan we sell.",
+    "intro": "Microsoft 365 Business Basic is the first of the three Microsoft 365 Business plans, and the one people often search for as Microsoft 365 Basic. A Business Basic subscription costs {{annual:microsoft-365-business-basic}} in India, excluding GST, or {{gst:microsoft-365-business-basic}} per user per year including 18% GST, on an annual commitment billed yearly. Prices are indicative; a written quotation fixes the figure.\n\nIt is one of three Business plans that share a 300-user ceiling. The table further down sets Basic, Standard and Premium side by side, and [Microsoft 365 plans and prices](/microsoft-365-business-plans-and-pricing) compares every plan we sell.",
     "included": "Business Basic gives each licensed person:\n\n- Business email on your own domain\n- Teams meetings, chat and shared channels\n- 1 TB of OneDrive storage\n- SharePoint team sites and shared libraries\n- Web and mobile versions of Word, Excel, PowerPoint and Outlook\n- Administration through the Microsoft 365 admin centre\n\nThe installed desktop Office apps are not included, and neither are the device-management and security features of Business Premium. Our [plan comparison](/blog/microsoft-365-business-basic-vs-standard-vs-premium) sets all three side by side.",
     "whoFor": "**A good fit:**\n\n- Frontline, field and shop-floor staff who read mail, join Teams calls and open the occasional document\n- Branch or warehouse users who share devices\n- Companies that already own desktop Office another way, for example volume licences, and only want email, Teams and storage\n- Part-time or seasonal staff you add and remove as demand changes\n\n**Probably not:**\n\n- Anyone who works in large Excel workbooks all day; the web version does not do everything the desktop app does\n- People who need to work offline in Word, Excel or PowerPoint\n- Staff on personal phones handling confidential data, where device management and protection matter; look at Business Premium\n\nIf someone complains about the web apps within the first week, they were not a Basic user.",
     "vs": {
@@ -1911,28 +1911,12 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- The web apps run in a current browser on Windows, macOS or ChromeOS, so Basic works on devices that could not run the desktop apps\n- Mobile apps are available for phones and tablets\n- The installed desktop Office apps are not part of Basic\n- Confirm current requirements on Microsoft's published pages before planning devices, as they change over time",
     "faqs": [
       {
-        "question": "How much does Microsoft 365 cost per user in India?",
+        "question": "How much does Microsoft 365 Business Basic cost in India?",
         "answer": "Microsoft 365 Business Basic costs {{annual:microsoft-365-business-basic}} excluding GST, or {{gst:microsoft-365-business-basic}} per user per year including 18% GST. Business Standard, which adds the installed desktop apps, is {{annual:microsoft-365-business-standard}}. Prices are indicative until a written quotation fixes them."
-      },
-      {
-        "question": "Can I pay monthly?",
-        "answer": "The price in our catalogue is for the annual commitment, billed yearly, and the monthly figure on this page is that price divided by 12 for comparison. Basic is also sold on a monthly term at a higher rate; ask for a written quotation to compare the two."
-      },
-      {
-        "question": "Do I get a GST invoice?",
-        "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
-      },
-      {
-        "question": "Does Microsoft 365 Business Basic include the Office apps?",
-        "answer": "It includes the web and mobile versions of Word, Excel, PowerPoint and Outlook. It does not include the installed desktop versions. Those come with Business Standard and Business Premium."
       },
       {
         "question": "Is Microsoft 365 Basic the same as Microsoft 365 Business Basic?",
         "answer": "No. Microsoft 365 Basic is a consumer plan that focuses on cloud storage and selected Outlook benefits, and it does not include the full desktop Office apps. Microsoft 365 Business Basic is a business plan, licensed per user with business email on your own domain, Teams, SharePoint and OneDrive, and web and mobile Office apps. This page is about Business Basic."
-      },
-      {
-        "question": "Does Business Basic include business email on my own domain?",
-        "answer": "Yes. It includes Exchange-based business email, so you can use addresses on your own domain once the domain is added and verified in Microsoft 365 and the DNS records are set correctly."
       }
     ],
     "related": [
@@ -2262,7 +2246,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "microsoft-365-personal": {
     "slug": "microsoft-365-personal",
     "displayName": "Microsoft 365 Personal",
-    "intro": "Microsoft 365 Personal is priced on request: the price is given on a written quotation, because the catalogue holds no price for it. It is Microsoft's subscription for one person using Office at home, with the desktop Word, Excel, PowerPoint and Outlook and 1 TB of OneDrive cloud storage, per Microsoft's current plan description.\n\nIt is meant for one individual, not for a household and not for a business. Send a request through the [enquiry form](/enquiry), say who will use it, and we reply in writing. To compare it with the household plan, see [Microsoft 365 Family](/products/microsoft-365-family).",
+    "intro": "Microsoft 365 Personal is Microsoft's subscription plan for one person using Office at home, with the desktop Word, Excel, PowerPoint and Outlook and 1 TB of OneDrive cloud storage, per Microsoft's current plan description. In India it is priced on request: the price is given on a written quotation, because the catalogue holds no price for it.\n\nIt is meant for one individual, not for a household and not for a business. Send a request through the [enquiry form](/enquiry), say who will use it, and we reply in writing. To compare it with the household plan, see [Microsoft 365 Family](/products/microsoft-365-family).",
     "included": "Per Microsoft's current plan description, Microsoft 365 Personal gives one person:\n\n- The desktop Office apps: Word, Excel, PowerPoint and Outlook\n- 1 TB of OneDrive cloud storage\n- 1 user (the plan is for one person only)\n- Use across that person's devices, such as a PC, Mac, phone and tablet, signed in with a Microsoft account\n- Updates while the subscription is active\n\nIt does not give you anything an organisation depends on: no business email on your own domain, no admin console and no central user management. Those come with the Business plans. Microsoft changes app lists and allowances from time to time, so we confirm the current description when we quote.",
     "whoFor": "**A good fit:**\n\n- One person who wants current Word, Excel and PowerPoint for personal use at home\n- A student or job-seeker working on personal documents and CVs\n- A household member who wants their own cloud storage separate from others\n- Someone who prefers subscription updates over a one-time purchase\n\n**Probably not:**\n\n- Any company, partnership, school, trust or government office buying for staff\n- A freelancer or consultant using the software to earn income, until the licence terms are checked against that use\n- Two or more people who want to share one subscription, where the family plan is the nearer product\n- Anyone who wants to pay once and stop, where a perpetual Office 2024 edition suits better\n\nA simple test: if the person using it is doing the organisation's work, the organisation needs a business licence, not a personal one.",
     "vs": {
@@ -2313,7 +2297,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- A supported version of Windows or macOS for the desktop apps; check Microsoft's current list before buying\n- An internet connection to sign in, activate and keep the subscription valid\n- Enough free disk space for the apps, which is modest on any current business or home PC\n- A Microsoft account for the person who will own the subscription\n- Mobile and web access depends on the device and browser; confirm on Microsoft's published requirements page",
     "faqs": [
       {
-        "question": "How much does Microsoft 365 Personal cost in India?",
+        "question": "How much does a Microsoft 365 Personal subscription cost in India?",
         "answer": "We do not list a catalogue price for Microsoft 365 Personal, so the price is given on a written quotation with a GST invoice: contact us for current pricing using the quote button. It is a home plan for one person, and a company should buy a [Business plan](/microsoft-365) instead."
       },
       {
@@ -2323,18 +2307,6 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "What is the difference between Microsoft 365 Personal and Family?",
         "answer": "Personal is for one person. [Family](/products/microsoft-365-family) is for a household of up to six people who share 2 TB of OneDrive storage, per Microsoft's current plan description. The apps are the same. See the comparison table above."
-      },
-      {
-        "question": "Does Microsoft 365 Personal include the desktop Office apps?",
-        "answer": "Yes. It includes the desktop Office apps for one person (Word, Excel, PowerPoint and Outlook), with mobile versions for a phone or tablet, plus cloud storage and connected benefits. Microsoft updates the AI and storage benefits of its home plans from time to time, so ask us for the current list."
-      },
-      {
-        "question": "Can I pay monthly?",
-        "answer": "Microsoft sells its home plans on monthly and yearly billing, and the choice is confirmed on the quotation. Ask for both when you send the enquiry form so you can compare them."
-      },
-      {
-        "question": "Do I get a GST invoice?",
-        "answer": "Yes. TechZoid issues a GST invoice on every order. Because the home plan is meant for personal use, note that a company should buy a Business plan instead; ask through the [enquiry form](/enquiry)."
       }
     ],
     "related": [
@@ -2343,9 +2315,9 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "microsoft-365-business-standard",
       "microsoft-365-business-basic"
     ],
-    "seoTitle": "Microsoft 365 Personal Price in India 2026 | TechZoid",
+    "seoTitle": "Microsoft 365 Personal Subscription Plan India | TechZoid",
     "seoDescription": "Microsoft 365 Personal price in India: a one-person home plan with Word, Excel, PowerPoint and 1 TB OneDrive, quoted in writing with a GST invoice on order.",
-    "h1": "Microsoft 365 Personal subscription price in India",
+    "h1": "Microsoft 365 Personal subscription plan in India",
     "subheading": "A one-person home plan. Price on request, quoted in writing.",
     "whatIs": "Microsoft 365 Personal is Microsoft's subscription for one person using Office at home. Rather than buying Office once, you pay for as long as you want it, and the apps stay up to date while the subscription is active.\n\nPer Microsoft's current plan description it includes the desktop Office apps (Word, Excel, PowerPoint and Outlook) and 1 TB of OneDrive cloud storage. You sign in with a Microsoft account and use it across your own PC, Mac, phone and tablet.\n\nIt is a home plan for a single user. It is not the same as the Microsoft 365 Business plans that companies buy, and it is not licensed for business use.",
     "features": [
@@ -2952,9 +2924,9 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
   "revit": {
     "slug": "revit",
     "displayName": "Revit",
-    "seoTitle": "Revit License Price in India 2026 | TechZoid",
+    "seoTitle": "Revit Software – Autodesk Revit Price India | TechZoid",
     "seoDescription": "Revit license and pricing in India: yearly and monthly cost per named user excl. and incl. 18% GST, how the BIM subscription works, and a same-day quote.",
-    "h1": "Revit price in India",
+    "h1": "Revit software price in India: Autodesk Revit subscription",
     "subheading": "Yearly and monthly price per user, excluding and including GST",
     "whatIs": "Revit is Autodesk's building information modelling (BIM) software. Instead of drawing lines, you build a model of walls, floors, columns, ducts and doors as objects that carry real information such as type, size and level.\n\nPlans, sections, elevations, schedules and quantities are all views of that one model, so a change made once updates everywhere. Architects, structural engineers and MEP consultants use it to design and document buildings and to coordinate between disciplines.",
     "features": [
@@ -2965,7 +2937,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "Shared model for coordination between disciplines",
       "Named-user annual subscription"
     ],
-    "intro": "Revit costs {{annual:revit}} in India, excluding GST, or {{gst:revit}} per year including 18% GST. That is one named-user subscription for BIM modelling, with drawings, schedules and quantities produced from a single building model. Prices are indicative; a written quotation fixes the figure.\n\nRevit is Autodesk's building information modelling (BIM) software, used by architects, structural and MEP consultants and contractors to model a building once and produce drawings, schedules and quantities from it.",
+    "intro": "Revit software costs {{annual:revit}} in India, excluding GST, or {{gst:revit}} per year including 18% GST. That is one Autodesk Revit subscription for a named user, covering BIM modelling, with drawings, schedules and quantities produced from a single building model. Prices are indicative; a written quotation fixes the figure.\n\nRevit is Autodesk's building information modelling (BIM) software, used by architects, structural and MEP consultants and contractors to model a building once and produce drawings, schedules and quantities from it.",
     "included": "The Revit subscription in our catalogue covers these capabilities:\n\n- Parametric architectural, structural and MEP modelling\n- Automatic generation of drawings, schedules and quantities from the model\n- Worksharing, so several people can work on one model\n- Clash coordination with Navisworks\n- A family editor for building custom components\n- IFC import and export for open BIM exchange\n- Autodesk Docs integration for shared project files\n\nIt is a single named-user entitlement, billed annually. Ask us for quotations if you want a different term.",
     "whoFor": "**Where Revit pays back:**\n\n- An architectural practice that issues full coordinated drawing sets and wants plans, sections and schedules to stay in step\n- A structural or building-services consultancy that must coordinate with an architect's model\n- A developer or contractor's technical office taking quantities straight from the model\n- Firms bidding for projects that ask for a BIM execution plan or IFC deliverables\n\n**Where it is the wrong purchase:**\n\n- A drawing office whose output is 2D detail sheets and plot files only\n- A small team with no time to build templates and families before the first live project\n- Anyone who expects to run it on a Mac, because there is no macOS release\n\nThe cost that surprises people is rarely the licence. It is the weeks of setup and training before a model is as fast to produce as the drawings it replaces.",
     "vs": {
@@ -3134,7 +3106,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "displayName": "Windows 11 Pro",
     "seoName": "Windows 11 Pro",
     "licensingHeading": "Upgrade, full, OEM and volume licences",
-    "intro": "Windows 11 Pro is the business edition of Windows: it can join a company domain or Microsoft Entra ID, be managed with Group Policy or Intune, encrypt drives with BitLocker and accept Remote Desktop connections. New PCs often arrive with Home, which lacks those functions.\n\nWe list two ways to buy it. The **Upgrade** takes a device already running a qualifying Windows edition up to Pro, and the website price is {{price:windows-11-pro-upgrade}} excluding GST, or {{gst:windows-11-pro-upgrade}} with 18% GST. The **Full licence** is for a machine with no qualifying Windows licence and is quoted on request; [ask for a quotation](/enquiry). A written quotation fixes either price.",
+    "intro": "Windows 11 Pro is the business edition of Windows, supplied in India as a per-device licence with a GST invoice. It can join a company domain or Microsoft Entra ID, be managed with Group Policy or Intune, encrypt drives with BitLocker and accept Remote Desktop connections. New PCs often arrive with Home, which lacks those functions.\n\nWe list two ways to buy it. The **Upgrade** takes a device already running a qualifying Windows edition up to Pro, and the website price is {{price:windows-11-pro-upgrade}} excluding GST, or {{gst:windows-11-pro-upgrade}} with 18% GST. The **Full licence** is for a machine with no qualifying Windows licence and is quoted on request; [ask for a quotation](/enquiry). A written quotation fixes either price.",
     "included": "Windows 11 Pro adds to Home the capabilities a managed office relies on:\n\n- Domain join and Microsoft Entra ID join\n- Group Policy and Windows Update for Business\n- BitLocker drive encryption with recovery keys held centrally\n- Remote Desktop host, so a PC can be reached from another\n- Hyper-V virtual machines and Windows Sandbox\n- Enrolment into Intune and similar device-management platforms\n\nIt is a perpetual, per-device licence rather than a subscription. Windows 11 Pro does not include Microsoft 365 apps, which are licensed separately; see [Microsoft 365 plans](/microsoft-365).\n\nBoth variants give the same Pro edition. For the cost view, read [Windows 11 Pro upgrade licence price in India](/blog/windows-11-pro-upgrade-licence-price-in-india).",
     "whoFor": "**A good fit:**\n\n- A company whose new laptops shipped with Home and which now needs domain join, Intune or BitLocker\n- A small office building PCs from components that has no operating system licence\n\n**Probably not the right buy:**\n\n- Organisations already on Microsoft 365 Business Premium or an enterprise plan, which include Windows business rights through the subscription; check before paying twice\n- Fleets of several hundred seats with centralised policy needs, where Enterprise through a volume programme may fit better",
     "vs": {
@@ -3179,32 +3151,12 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "sysreq": "- Processor: 1 GHz or faster with at least two cores, 64-bit, on Microsoft's list of supported processors\n- Memory and storage: at least 4 GB of RAM and 64 GB of storage\n- Firmware: UEFI with Secure Boot capability\n- Security chip: Trusted Platform Module (TPM) 2.0 is required, and many older PCs lack it or have it switched off in firmware\n- Graphics: DirectX 12 compatible\n- Run Microsoft's PC Health Check before ordering, and confirm current requirements on Microsoft's published page",
     "faqs": [
       {
-        "question": "How much does it cost to upgrade Windows 11 Home to Pro in India?",
-        "answer": "The Upgrade licence is {{price:windows-11-pro-upgrade}} per device excluding GST, or {{gst:windows-11-pro-upgrade}} with 18% GST; a written quotation fixes the price. Microsoft says the Windows edition must match the licence, and that installing Pro on a device that had Home needs a valid Windows 11 Pro product key or digital licence. We supply the Upgrade for each device with a GST invoice."
-      },
-      {
-        "question": "Can I upgrade a Windows 10 Home machine to Windows 11 Pro?",
-        "answer": "If the hardware meets the Windows 11 requirements, including TPM 2.0 and Secure Boot, the machine can move to Windows 11 and then to Pro. Windows 10 reached end of support in October 2025, so unsupported machines are a security concern. Check each model with the PC Health Check tool."
-      },
-      {
-        "question": "What does Windows 10 cost now, and should we still buy it?",
-        "answer": "Windows 10 reached end of support on 14 October 2025, according to Microsoft: it no longer receives security updates unless a PC is enrolled in the paid Extended Security Updates programme, and Microsoft recommends moving to Windows 11. We therefore point buyers to Windows 11 Pro, whose Upgrade licence is {{price:windows-11-pro-upgrade}} per device excluding GST. If a PC cannot run Windows 11, plan to replace it."
-      },
-      {
-        "question": "What is the Windows 11 Pro upgrade price in India?",
+        "question": "What is the Windows 11 Pro price in India?",
         "answer": "The website price of the Upgrade is {{price:windows-11-pro-upgrade}} excluding GST, or {{gst:windows-11-pro-upgrade}} with 18% GST, per device. A written quotation fixes it. The Full licence is quoted separately, because it depends on the channel and quantity."
       },
       {
         "question": "Which one do I need, Upgrade or Full licence?",
         "answer": "Buy the Upgrade if every device already runs a genuine qualifying Windows edition. Buy the Full licence if a device has no Windows, for example a self-assembled PC. Mixed estates are common, so send us the device list and we will quote each group accordingly."
-      },
-      {
-        "question": "Will TPM 2.0 be a problem on our older PCs?",
-        "answer": "It can be. Many machines from the last several years have TPM 2.0 but have it disabled, which can be switched on in firmware. Others lack it and cannot officially run Windows 11. Test a sample of each model before ordering licences for a whole fleet."
-      },
-      {
-        "question": "Do we need Enterprise instead of Pro?",
-        "answer": "Most small and mid-sized organisations do not. Enterprise suits large estates that want its additional security and management features, usually through a Microsoft 365 enterprise plan. Read the Pro versus Enterprise article linked above and ask us if you are close to the line."
       }
     ],
     "related": [
@@ -3213,8 +3165,9 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "microsoft-365-e3",
       "windows-server-2025-standard"
     ],
-    "seoTitle": "Windows 11 Pro Licence Price in India | TechZoid",
+    "seoTitle": "Windows 11 Pro Price in India – Licence | TechZoid",
     "seoDescription": "Windows 11 Pro licence price in India per device, excluding and including 18% GST, how it upgrades Windows 11 Home, and how to get a GST-invoiced quote.",
-    "h1": "Windows 11 Pro Licence Price in India"
+    "h1": "Windows 11 Pro price in India: licence for business PCs",
+    "ownFaqsOnly": true
   }
 };

@@ -64,6 +64,7 @@ import { M365ThreePlanTable } from "@/components/marketing/m365-plans-sections";
 import { loadPlanRows } from "@/lib/catalogue/plan-prices";
 import { CompareWith } from "@/components/marketing/page-upgrades";
 import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
+import { EASY_SEARCH_BUYER_TOPICS, EASY_SEARCH_META } from "@/lib/content/easy-search-seo";
 import { CustomerSay } from "@/components/reviews/customer-say";
 import { getSiteConfig } from "@/lib/site-config";
 import { QuickEnquiry } from "@/components/enquiry/quick-enquiry";
@@ -164,7 +165,9 @@ export async function generateMetadata({
      * was one pattern for the catalogue.
      */
     absoluteTitle: true,
-    title: PRICE_TITLE_PHRASES[product.slug]
+    title: EASY_SEARCH_META[product.slug]
+      ? EASY_SEARCH_META[product.slug]!.title
+      : PRICE_TITLE_PHRASES[product.slug]
       ? priceTitle(PRICE_TITLE_PHRASES[product.slug]!, product)
       : PRODUCT_TITLE_OVERRIDES[product.slug]
       ? PRODUCT_TITLE_OVERRIDES[product.slug]!
@@ -175,7 +178,9 @@ export async function generateMetadata({
       : productTitle(name, kind),
     // The price in the snippet, from the catalogue: "<Product> price in India: ₹X /user/year + 18% GST. ..."
     finalDescription: true,
-    description: PURPOSE_LEADS[product.slug]
+    description: EASY_SEARCH_META[product.slug]
+      ? EASY_SEARCH_META[product.slug]!.description(credentialFor(product.brand))
+      : PURPOSE_LEADS[product.slug]
       ? composeSnippet(PURPOSE_LEADS[product.slug]!(priceLabel(product)), credentialFor(product.brand), "Renewals handled by TechZoid.")
       : priceSnippet(
           product,
@@ -361,7 +366,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       ]
     : baseFaqs;
   // The six buyer questions (moving a licence, GST invoice, delivery, renewal, cancellation, devices) on the pages that carry them.
-  const faqs = withBuyerFaqs(`/products/${product.slug}`, ownFaqs);
+  const faqs = withBuyerFaqs(`/products/${product.slug}`, ownFaqs, EASY_SEARCH_BUYER_TOPICS[product.slug]);
   // A product's own FAQ rows may carry `{{price:slug}}` tokens, so a figure in an answer is the catalogue's.
   const resolvedAnswers = await resolvePriceTokens(faqs.map((faq) => faq.answer));
   const shownFaqs = faqs.map((faq, index) => ({ ...faq, answer: resolvedAnswers[index] ?? faq.answer }));

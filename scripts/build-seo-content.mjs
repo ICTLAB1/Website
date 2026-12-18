@@ -28,8 +28,8 @@ const CATEGORY_META = {
     description: "Business email hosting in India: Microsoft 365, Google Workspace and Zoho Mail compared on security and price. Supplied with a GST invoice. Get a quote today.",
   },
   "cad-software": {
-    title: "CAD Software India – AutoCAD, Revit, Fusion | TechZoid",
-    description: "CAD software in India: what it is and how to pick AutoCAD, LT, Revit or Fusion, with prices excl. GST. Supplied with a GST invoice. Get a quote today.",
+    title: "CAD Software Price India – Which to Buy | TechZoid",
+    description: "CAD software price in India: AutoCAD, LT, Revit, 3ds Max and Fusion compared, with a which-to-choose guide. GST invoice, Autodesk reseller. Get a quote.",
   },
   "bim-software": {
     title: "BIM Software India – Revit, AEC Collection | TechZoid",

@@ -838,7 +838,7 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
   },
   "cad-software": {
     "slug": "cad-software",
-    "h1": "CAD Software in India: AutoCAD, Revit, Fusion & More",
+    "h1": "CAD software in India: price, types and which to choose",
     "intro": "CAD, or computer-aided design, software is used to draw, model and document buildings, machines and products before they are made. Architects use it for plans and sections, civil engineers for roads and drainage, mechanical teams for parts and assemblies, and visualisation studios for renders and walkthroughs. Almost every drawing that reaches a site or a shop floor in India started life in a CAD package, which is why the choice matters more than it first appears.\n\nThe difficulty is that CAD is not one product. AutoCAD and AutoCAD LT draw in 2D and 3D and share the DWG format that most consultants and contractors expect. Revit and Revit LT build intelligent 3D models of buildings (BIM). Civil 3D adds survey, grading and corridor design for infrastructure. Inventor and Fusion model mechanical parts and assemblies, and 3ds Max produces visualisation and animation. Pick the wrong one and you either pay for features nobody uses or discover mid-project that a client's files will not open cleanly.\n\nFour questions settle most decisions. Do you need 2D drawings or 3D models? Which discipline do you work in: architecture, civil, mechanical or product design? What do your clients and consultants expect to receive? And does a named-user subscription, where each licence belongs to one person, suit how your team works? Answer those in order and the shortlist is usually two products, not seven.\n\nThe comparison table below lists the CAD products we supply, with the price from our catalogue where one is published and a direct link to ask for today's price where it is not. Prices are annual, exclude GST and are indicative until confirmed in a written quotation. Every order is invoiced with GST, and we can quote for a single seat or a whole department.\n\nIf you would rather not decide alone, jump to the section \"Which CAD software do I need?\" further down. It matches common roles to the product that usually fits, and our team will confirm the choice against your actual files and workflow before you pay for anything.",
     "sections": [
       {
@@ -856,6 +856,10 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
       {
         "heading": "Which CAD software do I need?",
         "markdown": "Match the work you do to the product that usually fits. If your situation sits between two rows, ask us before buying; it is cheaper to confirm than to swap licences later.\n\n- **I produce 2D plans, sections and details, and exchange DWG files.** AutoCAD LT is usually enough. Choose full AutoCAD if you also need 3D modelling, the industry toolsets or customisation.\n- **I design buildings and want plans, sections and schedules from one model.** Revit. Choose Revit LT only if you want simplified BIM and do not need the full collaboration and analysis tools.\n- **I work on roads, drainage, land development or survey data.** Civil 3D, which includes AutoCAD underneath.\n- **I design mechanical parts, assemblies and machinery.** Inventor for detailed assembly design and drawings. Fusion if you also want cloud collaboration, simulation and manufacturing in one tool.\n- **I produce renders, walkthroughs or animations of designs.** 3ds Max, usually alongside AutoCAD or Revit rather than instead of it.\n- **I am a small studio that needs a bit of everything.** Start with AutoCAD, and add Revit or Fusion for the people who need them. Mixing products by role is normal and often cheaper than buying one bundle for everyone.\n\nWhichever row fits, check the price in the table above or use the **Get price** link for a written quotation with GST."
+      },
+      {
+        "heading": "Go straight to the product page",
+        "markdown": "Already know the name you want? These are the CAD product pages, each with its price where we publish one, and a way to ask for a written quotation with a GST invoice.\n\n- [AutoCAD](/products/autocad): 2D drafting and 3D design with the industry toolsets.\n- [AutoCAD LT](/products/autocad-lt): 2D drafting and documentation only.\n- [Revit](/products/revit): building information modelling (BIM) for buildings.\n- [Revit LT](/products/autodesk-revit-lt): simplified 3D BIM.\n- [3ds Max](/products/3ds-max): 3D modelling, animation and rendering.\n- [SketchUp Pro](/products/sketchup-pro): fast 3D concept modelling.\n- [Fusion](/products/fusion-360): CAD, CAM and simulation for product design.\n- [AEC Collection](/products/aec-collection): Revit, AutoCAD, Civil 3D and more in one subscription, for building and infrastructure teams.\n- [Product Design & Manufacturing Collection](/products/autodesk-product-design-manufacturing-collection): Inventor, AutoCAD, Fusion and more in one subscription, for manufacturing teams.\n- [Media & Entertainment Collection](/products/autodesk-media-entertainment-collection): Autodesk's collection for media and entertainment work.\n\nIf you are choosing between two, the section above matches your kind of work to the product that usually fits."
       },
       {
         "heading": "AutoCAD vs AutoCAD LT vs Revit vs Fusion vs SketchUp",
@@ -1062,8 +1066,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "What CAD software is and who uses which type"
       }
     ],
-    "title": "CAD Software India – AutoCAD, Revit, Fusion | TechZoid",
-    "description": "CAD software in India: what it is and how to pick AutoCAD, LT, Revit or Fusion, with prices excl. GST. Supplied with a GST invoice. Get a quote today."
+    "title": "CAD Software Price India – Which to Buy | TechZoid",
+    "description": "CAD software price in India: AutoCAD, LT, Revit, 3ds Max and Fusion compared, with a which-to-choose guide. GST invoice, Autodesk reseller. Get a quote."
   },
   "data-centre-solutions": {
     "slug": "data-centre-solutions",
