@@ -15,6 +15,7 @@ import { getSiteConfig } from "@/lib/site-config";
 import { Markdown } from "@/components/markdown";
 import { AnswerBlock } from "@/components/marketing/answer-block";
 import { CompareWith, WhyBuyTechZoid } from "@/components/marketing/page-upgrades";
+import { RelatedPages } from "@/components/marketing/related-pages";
 import { isM365Guide, M365PlansLink } from "@/components/marketing/m365-plans-link";
 import { blogSnippet } from "@/lib/content/blog-snippets";
 import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
@@ -133,6 +134,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <Markdown body={body!} />
 
         <CompareWith path={`/blog/${post.slug}`} className="mt-10" />
+        <RelatedPages path={`/blog/${post.slug}`} className="mt-10" />
         <WhyBuyTechZoid path={`/blog/${post.slug}`} className="mt-10" />
 
         {faqs.length > 0 ? (

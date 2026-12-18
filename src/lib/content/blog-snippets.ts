@@ -24,11 +24,17 @@ const yr = "per user/year + 18% GST";
 
 export const BLOG_SNIPPETS: Record<string, Entry> = {
   // Titles of these five were set in #151 and are left as they are.
-  "autocad-subscription-price-in-india": { products: ["autocad"], lead: ([a]) => `AutoCAD price in India: ${a!.full}.` },
+  // Part C of Prompt 26 gives these three a title of their own; the heading is set by the 2026-12 page-one-push migration.
+  "autocad-subscription-price-in-india": {
+    products: ["autocad"],
+    lead: ([a]) => `AutoCAD price in India: ${a!.full}.`,
+    titles: () => ["AutoCAD Price in India: Subscription Price | TechZoid", "AutoCAD Price in India | TechZoid"],
+  },
   "adobe-creative-cloud-price-in-india": { products: ["adobe-creative-cloud-all-apps-teams"], lead: ([a]) => `Adobe Creative Cloud price in India: ${a!.full}.` },
   "what-is-microsoft-365-plans-apps-price-india": {
     products: ["microsoft-365-business-basic", "microsoft-365-business-standard", "microsoft-365-business-premium"],
     lead: ([a, b, c]) => `Microsoft 365 price in India: Basic ${a!.amount}, Standard ${b!.amount}, Premium ${c!.amount} ${yr}.`,
+    titles: () => ["Microsoft 365 India: Plans & Office 365 Price | TechZoid", "Microsoft 365 India: Plans & Price | TechZoid"],
   },
   "microsoft-365-business-standard-price-in-india": {
     products: ["microsoft-365-business-standard"],
@@ -64,7 +70,8 @@ export const BLOG_SNIPPETS: Record<string, Entry> = {
   },
   "adobe-premiere-pro-price-in-india": {
     products: ["adobe-premiere-pro-teams"],
-    lead: ([a]) => `Adobe Premiere Pro for business: ${a!.full}, with GST and renewals explained.`,
+    lead: ([a]) => `Premiere Pro subscription price in India: ${a!.full}, with GST and renewals explained.`,
+    titles: () => ["Premiere Pro Subscription Price in India | TechZoid", "Premiere Pro Price in India | TechZoid"],
   },
   "microsoft-office-ltsc-2024-vs-microsoft-365": {
     products: ["microsoft-office-ltsc-professional-plus-2024", "microsoft-365-business-standard"],
