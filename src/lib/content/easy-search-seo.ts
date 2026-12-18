@@ -10,13 +10,28 @@
 
 export type EasySearchMeta = {
   title: string;
-  /** The description, given the brand's stated credential (or null where the site states none). */
-  description: (credential: string | null) => string;
+  /** The description, given the brand's stated credential (or null where the site states none). Omit to keep the catalogue snippet, which already carries the price, credential and "GST invoice". */
+  description?: (credential: string | null) => string;
+  /** The page heading, where the stored one does not carry the search phrase. */
+  h1?: string;
 };
 
 const withCredential = (text: string, credential: string | null) => (credential ? `${text} ${credential}.` : text);
 
 export const EASY_SEARCH_META: Record<string, EasySearchMeta> = {
+  // Part C: pages already at positions 11-18. Their descriptions come from the catalogue snippet.
+  "visio-plan-1": {
+    title: "Microsoft Visio Plan 1 Price & Features India | TechZoid",
+    h1: "Microsoft Visio Plan 1 price in India",
+  },
+  "microsoft-office-home-2024": {
+    title: "Office Home 2024 Price in India – Microsoft | TechZoid",
+    h1: "Office Home 2024 price in India: Microsoft Office licence",
+  },
+  "microsoft-office-ltsc-professional-plus-2024": {
+    title: "Office LTSC Professional Plus 2024 Price India | TechZoid",
+    h1: "Office LTSC Professional Plus 2024 price in India",
+  },
   "microsoft-365-business-basic": {
     title: "Microsoft 365 Business Basic Price India | TechZoid",
     description: (credential) =>

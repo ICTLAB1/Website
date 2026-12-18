@@ -63,6 +63,7 @@ import { isM365Product, M365PlansLink } from "@/components/marketing/m365-plans-
 import { M365ThreePlanTable } from "@/components/marketing/m365-plans-sections";
 import { loadPlanRows } from "@/lib/catalogue/plan-prices";
 import { CompareWith } from "@/components/marketing/page-upgrades";
+import { RelatedPages } from "@/components/marketing/related-pages";
 import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
 import { EASY_SEARCH_BUYER_TOPICS, EASY_SEARCH_META } from "@/lib/content/easy-search-seo";
 import { CustomerSay } from "@/components/reviews/customer-say";
@@ -178,8 +179,8 @@ export async function generateMetadata({
       : productTitle(name, kind),
     // The price in the snippet, from the catalogue: "<Product> price in India: ₹X /user/year + 18% GST. ..."
     finalDescription: true,
-    description: EASY_SEARCH_META[product.slug]
-      ? EASY_SEARCH_META[product.slug]!.description(credentialFor(product.brand))
+    description: EASY_SEARCH_META[product.slug]?.description
+      ? EASY_SEARCH_META[product.slug]!.description!(credentialFor(product.brand))
       : PURPOSE_LEADS[product.slug]
       ? composeSnippet(PURPOSE_LEADS[product.slug]!(priceLabel(product)), credentialFor(product.brand), "Renewals handled by TechZoid.")
       : priceSnippet(
@@ -676,7 +677,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           */}
           <div className="mt-3 flex items-start gap-3">
             <h1 className="text-3xl leading-tight sm:text-[2.35rem]">
-              {guide ? (guide.h1 ?? `${guide.seoName ?? guide.displayName} – Price in India`) : product.name}
+              {EASY_SEARCH_META[product.slug]?.h1 ?? (guide ? (guide.h1 ?? `${guide.seoName ?? guide.displayName} – Price in India`) : product.name)}
             </h1>
           </div>
           <OwnerLink path={`/products/${product.slug}`} className="mt-3 max-w-2xl" />
@@ -1219,6 +1220,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       ) : null}
 
       <CompareWith path={`/products/${product.slug}`} />
+      <RelatedPages path={`/products/${product.slug}`} />
 
       {faqs.length > 0 ? (
         <section id="faq" className="mt-16 max-w-3xl scroll-mt-32">

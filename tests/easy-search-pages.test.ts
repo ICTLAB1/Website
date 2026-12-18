@@ -5,12 +5,14 @@ import { CATEGORY_GUIDES, PRODUCT_GUIDES } from "@/lib/content/guides";
 
 const CREDENTIAL = (slug: string) => (slug.startsWith("autocad") || slug === "revit" ? "Autodesk reseller" : "Microsoft Solutions Partner");
 
+const PART_B = Object.keys(EASY_SEARCH_META).filter((slug) => EASY_SEARCH_META[slug]!.description);
+
 describe("easy-search product pages (Prompt 26, part B)", () => {
-  it.each(Object.keys(EASY_SEARCH_META))("%s: title and description follow the rules", (slug) => {
+  it.each(PART_B)("%s: title and description follow the rules", (slug) => {
     const meta = EASY_SEARCH_META[slug]!;
     expect(meta.title.length).toBeLessThanOrEqual(60);
     expect(meta.title.endsWith("| TechZoid")).toBe(true);
-    const description = meta.description(CREDENTIAL(slug));
+    const description = meta.description!(CREDENTIAL(slug));
     expect(description.length).toBeGreaterThanOrEqual(140);
     expect(description.length).toBeLessThanOrEqual(155);
     expect(description).toContain("GST invoice");
@@ -20,12 +22,19 @@ describe("easy-search product pages (Prompt 26, part B)", () => {
     expect(description).not.toMatch(/₹|\d,\d{3}/);
   });
 
-  it.each(Object.keys(EASY_SEARCH_META))("%s: H1 and first paragraph name the search phrase and India", (slug) => {
+  it.each(PART_B)("%s: H1 and first paragraph name the search phrase and India", (slug) => {
     const guide = PRODUCT_GUIDES[slug]!;
     expect(guide.h1).toBeTruthy();
     expect(`${guide.intro}`).toMatch(/India/);
     expect(guide.faqs.length).toBeGreaterThan(0);
     expect(guide.faqs.length).toBeLessThanOrEqual(6);
+  });
+
+  it.each(Object.keys(EASY_SEARCH_META))("%s: title is under 60 characters, ends with | TechZoid and carries the heading phrase", (slug) => {
+    const meta = EASY_SEARCH_META[slug]!;
+    expect(meta.title.length).toBeLessThanOrEqual(60);
+    expect(meta.title.endsWith("| TechZoid")).toBe(true);
+    if (meta.h1) expect(meta.h1).toMatch(/price in India/i);
   });
 
   it("the CAD hub links to the main CAD product pages", () => {
