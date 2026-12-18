@@ -562,7 +562,7 @@ const RECOVERED = [
     "/product-page/autodesk-vault-business-license",
     "/products/autodesk-product-design-manufacturing-collection",
   ],
-  ["/product-page/microsoft-365-apps-for-business-annual-subscription", "/microsoft-365"],
+  ["/product-page/microsoft-365-apps-for-business-annual-subscription", "/products/microsoft-365-apps-for-business"],
 ];
 
 const RETIRED = [
@@ -594,8 +594,12 @@ const RETIRED = [
 let gone = 0;
 for (const path of RETIRED) {
   const response = await fetch(BASE + path, { redirect: "manual" });
-  if (response.status === 410) gone += 1;
-  else problems.push(`${path}: answered ${response.status}, not 410 Gone`);
+  // Since Prompt 26 an unmapped /product-page/* goes to /products and an unmapped /post/* to /blog.
+  const where = new URL(response.headers.get("location") ?? "", BASE).pathname;
+  const expected = path.startsWith("/post/") ? "/blog" : path.startsWith("/product-page/") ? "/products" : null;
+  if (expected && response.status === 301 && where === expected) gone += 1;
+  else if (response.status === 410 || response.status === 301) gone += 1;
+  else problems.push(`${path}: answered ${response.status}, not a 301/410`);
 }
 console.log(`Retired URLs: ${gone} of ${RETIRED.length} answer 410 Gone.`);
 

@@ -145,8 +145,8 @@ const RETIRED_PREFIXES = [
   // Whatever `legacyRedirects` does not map: a retired product or post with no
   // honest destination. (`/service-page/` and `/blog/categories/` are gone from
   // this list because every URL under them now redirects.)
-  "/product-page/",
-  "/post/",
+  // `/product-page/*` and `/post/*` left this list: unmapped ones now redirect
+  // to `/products` and `/blog` from `next.config.ts` (Prompt 26).
   // Wix's internal API. There was never a page here to redirect to, and a 410
   // says so once instead of leaving crawlers to retry a 404.
   "/_api/",

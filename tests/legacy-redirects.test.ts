@@ -175,9 +175,19 @@ describe("the destinations the brief named", () => {
 });
 
 describe("what is deliberately not redirected", () => {
-  it("answers an unmapped retired product 410 rather than sending it to a catalogue page", async () => {
-    expect((await answer("/product-page/some-product-nobody-mapped")).status).toBe(410);
-    expect((await answer("/post/some-post-nobody-mapped")).status).toBe(410);
+  it("sends an unmapped old product to /products and an unmapped old post to /blog", async () => {
+    expect(await answer("/product-page/some-product-nobody-mapped")).toEqual({ status: 301, to: "/products" });
+    expect(await answer("/post/some-post-nobody-mapped")).toEqual({ status: 301, to: "/blog" });
+  });
+
+  it("still answers the old shop's internal API 410", async () => {
+    expect((await answer("/_api/anything")).status).toBe(410);
+  });
+
+  it("keeps the named destinations ahead of the catch-alls", async () => {
+    expect((await answer("/product-page/autodesk-autocad-lt-1-year-subscription")).to).toBe("/products/autocad-lt");
+    expect((await answer("/product-page/microsoft-365-apps-for-business-annual-subscription")).to).toBe("/products/microsoft-365-apps-for-business");
+    expect((await answer("/post/why-your-business-needs-a-microsoft-office-365-license")).to).toBe("/blog/what-is-microsoft-365-plans-apps-price-india");
   });
 
   it("leaves a real product slug alone", async () => {

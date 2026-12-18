@@ -488,7 +488,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/product-page/microsoft-365-apps-for-business-annual-subscription",
-        destination: "/microsoft-365",
+        destination: "/products/microsoft-365-apps-for-business",
         statusCode: 301,
       },
 
@@ -624,12 +624,12 @@ const nextConfig: NextConfig = {
          * from a brand page offered as a consolation. 2 inbound links.
          */
         source: "/product-page/autodesk-autocad-lt-1-year-subscription",
-        destination: "/autocad",
+        destination: "/products/autocad-lt",
         statusCode: 301,
       },
       {
         source: "/product-page/autocad-lt-business-license",
-        destination: "/autocad",
+        destination: "/products/autocad-lt",
         statusCode: 301,
       },
       {
@@ -725,7 +725,7 @@ const nextConfig: NextConfig = {
       {
         // 6 links: "Why your business needs a Microsoft Office 365 license"
         source: "/post/why-your-business-needs-a-microsoft-office-365-license",
-        destination: "/microsoft-365",
+        destination: "/blog/what-is-microsoft-365-plans-apps-price-india",
         statusCode: 301,
       },
       {
@@ -906,6 +906,20 @@ const nextConfig: NextConfig = {
        * `/products` — the same page, the same purpose, a different address.
        */
       { source: "/shop-1", destination: "/products", statusCode: 301 },
+
+      /*
+       * Safety nets for the old Wix shop and blog, added on request (Prompt 26).
+       *
+       * Next.js applies the first matching rule, so these sit after every named
+       * `/product-page/<slug>` and `/post/<slug>` rule above and only catch the
+       * ones nobody mapped. They replace the 410 that `proxy.ts` used to give
+       * those paths: an outside link to an unmapped old address now lands on
+       * the catalogue or the blog rather than a dead end. Query strings such as
+       * `?utm_source=` are carried through by Next.js. `/products` and `/blog`
+       * both answer 200 themselves, so there is no chain.
+       */
+      { source: "/product-page/:path+", destination: "/products", statusCode: 301 },
+      { source: "/post/:path+", destination: "/blog", statusCode: 301 },
 
       { source: "/copy-of-:slug", destination: "/", statusCode: 301 },
       { source: "/_partials/:path*", destination: "/", statusCode: 301 },
