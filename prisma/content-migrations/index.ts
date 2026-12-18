@@ -140,6 +140,7 @@ import { microsoftProductIcon } from "./2026-10-microsoft-product-icon";
 import { autodeskProductIcon } from "./2026-10-autodesk-product-icon";
 import { moreBrandFaqs } from "./2026-10-more-brand-faqs";
 import { privacyTheAssistant } from "./2026-10-privacy-the-assistant";
+import { microsoftUnitSellList } from "./2026-12-microsoft-unit-sell-list";
 import type { ContentMigration } from "./types";
 import { hubTitlesSayReseller } from "./2026-11-hub-titles-say-reseller";
 import { careersMenuItem } from "./2026-11-careers-menu-item";
@@ -347,6 +348,7 @@ export const contentMigrations: ContentMigration[] = [
   windows11ProPrices,
   windows11ProFullQuote,
   ltAndAcrobatPrices,
+  microsoftUnitSellList,
 ];
 
 export type { ContentMigration };

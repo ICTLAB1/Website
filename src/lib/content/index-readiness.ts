@@ -12,7 +12,11 @@
  * the sitemap. A page leaves this list the day its data is supplied: delete the slug here and add
  * the facts to the catalogue. `docs/seo/not-indexed-audit.md` lists what each one is waiting for.
  */
+import { UNIT_SELL_HELD_BACK } from "@/lib/content/unit-sell-held-back";
+
 export const HELD_BACK_FROM_SEARCH: ReadonlySet<string> = new Set([
+  // Microsoft products listed from the December 2026 price file: template pages until they have their own text
+  ...UNIT_SELL_HELD_BACK,
   // Cisco — family label only
   "cisco-asr-920-series-aggregation-services-router",
   "cisco-ata-190-series-analog-telephone-adapters",
