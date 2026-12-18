@@ -1,7 +1,7 @@
 {
  "slug": "email-security",
- "h1": "Email Security in India: Fortinet FortiMail and Microsoft Defender for Office 365",
- "intro": "Email is still the way most attacks begin. A message that looks like it came from a supplier, a bank or a colleague asks for a payment, a password or a click, and one person acting on it can cost a company far more than the price of the security that would have stopped it. Basic spam filtering catches the obvious junk. Business email security is about the messages that are written to get past it.\n\nThis guide explains the layers of email protection, how the built-in filtering in your email service differs from an added security product, what we list from Fortinet and Microsoft, and what to decide before asking for a quotation. It is written for the IT head or business owner who has had a phishing scare, or who is choosing email protection for the first time.\n\nA plain note on availability: Fortinet FortiMail and the Microsoft Defender for Office 365 plans are listed on this site without a website price, and are quoted to your number of mailboxes and your licence term. A written quotation fixes the price. Send the details through the [enquiry form](/enquiry). If you are still choosing where your email is hosted, read our article on [secure business email providers in India](/blog/secure-business-email-providers-india).",
+ "h1": "Secure email hosting and email security in India: FortiMail and Microsoft Defender for Office 365",
+ "intro": "Secure email hosting starts with the email service itself, and then adds a layer for the messages written to get past its filters. A message that looks like it came from a supplier, a bank or a colleague asks for a payment, a password or a click, and one person acting on it can cost a company far more than the price of the security that would have stopped it. A secure email service for business needs more than basic spam filtering, which catches only the obvious junk.\n\nThis guide explains the layers of email protection, how the built-in filtering in your email service differs from an added security product, what we list from Fortinet and Microsoft, and what to decide before asking for a quotation. It is written for the IT head or business owner who has had a phishing scare, or who is choosing email protection for the first time.\n\nA plain note on availability: Fortinet FortiMail and the Microsoft Defender for Office 365 plans are listed on this site without a website price, and are quoted to your number of mailboxes and your licence term. A written quotation fixes the price. Send the details through the [enquiry form](/enquiry). If you are still choosing where your email is hosted, read our article on [secure business email providers in India](/blog/secure-business-email-providers-india).",
  "sections": [
   {
    "heading": "What email security protects against",
@@ -62,6 +62,10 @@
  ],
  "faqs": [
   {
+   "question": "What is secure email hosting for a business?",
+   "answer": "Secure email hosting is business email on your own domain where the provider encrypts mail, filters spam and phishing, and gives you admin controls such as multi-factor sign-in. Which of those controls come with the plan differs by provider and by plan, so check the plan rather than the brand. Our [business email comparison](/business-email) and the article on [the most secure business email providers in India](/blog/secure-business-email-providers-india) set Microsoft 365, Google Workspace and Zoho Mail side by side."
+  },
+  {
    "question": "Do you list FortiMail and Defender for Office 365 with prices?",
    "answer": "No. They are listed without a website price and are quoted to your number of mailboxes and your licence term. A written quotation fixes the price. Send your requirement through the enquiry page."
   },
@@ -115,8 +119,14 @@
    "href": "/web-application-firewall",
    "label": "Web application firewall"
   },
-    {"href": "/business-email", "label": "Business email in India: Microsoft 365 vs Google Workspace vs Zoho Mail"},
-    {"href": "/google-workspace", "label": "Google Workspace plans"}
+  {
+   "href": "/business-email",
+   "label": "Business email in India: Microsoft 365 vs Google Workspace vs Zoho Mail"
+  },
+  {
+   "href": "/google-workspace",
+   "label": "Google Workspace plans"
+  }
  ],
  "needsVerification": [
   "Statement that Defender for Office 365 Plan 1 is included in Microsoft 365 Business Premium and Plan 2 in Microsoft 365 E5: confirm against Microsoft's current plan comparison before publishing.",

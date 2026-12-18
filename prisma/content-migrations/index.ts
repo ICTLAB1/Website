@@ -142,6 +142,8 @@ import { moreBrandFaqs } from "./2026-10-more-brand-faqs";
 import { privacyTheAssistant } from "./2026-10-privacy-the-assistant";
 import { microsoftUnitSellPrices } from "./2026-12-microsoft-unit-sell-prices";
 import { pageOnePush } from "./2026-12-page-one-push";
+import { keywordsE1Email } from "./2026-12-keywords-e1-email";
+import { keywordsE1SecureEmailArticle } from "./2026-12-keywords-e1-secure-email-article";
 import { microsoftUnitSellList } from "./2026-12-microsoft-unit-sell-list";
 import type { ContentMigration } from "./types";
 import { hubTitlesSayReseller } from "./2026-11-hub-titles-say-reseller";
@@ -353,6 +355,8 @@ export const contentMigrations: ContentMigration[] = [
   microsoftUnitSellList,
   microsoftUnitSellPrices,
   pageOnePush,
+  keywordsE1Email,
+  keywordsE1SecureEmailArticle,
 ];
 
 export type { ContentMigration };
