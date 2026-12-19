@@ -20,7 +20,15 @@ const withCredential = (text: string, credential: string | null) => (credential 
 
 export const EASY_SEARCH_META: Record<string, EasySearchMeta> = {
   // Prompt 27, E1: the Zoho product pages own the price searches; the landing pages own the plain product names.
-  "zoho-mail": { title: "Zoho Mail Price in India – Per User | TechZoid", h1: "Zoho Mail price in India per user" },
+  "zoho-mail": {
+    title: "Zoho Mail Price in India – Per User | TechZoid",
+    h1: "Zoho Mail price in India per user",
+    description: (credential) =>
+      withCredential(
+        "Zoho Mail price in India per user: business email on your own domain, GST invoice, setup help and migration support. Get a written quote today.",
+        credential,
+      ),
+  },
   "zoho-workplace": { title: "Zoho Workplace Price in India – Per User | TechZoid", h1: "Zoho Workplace price in India per user" },
   // Part C: pages already at positions 11-18. Their descriptions come from the catalogue snippet.
   "visio-plan-1": {

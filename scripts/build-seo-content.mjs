@@ -53,7 +53,7 @@ const CATEGORY_META = {
   },
   "email-security": {
     title: "Secure Email Hosting & Email Security India | TechZoid",
-    description: "Secure email hosting and email security for Indian businesses: FortiMail and Defender for Office 365 compared. GST invoice supplied. Get a quote today.",
+    description: "Secure email hosting and email security for Indian businesses, with FortiMail and Defender for Office 365 compared. GST invoice supplied. Get a quote.",
   },
   "zero-trust-network-access": {
     title: "Zero Trust Network Access (ZTNA) in India – Identity & Secure Remote Access | Guide",
