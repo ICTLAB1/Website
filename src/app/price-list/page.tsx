@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { AnswerBlock } from "@/components/marketing/answer-block";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
+import { Table, TableWrap, Th } from "@/components/ui/table";
 import { prisma } from "@/lib/db";
 import { publicVariantWhere } from "@/lib/catalogue/audience";
 import { GUIDES_UPDATED } from "@/lib/content/guides";
@@ -125,7 +125,8 @@ export default async function PriceListPage() {
             </Link>
           </h2>
           <TableWrap className="mt-4">
-            <Table className="min-w-[34rem]">
+            {/* Row styling lives in one CSS rule (.price-rows) rather than on every cell: this table has hundreds of rows. */}
+            <Table className="price-rows min-w-[34rem]">
               <thead>
                 <tr>
                   <Th>Product</Th>
@@ -139,25 +140,21 @@ export default async function PriceListPage() {
                     .filter((price) => price > 0)
                     .sort((a, b) => a - b);
                   return (
-                    <Tr key={product.slug}>
-                      <Th scope="row" className="normal-case tracking-normal text-[16px] font-medium">
-                        <Link href={`/products/${product.slug}`} className="text-accent-700 underline underline-offset-2">
-                          {product.name}
-                        </Link>
-                      </Th>
-                      <Td className="text-right">
+                    <tr key={product.slug}>
+                      <th scope="row">
+                        <Link href={`/products/${product.slug}`}>{product.name}</Link>
+                      </th>
+                      <td>
                         {prices.length > 0 ? (
-                          <span className="font-semibold text-graphite-900">
+                          <strong>
                             {prices.length > 1 && prices[0] !== prices[prices.length - 1] ? "from " : ""}
                             {formatMoney(prices[0]!)}
-                          </span>
+                          </strong>
                         ) : (
-                          <Link href={`/products/${product.slug}`} className="text-accent-700 underline underline-offset-2">
-                            Get today&apos;s price
-                          </Link>
+                          <Link href={`/products/${product.slug}`}>Get today&apos;s price</Link>
                         )}
-                      </Td>
-                    </Tr>
+                      </td>
+                    </tr>
                   );
                 })}
               </tbody>
