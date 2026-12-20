@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 const DISMISSED_KEY = "ictlab.microsoft-price-notice.dismissed";
 
@@ -50,10 +51,11 @@ export function MicrosoftPriceNotice() {
     }
   }
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
-    <div className="price-notice-backdrop fixed inset-0 z-50 grid place-items-center bg-graphite-900/55 p-4 backdrop-blur-[2px]" onClick={close}>
+  // Rendered straight into <body> so no parent (a sticky header, a transformed wrapper) can offset or cover it.
+  return createPortal(
+    <div className="price-notice-backdrop fixed inset-0 z-[1000] grid place-items-center bg-graphite-900/55 p-4 backdrop-blur-[2px]" onClick={close}>
       <div
         role="dialog"
         aria-modal="true"
@@ -100,6 +102,7 @@ export function MicrosoftPriceNotice() {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
