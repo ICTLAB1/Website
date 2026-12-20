@@ -144,6 +144,8 @@ import { microsoftUnitSellPrices } from "./2026-12-microsoft-unit-sell-prices";
 import { pageOnePush } from "./2026-12-page-one-push";
 import { keywordsE1Email } from "./2026-12-keywords-e1-email";
 import { keywordsE1SecureEmailArticle } from "./2026-12-keywords-e1-secure-email-article";
+import { keywordsE3Pages } from "./2026-12-keywords-e3-pages";
+import { keywordsE3Faqs } from "./2026-12-keywords-e3-faqs";
 import { keywordsE2NewProducts } from "./2026-12-keywords-e2-new-products";
 import { microsoftUnitSellList } from "./2026-12-microsoft-unit-sell-list";
 import type { ContentMigration } from "./types";
@@ -358,6 +360,8 @@ export const contentMigrations: ContentMigration[] = [
   pageOnePush,
   keywordsE1Email,
   keywordsE1SecureEmailArticle,
+  keywordsE3Pages,
+  keywordsE3Faqs,
   keywordsE2NewProducts,
 ];
 

@@ -19,6 +19,18 @@ export type EasySearchMeta = {
 const withCredential = (text: string, credential: string | null) => (credential ? `${text} ${credential}.` : text);
 
 export const EASY_SEARCH_META: Record<string, EasySearchMeta> = {
+  // Prompt 27, E3: product pages that own a search phrase. The stored price still appears on the page.
+  "adobe-creative-cloud-all-apps-teams": {
+    title: "Creative Cloud All Apps Subscription | TechZoid",
+  },
+  "onedrive-for-business-plan-1": {
+    title: "Microsoft OneDrive for Business Storage | TechZoid",
+    description: (credential) =>
+      withCredential(
+        "Microsoft OneDrive cloud storage for business in India: Plan 1 per user, quoted with a GST invoice. Get a written quote.",
+        credential,
+      ),
+  },
   // Prompt 27, E2: new product pages. No price is stored, so the descriptions say "quoted on request".
   minitab: {
     title: "Minitab Software Price in India – Quote | TechZoid",

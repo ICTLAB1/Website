@@ -1045,6 +1045,41 @@ export const SEO_POSTS: SeoPost[] = [
     ]
   },
   {
+    "slug": "windows-server-2019-vs-2022-vs-2025-which-to-buy",
+    "title": "Windows Server 2019 vs 2022 vs 2025: Which to Buy",
+    "excerpt": "Windows Server 2019 vs 2022 vs 2025 in India: Microsoft's support dates compared, so you can pick the latest version. GST invoice. Get a quote.",
+    "category": "Microsoft",
+    "tags": [
+      "Windows Server 2025",
+      "Windows Server 2022",
+      "Windows Server 2019"
+    ],
+    "readMinutes": 4,
+    "body": "Windows Server 2025 is the newest of the three. This guide sets the three versions side by side using Microsoft's own release and lifecycle pages, read in December 2026, so you can decide which one to buy.\n\n## The three versions at a glance\n\n| | Windows Server 2019 | Windows Server 2022 | Windows Server 2025 |\n|---|---|---|---|\n| Available from | 13 November 2018 | 18 August 2021 | 1 November 2024 |\n| Mainstream support | Ended | Ended 13 October 2026 | Ends 13 November 2029 |\n| Extended support ends | 9 January 2029 | 14 October 2031 | 14 November 2034 |\n| Editions listed | Standard, Datacenter | Standard, Datacenter | Standard, Datacenter |\n\nMainstream support is the period with full updates. Extended support is the period after it. Microsoft says Extended Support includes security updates at no cost, with paid non-security updates and support, and no new features.\n\n## Which one to buy\n\n- **Windows Server 2025** has the longest support left, until November 2034. It is the version to choose for a new server or a new licence purchase.\n- **Windows Server 2022** has moved into extended support. It still receives security updates, but no new features.\n- **Windows Server 2019** has the shortest runway, with extended support ending in January 2029.\n\nMicrosoft's release page lists Windows Server 2025 as the latest version, and the Windows Server 2025 Standard page on this site is the one we quote.\n\n## What does not change between editions\n\nMicrosoft's comparison page for Windows Server 2025 says Standard allows two virtual machines plus one Hyper-V host per licence, and Datacenter allows unlimited virtual machines. Licensing is by core count and client access licences, which our [Windows Server licensing page](/windows-server) explains in full.\n\n## Getting a quote\n\nTell us the number of servers, the core count per server, and the number of users or devices, and we send a written quotation with a GST invoice. See [Windows Server 2025 Standard](/products/windows-server-2025-standard) for the product we list.\n",
+    "faqs": [
+      {
+        "question": "What is the latest version of Windows Server?",
+        "answer": "Microsoft's Windows Server release page lists Windows Server 2025 as the newest of the 2016, 2019, 2022 and 2025 versions. It became available on 1 November 2024."
+      },
+      {
+        "question": "Is Windows Server 2022 still supported?",
+        "answer": "Yes. Microsoft ended its mainstream support on 13 October 2026, and extended support runs until 14 October 2031."
+      },
+      {
+        "question": "When does Windows Server 2019 support end?",
+        "answer": "Microsoft lists 9 January 2029 as the end of extended support for Windows Server 2019."
+      },
+      {
+        "question": "How many virtual machines does Windows Server 2025 Standard allow?",
+        "answer": "Microsoft's comparison page says Standard allows two virtual machines plus one Hyper-V host per licence. Datacenter allows unlimited virtual machines."
+      },
+      {
+        "question": "Can I get a Windows Server 2025 quote with a GST invoice?",
+        "answer": "Yes. Send us the server and user counts and we reply with a written quotation carrying a GST invoice."
+      }
+    ]
+  },
+  {
     "slug": "zoho-mail-price-plans-and-setup-india",
     "title": "Zoho Mail Price in India: How Plans, Free Accounts and Setup Work",
     "excerpt": "How Zoho Mail is priced per user, what a free Zoho account gives a company, how to set up your own domain, and when Zoho Workplace fits better in India.",
