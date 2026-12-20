@@ -135,11 +135,11 @@ export function BrandShelfClient({
                 </div>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
                   {items.map((product) => (
-                    <li key={product.slug} className="flex flex-col rounded-(--radius-lg) border border-line bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
-                      <Link href={`/products/${product.slug}`} className="text-[17.5px] font-semibold text-graphite-900 hover:text-accent-700">
+                    <li key={product.slug} className="shelf-card">
+                      <Link href={`/products/${product.slug}`} className="shelf-name">
                         {product.name}
                       </Link>
-                      <p className="mt-1.5 line-clamp-3 text-[13.5px] leading-relaxed text-ink-600">{product.description}</p>
+                      <p className="shelf-desc">{product.description}</p>
                       <div className="mt-auto pt-4">
                         {product.price ? (
                           <p>
@@ -161,21 +161,21 @@ export function BrandShelfClient({
                               href={product.buyHref}
                               rel="nofollow"
                               prefetch={false}
-                              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-(--radius-md) bg-accent-700 px-3 text-[16px] font-semibold text-white hover:bg-accent-800"
+                              className="shelf-btn shelf-btn-main"
                             >
                               {BUY_BUTTON_LABEL}
                             </Link>
                           ) : (
                             <Link
                               href="/enquiry"
-                              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-(--radius-md) bg-accent-700 px-3 text-[16px] font-semibold text-white hover:bg-accent-800"
+                              className="shelf-btn shelf-btn-main"
                             >
                               Get a quote
                             </Link>
                           )}
                           <Link
                             href={`/products/${product.slug}`}
-                            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-(--radius-md) border border-line bg-white px-3 text-[16px] font-medium text-graphite-900 hover:border-graphite-300"
+                            className="shelf-btn shelf-btn-ghost"
                           >
                             Details
                           </Link>

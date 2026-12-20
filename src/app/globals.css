@@ -1099,3 +1099,57 @@
   }
 }
 
+
+/* The price list: hundreds of rows, so the row styling is written once here instead of on every cell. */
+.price-rows tbody th,
+.price-rows tbody td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+  font-size: 16px;
+}
+.price-rows tbody th {
+  background: var(--color-surface-muted);
+  color: var(--color-ink-600);
+  font-weight: 500;
+  text-align: left;
+}
+.price-rows tbody td {
+  color: var(--color-ink-700);
+  text-align: right;
+}
+.price-rows tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.price-rows tbody tr:hover {
+  background: color-mix(in srgb, var(--color-surface-muted) 60%, transparent);
+}
+.price-rows a {
+  color: var(--color-accent-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.price-rows strong {
+  font-weight: 600;
+  color: var(--color-graphite-900);
+}
+
+/* Brand shelf cards (/microsoft, /brands/microsoft and the other brand hubs list a hundred or more): written once here. */
+.shelf-card {
+  @apply flex flex-col rounded-(--radius-lg) border border-line bg-white p-5 shadow-sm transition-shadow hover:shadow-md;
+}
+.shelf-name {
+  @apply text-[17.5px] font-semibold text-graphite-900 hover:text-accent-700;
+}
+.shelf-desc {
+  @apply mt-1.5 line-clamp-3 text-[13.5px] leading-relaxed text-ink-600;
+}
+.shelf-btn {
+  @apply inline-flex min-h-11 flex-1 items-center justify-center rounded-(--radius-md) px-3 text-[16px];
+}
+.shelf-btn-main {
+  @apply bg-accent-700 font-semibold text-white hover:bg-accent-800;
+}
+.shelf-btn-ghost {
+  @apply border border-line bg-white font-medium text-graphite-900 hover:border-graphite-300;
+}

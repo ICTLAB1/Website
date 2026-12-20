@@ -149,7 +149,8 @@ function toShelfProduct(product: ProductListItem, group: string): ShelfProduct {
   return {
     slug: product.slug,
     name: product.name,
-    description: product.shortDescription,
+    // The card shows three lines at most (about 150 characters), so the rest is not sent to the page twice.
+    description: shortenAtWord(product.shortDescription, 170),
     group,
     price: best ? formatMoney(best.price) : null,
     term: best ? termLabel(best.variant.termMonths) : null,
@@ -238,4 +239,10 @@ export async function BrandShelf({ slug }: { slug: string }) {
       </div>
     </section>
   );
+}
+
+function shortenAtWord(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), 0)).replace(/[\s,;:–-]+$/, "")}…`;
 }

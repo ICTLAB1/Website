@@ -1,3 +1,4 @@
+import { badgeSize } from "@/lib/badge-size";
 import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import type { ReactNode } from "react";
 import { isHeldBackFromSearch } from "@/lib/content/index-readiness";
@@ -635,6 +636,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 <img
                   src={partnerBadge.badge}
                   alt={`${partnerBadge.name} ${partnerBadge.label}`}
+                  {...badgeSize(partnerBadge.badge)}
                   className="h-9 w-auto object-contain"
                   loading="lazy"
                 />

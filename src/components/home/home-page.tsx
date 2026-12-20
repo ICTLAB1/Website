@@ -1,3 +1,4 @@
+import { badgeSize } from "@/lib/badge-size";
 import { ProductBanners } from "@/components/home/product-banners";
 import { ProductShelves } from "@/components/home/product-shelves";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
@@ -449,6 +450,7 @@ export async function HomePage({
                   <img
                     src={partner.badge}
                     alt={`${partner.name} ${partner.label} badge`}
+                    {...badgeSize(partner.badge)}
                     loading="lazy"
                     className="h-16 w-auto object-contain"
                   />
