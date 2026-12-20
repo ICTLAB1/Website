@@ -628,6 +628,37 @@ export const SEO_POSTS: SeoPost[] = [
     ]
   },
   {
+    "slug": "microsoft-copilot-pro-subscription-india",
+    "title": "Microsoft Copilot Pro: What Microsoft Now Offers Instead",
+    "excerpt": "Copilot Pro subscription in India: what Microsoft's page now shows, how it differs from Microsoft 365 Copilot, and a GST invoice quote. Get a quote.",
+    "category": "Microsoft",
+    "tags": [
+      "Copilot Pro",
+      "Microsoft 365 Premium",
+      "Microsoft 365 Copilot"
+    ],
+    "readMinutes": 3,
+    "body": "Searches for \"Copilot Pro\" and \"Microsoft Copilot Pro subscription\" are common, so here is what Microsoft's own pages say today, and what TechZoid can and cannot quote.\n\n## What Microsoft's page shows now\n\nWhen we opened Microsoft's Copilot Pro support address in December 2026, it took us to a page called \"Introducing Microsoft 365 Premium\". That page does not mention Copilot Pro by name. We could not find a Microsoft page that says Copilot Pro has been withdrawn, so we do not state that as fact. Please check Microsoft's page for the current position before you decide.\n\n## What Microsoft 365 Premium includes\n\nAccording to that Microsoft page, Microsoft 365 Premium is a subscription for one to six people, and each person can use the apps on five devices. It lists the desktop apps with Copilot, advanced Copilot chat with extensive usage, and Copilot features that only Premium subscribers get. Storage starts at 2 TB, and Microsoft says AI features belong to the subscription owner and cannot be shared. Usage limits apply.\n\n## Copilot Pro is not the same as Copilot for a business\n\nThese are separate products. Copilot Pro and Microsoft 365 Premium are plans aimed at people. An organisation that wants Copilot inside its own Microsoft 365 tenant, with administrator control, looks at [Microsoft 365 Copilot](/products/microsoft-365-copilot). Read that page for what it covers and how it is licensed.\n\n## What TechZoid can quote\n\n- Microsoft 365 plans and Microsoft 365 Copilot for organisations, with a GST invoice.\n- We do not list Copilot Pro as a plan we sell.\n\nIf you are choosing between a personal AI plan and a business one, send us the number of users and the work they do, and we will say which Microsoft product fits. See also [Microsoft 365 plans, apps and price in India](/blog/what-is-microsoft-365-plans-apps-price-india) and the [Microsoft 365 hub](/microsoft-365).\n",
+    "faqs": [
+      {
+        "question": "Is Microsoft Copilot Pro still available?",
+        "answer": "We could not confirm this from Microsoft. Microsoft's Copilot Pro support address now leads to its Microsoft 365 Premium page, which does not name Copilot Pro. Check Microsoft's page for the current position."
+      },
+      {
+        "question": "What is Microsoft 365 Premium?",
+        "answer": "Microsoft describes it as a subscription for one to six people, with the desktop apps with Copilot, advanced Copilot chat, and storage from 2 TB. Usage limits apply and AI features cannot be shared."
+      },
+      {
+        "question": "Is Copilot Pro the same as Microsoft 365 Copilot?",
+        "answer": "No. Copilot Pro and Microsoft 365 Premium are plans for people. Microsoft 365 Copilot is the business product that works inside an organisation's Microsoft 365 tenant. See our Microsoft 365 Copilot page."
+      },
+      {
+        "question": "Can TechZoid quote Copilot Pro with a GST invoice?",
+        "answer": "We do not list Copilot Pro as a plan we sell. We quote Microsoft 365 plans and Microsoft 365 Copilot for organisations, always with a GST invoice."
+      }
+    ]
+  },
+  {
     "slug": "revit-vs-autocad",
     "title": "Revit vs AutoCAD: Differences, Price & Which to Choose",
     "excerpt": "Revit builds a coordinated BIM model; AutoCAD is flexible drafting. Compare features, hardware, pricing and when the AEC Collection beats buying both.",

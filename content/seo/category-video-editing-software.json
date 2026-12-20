@@ -90,6 +90,12 @@
       "use": "Autodesk 3D animation, modelling and visual effects tools in one subscription",
       "whoFor": "Studios producing animation and visual effects",
       "type": "3D animation and VFX bundle"
+    },
+    {
+      "slug": "wondershare-filmora",
+      "use": "AI-assisted video editing on Windows, Mac, iOS, iPadOS and Android.",
+      "whoFor": "Teams that want simpler editing than a full post-production suite.",
+      "type": "Simple video editing"
     }
   ],
   "faqs": [

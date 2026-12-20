@@ -1695,6 +1695,11 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "slug": "adobe-ai-assistant-for-acrobat",
         "use": "Add-on that summarises documents and answers questions about them.",
         "whoFor": "Staff who read long contracts and reports daily."
+      },
+      {
+        "slug": "nitro-pdf-pro",
+        "use": "Edit, convert, OCR, annotate, secure and sign PDFs on Windows, Mac or iOS.",
+        "whoFor": "Teams that want a PDF editor other than Acrobat, quoted per user."
       }
     ],
     "faqs": [
@@ -1848,6 +1853,12 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "use": "Autodesk 3D animation, modelling and visual effects tools in one subscription",
         "whoFor": "Studios producing animation and visual effects",
         "type": "3D animation and VFX bundle"
+      },
+      {
+        "slug": "wondershare-filmora",
+        "use": "AI-assisted video editing on Windows, Mac, iOS, iPadOS and Android.",
+        "whoFor": "Teams that want simpler editing than a full post-production suite.",
+        "type": "Simple video editing"
       }
     ],
     "faqs": [
