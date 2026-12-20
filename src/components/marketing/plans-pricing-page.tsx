@@ -154,6 +154,8 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
 
   return (
     <div className="container-page pb-16">
+      {/* A slim banner at the very top of the page, in the flow: it never covers anything. */}
+      {page.slug.startsWith("microsoft") ? <MicrosoftPriceNotice contained={false} /> : null}
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: page.breadcrumb }]} />
 
       <div className="grid gap-8 rounded-(--radius-lg) bg-gradient-to-br from-sky-50 to-blue-100/70 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
@@ -232,7 +234,6 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
         </ul>
       </section>
 
-      {page.slug.startsWith("microsoft") ? <MicrosoftPriceNotice /> : null}
       <CustomerSay
         brandSlug={page.slug.startsWith("adobe") ? "adobe" : page.slug.startsWith("autodesk") ? "autodesk" : "microsoft"}
         className="container-page border-t border-line py-10"
