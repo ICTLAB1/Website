@@ -148,6 +148,7 @@ import { keywordsE3Pages } from "./2026-12-keywords-e3-pages";
 import { keywordsE3Faqs } from "./2026-12-keywords-e3-faqs";
 import { keywordsE2NewProducts } from "./2026-12-keywords-e2-new-products";
 import { microsoftUnitSellList } from "./2026-12-microsoft-unit-sell-list";
+import { autocadArticlePriceFix } from "./2026-12-autocad-article-price-fix";
 import type { ContentMigration } from "./types";
 import { hubTitlesSayReseller } from "./2026-11-hub-titles-say-reseller";
 import { careersMenuItem } from "./2026-11-careers-menu-item";
@@ -363,6 +364,7 @@ export const contentMigrations: ContentMigration[] = [
   keywordsE3Pages,
   keywordsE3Faqs,
   keywordsE2NewProducts,
+  autocadArticlePriceFix,
 ];
 
 export type { ContentMigration };

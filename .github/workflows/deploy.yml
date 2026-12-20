@@ -244,3 +244,20 @@ jobs:
       - run: npm run indexnow
         env:
           SITE: https://techzoidtechnologies.com
+
+  # Compares every rupee price written in blog and landing-page text with the catalogue price of the same
+  # product on the live site (scripts/check-prices.mjs). The catalogue lives in the database, which CI cannot
+  # reach, so this runs against the site once the release is live. A mismatch turns this job red so it is
+  # seen, but it cannot undo or block the release that has already gone out.
+  price-check:
+    name: Check written prices against the catalogue
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-prices.mjs https://techzoidtechnologies.com
