@@ -1099,20 +1099,28 @@
   }
 }
 
-/* The Microsoft price-change notice: slides in from the right with a small settle, and its icon pulses twice. */
+/* The Microsoft price-change notice: a centred dialog that fades in over a dimmed backdrop; its icon pulses twice. */
 @keyframes price-notice-in {
-  0% { opacity: 0; transform: translate3d(32px, 0, 0) scale(0.97); }
-  70% { opacity: 1; transform: translate3d(-3px, 0, 0) scale(1); }
+  0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.96); }
   100% { opacity: 1; transform: none; }
+}
+
+@keyframes price-notice-fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 @keyframes price-notice-pulse {
   0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
-  100% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 14px rgba(245, 158, 11, 0); }
+}
+
+.price-notice-backdrop {
+  animation: price-notice-fade 0.3s ease-out both;
 }
 
 .price-notice {
-  animation: price-notice-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: price-notice-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .price-notice-icon {
@@ -1120,6 +1128,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .price-notice-backdrop,
   .price-notice,
   .price-notice-icon {
     animation: none;
