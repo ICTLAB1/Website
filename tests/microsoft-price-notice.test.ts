@@ -1,14 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-import { PRICE_NOTICE_TEXT, PRICE_NOTICE_TITLE } from "@/components/marketing/microsoft-price-notice";
+import { PRICE_NOTICE_TEXT } from "@/components/marketing/microsoft-price-notice";
 
-describe("Microsoft price-change notice", () => {
-  it("carries the owner's wording exactly", () => {
-    expect(PRICE_NOTICE_TITLE).toBe("Price Change Notice");
-    expect(PRICE_NOTICE_TEXT).toBe(
-      "Effective January 1, 2027, Microsoft will update its commercial cloud pricing in select currencies as part of its annual review of local currency pricing. Expected price hike will be approx. 20% to 25% on NCE & Perpetual licenses respectively.",
-    );
+describe("Microsoft price-change banner", () => {
+  it("uses neutral wording with no percentage or date claim beyond the month", () => {
+    expect(PRICE_NOTICE_TEXT).toBe("Microsoft has announced price changes from January 2027 — ask us for current pricing.");
+    expect(PRICE_NOTICE_TEXT).not.toMatch(/%/);
   });
 
   it("is placed on Microsoft pages only", () => {
@@ -17,7 +15,8 @@ describe("Microsoft price-change notice", () => {
     expect(readFileSync("src/lib/cms-route.tsx", "utf8")).toContain('badgeBrand === "microsoft"');
   });
 
-  it("respects reduced motion", () => {
-    expect(readFileSync("src/app/globals.css", "utf8")).toMatch(/prefers-reduced-motion: reduce\)\s*{\s*\.price-notice/);
+  it("is a slim inline banner: nothing fixed, no overlay and no dimming", () => {
+    const source = readFileSync("src/components/marketing/microsoft-price-notice.tsx", "utf8");
+    expect(source).not.toMatch(/\bfixed\b|\binset-0\b|backdrop|aria-modal|createPortal/);
   });
 });

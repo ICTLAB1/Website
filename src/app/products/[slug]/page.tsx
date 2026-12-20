@@ -587,7 +587,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   return (
     <div className="container-page pb-16">
-      {product.brand.slug === "microsoft" ? <MicrosoftPriceNotice /> : null}
+      {product.brand.slug === "microsoft" ? <MicrosoftPriceNotice contained={false} /> : null}
       {/* The product's own name, read by the call/WhatsApp links and the click events. */}
       <span hidden data-product-name={product.name} />
       <Breadcrumb
