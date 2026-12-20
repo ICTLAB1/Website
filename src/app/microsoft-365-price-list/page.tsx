@@ -62,7 +62,7 @@ export default async function Microsoft365PriceListPage() {
 
   return (
     <div className="container-page pb-16">
-      <MicrosoftPriceNotice />
+      <MicrosoftPriceNotice contained={false} />
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
