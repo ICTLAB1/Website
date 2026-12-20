@@ -1301,10 +1301,11 @@ export default async function ProductDetailPage({ params }: PageProps) {
         the markup goes. Nothing here may invent a price to satisfy the validator.
       */}
       {/*
-        Every product page carries a Product entry. Where there is a price it has offers; a product quoted on request has
-        none, because an offer without a price is invalid and a price of zero would read as free.
+        Only a priced product carries a Product entry. Google's product snippet rules need at least one of offers, review or
+        aggregateRating, so a product quoted on request would be reported as an invalid item; it keeps its page, breadcrumb
+        and FAQ markup and gains Product markup when a catalogue price is added.
       */}
-      <JsonLd data={productSchema} />
+      {productSchema.offers ? <JsonLd data={productSchema} /> : null}
       {/* When this page was last changed, in the schema as well as on the page. */}
       {(hasRealPrice || guide?.whatIs || answerFor(`/products/${product.slug}`)) && !hardware ? (
         <JsonLd
