@@ -5,7 +5,7 @@ export type SeoRefresh = { slug: string; newTitle: string; newExcerpt: string; a
 export const SEO_POSTS: SeoPost[] = [
   {
     "slug": "adobe-creative-cloud-subscription-plans-for-business-india",
-    "title": "Adobe Creative Cloud Subscription Plans for Business in India (2026)",
+    "title": "Adobe Creative Cloud Subscription Plans for Business in India",
     "excerpt": "How an Adobe Creative Cloud subscription works for a company in India: All Apps or single apps, named-user seats, Enterprise, GST and which plan fits.",
     "category": "Buying guides",
     "tags": [
@@ -87,7 +87,7 @@ export const SEO_POSTS: SeoPost[] = [
   },
   {
     "slug": "autocad-vs-autocad-lt",
-    "title": "AutoCAD vs AutoCAD LT: Which Should You Buy in 2026?",
+    "title": "AutoCAD vs AutoCAD LT: Which Should You Buy?",
     "excerpt": "AutoCAD LT suits 2D drafting; full AutoCAD adds 3D, seven industry toolsets and automation. Learn which to buy, with India pricing and licensing notes.",
     "category": "Autodesk",
     "tags": [
@@ -169,7 +169,7 @@ export const SEO_POSTS: SeoPost[] = [
   },
   {
     "slug": "best-cad-software-india",
-    "title": "Best CAD/CAM Software for Business in India (2026)",
+    "title": "Best CAD/CAM Software for Business in India",
     "excerpt": "How to choose CAD and CAM software in India: 2D drafting, 3D modelling and toolpaths, with the Autodesk range we quote and questions for any CAM supplier.",
     "category": "Buying guides",
     "tags": [
@@ -297,7 +297,7 @@ export const SEO_POSTS: SeoPost[] = [
   },
   {
     "slug": "business-laptop-buying-guide-india",
-    "title": "Business Laptop Buying Guide for Indian Offices (2026)",
+    "title": "Business Laptop Buying Guide for Indian Offices",
     "excerpt": "How to choose business laptops: processor, memory, storage, warranty, operating system and support, with notes on HP, Lenovo and Acer and how quoting works in India.",
     "category": "Buying guides",
     "tags": [
@@ -339,7 +339,7 @@ export const SEO_POSTS: SeoPost[] = [
   },
   {
     "slug": "how-to-choose-a-google-workspace-reseller-in-india",
-    "title": "How to Choose a Google Workspace Reseller in India (2026 Checklist)",
+    "title": "How to Choose a Google Workspace Reseller in India (Checklist)",
     "excerpt": "A buyer's checklist for choosing a Google Workspace reseller in India: how to check partner status, GST invoice, account ownership, renewal pricing, support and red flags.",
     "category": "Guides",
     "tags": [
@@ -380,7 +380,7 @@ export const SEO_POSTS: SeoPost[] = [
   },
   {
     "slug": "how-to-choose-a-microsoft-365-partner-in-india",
-    "title": "How to Choose a Microsoft 365 Partner in India (2026 Checklist)",
+    "title": "How to Choose a Microsoft 365 Partner in India (Checklist)",
     "excerpt": "A buyer's checklist for choosing a Microsoft 365 partner in India: checking partner status, GST invoice, licence ownership, renewal pricing, support and red flags.",
     "category": "Guides",
     "tags": [
@@ -421,7 +421,7 @@ export const SEO_POSTS: SeoPost[] = [
   },
   {
     "slug": "how-to-choose-an-autodesk-reseller-in-india",
-    "title": "How to Choose an Autodesk Reseller in India (2026 Checklist)",
+    "title": "How to Choose an Autodesk Reseller in India (Checklist)",
     "excerpt": "A buyer's checklist for choosing an Autodesk reseller in India: how to check partner status, GST invoice, licence ownership, renewal pricing, support and red flags.",
     "category": "Guides",
     "tags": [
@@ -701,7 +701,7 @@ export const SEO_POSTS: SeoPost[] = [
   },
   {
     "slug": "secure-business-email-providers-india",
-    "title": "Most Secure Business Email Providers in India (2026): Microsoft 365 vs Google Workspace vs Zoho vs Proton",
+    "title": "Most Secure Business Email Providers in India: Microsoft 365 vs Google Workspace vs Zoho vs Proton",
     "excerpt": "How Microsoft 365, Google Workspace, Zoho and Proton compare on encryption, key control, MFA, DMARC, audit logs and data location, with rules for choosing.",
     "category": "Buying guides",
     "tags": [
@@ -790,7 +790,7 @@ export const SEO_POSTS: SeoPost[] = [
   },
   {
     "slug": "top-10-cloud-computing-services-india",
-    "title": "Top 10 Cloud Computing Services for Indian Businesses (2026)",
+    "title": "Top 10 Cloud Computing Services for Indian Businesses",
     "excerpt": "A use-case-led guide to ten cloud services an Indian business may consider, from Azure and AWS to Microsoft 365, Zoho and backup, with a comparison table and how to choose.",
     "category": "Cloud",
     "tags": [
@@ -834,7 +834,7 @@ export const SEO_POSTS: SeoPost[] = [
   },
   {
     "slug": "top-firewall-brands-india-fortinet-sophos-sonicwall-cisco",
-    "title": "Top Firewall Brands in India: Fortinet vs Sophos vs SonicWall vs Cisco (2026)",
+    "title": "Top Firewall Brands in India: Fortinet vs Sophos vs SonicWall vs Cisco",
     "excerpt": "A fair, factual comparison of Fortinet, Sophos, SonicWall and Cisco firewalls for Indian businesses: management, licensing, who each suits, sizing and a decision table.",
     "category": "Cybersecurity",
     "tags": [
@@ -878,7 +878,7 @@ export const SEO_POSTS: SeoPost[] = [
   },
   {
     "slug": "what-is-business-email-hosting-india",
-    "title": "Business Email Hosting in India: What It Is and How to Choose (2026)",
+    "title": "Business Email Hosting in India: What It Is and How to Choose",
     "excerpt": "What business email hosting means, what a company gets for the monthly cost, and how to choose between Microsoft 365, Google Workspace and Zoho Mail in India.",
     "category": "Buying guides",
     "tags": [
@@ -962,7 +962,7 @@ export const SEO_POSTS: SeoPost[] = [
   },
   {
     "slug": "what-is-microsoft-365-plans-apps-price-india",
-    "title": "What is Microsoft 365 (M365)? Plans, Apps & Price in India 2026",
+    "title": "What is Microsoft 365 (M365)? Plans, Apps & Price in India",
     "excerpt": "Microsoft 365 explained for Indian businesses: how it differs from Office, what Basic, Standard and Premium include, and how GST and licensing work.",
     "category": "Microsoft 365",
     "tags": [

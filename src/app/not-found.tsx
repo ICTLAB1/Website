@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ButtonLink } from "@/components/ui/button";
+
+// A page that does not exist: its own plain title, and never indexed.
+export const metadata: Metadata = {
+  title: { absolute: "Page not found | TechZoid" },
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

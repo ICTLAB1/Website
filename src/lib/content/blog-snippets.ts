@@ -53,12 +53,12 @@ export const BLOG_SNIPPETS: Record<string, Entry> = {
   "autocad-vs-autocad-lt": {
     products: ["autocad", "autocad-lt"],
     lead: ([a, b]) => `AutoCAD vs AutoCAD LT: ${a!.amount} vs ${b!.amount} ${yr}.`,
-    titles: ([a, b]) => [`AutoCAD vs AutoCAD LT Price: ${a!.amount} vs ${b!.amount} | TechZoid`, "AutoCAD vs AutoCAD LT: Which to Buy in 2026 | TechZoid"],
+    titles: ([a, b]) => [`AutoCAD vs AutoCAD LT Price: ${a!.amount} vs ${b!.amount} | TechZoid`, "AutoCAD vs AutoCAD LT: Which to Buy? | TechZoid"],
   },
   "windows-server-2025-core-licence-price-in-india": {
     products: ["windows-server-2025-standard"],
     lead: ([a]) => `Windows Server 2025 core licence price in India: ${a!.full}.`,
-    titles: ([a]) => [`Windows Server 2025 Core Licence Price: ${a!.amount} + GST | TechZoid`, "Windows Server 2025 Core Licence Price 2026 | TechZoid"],
+    titles: ([a]) => [`Windows Server 2025 Core Licence Price: ${a!.amount} + GST | TechZoid`, "Windows Server 2025 Core Licence Price | TechZoid"],
   },
   "windows-server-2025-licensing-explained": {
     products: ["windows-server-2025-standard"],
@@ -119,5 +119,6 @@ export async function blogSnippet(slug: string): Promise<{ description: string; 
  */
 export const BLOG_META_TITLES: Record<string, string> = {
   "secure-business-email-providers-india": "Most Secure Business Email India | TechZoid",
+  "what-is-a-digital-licence": "Digital Licence vs Product Key: The Difference | TechZoid",
   "microsoft-copilot-pro-subscription-india": "Microsoft Copilot Pro Subscription India | TechZoid",
 };
