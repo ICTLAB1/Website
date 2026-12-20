@@ -50,6 +50,7 @@ import { categoryPageFor, GUIDES_UPDATED, PRODUCT_GUIDES } from "@/lib/content/g
 import { GuidePriceBlock, ProductGuideIntro, ProductGuideSections, ProductGuideWhatIs, resolveProductGuide } from "@/components/catalogue/product-guide";
 import { currentCertifications } from "@/lib/queries/certifications";
 import { safeProductImage } from "@/lib/product-image";
+import { schemaAvailabilityFor } from "@/lib/catalogue/schema-availability";
 import { productRating, productReviews } from "@/lib/queries/reviews";
 import {
   mayPublishAggregateRating,
@@ -323,15 +324,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
    * states the same value the parent `AggregateOffer` already did rather than
    * inventing a distinction the data does not draw.
    */
-  const schemaAvailability =
-    product.availability === "IN_STOCK"
-      ? "https://schema.org/InStock"
-      : product.availability === "DISCONTINUED"
-        ? "https://schema.org/Discontinued"
-        : "https://schema.org/PreOrder";
-
   const parentCategory = product.category.parent;
   const hardware = isHardware(product);
+  const schemaAvailability = schemaAvailabilityFor(product, hardware);
   // Every product page opens with a short answer: the written one where there is one, else this one.
   const generatedAnswer = answerFor(`/products/${product.slug}`) ? null : (
     <ProductQuickAnswer product={{ ...product, brandName: product.brand.name, categorySlug: product.category.slug }} />
@@ -1304,6 +1299,11 @@ export default async function ProductDetailPage({ params }: PageProps) {
         specified" for a Product with none of them, and a product page that shows
         "Price on request" has no honest offer to declare. The visible text stays;
         the markup goes. Nothing here may invent a price to satisfy the validator.
+      */}
+      {/*
+        Only a priced product carries a Product entry. Google's product snippet rules need at least one of offers, review or
+        aggregateRating, so a product quoted on request would be reported as an invalid item; it keeps its page, breadcrumb
+        and FAQ markup and gains Product markup when a catalogue price is added.
       */}
       {productSchema.offers ? <JsonLd data={productSchema} /> : null}
       {/* When this page was last changed, in the schema as well as on the page. */}
