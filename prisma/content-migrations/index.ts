@@ -152,6 +152,7 @@ import { ajmanAddressSpacing } from "./2026-12-ajman-address-spacing";
 import { warrantyOptionsWording } from "./2026-12-warranty-options-wording";
 import { noYearInTitles } from "./2026-12-no-year-in-titles";
 import { basicArticlePriceTokens } from "./2026-12-basic-article-price-tokens";
+import { brandLogoTiles } from "./2026-12-brand-logo-tiles";
 import { autocadArticlePriceFix } from "./2026-12-autocad-article-price-fix";
 import type { ContentMigration } from "./types";
 import { hubTitlesSayReseller } from "./2026-11-hub-titles-say-reseller";
@@ -373,6 +374,7 @@ export const contentMigrations: ContentMigration[] = [
   ajmanAddressSpacing,
   warrantyOptionsWording,
   basicArticlePriceTokens,
+  brandLogoTiles,
 ];
 
 export type { ContentMigration };
