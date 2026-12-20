@@ -14,12 +14,13 @@ import { annualPriceText, isAnnualPerUser, seatUnit } from "@/lib/price-display"
  * A price lives in the product row and nowhere else — typing one into an
  * article is how an article goes on quoting last quarter's figure. So copy
  * carries `{{price:<slug>}}` (the annual price excluding GST) or
- * `{{gst:<slug>}}` (the same including GST), and this swaps in the live figure.
+ * `{{gst:<slug>}}` (the same including GST), `{{month:<slug>}}` (the annual price excluding GST over twelve months),
+ * `{{gstamt:<slug>}}` (the GST on one year), and this swaps in the live figure.
  *
  * A product with no price becomes "price on request": never an invented number,
  * never a blank.
  */
-const TOKEN = /\{\{(price|gst|annual):([a-z0-9-]+)\}\}/g;
+const TOKEN = /\{\{(price|gst|annual|month|gstamt):([a-z0-9-]+)\}\}/g;
 
 export const NO_PRICE_TEXT = "price on request";
 
@@ -79,6 +80,8 @@ export async function resolvePriceTokens(texts: string[]): Promise<string[]> {
         if (annualSeen++ > 0) return formatMoney(quote.exGstMinor);
         return quote.annual ? annualPriceText(quote.exGstMinor, "INR", quote.unit) : `${formatMoney(quote.exGstMinor)} + GST`;
       }
+      if (kind === "month") return formatMoney(Math.round(quote.exGstMinor / 12 / 100) * 100);
+      if (kind === "gstamt") return formatMoney(gstAmountMinor(quote.exGstMinor, quote.gstRate));
       const minor = kind === "gst" ? quote.exGstMinor + gstAmountMinor(quote.exGstMinor, quote.gstRate) : quote.exGstMinor;
       return formatMoney(minor);
       })

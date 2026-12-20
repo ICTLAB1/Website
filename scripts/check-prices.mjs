@@ -88,6 +88,12 @@ const allowed = ({ ex }) => {
 };
 const near = (set, v) => [...set].some((a) => Math.abs(a - v) <= 1);
 
+// Names the articles use that differ from the catalogue name.
+const ALIASES = { "/products/aec-collection": "aec collection" };
+for (const [path, alias] of Object.entries(ALIASES)) {
+  const c = catalogue.get(path);
+  if (c) catalogue.set(path + "#alias", { name: alias.replace(/\b\w/g, (m) => m.toUpperCase()), ex: c.ex });
+}
 const everyPrice = new Set([...catalogue.values()].flatMap((c) => [...allowed(c)]));
 const names = [...catalogue.entries()]
   .filter(([, c]) => c.name.length >= 7)
