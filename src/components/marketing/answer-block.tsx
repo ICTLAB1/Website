@@ -3,9 +3,7 @@ import Link from "next/link";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { Markdown } from "@/components/markdown";
 import { answerFor } from "@/lib/content/answers";
-import { publicVariantWhere } from "@/lib/catalogue/audience";
 import { prisma } from "@/lib/db";
-import { effectivePriceMinor } from "@/lib/money";
 import { JsonLd, absoluteUrl } from "@/lib/seo";
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
 import { resolvePriceTokens } from "@/lib/price-tokens";
@@ -41,39 +39,19 @@ export async function AnswerBlock({ path, inline = false }: { path: string; inli
       })
     : null;
 
-  // A landing page about one product states its price, so it carries the product's markup too.
+  // A landing page about one product is a WebPage about it. The Product entry (price, image, availability) lives on the
+  // product's own page, so a product is described once and not by two pages at once.
   let schema: Record<string, unknown> | null = null;
   if (entry.schemaProduct) {
-    const product = await prisma.product.findUnique({
-      where: { slug: entry.schemaProduct },
-      select: {
-        name: true,
-        availability: true,
-        brand: { select: { name: true } },
-        variants: { where: publicVariantWhere, select: { listPriceMinor: true, salePriceMinor: true } },
-      },
-    });
-    const prices = (product?.variants ?? [])
-      .map((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor))
-      .filter((price) => price > 0)
-      .sort((a, b) => a - b);
-    if (product && prices.length > 0) {
+    const product = await prisma.product.findUnique({ where: { slug: entry.schemaProduct }, select: { name: true } });
+    if (product) {
       schema = {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "WebPage",
         name: product.name,
         description: resolved[0],
-        brand: { "@type": "Brand", name: product.brand.name },
         url: absoluteUrl(path),
-        offers: {
-          "@type": "AggregateOffer",
-          priceCurrency: "INR",
-          lowPrice: (prices[0]! / 100).toFixed(2),
-          highPrice: (prices[prices.length - 1]! / 100).toFixed(2),
-          offerCount: prices.length,
-          availability: product.availability === "IN_STOCK" ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
-          url: absoluteUrl(`/products/${entry.schemaProduct}`),
-        },
+        about: { "@type": "Thing", name: product.name, url: absoluteUrl(`/products/${entry.schemaProduct}`) },
       };
     }
   }

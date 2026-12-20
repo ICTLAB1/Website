@@ -50,6 +50,7 @@ import { categoryPageFor, GUIDES_UPDATED, PRODUCT_GUIDES } from "@/lib/content/g
 import { GuidePriceBlock, ProductGuideIntro, ProductGuideSections, ProductGuideWhatIs, resolveProductGuide } from "@/components/catalogue/product-guide";
 import { currentCertifications } from "@/lib/queries/certifications";
 import { safeProductImage } from "@/lib/product-image";
+import { schemaAvailabilityFor } from "@/lib/catalogue/schema-availability";
 import { productRating, productReviews } from "@/lib/queries/reviews";
 import {
   mayPublishAggregateRating,
@@ -323,15 +324,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
    * states the same value the parent `AggregateOffer` already did rather than
    * inventing a distinction the data does not draw.
    */
-  const schemaAvailability =
-    product.availability === "IN_STOCK"
-      ? "https://schema.org/InStock"
-      : product.availability === "DISCONTINUED"
-        ? "https://schema.org/Discontinued"
-        : "https://schema.org/PreOrder";
-
   const parentCategory = product.category.parent;
   const hardware = isHardware(product);
+  const schemaAvailability = schemaAvailabilityFor(product, hardware);
   // Every product page opens with a short answer: the written one where there is one, else this one.
   const generatedAnswer = answerFor(`/products/${product.slug}`) ? null : (
     <ProductQuickAnswer product={{ ...product, brandName: product.brand.name, categorySlug: product.category.slug }} />
@@ -1305,7 +1300,11 @@ export default async function ProductDetailPage({ params }: PageProps) {
         "Price on request" has no honest offer to declare. The visible text stays;
         the markup goes. Nothing here may invent a price to satisfy the validator.
       */}
-      {productSchema.offers ? <JsonLd data={productSchema} /> : null}
+      {/*
+        Every product page carries a Product entry. Where there is a price it has offers; a product quoted on request has
+        none, because an offer without a price is invalid and a price of zero would read as free.
+      */}
+      <JsonLd data={productSchema} />
       {/* When this page was last changed, in the schema as well as on the page. */}
       {(hasRealPrice || guide?.whatIs || answerFor(`/products/${product.slug}`)) && !hardware ? (
         <JsonLd

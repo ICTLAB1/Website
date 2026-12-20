@@ -36,5 +36,9 @@ export const PRODUCT_UPLOAD_DIR = UPLOAD_DIR;
 
 /** Returns the path if it is a safe local product image, and null otherwise. */
 export function safeProductImage(value: string | null | undefined): string | null {
-  return safeLocalImage(value, PRODUCT_IMAGE_DIR);
+  // The catalogue tiles live one folder down, in /products/tiles/.
+  return safeLocalImage(value, PRODUCT_IMAGE_DIR) ?? safeLocalImage(value, PRODUCT_TILE_DIR);
 }
+
+/** The catalogue tile for a product, served from `public/products/tiles/`. */
+export const PRODUCT_TILE_DIR = "/products/tiles/";
