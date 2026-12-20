@@ -2673,6 +2673,94 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "microsoft-365-business-premium"
     ]
   },
+  "minitab": {
+    "slug": "minitab",
+    "displayName": "Minitab",
+    "h1": "Minitab software price in India",
+    "subheading": "Minitab is quoted per user on request, with a GST invoice.",
+    "seoTitle": "Minitab Software Price in India – Quote | TechZoid",
+    "intro": "Minitab Statistical Software is used to analyse data, find patterns and relationships between variables, and present the results as charts. It is built around quality and process improvement work, and Minitab's own pages list manufacturing, healthcare, pharmaceuticals, insurance and government among the industries it serves. This page is for buyers in India.\n\nTechZoid quotes Minitab on request. Tell us how many people will use it and whether you want the desktop or web edition, and we send a written quotation with a GST invoice. No price is shown on this page because Minitab prices by enquiry.",
+    "included": "Minitab's own product pages describe these parts of the range:\n\n- **Statistical Software**, for analysis and charts, available as a desktop application and as Minitab Web\n- **Add-on modules**, including Predictive Analytics, Measurement Systems Analysis, Reliability, Sample Size and Process Simulation\n- **Minitab Workspace**, a separate tool for visual problem-solving, with process maps, fishbone diagrams, FMEA and similar templates\n- **Minitab Engage**, a separate tool for managing improvement projects\n\nWhich of these you need decides the quotation, so tell us the use case when you ask.",
+    "whoFor": "**Roles Minitab's own pages name:**\n\n- Quality and process-improvement engineers in manufacturing\n- Six Sigma and Lean practitioners\n- Pharma and healthcare analysts who run formal statistical tests\n- Business analysts and R&D groups who want statistics without writing code\n\nIf you only need basic charts and totals, a spreadsheet may be enough. Minitab is for work where the statistical method matters.",
+    "vs": {
+      "alternative": "",
+      "alternativeSlug": null,
+      "intro": "",
+      "rows": [],
+      "verdict": ""
+    },
+    "licensingHeading": "How Minitab is licensed",
+    "licensing": "Minitab's support pages describe single-user and multi-user subscriptions. A single-user licence needs an internet connection to activate. A multi-user setup needs the Minitab License Manager, which Minitab says runs on Windows Server 2019, Windows Server 2022 or Windows 11.\n\nWe confirm the licence type, user count and term on the written quotation before you order.",
+    "sysreq": "Minitab's system requirements page lists these for Minitab 22.6 Desktop:\n\n- Windows 11, 64-bit x86 processor (ARM is not supported)\n- 4 GB of RAM or more recommended, with 2 GB of free disk space\n- A screen of 1024 x 768 or higher\n\nMinitab Web needs an internet connection and Chrome, Edge or Safari. Check Minitab's page for the current release before you buy.",
+    "faqs": [
+      {
+        "question": "What is the Minitab price in India?",
+        "answer": "Minitab is quoted on request. Send us the number of users and whether you want desktop or web, and we reply with a written quotation that carries a GST invoice."
+      },
+      {
+        "question": "Is Minitab software available as a subscription?",
+        "answer": "Minitab's own pages describe single-user and multi-user subscriptions. We confirm the exact licence and term on your quotation."
+      },
+      {
+        "question": "Which Minitab product do I need: Statistical Software, Workspace or Engage?",
+        "answer": "Statistical Software is for data analysis and charts. Workspace is for visual problem-solving such as process maps and FMEA. Engage manages improvement projects. Many teams start with Statistical Software."
+      },
+      {
+        "question": "Does Minitab run on Windows 11?",
+        "answer": "Yes. Minitab lists Windows 11 on a 64-bit x86 processor for the desktop edition. ARM processors are not supported. Minitab Web runs in a browser."
+      },
+      {
+        "question": "Can I get a GST invoice for Minitab?",
+        "answer": "Yes. Every TechZoid quotation and order carries a GST invoice."
+      }
+    ],
+    "related": []
+  },
+  "nitro-pdf-pro": {
+    "slug": "nitro-pdf-pro",
+    "displayName": "Nitro PDF Pro",
+    "h1": "Nitro PDF Pro price in India",
+    "subheading": "Nitro PDF plans quoted per user, with a GST invoice.",
+    "seoTitle": "Nitro PDF Pro Price in India – Quote | TechZoid",
+    "intro": "Nitro PDF is a PDF editor for creating, editing, converting, annotating, securing and signing documents. It runs on Windows, Mac and iOS, and Nitro offers a 14-day free trial. This page is for buyers in India.\n\nTechZoid quotes Nitro PDF Pro on request, with a GST invoice. Tell us the number of users and which Nitro plan you need, and we send a written quotation. No price is shown on this page.",
+    "included": "Nitro's pricing page lists these plans:\n\n- **Nitro PDF Classic**, a three-year licence for Windows, paid once\n- **Nitro PDF Editor**, a subscription for Windows, Mac and iOS with AI tools\n- **Nitro PDF Pro+**, a subscription that adds eSigning, redaction, single sign-on and Azure Information Protection support\n- **Nitro PDF Enterprise**, a custom plan\n\nThe name \"Pro\" is used loosely in searches, so we confirm which plan you mean on the quotation.",
+    "whoFor": "**Where Nitro PDF fits:**\n\n- Finance, legal and HR teams that edit, convert and sign documents daily\n- Offices that want PDF editing on both Windows and Mac\n- Companies that need admin control over who holds a licence\n\nIf you already run Adobe Creative Cloud, see our [PDF software guide](/pdf-software) to compare the Acrobat options.",
+    "vs": {
+      "alternative": "",
+      "alternativeSlug": null,
+      "intro": "",
+      "rows": [],
+      "verdict": ""
+    },
+    "licensingHeading": "How Nitro PDF is licensed",
+    "licensing": "Nitro lists a one-off three-year licence for Windows (Classic), subscriptions for Windows, Mac and iOS (Editor and Pro+), and a custom Enterprise plan. Nitro also describes an admin portal for assigning licences.\n\nWe state the plan, user count and term on the written quotation.",
+    "sysreq": "Nitro PDF runs on Windows, Mac and iOS depending on the plan. Nitro Classic is Windows-only. Nitro publishes the exact system requirements for each release on its site; check it before you buy.",
+    "faqs": [
+      {
+        "question": "What is the Nitro PDF Pro price in India?",
+        "answer": "Nitro PDF is quoted on request. Tell us the number of users and which plan you want, and we send a written quotation with a GST invoice."
+      },
+      {
+        "question": "What is the difference between Nitro PDF Editor and Pro+?",
+        "answer": "Nitro describes Editor as a subscription for Windows, Mac and iOS with AI tools. Pro+ adds eSigning, more redaction documents, single sign-on and Azure Information Protection support."
+      },
+      {
+        "question": "Is there a one-time Nitro PDF licence?",
+        "answer": "Nitro lists Nitro PDF Classic as a three-year licence for Windows, paid once with no recurring fees."
+      },
+      {
+        "question": "Does Nitro PDF have a free trial?",
+        "answer": "Nitro offers a 14-day free trial on its website. Start it from Nitro's own page."
+      },
+      {
+        "question": "Can I get a GST invoice for Nitro PDF?",
+        "answer": "Yes. Every TechZoid quotation and order carries a GST invoice."
+      }
+    ],
+    "related": [
+      "adobe-acrobat-pro-teams"
+    ]
+  },
   "onedrive-for-business-plan-1": {
     "slug": "onedrive-for-business-plan-1",
     "displayName": "Microsoft OneDrive for Business (Plan 1)",
@@ -3169,5 +3257,50 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "seoDescription": "Windows 11 Pro licence price in India per device, excluding and including 18% GST, how it upgrades Windows 11 Home, and how to get a GST-invoiced quote.",
     "h1": "Windows 11 Pro price in India: licence for business PCs",
     "ownFaqsOnly": true
+  },
+  "wondershare-filmora": {
+    "slug": "wondershare-filmora",
+    "displayName": "Wondershare Filmora",
+    "h1": "Wondershare Filmora price in India",
+    "subheading": "Filmora plans for individuals and teams, quoted with a GST invoice.",
+    "seoTitle": "Wondershare Filmora Price in India | TechZoid",
+    "intro": "Wondershare Filmora is a video editor that adds AI-assisted tools to a familiar timeline. It runs on Windows, Mac, iOS, iPadOS and Android, so one purchase can cover people on different devices. This page is for buyers in India.\n\nTechZoid quotes Filmora on request, with a GST invoice. Tell us how many people will edit and whether you want a subscription or a one-time licence, and we send a written quotation. No price is shown on this page.",
+    "included": "Wondershare's plan page describes these plan types:\n\n- **Basic and Advanced**, billed monthly or yearly, for one user; one licence covers both Windows and Mac\n- **Perpetual**, a one-off payment tied to one device, with updates inside the current major version\n- **Team and Business**, for several users\n\nSubscriptions include upgrades to new major versions. A perpetual licence does not. We confirm which applies to your quotation.",
+    "whoFor": "**Where Filmora fits:**\n\n- Marketing and social-media teams making short videos\n- Training and HR teams recording tutorials and screen walkthroughs\n- Small businesses that want editing without a professional post-production workflow\n\nTeams that colour-grade for broadcast or need a long Adobe-style pipeline are better served by Premiere Pro. See our [video editing software guide](/video-editing-software).",
+    "vs": {
+      "alternative": "",
+      "alternativeSlug": null,
+      "intro": "",
+      "rows": [],
+      "verdict": ""
+    },
+    "licensingHeading": "Subscription or one-time licence",
+    "licensing": "Filmora is sold both as a subscription and as a perpetual licence. A subscription covers upgrades to new major versions. A perpetual licence is bought once, is tied to a device, and covers updates only within its current major version. A business plan exists for several users.\n\nThe quotation states the plan, the number of users and the term.",
+    "sysreq": "Filmora runs on Windows, Mac, iOS, iPadOS and Android, according to Wondershare. A perpetual licence is for one platform, Windows or Mac. Wondershare publishes exact hardware requirements for each version on its site.",
+    "faqs": [
+      {
+        "question": "What is the Wondershare Filmora price in India?",
+        "answer": "Filmora is quoted on request. Tell us the number of editors and whether you want a subscription or a one-time licence, and we send a written quotation with a GST invoice."
+      },
+      {
+        "question": "Is Filmora a subscription or a one-time purchase?",
+        "answer": "Wondershare sells both. Subscriptions are billed monthly or yearly. A perpetual licence is a one-off payment for one device and covers updates within the current major version."
+      },
+      {
+        "question": "Does one Filmora licence work on Windows and Mac?",
+        "answer": "Wondershare says a subscription licence covers both Windows and Mac. A perpetual licence is for one platform."
+      },
+      {
+        "question": "Is there a Filmora plan for a company?",
+        "answer": "Yes. Wondershare lists a Team and Business plan for several users. We quote the right plan once we know your team size."
+      },
+      {
+        "question": "Can TechZoid give a GST invoice for Filmora?",
+        "answer": "Yes. Every TechZoid quotation and order carries a GST invoice."
+      }
+    ],
+    "related": [
+      "adobe-premiere-pro-teams"
+    ]
   }
 };

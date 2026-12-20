@@ -1,0 +1,46 @@
+{
+  "slug": "minitab",
+  "displayName": "Minitab",
+  "h1": "Minitab software price in India",
+  "subheading": "Minitab is quoted per user on request, with a GST invoice.",
+  "seoTitle": "Minitab Software Price in India – Quote | TechZoid",
+  "intro": "Minitab Statistical Software is used to analyse data, find patterns and relationships between variables, and present the results as charts. It is built around quality and process improvement work, and Minitab's own pages list manufacturing, healthcare, pharmaceuticals, insurance and government among the industries it serves. This page is for buyers in India.\n\nTechZoid quotes Minitab on request. Tell us how many people will use it and whether you want the desktop or web edition, and we send a written quotation with a GST invoice. No price is shown on this page because Minitab prices by enquiry.",
+  "included": "Minitab's own product pages describe these parts of the range:\n\n- **Statistical Software**, for analysis and charts, available as a desktop application and as Minitab Web\n- **Add-on modules**, including Predictive Analytics, Measurement Systems Analysis, Reliability, Sample Size and Process Simulation\n- **Minitab Workspace**, a separate tool for visual problem-solving, with process maps, fishbone diagrams, FMEA and similar templates\n- **Minitab Engage**, a separate tool for managing improvement projects\n\nWhich of these you need decides the quotation, so tell us the use case when you ask.",
+  "whoFor": "**Roles Minitab's own pages name:**\n\n- Quality and process-improvement engineers in manufacturing\n- Six Sigma and Lean practitioners\n- Pharma and healthcare analysts who run formal statistical tests\n- Business analysts and R&D groups who want statistics without writing code\n\nIf you only need basic charts and totals, a spreadsheet may be enough. Minitab is for work where the statistical method matters.",
+  "vs": {
+    "alternative": "",
+    "alternativeSlug": null,
+    "intro": "",
+    "rows": [],
+    "verdict": ""
+  },
+  "licensingHeading": "How Minitab is licensed",
+  "licensing": "Minitab's support pages describe single-user and multi-user subscriptions. A single-user licence needs an internet connection to activate. A multi-user setup needs the Minitab License Manager, which Minitab says runs on Windows Server 2019, Windows Server 2022 or Windows 11.\n\nWe confirm the licence type, user count and term on the written quotation before you order.",
+  "sysreq": "Minitab's system requirements page lists these for Minitab 22.6 Desktop:\n\n- Windows 11, 64-bit x86 processor (ARM is not supported)\n- 4 GB of RAM or more recommended, with 2 GB of free disk space\n- A screen of 1024 x 768 or higher\n\nMinitab Web needs an internet connection and Chrome, Edge or Safari. Check Minitab's page for the current release before you buy.",
+  "faqs": [
+    {
+      "question": "What is the Minitab price in India?",
+      "answer": "Minitab is quoted on request. Send us the number of users and whether you want desktop or web, and we reply with a written quotation that carries a GST invoice."
+    },
+    {
+      "question": "Is Minitab software available as a subscription?",
+      "answer": "Minitab's own pages describe single-user and multi-user subscriptions. We confirm the exact licence and term on your quotation."
+    },
+    {
+      "question": "Which Minitab product do I need: Statistical Software, Workspace or Engage?",
+      "answer": "Statistical Software is for data analysis and charts. Workspace is for visual problem-solving such as process maps and FMEA. Engage manages improvement projects. Many teams start with Statistical Software."
+    },
+    {
+      "question": "Does Minitab run on Windows 11?",
+      "answer": "Yes. Minitab lists Windows 11 on a 64-bit x86 processor for the desktop edition. ARM processors are not supported. Minitab Web runs in a browser."
+    },
+    {
+      "question": "Can I get a GST invoice for Minitab?",
+      "answer": "Yes. Every TechZoid quotation and order carries a GST invoice."
+    }
+  ],
+  "related": [],
+  "needsVerification": [
+    "Facts come from the publisher's own product, plan and system-requirement pages, read in December 2026, and are paraphrased."
+  ]
+}

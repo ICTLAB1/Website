@@ -242,31 +242,35 @@ export function ProductGuideSections({
       <h2 className={H2}>Who {guide.displayName} is for</h2>
       <Markdown body={guide.whoFor} className="prose-content mt-4 text-[17.5px]" />
 
-      <h2 className={H2}>
-        {guide.displayName} vs {guide.vs.alternative}
-      </h2>
-      <Markdown body={guide.vs.intro} className="prose-content mt-4 text-[17.5px]" />
-      <TableWrap className="mt-5">
-        <Table>
-          <thead>
-            <tr>
-              <Th>&nbsp;</Th>
-              <Th>{guide.displayName}</Th>
-              <Th>{guide.vs.alternative}</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {guide.vs.rows.map((row) => (
-              <Tr key={row.label}>
-                <Th scope="row" className="normal-case tracking-normal text-[15px] font-semibold text-graphite-900">{row.label}</Th>
-                <Td>{row.thisProduct}</Td>
-                <Td>{row.alternative}</Td>
-              </Tr>
-            ))}
-          </tbody>
-        </Table>
-      </TableWrap>
-      <Markdown body={guide.vs.verdict} className="prose-content mt-5 text-[17.5px]" />
+      {guide.vs.rows.length > 0 ? (
+        <>
+        <h2 className={H2}>
+          {guide.displayName} vs {guide.vs.alternative}
+        </h2>
+        <Markdown body={guide.vs.intro} className="prose-content mt-4 text-[17.5px]" />
+        <TableWrap className="mt-5">
+          <Table>
+            <thead>
+              <tr>
+                <Th>&nbsp;</Th>
+                <Th>{guide.displayName}</Th>
+                <Th>{guide.vs.alternative}</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {guide.vs.rows.map((row) => (
+                <Tr key={row.label}>
+                  <Th scope="row" className="normal-case tracking-normal text-[15px] font-semibold text-graphite-900">{row.label}</Th>
+                  <Td>{row.thisProduct}</Td>
+                  <Td>{row.alternative}</Td>
+                </Tr>
+              ))}
+            </tbody>
+          </Table>
+        </TableWrap>
+        <Markdown body={guide.vs.verdict} className="prose-content mt-5 text-[17.5px]" />
+        </>
+      ) : null}
 
       <h2 className={H2}>{guide.licensingHeading ?? "Single-user, multi-user and Flex"}</h2>
       <Markdown body={guide.licensing} className="prose-content mt-4 text-[17.5px]" />
