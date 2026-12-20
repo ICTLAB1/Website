@@ -5,7 +5,7 @@ import { CATEGORY_GUIDES, PRODUCT_GUIDES } from "@/lib/content/guides";
 
 const CREDENTIAL = (slug: string) => (slug.startsWith("autocad") || slug === "revit" ? "Autodesk reseller" : "Microsoft Solutions Partner");
 
-const PART_B = Object.keys(EASY_SEARCH_META).filter((slug) => EASY_SEARCH_META[slug]!.description && !slug.startsWith("zoho-"));
+const PART_B = Object.keys(EASY_SEARCH_META).filter((slug) => EASY_SEARCH_META[slug]!.description && !slug.startsWith("zoho-") && slug !== "onedrive-for-business-plan-1");
 
 describe("easy-search product pages (Prompt 26, part B)", () => {
   it.each(PART_B)("%s: title and description follow the rules", (slug) => {

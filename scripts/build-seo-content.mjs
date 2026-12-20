@@ -76,8 +76,8 @@ const CATEGORY_META = {
     description: "Business antivirus and endpoint security in India: Seqrite, Kaspersky and Sophos compared, quoted per device. GST invoice supplied. Get a quote today.",
   },
   "video-editing-software": {
-    title: "Video Editing Software India – Premiere Pro | TechZoid",
-    description: "Video editing software for business in India: Premiere Pro, After Effects and Creative Cloud compared by role. Supplied with a GST invoice. Get a quote today.",
+    title: "Professional Video Editing Software India | TechZoid",
+    description: "Professional video editing software and post production tools in India: Premiere Pro, After Effects and Creative Cloud. GST invoice. Get a quote today.",
   },
   "architecture-software": {
     title: "Architecture Software India – Revit, AutoCAD | TechZoid",

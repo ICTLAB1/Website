@@ -1758,8 +1758,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
   },
   "video-editing-software": {
     "slug": "video-editing-software",
-    "h1": "Video Editing Software in India: Premiere Pro, After Effects & Creative Cloud",
-    "intro": "Video editing software ranges from editors that assemble footage to tools for motion graphics, sound and client review, and most professional jobs use more than one. Premiere Pro is the usual starting point for cutting and finishing, After Effects handles animated graphics and visual effects, and Audition cleans and mixes sound. Studios that grade and composite at a higher level look at Autodesk Flame and the Media & Entertainment Collection.\n\nTo choose, start with what your team delivers: edited video, animated graphics, audio, or all three. Then decide per person between a single application and the full Creative Cloud All Apps set. An editor who only cuts interviews rarely needs everything; a motion designer who moves between Premiere Pro, After Effects and Photoshop usually does, and All Apps is then the simpler purchase.\n\nThe table below lists the video and post-production products we supply, with the price from our catalogue where one is published and a link to ask for today's price where it is not. Prices are annual, exclude GST and are indicative until confirmed in a written quotation. Editing is also more demanding on hardware than most office software, which this guide covers further down. Tell us your team size and what you deliver and we will recommend the smallest set of licences that covers it.",
+    "h1": "Professional video editing software in India: Premiere Pro, After Effects & Creative Cloud",
+    "intro": "Professional video editing software ranges from editors that assemble footage to post production software for motion graphics, sound and client review, and most professional jobs use more than one. Most of it is bought as a video editing software subscription, per named user. Premiere Pro is the usual starting point for cutting and finishing, After Effects handles animated graphics and visual effects, and Audition cleans and mixes sound. Studios that grade and composite at a higher level look at Autodesk Flame and the Media & Entertainment Collection.\n\nTo choose, start with what your team delivers: edited video, animated graphics, audio, or all three. Then decide per person between a single application and the full Creative Cloud All Apps set. An editor who only cuts interviews rarely needs everything; a motion designer who moves between Premiere Pro, After Effects and Photoshop usually does, and All Apps is then the simpler purchase.\n\nThe table below lists the video and post-production products we supply, with the price from our catalogue where one is published and a link to ask for today's price where it is not. Prices are annual, exclude GST and are indicative until confirmed in a written quotation. Editing is also more demanding on hardware than most office software, which this guide covers further down. Tell us your team size and what you deliver and we will recommend the smallest set of licences that covers it.",
     "sections": [
       {
         "heading": "What video editing and post-production software covers",
@@ -1918,8 +1918,8 @@ export const CATEGORY_GUIDE_DATA: Record<string, CategoryGuide> = {
         "label": "After Effects for Teams"
       }
     ],
-    "title": "Video Editing Software India – Premiere Pro | TechZoid",
-    "description": "Video editing software for business in India: Premiere Pro, After Effects and Creative Cloud compared by role. Supplied with a GST invoice. Get a quote today."
+    "title": "Professional Video Editing Software India | TechZoid",
+    "description": "Professional video editing software and post production tools in India: Premiere Pro, After Effects and Creative Cloud. GST invoice. Get a quote today."
   },
   "web-application-firewall": {
     "slug": "web-application-firewall",
