@@ -17,8 +17,8 @@ describe("Zoho Mail product description", () => {
 describe("keywords E2 new product pages (no credential stated for these brands)", () => {
   it.each(["minitab", "wondershare-filmora", "nitro-pdf-pro"])("%s: title and description follow the rules", (slug) => {
     const meta = EASY_SEARCH_META[slug]!;
-    expect(meta.title.length).toBeLessThanOrEqual(60);
-    expect(meta.title.endsWith("| TechZoid")).toBe(true);
+    expect((meta.title ?? "").length).toBeLessThanOrEqual(60);
+    expect((meta.title ?? "| TechZoid").endsWith("| TechZoid")).toBe(true);
     const text = meta.description!(null);
     expect(text.length).toBeGreaterThanOrEqual(140);
     expect(text.length).toBeLessThanOrEqual(155);

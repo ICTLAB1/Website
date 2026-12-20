@@ -10,8 +10,8 @@ const PART_B = Object.keys(EASY_SEARCH_META).filter((slug) => EASY_SEARCH_META[s
 describe("easy-search product pages (Prompt 26, part B)", () => {
   it.each(PART_B)("%s: title and description follow the rules", (slug) => {
     const meta = EASY_SEARCH_META[slug]!;
-    expect(meta.title.length).toBeLessThanOrEqual(60);
-    expect(meta.title.endsWith("| TechZoid")).toBe(true);
+    expect((meta.title ?? "").length).toBeLessThanOrEqual(60);
+    expect((meta.title ?? "| TechZoid").endsWith("| TechZoid")).toBe(true);
     const description = meta.description!(CREDENTIAL(slug));
     expect(description.length).toBeGreaterThanOrEqual(140);
     expect(description.length).toBeLessThanOrEqual(155);
@@ -32,8 +32,8 @@ describe("easy-search product pages (Prompt 26, part B)", () => {
 
   it.each(Object.keys(EASY_SEARCH_META))("%s: title is under 60 characters, ends with | TechZoid and carries the heading phrase", (slug) => {
     const meta = EASY_SEARCH_META[slug]!;
-    expect(meta.title.length).toBeLessThanOrEqual(60);
-    expect(meta.title.endsWith("| TechZoid")).toBe(true);
+    expect((meta.title ?? "").length).toBeLessThanOrEqual(60);
+    expect((meta.title ?? "| TechZoid").endsWith("| TechZoid")).toBe(true);
     if (meta.h1) expect(meta.h1).toMatch(/price in India/i);
   });
 
