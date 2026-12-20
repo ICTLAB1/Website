@@ -22,7 +22,7 @@ the HR portal; this site takes none and stores nothing about an applicant.
 | Feed | /careers | Home page | Menu |
 | --- | --- | --- | --- |
 | 1 or more jobs | a card per job; filter chips if there are 2+ departments; "View details" | a slim "We're hiring" strip above the footer | "Careers" with a count badge |
-| 0 jobs | "No openings right now. Send your resume to hr.preeti@… and we'll keep it on file." | nothing | "Careers" |
+| 0 jobs | "No openings right now. Send your resume to careers@… and we'll keep it on file." | nothing | "Careers" |
 | unreachable, or not a feed | "See current openings on our careers portal" + button | nothing | "Careers" |
 
 Never a technical message. When a feed is down the visitor is sent to the portal.
