@@ -19,6 +19,34 @@ export type EasySearchMeta = {
 const withCredential = (text: string, credential: string | null) => (credential ? `${text} ${credential}.` : text);
 
 export const EASY_SEARCH_META: Record<string, EasySearchMeta> = {
+  // Prompt 27, E2: new product pages. No price is stored, so the descriptions say "quoted on request".
+  minitab: {
+    title: "Minitab Software Price in India – Quote | TechZoid",
+    h1: "Minitab software price in India",
+    description: (credential) =>
+      withCredential(
+        "Minitab software price in India: quoted per user on request, with desktop and web options, setup help and a GST invoice. Get a written quote today.",
+        credential,
+      ),
+  },
+  "wondershare-filmora": {
+    title: "Wondershare Filmora Price in India | TechZoid",
+    h1: "Wondershare Filmora price in India",
+    description: (credential) =>
+      withCredential(
+        "Wondershare Filmora price in India: subscription or one-time licence quoted for your team, with a GST invoice and setup help. Get a written quote today.",
+        credential,
+      ),
+  },
+  "nitro-pdf-pro": {
+    title: "Nitro PDF Pro Price in India – Quote | TechZoid",
+    h1: "Nitro PDF Pro price in India",
+    description: (credential) =>
+      withCredential(
+        "Nitro PDF Pro price in India: Editor and Pro+ plans quoted per user on request, with a GST invoice and setup help. Get a written quote today.",
+        credential,
+      ),
+  },
   // Prompt 27, E1: the Zoho product pages own the price searches; the landing pages own the plain product names.
   "zoho-mail": {
     title: "Zoho Mail Price in India – Per User | TechZoid",

@@ -119,4 +119,5 @@ export async function blogSnippet(slug: string): Promise<{ description: string; 
  */
 export const BLOG_META_TITLES: Record<string, string> = {
   "secure-business-email-providers-india": "Most Secure Business Email India | TechZoid",
+  "microsoft-copilot-pro-subscription-india": "Microsoft Copilot Pro Subscription India | TechZoid",
 };
