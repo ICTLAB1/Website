@@ -850,7 +850,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
     "slug": "autocad",
     "displayName": "AutoCAD",
     "seoTitle": "AutoCAD Software – Subscription for India | TechZoid",
-    "seoDescription": "AutoCAD 2026 subscription: yearly and monthly cost per user excluding and including 18% GST, what it includes and how to get a written quote from TechZoid.",
+    "seoDescription": "AutoCAD subscription: yearly and monthly cost per user excluding and including 18% GST, what it includes and how to get a written quote from TechZoid.",
     "h1": "AutoCAD software subscription for India",
     "subheading": "Written quote, GST invoice and renewals handled",
     "whatIs": "AutoCAD is Autodesk's computer-aided design (CAD) software. Engineers, architects, designers and draughtspeople use it to draw plans, sections, details and layouts, and to save them as DWG files, the drawing format most of the building and engineering industry exchanges.\n\nFull AutoCAD does 2D drafting and also 3D design. It adds industry toolsets for architecture, mechanical, electrical, MEP, mapping, plant design and raster images, and it can be customised and automated for repeat production work. AutoCAD LT is the lighter 2D-only product.",
@@ -1840,7 +1840,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "autodesk-arnold",
       "autodesk-media-entertainment-collection"
     ],
-    "seoTitle": "Maya License for Studios – India Price 2026 | TechZoid",
+    "seoTitle": "Maya License for Studios – India Price | TechZoid",
     "seoDescription": "Maya licensing for animation studios in India: named-user price excl. GST, how to count seats for a team, and a same-day quote with a GST invoice from Delhi."
   },
   "microsoft-365-business-basic": {

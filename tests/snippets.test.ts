@@ -54,7 +54,7 @@ describe("every meta description is 120 to 160 characters and every title at mos
     expect(priceTitle("Windows Server 2025 Standard", priced("x", 1_252_300))).toBe("Windows Server 2025 Standard Price: ₹12,523 + GST | TechZoid");
     const long = priceTitle("Microsoft 365 Business Standard", priced("x", 920_000));
     expect(long.length).toBeLessThanOrEqual(60);
-    expect(priceTitle("Microsoft 365 Personal", { name: "x", variants: [] } as never)).toBe("Microsoft 365 Personal Price in India 2026 | TechZoid");
+    expect(priceTitle("Microsoft 365 Personal", { name: "x", variants: [] } as never)).toBe("Microsoft 365 Personal Price in India | TechZoid");
     for (const phrase of ["Office LTSC Professional Plus 2024", "Adobe Acrobat Standard for Teams", "Windows Server 2025 Datacenter"]) {
       for (const list of [1_000_00, 7_189_800, 21_500_000]) expect(priceTitle(phrase, priced("x", list)).length).toBeLessThanOrEqual(60);
     }

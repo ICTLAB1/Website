@@ -175,7 +175,7 @@ export async function generateMetadata({
       : PRODUCT_GUIDES[product.slug]?.seoTitle
       ? PRODUCT_GUIDES[product.slug]!.seoTitle!
       : PRODUCT_GUIDES[product.slug]
-      ? productTitle(PRODUCT_GUIDES[product.slug]!.seoName ?? PRODUCT_GUIDES[product.slug]!.displayName, "software", { year: 2026 })
+      ? productTitle(PRODUCT_GUIDES[product.slug]!.seoName ?? PRODUCT_GUIDES[product.slug]!.displayName, "software")
       : productTitle(name, kind),
     // The price in the snippet, from the catalogue: "<Product> price in India: ₹X /user/year + 18% GST. ..."
     finalDescription: true,

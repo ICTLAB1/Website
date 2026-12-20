@@ -84,14 +84,13 @@ const TITLE_MAX = 60;
  * A title that opens with the search phrase, then the price or the year, then the site name.
  *
  * "Windows Server 2025 Standard Price in India: ₹12,523 + GST | TechZoid". The stored price is used as it is and never
- * rounded; where it does not fit in sixty characters the year takes its place, and where that does not fit either the
- * phrase is kept without it. A product quoted on request has no price to show, so it takes the year.
+ * rounded; where it does not fit in sixty characters the shorter "Price in India" form is used. A product quoted on request
+ * has no price to show, so it takes that form. No year is ever put in a title.
  */
-export function priceTitle(phrase: string, product: SnippetProduct, year = 2026): string {
+export function priceTitle(phrase: string, product: SnippetProduct): string {
   const amount = priceAmount(product);
   const rungs = [
     ...(amount ? [`${phrase} Price in India: ${amount} + GST | TechZoid`, `${phrase} Price: ${amount} + GST | TechZoid`] : []),
-    `${phrase} Price in India ${year} | TechZoid`,
     `${phrase} Price in India | TechZoid`,
     `${phrase} Price | TechZoid`,
   ];

@@ -143,10 +143,21 @@ export function fitTitle(core: string): string {
     lead = beforeBracket;
   }
 
-  // Last resort: a whole-word cut of the lead.
+  // Still long: a clause break ("What is a digital licence, and how is it ...") is a clean place to stop.
+  const clauses = (lead || working).split(/,\s+|;\s+/);
+  while (clauses.length > 1) {
+    clauses.pop();
+    const fit = tryFit(clauses.join(", "));
+    if (fit) return fit;
+  }
+
+  // Last resort: a whole-word cut of the lead. It never ends on a joining word, so a title cannot stop mid-phrase
+  // ("…how is it different from").
   const words = (lead || working).split(" ");
   while (words.length > 2 && words.join(" ").length > TITLE_LIMIT) words.pop();
-  const cut = words.join(" ").replace(/[\s,:;–—-]+$/, "").replace(/\s+(and|or|for|of|in|the|a|an|to|with|vs|&)$/i, "");
+  const dangling = /\s+(and|or|for|of|in|on|the|a|an|to|with|vs|versus|from|between|than|how|is|are|was|does|do|it|its|that|which|what|why|when|by|at|as|into|about|your|our|you|we)$/i;
+  let cut = words.join(" ").replace(/[\s,:;–—-]+$/, "");
+  while (dangling.test(cut) && cut.split(" ").length > 2) cut = cut.replace(dangling, "").replace(/[\s,:;–—-]+$/, "");
   return cut.length + SUFFIX.length + 1 <= TITLE_LIMIT ? withSite(cut) : cut;
 }
 
