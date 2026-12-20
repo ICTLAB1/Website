@@ -151,6 +151,7 @@ import { microsoftUnitSellList } from "./2026-12-microsoft-unit-sell-list";
 import { ajmanAddressSpacing } from "./2026-12-ajman-address-spacing";
 import { warrantyOptionsWording } from "./2026-12-warranty-options-wording";
 import { noYearInTitles } from "./2026-12-no-year-in-titles";
+import { roleEmailAddresses } from "./2026-12-role-email-addresses";
 import { autocadArticlePriceFix } from "./2026-12-autocad-article-price-fix";
 import type { ContentMigration } from "./types";
 import { hubTitlesSayReseller } from "./2026-11-hub-titles-say-reseller";
@@ -371,6 +372,7 @@ export const contentMigrations: ContentMigration[] = [
   noYearInTitles,
   ajmanAddressSpacing,
   warrantyOptionsWording,
+  roleEmailAddresses,
 ];
 
 export type { ContentMigration };

@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getCareers, type Careers } from "@/lib/queries/hr-feed";
 import { PORTAL_URL } from "@/lib/hr-feed";
 
-export const HR_EMAIL = "hr.preeti@techzoidtechnologies.com";
+export const HR_EMAIL = "careers@techzoidtechnologies.com";
 
 /**
  * What the jobs section says for each state the feed can be in.

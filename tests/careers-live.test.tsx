@@ -116,7 +116,7 @@ describe("with no jobs", () => {
 
   it("says so and offers the resume address", () => {
     expect(html).toContain("No openings right now. Send your resume to");
-    expect(html).toContain('href="mailto:hr.preeti@techzoidtechnologies.com"');
+    expect(html).toContain('href="mailto:careers@techzoidtechnologies.com"');
     expect(html).toContain("keep it on file");
     expect(html).not.toContain("Apply now");
   });

@@ -77,7 +77,7 @@ describe("the careers page", () => {
     const closing = html.match(/Your next chapter starts here[\s\S]*$/)?.[0] ?? "";
     expect(closing).toContain(`href="${PORTAL}"`);
     expect(closing).toContain("Open careers portal");
-    expect(closing).toContain('href="mailto:hr.preeti@techzoidtechnologies.com"');
+    expect(closing).toContain('href="mailto:careers@techzoidtechnologies.com"');
     expect(html).not.toMatch(/target=/);
   });
 

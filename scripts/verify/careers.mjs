@@ -47,7 +47,7 @@ for (const [label, viewport] of [
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check("no sideways scroll", overflow <= 0, `${overflow}px`);
   check("no link opens a new tab", (await page.locator("main a[target]").count()) === 0);
-  check("the closing strip has the mailto and the portal button", (await page.locator('main a[href="mailto:hr.preeti@techzoidtechnologies.com"]').count()) >= 1 && (await page.locator(`main a[href="${PORTAL}"]`).count()) >= 1);
+  check("the closing strip has the mailto and the portal button", (await page.locator('main a[href="mailto:careers@techzoidtechnologies.com"]').count()) >= 1 && (await page.locator(`main a[href="${PORTAL}"]`).count()) >= 1);
   check("no form or input", (await page.locator("main form, main input").count()) === 0);
   check("no JobPosting markup", (await page.locator('script[type="application/ld+json"]').allInnerTexts()).every((t) => !t.includes("JobPosting")));
 
@@ -97,7 +97,7 @@ for (const [label, viewport] of [
     check("and closes again", await page.locator(`#${panelId}`).isHidden());
     check("a job with no details has no details button", (await page.getByRole("button", { name: "View details" }).count()) === 2);
   } else if (SCENARIO === "empty") {
-    check("the empty message and mailto show", (await page.getByText("No openings right now.").count()) === 1 && (await page.locator('#jobs a[href="mailto:hr.preeti@techzoidtechnologies.com"]').count()) === 1);
+    check("the empty message and mailto show", (await page.getByText("No openings right now.").count()) === 1 && (await page.locator('#jobs a[href="mailto:careers@techzoidtechnologies.com"]').count()) === 1);
     check("no job cards or filters", (await page.locator("#jobs h3").count()) === 0 && (await page.locator('[aria-label="Filter by department"]').count()) === 0);
   } else {
     check("the fallback says to see the portal, with a button to it", (await page.getByText("See current openings on our careers portal").count()) === 1 && (await page.locator(`#jobs a[href="${PORTAL}"]`).count()) === 1);
