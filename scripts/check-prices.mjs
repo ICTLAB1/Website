@@ -92,7 +92,7 @@ const near = (set, v) => [...set].some((a) => Math.abs(a - v) <= 1);
 const ALIASES = { "/products/aec-collection": "aec collection" };
 for (const [path, alias] of Object.entries(ALIASES)) {
   const c = catalogue.get(path);
-  if (c && !c.name.toLowerCase().includes(alias)) catalogue.set(path + "#alias", { name: alias.replace(/\b\w/g, (m) => m.toUpperCase()), ex: c.ex });
+  if (c) catalogue.set(path + "#alias", { name: alias.replace(/\b\w/g, (m) => m.toUpperCase()), ex: c.ex });
 }
 const everyPrice = new Set([...catalogue.values()].flatMap((c) => [...allowed(c)]));
 const names = [...catalogue.entries()]
