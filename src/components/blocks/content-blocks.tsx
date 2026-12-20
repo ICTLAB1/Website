@@ -1,3 +1,4 @@
+import { badgeSize } from "@/lib/badge-size";
 import Link from "next/link";
 
 import { Markdown } from "@/components/markdown";
@@ -241,6 +242,7 @@ export function HeroBlock({
                 <img
                   src={badge.src}
                   alt={badge.alt}
+                  {...badgeSize(badge.src)}
                   className="h-12 w-auto object-contain"
                 />
               </Link>

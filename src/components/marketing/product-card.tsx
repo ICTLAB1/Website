@@ -154,7 +154,7 @@ export function ProductCard({
         <div className="flex h-44 w-full items-center justify-center rounded-(--radius-md) border border-line bg-white p-2">
           {product.imageUrl ? (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={product.imageUrl} alt={productImageAlt(product)} className="tile-img h-full w-full object-contain" loading="lazy" decoding="async" />
+            <img src={product.imageUrl} alt={productImageAlt(product)} width={400} height={260} className="tile-img h-full w-full object-contain" loading="lazy" decoding="async" />
           ) : (
             <BrandLogoFrame brandName={product.brand.name} logoUrl={product.brand.logoUrl} productName={product.name} ratio="fill" />
           )}
@@ -205,6 +205,8 @@ export function ProductCard({
           <img
             src={product.imageUrl ?? ""}
             alt={productImageAlt(product)}
+            width={400}
+            height={260}
             className="tile-img h-full w-full object-contain"
             loading="lazy"
             decoding="async"

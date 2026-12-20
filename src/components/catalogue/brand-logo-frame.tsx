@@ -39,7 +39,9 @@ export function BrandLogoFrame({
           <img
             src={logo}
             alt={productName ? `${productName} - ${brandName} logo` : `${brandName} logo`}
-            className="max-h-full max-w-[72%] object-contain"
+            width={160}
+            height={80}
+            className="h-auto w-auto max-h-full max-w-[72%] object-contain"
             loading="lazy"
             decoding="async"
           />

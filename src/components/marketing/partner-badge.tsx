@@ -1,3 +1,4 @@
+import { badgeSize } from "@/lib/badge-size";
 import {
   currentPartnerBadge,
   currentPartnerLabel,
@@ -78,6 +79,7 @@ export function PartnerBadgeArtwork({
     <img
       src={badge}
       alt={brand?.name ? `${brand.name} ${label}` : label}
+      {...badgeSize(badge)}
       className={`${height} w-auto object-contain object-left ${className ?? ""}`}
       loading="lazy"
       decoding="async"

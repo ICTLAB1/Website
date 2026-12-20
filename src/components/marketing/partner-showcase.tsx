@@ -1,3 +1,4 @@
+import { badgeSize } from "@/lib/badge-size";
 import Link from "next/link";
 
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
@@ -53,6 +54,7 @@ export async function PartnerShowcase({
                 <img
                   src={partner.badge}
                   alt={`${partner.name} ${partner.label}`}
+                  {...badgeSize(partner.badge)}
                   loading="lazy"
                   className="h-16 w-auto object-contain"
                 />
