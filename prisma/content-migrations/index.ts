@@ -165,6 +165,7 @@ import { linkTheLeadPages } from "./2026-11-link-the-lead-pages";
 import { managedItServicesPage } from "./2026-11-managed-it-services-page";
 import { linkManagedItServices } from "./2026-11-link-managed-it-services";
 import { sophosAp6AndRetitles } from "./2026-12-sophos-ap6-and-retitles";
+import { m365ComparisonPosts } from "./2026-12-m365-comparison-posts";
 
 /**
  * Every content migration, in the order they are applied.
@@ -383,6 +384,7 @@ export const contentMigrations: ContentMigration[] = [
   brandLogoTiles,
   ltscHubDescription,
   sophosAp6AndRetitles,
+  m365ComparisonPosts,
 ];
 
 export type { ContentMigration };
