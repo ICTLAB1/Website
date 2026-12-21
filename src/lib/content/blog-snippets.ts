@@ -28,13 +28,13 @@ export const BLOG_SNIPPETS: Record<string, Entry> = {
   "autocad-subscription-price-in-india": {
     products: ["autocad"],
     lead: ([a]) => `AutoCAD price in India: ${a!.full}.`,
-    titles: () => ["AutoCAD Price in India: Subscription Price | TechZoid", "AutoCAD Price in India | TechZoid"],
+    titles: ([a]) => [`AutoCAD Price in India: ${a!.amount}/yr + GST | TechZoid`, "AutoCAD Price in India: Subscription Price | TechZoid", "AutoCAD Price in India | TechZoid"],
   },
   "adobe-creative-cloud-price-in-india": { products: ["adobe-creative-cloud-all-apps-teams"], lead: ([a]) => `Adobe Creative Cloud price in India: ${a!.full}.` },
   "what-is-microsoft-365-plans-apps-price-india": {
     products: ["microsoft-365-business-basic", "microsoft-365-business-standard", "microsoft-365-business-premium"],
-    lead: ([a, b, c]) => `Microsoft 365 price in India: Basic ${a!.amount}, Standard ${b!.amount}, Premium ${c!.amount} ${yr}.`,
-    titles: () => ["Microsoft 365 India: Plans & Office 365 Price | TechZoid", "Microsoft 365 India: Plans & Price | TechZoid"],
+    lead: ([a, b, c]) => `Microsoft 365 (M365) price in India: Basic ${a!.amount}, Standard ${b!.amount}, Premium ${c!.amount} ${yr}.`,
+    titles: () => ["Microsoft 365 (M365) Plans & Office 365 Price | TechZoid", "Microsoft 365 (M365) Plans & Price | TechZoid"],
   },
   "microsoft-365-business-standard-price-in-india": {
     products: ["microsoft-365-business-standard"],
@@ -63,6 +63,7 @@ export const BLOG_SNIPPETS: Record<string, Entry> = {
   "windows-server-2025-licensing-explained": {
     products: ["windows-server-2025-standard"],
     lead: ([a]) => `Windows Server 2025 licensing explained: Standard from ${a!.full}.`,
+    titles: () => ["Windows Server 2025 License: Cores, CALs, Price | TechZoid", "Windows Server 2025 License Explained | TechZoid"],
   },
   "windows-11-pro-upgrade-licence-price-in-india": {
     products: ["windows-11-pro-upgrade"],
@@ -78,7 +79,11 @@ export const BLOG_SNIPPETS: Record<string, Entry> = {
     lead: ([a, b]) => `Office LTSC 2024 vs Microsoft 365: ${a!.amount} once vs ${b!.amount} a year, + 18% GST.`,
   },
   "revit-vs-autocad": { products: ["revit", "autocad"], lead: ([a, b]) => `Revit vs AutoCAD: ${a!.amount} vs ${b!.amount} ${yr}.` },
-  "zoho-pricing-in-india-how-it-works": { products: ["zoho-workplace"], lead: ([a]) => `Zoho Workplace price in India: ${a!.full}.` },
+  "zoho-pricing-in-india-how-it-works": {
+    products: ["zoho-workplace"],
+    lead: ([a]) => `Zoho Workplace pricing in India: ${a!.full}.`,
+    titles: () => ["Zoho Workplace Pricing in India: Plans & Cost | TechZoid", "Zoho Workplace Pricing in India | TechZoid"],
+  },
   "zoho-mail-price-plans-and-setup-india": { products: ["zoho-mail"], lead: ([a]) => `Zoho Mail price in India: ${a!.full}, with plans and setup explained.` },
   "microsoft-365-business-standard-vs-business-premium": {
     products: ["microsoft-365-business-standard", "microsoft-365-business-premium"],
@@ -120,5 +125,6 @@ export async function blogSnippet(slug: string): Promise<{ description: string; 
 export const BLOG_META_TITLES: Record<string, string> = {
   "secure-business-email-providers-india": "Most Secure Business Email India | TechZoid",
   "what-is-a-digital-licence": "Digital Licence vs Product Key: The Difference | TechZoid",
+  "what-is-cad-software-types-and-uses-india": "What Is CAD Software? Types and Uses in India | TechZoid",
   "microsoft-copilot-pro-subscription-india": "Microsoft Copilot Pro Subscription India | TechZoid",
 };

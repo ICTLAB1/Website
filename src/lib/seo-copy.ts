@@ -230,6 +230,25 @@ function trimLead(text: string, room: number): string {
   return kept.length > 0 ? clean(kept.join(" ")) : cutAtClause(text, room);
 }
 
+
+/**
+ * Closing lines for descriptions that need them. One path always gets the same line (a hash of the path), so a
+ * description never changes between builds, but pages no longer all end in the same sentence. Each says only what
+ * the site already says: supplied in India, with a GST invoice, quote on request.
+ */
+const INDIA_GST_CLOSERS = [
+  "Supplied in India with a GST invoice.",
+  "Supplied across India with a GST invoice.",
+  "GST invoice on every order in India.",
+  "Licensed for India, with a GST invoice.",
+];
+
+function pick(options: string[], path: string): string {
+  let hash = 0;
+  for (const char of path) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return options[hash % options.length]!;
+}
+
 /**
  * Brings a description to 140–160 characters and, on a commercial page, makes
  * sure it says India, GST invoice and a call to action.
@@ -257,7 +276,7 @@ export function fitDescription(description: string, path: string): string {
     const needsCta = commercial && !/(get a quote|quote today)/i.test(text);
     const parts: string[] = [];
     if (commercial && (needsGst || needsIndia)) {
-      parts.push(needsIndia ? "Supplied in India with a GST invoice." : "Supplied with a GST invoice.");
+      parts.push(needsIndia ? pick(INDIA_GST_CLOSERS, path) : "Supplied with a GST invoice.");
     } else if (!commercial && needsIndia) {
       parts.push("TechZoid Technologies, New Delhi, India.");
     }

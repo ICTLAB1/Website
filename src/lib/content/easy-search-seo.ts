@@ -9,7 +9,8 @@
  */
 
 export type EasySearchMeta = {
-  title: string;
+  /** Omit to use the catalogue-priced title built from `PRICE_TITLE_PHRASES`. */
+  title?: string;
   /** The description, given the brand's stated credential (or null where the site states none). Omit to keep the catalogue snippet, which already carries the price, credential and "GST invoice". */
   description?: (credential: string | null) => string;
   /** The page heading, where the stored one does not carry the search phrase. */
@@ -80,7 +81,6 @@ export const EASY_SEARCH_META: Record<string, EasySearchMeta> = {
     h1: "Office Home 2024 price in India: Microsoft Office licence",
   },
   "microsoft-office-ltsc-professional-plus-2024": {
-    title: "Office LTSC Professional Plus 2024 Price India | TechZoid",
     h1: "Office LTSC Professional Plus 2024 price in India",
   },
   "microsoft-365-business-basic": {

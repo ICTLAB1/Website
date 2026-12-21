@@ -104,7 +104,7 @@ type PageProps = { params: Promise<{ slug: string }> };
  * The price is still the catalogue's; the words around it say "subscription" and "buy" rather than "price in India".
  */
 const PURPOSE_LEADS: Record<string, (price: string) => string> = {
-  autocad: (price) => `AutoCAD 2026 subscription: ${price}.`,
+  autocad: (price) => `AutoCAD subscription: ${price}.`,
   "adobe-creative-cloud-all-apps-teams": (price) => `Creative Cloud All Apps for Teams: ${price}.`,
 };
 
@@ -117,7 +117,9 @@ const PRICE_TITLE_PHRASES: Record<string, string> = {
   "windows-server-2025-standard": "Windows Server 2025 Standard",
   "windows-server-2025-datacenter": "Windows Server 2025 Datacenter",
   "windows-server-2025-essentials": "Windows Server 2025 Essentials",
-  "microsoft-office-ltsc-professional-plus-2024": "Office LTSC Professional Plus 2024",
+  "microsoft-office-ltsc-professional-plus-2024": "Office LTSC Pro Plus 2024",
+  "adobe-illustrator-teams": "Adobe Illustrator",
+  "3ds-max": "3ds Max",
   "microsoft-office-ltsc-standard-2024": "Office LTSC Standard 2024",
   "adobe-acrobat-pro-teams": "Adobe Acrobat Pro for Teams",
   "adobe-acrobat-standard-teams": "Adobe Acrobat Standard for Teams",
@@ -168,8 +170,8 @@ export async function generateMetadata({
      * was one pattern for the catalogue.
      */
     absoluteTitle: true,
-    title: EASY_SEARCH_META[product.slug]
-      ? EASY_SEARCH_META[product.slug]!.title
+    title: EASY_SEARCH_META[product.slug]?.title
+      ? EASY_SEARCH_META[product.slug]!.title!
       : PRICE_TITLE_PHRASES[product.slug]
       ? priceTitle(PRICE_TITLE_PHRASES[product.slug]!, product)
       : PRODUCT_TITLE_OVERRIDES[product.slug]
