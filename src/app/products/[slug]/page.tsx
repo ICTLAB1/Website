@@ -43,7 +43,7 @@ import { composeSnippet, credentialFor, priceLabel, priceTitle, priceSnippet } f
 import { hreflangFor } from "@/lib/hreflang";
 import { brandHubPath } from "@/lib/brand-hubs";
 import { ConsumerPlanSections } from "@/components/catalogue/consumer-plan-sections";
-import { PRODUCT_FACTS } from "@/lib/content/product-facts";
+import { PRODUCT_FACTS, PRODUCT_POINTERS } from "@/lib/content/product-facts";
 import { DirectAnswer, QuickFacts } from "@/components/catalogue/quick-facts";
 import { LastUpdated, ProductPriceAnswer, VariantPriceTable } from "@/components/catalogue/price-answer";
 import { answerFor } from "@/lib/content/answers";
@@ -754,6 +754,21 @@ export default async function ProductDetailPage({ params }: PageProps) {
               supportNotes={product.supportNotes}
               publisherFacts={PRODUCT_FACTS[product.slug]?.facts}
             />
+          ) : null}
+
+          {PRODUCT_POINTERS[product.slug] ? (
+            <p className="mt-4 text-meta text-ink-600">
+              Also listed:{" "}
+              {PRODUCT_POINTERS[product.slug]!.map((pointer, index) => (
+                <span key={pointer.slug}>
+                  {index > 0 ? ", " : ""}
+                  <Link href={`/products/${pointer.slug}`} className="font-medium text-accent-700 underline underline-offset-2">
+                    {pointer.label}
+                  </Link>
+                </span>
+              ))}
+              . Ask us if you are unsure which licence option you need.
+            </p>
           ) : null}
 
           {categoryLink ? (
