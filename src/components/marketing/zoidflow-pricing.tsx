@@ -45,7 +45,7 @@ export function ZoidflowPricing() {
             {plan.popular ? (
               <span className="absolute -top-3 right-6 rounded-full bg-[#F58220] px-3 py-1 text-xs font-bold text-white">Most popular</span>
             ) : null}
-            <h3 className="text-2xl font-extrabold">{plan.name}</h3>
+            <h3 className={`text-2xl font-extrabold ${plan.popular ? "!text-white" : ""}`}>{plan.name}</h3>
             <p className={`mt-1 text-sm ${plan.popular ? "text-white/75" : "text-[#072B4E]/70"}`}>{plan.tag}</p>
             <p className="mt-5 flex items-baseline gap-2">
               <span className="text-5xl font-extrabold tabular-nums">{inr(threeYear ? plan.threeYear : plan.yearly)}</span>

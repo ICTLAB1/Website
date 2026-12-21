@@ -261,7 +261,7 @@ export default async function CrmPage() {
         <div aria-hidden="true" className="absolute -right-40 -top-40 -z-10 size-[34rem] rounded-full bg-[#F58220]/25 blur-3xl" />
         <div aria-hidden="true" className="absolute -bottom-52 -left-32 -z-10 size-[30rem] rounded-full bg-[#2a5fa0]/40 blur-3xl" />
         <div className="container-page">
-          <div className="text-white/70 [&_a]:text-white/80 [&_li]:text-white/70">
+          <div className="[&_*]:!text-white/80">
             <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "ZoidFlow CRM" }]} />
           </div>
           <div className="grid items-center gap-10 pb-16 pt-6 lg:grid-cols-[1.05fr_1fr] lg:pb-24">
@@ -269,11 +269,11 @@ export default async function CrmPage() {
               <div className="flex items-center gap-3">
                 <Monogram size={52} />
                 <div>
-                  <p className="text-2xl font-extrabold leading-none">ZoidFlow</p>
+                  <p className="text-2xl font-extrabold leading-none !text-white">ZoidFlow</p>
                   <p className="text-xs text-white/70">Where Business Flows Better. By TechZoid</p>
                 </div>
               </div>
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight sm:text-5xl">
+              <h1 className="mt-7 !text-white text-4xl font-extrabold leading-tight sm:text-5xl">
                 ZoidFlow: <span className="text-[#F58220]">All-in-One Business CRM</span> for Indian Businesses
               </h1>
               <p className="mt-5 max-w-xl text-lg text-white/85">
@@ -402,7 +402,7 @@ export default async function CrmPage() {
       <section className={`${NAVY} text-white`}>
         <div className="container-page flex flex-col items-center gap-6 py-14 text-center lg:flex-row lg:justify-between lg:text-left">
           <div>
-            <h2 className="text-3xl font-extrabold">Try ZoidFlow Free for <span className="text-[#F58220]">14 Days</span></h2>
+            <h2 className="!text-white text-3xl font-extrabold">Try ZoidFlow Free for <span className="text-[#F58220]">14 Days</span></h2>
             <p className="mt-2 text-white/80">Everything unlocked, up to 3 users, no credit card.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
