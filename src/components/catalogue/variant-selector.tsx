@@ -192,7 +192,7 @@ export function VariantSelector({
             <div>
               <dt className="text-ink-500">Users included</dt>
               <dd className="mt-0.5 text-ink-700">
-                {selected.seats > 1 ? `${selected.seats} per unit` : "1 per unit"}
+                {selected.seats > 1 ? `${selected.seats} users` : "1 user"}
               </dd>
             </div>
           )}

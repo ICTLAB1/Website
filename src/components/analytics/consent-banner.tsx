@@ -137,18 +137,18 @@ export function ConsentBanner({ mode = "banner" }: Props) {
   if (mode === "banner" && choice !== null) return null;
 
   const buttons = (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex shrink-0 gap-2">
       <button
         type="button"
         onClick={() => decide("granted")}
-        className="h-9 rounded-(--radius-md) bg-graphite-900 px-4 text-[15px] font-medium text-white hover:bg-graphite-800"
+        className="h-8 rounded-(--radius-md) bg-graphite-900 px-3 text-[14px] sm:h-9 sm:px-4 sm:text-[15px] font-medium text-white hover:bg-graphite-800"
       >
         Accept analytics
       </button>
       <button
         type="button"
         onClick={() => decide("denied")}
-        className="h-9 rounded-(--radius-md) border border-graphite-400 bg-white px-4 text-[15px] font-medium text-graphite-900 hover:border-graphite-900"
+        className="h-8 rounded-(--radius-md) border border-graphite-400 bg-white px-3 text-[14px] sm:h-9 sm:px-4 sm:text-[15px] font-medium text-graphite-900 hover:border-graphite-900"
       >
         Reject
       </button>
@@ -191,7 +191,7 @@ export function ConsentBanner({ mode = "banner" }: Props) {
       aria-label="Cookies and analytics"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white/95 backdrop-blur"
     >
-      <div className="container-page flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="container-page flex items-center justify-between gap-3 py-2 sm:py-4">
         {/*
           Short on purpose. This banner is the largest block of text on a phone
           screen for the first seconds of every visit, and the browser counts
@@ -200,13 +200,16 @@ export function ConsentBanner({ mode = "banner" }: Props) {
           cookie policy still names every cookie.
         */}
         <p className="max-w-2xl text-label leading-snug text-ink-600">
-          We use Google Analytics and Google advertising measurement to see what is useful. Where
-          the law requires it they stay off until you accept; elsewhere you can switch them off
-          here. Neither runs once you are signed in.{" "}
+          <span className="sm:hidden">We use analytics cookies. </span>
+          <span className="hidden sm:inline">
+            We use Google Analytics and Google advertising measurement to see what is useful. Where
+            the law requires it they stay off until you accept; elsewhere you can switch them off
+            here. Neither runs once you are signed in.{" "}
+          </span>
           <Link href="/cookie-policy" className="text-accent-700 underline underline-offset-2">
             Cookie policy
           </Link>
-          .
+          <span className="hidden sm:inline">.</span>
         </p>
         {buttons}
       </div>
