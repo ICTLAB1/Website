@@ -41,6 +41,7 @@ const REDIRECTED = new Set([
   "/brands/minitab",
   "/brands/wondershare",
   "/brands/nitro",
+  "/products/sophos-apx-series-access-points",
 ]);
 
 /** The catalogue rows the sitemap needs, cached under the tags that own them. */
