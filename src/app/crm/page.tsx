@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Poppins } from "next/font/google";
 import Link from "next/link";
 
-import { ZoidflowPricing, ZOIDFLOW_PLANS } from "@/components/marketing/zoidflow-pricing";
+import { ZoidflowPricing } from "@/components/marketing/zoidflow-pricing";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import {
   ZOIDFLOW_APP_URL,
@@ -11,6 +11,7 @@ import {
   ZOIDFLOW_DESCRIPTION,
   ZOIDFLOW_FAQS,
   ZOIDFLOW_FEATURES,
+  ZOIDFLOW_PLANS,
   ZOIDFLOW_TITLE,
   ZOIDFLOW_TRIAL_URL,
   ZOIDFLOW_WHY,
