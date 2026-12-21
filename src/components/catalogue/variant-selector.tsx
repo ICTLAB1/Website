@@ -3,6 +3,7 @@
 import { BUY_BUTTON_LABEL, buyHref } from "@/lib/checkout";
 import { useState } from "react";
 import { AddToEnquiryButton } from "@/components/enquiry/add-to-enquiry-button";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SHOW_LIST_PRICE_DISCOUNTS, discountPercent, effectivePriceMinor, formatMoney, formatTerm, gstAmountMinor } from "@/lib/money";
@@ -400,9 +401,9 @@ export function VariantSelector({
 
       <p className="px-5 pb-5 text-meta leading-relaxed text-ink-600">
         {goods ? "Buying 10+ units?" : "Buying 10+ licences?"} Our{" "}
-        <a href="/enterprise" className="font-medium text-accent-700 underline underline-offset-2">
+        <Link href="/enterprise" className="font-medium text-accent-700 underline underline-offset-2">
           enterprise team
-        </a>{" "}
+        </Link>{" "}
         handles volume pricing and renewals.
       </p>
     </div>
