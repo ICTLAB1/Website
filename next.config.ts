@@ -264,6 +264,10 @@ const nextConfig: NextConfig = {
        * the question the visitor arrived with, and the authority the withdrawn
        * URL earned lands on the page that replaces it.
        */
+      // One product each: the brand page said nothing the product page does not, so it points there.
+      { source: "/brands/minitab", destination: "/products/minitab", statusCode: 301 },
+      { source: "/brands/wondershare", destination: "/products/wondershare-filmora", statusCode: 301 },
+      { source: "/brands/nitro", destination: "/products/nitro-pdf-pro", statusCode: 301 },
       {
         source: "/products/dell-poweredge-r760-server",
         destination: "/products/dell-poweredge-r760",

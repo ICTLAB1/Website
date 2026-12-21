@@ -35,7 +35,13 @@ export const dynamic = "force-dynamic";
 const EXCLUDED = new Set(["/search", "/enquiry", "/track-order"]);
 
 /** Pages that now redirect permanently (see `redirects()` in next.config.ts): a redirect does not belong in a sitemap. */
-const REDIRECTED = new Set(["/microsoft-365/business-standard", "/microsoft-365/business-premium"]);
+const REDIRECTED = new Set([
+  "/microsoft-365/business-standard",
+  "/microsoft-365/business-premium",
+  "/brands/minitab",
+  "/brands/wondershare",
+  "/brands/nitro",
+]);
 
 /** The catalogue rows the sitemap needs, cached under the tags that own them. */
 const getSitemapRows = cached(

@@ -4,12 +4,22 @@ import { UAE_PAGES } from "@/lib/content/uae";
 import { hreflangFor } from "@/lib/hreflang";
 
 describe("UAE pages", () => {
-  it("pairs every UAE page with its India page, both ways, with x-default on India", () => {
-    for (const page of Object.values(UAE_PAGES)) {
+  // The four product pages are noindex until UAE prices exist, so nothing declares them as an alternate.
+  const INDEXED = ["/ae", "/ae/microsoft-365"];
+
+  it("pairs every indexed UAE page with its India page, both ways, with x-default on India", () => {
+    for (const page of Object.values(UAE_PAGES).filter((p) => INDEXED.includes(p.path))) {
       const fromUae = hreflangFor(page.path);
       const fromIndia = hreflangFor(page.indiaPath);
       expect(fromUae, page.path).toEqual({ "en-IN": page.indiaPath, "en-AE": page.path, "x-default": page.indiaPath });
       expect(fromIndia, page.indiaPath).toEqual(fromUae);
+    }
+  });
+
+  it("declares no hreflang for the noindexed UAE pages", () => {
+    for (const page of Object.values(UAE_PAGES).filter((p) => !INDEXED.includes(p.path))) {
+      expect(hreflangFor(page.path), page.path).toBeUndefined();
+      expect(hreflangFor(page.indiaPath), page.indiaPath).toBeUndefined();
     }
   });
 
