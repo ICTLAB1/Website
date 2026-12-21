@@ -164,6 +164,7 @@ import { leadLandingPages } from "./2026-11-lead-landing-pages";
 import { linkTheLeadPages } from "./2026-11-link-the-lead-pages";
 import { managedItServicesPage } from "./2026-11-managed-it-services-page";
 import { linkManagedItServices } from "./2026-11-link-managed-it-services";
+import { sophosAp6AndRetitles } from "./2026-12-sophos-ap6-and-retitles";
 
 /**
  * Every content migration, in the order they are applied.
@@ -381,6 +382,7 @@ export const contentMigrations: ContentMigration[] = [
   ltscHubCopy,
   brandLogoTiles,
   ltscHubDescription,
+  sophosAp6AndRetitles,
 ];
 
 export type { ContentMigration };

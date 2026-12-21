@@ -444,6 +444,22 @@ export const PRODUCT_FACTS: Record<string, ProductFacts> = {
     ],
     source: "https://www.sophos.com/en-us/products/next-gen-firewall/sd-red-remote-ethernet-devices",
   },
+  "sophos-ap6-series-access-points": {
+    quickAnswer: "Sophos AP6 Series are Wi-Fi 6/6E access points managed from Sophos Central, bought by businesses that run or are moving to Sophos networking.",
+    whatIs: [
+      "The AP6 Series covers indoor and outdoor Wi-Fi 6 and Wi-Fi 6E access points. They are managed from Sophos Central, the cloud console, only; they cannot be managed from a Sophos Firewall.",
+      "Most models have multi-gigabit uplinks, and Sophos recommends its 2.5G switches to get the full speed.",
+      "Active Threat Response can isolate compromised devices together with Sophos Switch and Sophos Firewall.",
+      "Replaces the Sophos APX Series, which Sophos no longer sells (end of life 31 Dec 2027). Existing APX users: ask us about migration.",
+    ],
+    facts: [
+      ["Wi-Fi standard", "Wi-Fi 6/6E"],
+      ["Models", "Indoor and outdoor"],
+      ["Management", "Sophos Central (cloud) only"],
+      ["Uplinks", "Multi-gigabit on most models"],
+    ],
+    source: "https://www.sophos.com/en-gb/products/secure-wifi/tech-specs",
+  },
   "sophos-switch-series": {
     quickAnswer: "Sophos Switch is a range of access-layer switches, bought by offices that want their LAN managed from Sophos Central.",
     whatIs: [

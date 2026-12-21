@@ -268,6 +268,8 @@ const nextConfig: NextConfig = {
       { source: "/brands/minitab", destination: "/products/minitab", statusCode: 301 },
       { source: "/brands/wondershare", destination: "/products/wondershare-filmora", statusCode: 301 },
       { source: "/brands/nitro", destination: "/products/nitro-pdf-pro", statusCode: 301 },
+      // Sophos ended sales of APX; the AP6 Series replaces it.
+      { source: "/products/sophos-apx-series-access-points", destination: "/products/sophos-ap6-series-access-points", statusCode: 301 },
       {
         source: "/products/dell-poweredge-r760-server",
         destination: "/products/dell-poweredge-r760",

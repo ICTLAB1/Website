@@ -18,6 +18,8 @@ export const HELD_BACK_FROM_SEARCH: ReadonlySet<string> = new Set([
   // Microsoft products listed from the December 2026 price file: template pages until they have their own text
   ...UNIT_SELL_HELD_BACK,
   // Cisco — family label only
+  // Cisco 6000 Series: the current range is Nexus Hyperfabric, which is not what this page was written for
+  "cisco-6000-series-switches",
   "cisco-asr-920-series-aggregation-services-router",
   "cisco-ata-190-series-analog-telephone-adapters",
   "cisco-business-100-series-access-points",
