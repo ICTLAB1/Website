@@ -165,6 +165,7 @@ import { linkTheLeadPages } from "./2026-11-link-the-lead-pages";
 import { managedItServicesPage } from "./2026-11-managed-it-services-page";
 import { linkManagedItServices } from "./2026-11-link-managed-it-services";
 import { sophosAp6AndRetitles } from "./2026-12-sophos-ap6-and-retitles";
+import { crmPageNav } from "./2026-12-crm-page-nav";
 import { m365ComparisonPosts } from "./2026-12-m365-comparison-posts";
 
 /**
@@ -385,6 +386,7 @@ export const contentMigrations: ContentMigration[] = [
   ltscHubDescription,
   sophosAp6AndRetitles,
   m365ComparisonPosts,
+  crmPageNav,
 ];
 
 export type { ContentMigration };

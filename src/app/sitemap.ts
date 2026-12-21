@@ -180,6 +180,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // not a CMS page or a menu entry, so it has to be named here. No `lastModified`: nothing records one.
   add({ url: canonical("/global"), changeFrequency: "monthly", priority: 0.8 });
 
+  // The ZoidFlow CRM page is a route file, not a CMS page, so it is named here.
+  add({ url: canonical("/crm"), changeFrequency: "monthly", priority: 0.8 });
+
   // The Microsoft 365 price list is a route file, not a CMS page or a menu entry.
   add({ url: canonical("/microsoft-365-price-list"), changeFrequency: "weekly", priority: 0.8 });
 
