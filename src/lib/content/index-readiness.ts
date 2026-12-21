@@ -80,7 +80,6 @@ export const HELD_BACK_FROM_SEARCH: ReadonlySet<string> = new Set([
   "cisco-catalyst-8500-series-edge-platforms",
   "cisco-catalyst-8500l-series-edge-platforms",
   "cisco-catalyst-9120ax-series-access-points",
-  "cisco-catalyst-9300-series-switches",
   "cisco-catalyst-9400-series-switches",
   "cisco-catalyst-9500-series-switches",
   "cisco-catalyst-9600-series-switches",

@@ -331,6 +331,230 @@ export const PRODUCT_FACTS: Record<string, ProductFacts> = {
     ],
     source: "https://learn.microsoft.com/training/modules/get-started-financial-management-dyn365-finance/",
   },
+  "sonicwall-tz-series-firewalls": {
+    quickAnswer: "The SonicWall TZ series are next-generation firewalls, bought by small and mid-sized businesses, branch offices and distributed enterprises.",
+    whatIs: [
+      "SonicWall's current TZ range is the Gen 8 line: TZ280, TZ380, TZ480, TZ580 and TZ680. SonicWall lists 2.5 Gbps firewall inspection and 1 Gbps threat prevention for the TZ280, and 5 Gbps and 2.5 Gbps for the TZ680.",
+      "Protection includes the Capture ATP cloud sandbox with Real-Time Deep Memory Inspection, TLS/SSL decryption and inspection, content filtering and anti-spam.",
+      "Secure SD-WAN is built in, some models have PoE/PoE+, and deployment can be zero-touch. Network Security Manager runs firewalls, switches and access points from one console.",
+    ],
+    facts: [
+      ["Current range", "Gen 8: TZ280, TZ380, TZ480, TZ580, TZ680"],
+      ["Threat prevention", "1 Gbps (TZ280) to 2.5 Gbps (TZ680)"],
+      ["Built in", "Secure SD-WAN; PoE/PoE+ on some models"],
+      ["Management", "Network Security Manager; zero-touch deployment"],
+    ],
+    source: "https://www.sonicwall.com/products/firewalls/entry-level",
+  },
+  "sonicwall-nsa-series-firewalls": {
+    quickAnswer: "The SonicWall NSa series are next-generation firewalls, bought by mid-sized and distributed enterprises.",
+    whatIs: [
+      "SonicWall's current NSa range is the Gen 8 line: NSa 2800, 3800, 4800, 5800 and 6800. The 2800 is listed at 8 Gbps firewall inspection and 6 Gbps threat prevention; the 6800 at 55 Gbps and 40 Gbps.",
+      "Features include TLS/SSL inspection, application control, built-in secure SD-WAN and RTDMI malware detection. They manage SonicWave access points and have 10 GbE ports and a built-in zero-trust connector.",
+      "Management is through Network Security Manager, with an optional managed service, the Managed Protection Security Suite, for Gen 7 and newer.",
+    ],
+    facts: [
+      ["Current range", "Gen 8: NSa 2800 to 6800"],
+      ["Threat prevention", "6 Gbps (NSa 2800) to 40 Gbps (NSa 6800)"],
+      ["Management", "Network Security Manager"],
+    ],
+    source: "https://www.sonicwall.com/products/firewalls/mid-range",
+  },
+  "sonicwall-nssp-series-firewalls": {
+    quickAnswer: "The SonicWall NSsp series are high-end firewalls, bought by large enterprises, data centres, government bodies and service providers.",
+    whatIs: [
+      "The NSsp range is NSsp 10700, 11700, 12400, 12800, 13700 and 15700. SonicWall rates the 12800 at up to about 120 Gbps of firewall inspection.",
+      "Features include RTDMI and reassembly-free deep packet inspection, unified Layer 3 to 7 policy, redundant power supplies and fans, built-in log storage and 100/40/10 GbE interfaces.",
+      "They can sit at the network edge, in the data-centre core, virtualised or in the cloud, and are managed through Capture Security Center, in the cloud or on-premises.",
+    ],
+    facts: [
+      ["Models", "NSsp 10700, 11700, 12400, 12800, 13700, 15700"],
+      ["Interfaces", "100/40/10 GbE"],
+      ["Management", "Capture Security Center, cloud or on-premises"],
+    ],
+    source: "https://www.sonicwall.com/products/firewalls/high-end",
+  },
+  "sonicwall-sonicwave-access-points": {
+    quickAnswer: "SonicWave access points are SonicWall's Wi-Fi range, bought by businesses that already run SonicWall firewalls.",
+    whatIs: [
+      "SonicWave access points are built to work with SonicWall TZ, NSa and NSsp firewalls. The SonicWave 600 series uses Wi-Fi 6, and the 432o is a ruggedised outdoor model.",
+      "Security includes WPA3, Capture ATP sandboxing and content filtering, and most models have a separate radio dedicated to security scanning.",
+      "They are managed from the SonicWall firewall or the cloud-based Wireless Network Manager.",
+    ],
+    facts: [
+      ["Wi-Fi standard", "Wi-Fi 6 (SonicWave 600 series)"],
+      ["Security", "WPA3, Capture ATP, content filtering"],
+      ["Management", "SonicWall firewall or Wireless Network Manager"],
+    ],
+    source: "https://www.sonicwall.com/products/secure-wireless",
+  },
+  "sonicwall-switch-series": {
+    quickAnswer: "SonicWall Switch is a range of managed switches, bought by small businesses and branch networks that run SonicWall firewalls.",
+    whatIs: [
+      "Models include the SWS12-8, SWS12-8POE, SWS12-10FPOE, SWS14-24, SWS14-24FPOE and the 48-port SWS14 models, with 8 to 48 gigabit ports and SFP or SFP+ uplinks.",
+      "PoE follows the 802.3af or 802.3at standard, depending on the model. Features include VLANs, QoS, 802.1X, ACLs, stacking, SNMP and zero-touch deployment.",
+      "They can be managed from a SonicWall TZ or NSa firewall, through Wireless Network Manager, or through the switch's own web interface or command line.",
+    ],
+    facts: [
+      ["Ports", "8 to 48 gigabit, SFP or SFP+ uplinks"],
+      ["PoE", "802.3af or 802.3at, depending on model"],
+      ["Features", "VLANs, QoS, 802.1X, ACLs, stacking"],
+    ],
+    source: "SonicWall Switch datasheet and SonicOS switch-management documentation, sonicwall.com",
+  },
+  "sonicwall-sma-series-secure-mobile-access": {
+    quickAnswer: "The SonicWall SMA 1000 series is a secure remote-access gateway, bought by organisations that let staff reach company applications from managed or personal devices.",
+    whatIs: [
+      "A remote-access gateway lets staff reach applications on-premises, in the cloud or in hybrid setups. SonicWall's current line is the SMA 1000 series.",
+      "It checks device health before allowing access and supports SSL VPN, browser-based clientless access, application-level access control and always-on connections.",
+      "It comes as physical appliances or virtual appliances on ESXi, Hyper-V, AWS or Azure, and SonicWall lists FIPS 140-2 certified models.",
+    ],
+    facts: [
+      ["Current line", "SMA 1000 series"],
+      ["Form factors", "Physical, or virtual on ESXi, Hyper-V, AWS, Azure"],
+      ["Access", "SSL VPN, clientless, always-on; device health checks"],
+    ],
+    source: "https://www.sonicwall.com/products/remote-access/remote-access-appliances",
+  },
+  "sophos-xgs-series-firewalls": {
+    quickAnswer: "Sophos XGS Series are the hardware appliances that run Sophos Firewall, bought by businesses that want a next-generation firewall managed from the cloud.",
+    whatIs: [
+      "Sophos Firewall runs on XGS Series appliances, in desktop and rack models. Protection includes TLS inspection, DNS protection, built-in network detection with AI engines that also analyse encrypted traffic, sandbox-based zero-day detection and Active Threat Response.",
+      "SD-WAN and a ZTNA gateway are built in. Synchronized Security shares device health with Sophos Endpoint and can isolate infected machines.",
+      "Sophos Central manages firewalls, switches, wireless and endpoints from one cloud console, with zero-touch deployment and cloud reporting.",
+    ],
+    facts: [
+      ["Form factors", "Desktop and rack appliances"],
+      ["Built in", "SD-WAN, ZTNA gateway, TLS inspection"],
+      ["Management", "Sophos Central, zero-touch deployment"],
+    ],
+    source: "https://www.sophos.com/en-us/products/next-gen-firewall",
+  },
+  "sophos-sd-red-remote-ethernet-devices": {
+    quickAnswer: "Sophos SD-RED is a small device that connects a branch or remote site securely to the head-office Sophos Firewall, bought by businesses with sites that have no IT staff.",
+    whatIs: [
+      "You enter the device ID in the firewall and ship the unit; it connects itself when plugged in, and all traffic between the site and the firewall is encrypted.",
+      "The SD-RED 20 offers up to 250 Mbps of tunnel throughput with four GE ports plus SFP. The SD-RED 60 adds two PoE ports for powering access points.",
+      "Options include Wi-Fi and 3G/4G modules, a second power supply, and wall or rack mounting. It is managed from the Sophos Firewall and needs a Network Protection subscription on the firewall.",
+    ],
+    facts: [
+      ["Models", "SD-RED 20, SD-RED 60 (adds 2 PoE ports)"],
+      ["Tunnel throughput", "Up to 250 Mbps (SD-RED 20)"],
+      ["Needs", "Network Protection subscription on the firewall"],
+    ],
+    source: "https://www.sophos.com/en-us/products/next-gen-firewall/sd-red-remote-ethernet-devices",
+  },
+  "sophos-switch-series": {
+    quickAnswer: "Sophos Switch is a range of access-layer switches, bought by offices that want their LAN managed from Sophos Central.",
+    whatIs: [
+      "The 100 Series has 1 GE ports plus SFP or SFP+, and the 200 Series has 2.5 GE and 1 GE ports plus SFP+. Both come in 8, 24 and 48-port models, and a 1000 Series model has multi-gig and 10G ports.",
+      "PoE is available on many models. Cloud management in Sophos Central needs a support subscription per switch and includes stacking; a local web interface, SNMP and command line come with the purchase.",
+      "Active Threat Response can isolate a compromised device across Sophos switches and AP6 access points. Sophos states a Limited Lifetime Warranty.",
+    ],
+    facts: [
+      ["Ranges", "100 Series, 200 Series, 1000 Series"],
+      ["Port counts", "8, 24 and 48 (100 and 200 Series)"],
+      ["Management", "Sophos Central (subscription), or local web, SNMP, CLI"],
+      ["Warranty", "Limited Lifetime Warranty, as Sophos states"],
+    ],
+    source: "https://www.sophos.com/en-us/products/sophos-switch",
+  },
+  "cisco-catalyst-9300-series-switches": {
+    quickAnswer: "Cisco Catalyst 9300 switches are access switches for campus and office networks, bought by organisations building or upgrading their wired LAN.",
+    whatIs: [
+      "The family covers the 9300, 9300X, 9300L and 9300LM, in 24 or 48-port models with 1G copper, multigigabit (2.5/5/10G) and 25G fibre options.",
+      "PoE is 30W, 60W or 90W depending on the model. Most models take modular uplinks of 1/10/25/40G, while the 9300L and 9300LM have fixed uplinks.",
+      "They are managed on-premises through Catalyst Center or in the cloud through the Meraki dashboard, and many can be ordered Meraki-managed. The 9300X has hardware IPsec at up to 100G.",
+    ],
+    facts: [
+      ["Families", "9300, 9300X, 9300L, 9300LM"],
+      ["Ports", "24 or 48; 1G, multigigabit, 25G fibre options"],
+      ["PoE", "30W, 60W or 90W, by model"],
+      ["Management", "Catalyst Center or Meraki dashboard"],
+    ],
+    source: "https://www.cisco.com/c/en/us/products/switches/catalyst-9300-series-switches/index.html",
+  },
+  "cisco-catalyst-9800-series-wireless-controllers": {
+    quickAnswer: "Cisco Catalyst 9800 controllers manage an organisation's wireless access points from one place, bought by networks that run many Cisco access points.",
+    whatIs: [
+      "They come as hardware appliances (CW9800H1/H2, CW9800M, CW9800L and 9800-L) and as the 9800-CL for private or public cloud.",
+      "Cisco lists the 9800-L at up to 250 access points and 5,000 clients, the CW9800L at up to 500 access points, the CW9800M at up to 3,000, and the CW9800H1/H2 and 9800-CL at up to 6,000 access points and 64,000 clients.",
+      "Features include hitless software upgrades, hot patching, network segmentation and telemetry. Licensing is through Cisco Catalyst Center subscriptions.",
+    ],
+    facts: [
+      ["Form factors", "Hardware appliances and the 9800-CL cloud version"],
+      ["Scale", "Up to 6,000 access points on the largest models"],
+      ["Licensing", "Cisco Catalyst Center subscriptions"],
+    ],
+    source: "https://www.cisco.com/c/en/us/products/wireless/catalyst-9800-series-wireless-controllers/index.html",
+  },
+  "cisco-3000-series-industrial-security-appliances-isa": {
+    quickAnswer: "The Cisco Secure Firewall ISA3000 is a rugged firewall for industrial networks, bought by operators of utilities, pipelines and roadside equipment.",
+    whatIs: [
+      "Cisco now calls this product the Cisco Secure Firewall ISA3000. It protects industrial and operational-technology networks such as utility substations, pipelines and roadside cabinets.",
+      "It understands industrial protocols including DNP3, CIP, Modbus and IEC 61850, uses Cisco Talos threat detection with industrial-control rules, and can translate addresses for machines with duplicate IPs.",
+      "The hardware is built for extreme temperatures, vibration, shock and electrical noise, and is managed through Secure Firewall Management Center or Security Cloud Control.",
+    ],
+    facts: [
+      ["Current name", "Cisco Secure Firewall ISA3000"],
+      ["Industrial protocols", "DNP3, CIP, Modbus, IEC 61850"],
+      ["Management", "Secure Firewall Management Center or Security Cloud Control"],
+    ],
+    source: "https://www.cisco.com/c/en/us/products/security/industrial-security-appliance-3000/index.html",
+  },
+  "cisco-desk-series": {
+    quickAnswer: "Cisco Desk Series are personal video devices for one or two people at a desk or small focus room, bought by offices that use Webex or Microsoft Teams Rooms.",
+    whatIs: [
+      "They run the Cisco/Webex experience or native Microsoft Teams Rooms.",
+      "The current model is the Desk Pro G2, released in February 2026, with a 4K touch screen, a pen for whiteboarding and a USB-C connection so it can also work as a laptop monitor.",
+    ],
+    facts: [
+      ["Current model", "Desk Pro G2 (released Feb 2026)"],
+      ["Platforms", "Cisco/Webex or Microsoft Teams Rooms"],
+      ["Screen", "4K touch, pen, USB-C laptop monitor mode"],
+    ],
+    source: "Cisco Desk Series support pages and data sheets, cisco.com",
+  },
+  "cisco-board-series": {
+    quickAnswer: "Cisco Board Series are all-in-one meeting-room and whiteboarding displays, bought by organisations equipping small and medium meeting rooms.",
+    whatIs: [
+      "The current model is the Board Pro G2, in 55-inch and 75-inch 4K touch screens, with two active pens for whiteboarding and annotation.",
+      "Audio and video include multi-channel speakers, a 14-element microphone array with AI noise removal and AI camera framing.",
+      "It runs Cisco/Webex Rooms or Microsoft Teams Rooms, shares wirelessly by Webex, Miracast, AirPlay and Teams casting, and mounts on a wall, wall stand, floor stand or wheeled stand.",
+    ],
+    facts: [
+      ["Current model", "Board Pro G2"],
+      ["Sizes", "55-inch and 75-inch, 4K touch"],
+      ["Platforms", "Cisco/Webex Rooms or Microsoft Teams Rooms"],
+    ],
+    source: "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/webex-board/board-pro-g2-ds.html",
+  },
+  "cisco-headset-700-series": {
+    quickAnswer: "The Cisco Headset 730 is a wireless Bluetooth headset for calls and music, bought by staff who work with Cisco calling systems.",
+    whatIs: [
+      "It uses Bluetooth 5.0 plus a USB adapter with about a 65 m range, and a 3.5 mm cable works when the battery is flat. It connects to two Bluetooth devices and one USB device at once.",
+      "It has active noise cancellation with adaptive and manual modes, and up to 20 hours of talk time. Charging is by USB-C or an optional charging stand.",
+      "It works with Cisco calling systems (CUCM and Control Hub).",
+    ],
+    facts: [
+      ["Connection", "Bluetooth 5.0, USB adapter (about 65 m), 3.5 mm cable"],
+      ["Noise cancellation", "Active, adaptive and manual modes"],
+      ["Battery", "Up to 20 hours of talk time"],
+    ],
+    source: "https://www.cisco.com/c/en/us/products/collaboration-endpoints/headset-700-series/index.html",
+  },
+  "cisco-vg-series-gateways": {
+    quickAnswer: "Cisco VG series gateways are analog voice gateways, bought by businesses that want to keep analog phones, fax machines and modems while moving to IP telephony.",
+    whatIs: [
+      "A VG gateway connects analog phones, fax machines and modems to an IP telephony system.",
+      "Cisco says it works with Cisco Unified Communications Manager, Business Edition and UCM Express, and with third-party PBXs.",
+    ],
+    facts: [
+      ["Connects", "Analog phones, fax machines, modems"],
+      ["Works with", "Cisco Unified Communications Manager and third-party PBXs"],
+    ],
+    source: "https://www.cisco.com/c/en/us/products/unified-communications/vg-series-gateways/index.html",
+  },
   "windows-server-rds-cal-user": {
     quickAnswer: "A Windows Server RDS User CAL lets a named user connect to Remote Desktop Services sessions, bought by businesses that run remote desktops for staff.",
     whatIs: [
