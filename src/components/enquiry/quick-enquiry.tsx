@@ -57,9 +57,7 @@ export async function QuickEnquiry({
               {heading}
             </h2>
             <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
-              {bulk
-                ? "Tell us the product, how many seats and for how long. We reply with an itemised quotation within one working day, and a GST invoice follows the order. Nothing is ordered or charged by sending this."
-                : "Tell us the product and the number of users. We reply with an itemised quotation and a GST invoice follows the order. Nothing is ordered or charged by sending this."}
+              Tell us the product, seats and term. An itemised quotation follows within one working day; a GST invoice follows the order and nothing is charged by sending this.
             </p>
             {phone ? (
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-600">
@@ -79,7 +77,7 @@ export async function QuickEnquiry({
             ) : (
               <RequirementForm compact slots={1} subject={subject} source={source} defaults={{}} phone={phone} />
             )}
-            <PriceDisclaimer className="mt-5" />
+            <PriceDisclaimer className="mt-5" short />
           </div>
         </div>
       </div>
