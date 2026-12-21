@@ -99,7 +99,7 @@ export async function TrustBar({
       aria-label="Certifications, partner programmes and offices"
       className="border-b border-line bg-white"
     >
-      <div className="container-page flex flex-wrap items-center justify-center gap-x-10 gap-y-3 py-3 lg:justify-between">
+      <div className="container-page flex flex-nowrap items-center justify-start gap-x-5 overflow-x-auto py-1.5 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:gap-x-10 sm:gap-y-3 sm:overflow-visible sm:py-3 lg:justify-between [&::-webkit-scrollbar]:hidden">
         {/*
           Badges first, and first in the source too.
 
@@ -109,7 +109,7 @@ export async function TrustBar({
           under the certifications, which read as an afterthought.
         */}
         {badges.length > 0 ? (
-          <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+          <ul className="flex shrink-0 flex-nowrap items-center justify-center gap-x-4 sm:flex-wrap sm:gap-x-7 sm:gap-y-3">
             {badges.map((brand) => (
               <li key={brand.slug} className="flex items-center">
                 {/*
@@ -150,7 +150,7 @@ export async function TrustBar({
                 <img
                   src={brand.badge}
                   alt={`${brand.name} ${brand.label}`}
-                  className="h-9 w-auto object-contain sm:h-10"
+                  className="h-6 w-auto object-contain sm:h-10"
                   {...badgeSize(brand.badge)}
                   loading="eager"
                   fetchPriority="high"
@@ -178,11 +178,11 @@ export async function TrustBar({
             9001 and 20000-1 but not for 27001, and a reader should not have to
             know which is which to learn what this company is certified against.
           */
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <ul className="flex shrink-0 flex-nowrap items-center justify-center gap-x-4 sm:flex-wrap sm:gap-x-6 sm:gap-y-3">
             {certifications.map((certification) => {
               const seal = certificationLogo(certification.standard);
               return (
-                <li key={certification.id} className="flex items-center gap-2">
+                <li key={certification.id} className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
                   {seal ? (
                     /*
                       No plate and no border: the band is white, which is the
@@ -213,7 +213,7 @@ export async function TrustBar({
                     <Image
                       src={seal}
                       alt={certificationSealAlt(certification.standard)}
-                      className="h-9 w-9 object-contain sm:h-10 sm:w-10"
+                      className="h-6 w-6 object-contain sm:h-10 sm:w-10"
                       width={420}
                       height={420}
                       sizes="80px"
@@ -239,7 +239,7 @@ export async function TrustBar({
                     */
                     <span
                       aria-hidden="true"
-                      className="flex h-9 w-9 items-center justify-center text-graphite-400 sm:h-10 sm:w-10"
+                      className="hidden h-9 w-9 items-center justify-center text-graphite-400 sm:flex sm:h-10 sm:w-10"
                     >
                       <svg
                         width="20"
@@ -255,7 +255,7 @@ export async function TrustBar({
                       </svg>
                     </span>
                   )}
-                  <span className="text-label font-semibold text-graphite-900">
+                  <span className="text-[12px] font-semibold text-graphite-900 sm:text-label">
                     {certification.standard}
                   </span>
                 </li>
@@ -281,7 +281,7 @@ export async function TrustBar({
               to centre within, so nothing moves visually on a band that is
               taller than this anyway.
             */
-            className="flex min-h-6 items-center gap-2 text-label text-ink-500 transition-colors hover:text-graphite-900"
+            className="flex min-h-6 shrink-0 items-center gap-2 whitespace-nowrap text-label text-ink-500 transition-colors hover:text-graphite-900"
           >
             <span>Offices</span>
             <span className="font-semibold text-graphite-900">{offices.join(" · ")}</span>
