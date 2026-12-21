@@ -102,13 +102,19 @@ export function productTitle(
  * than the page's own title did.
  */
 export function fitTitle(core: string): string {
+  // First try to keep the site name by trimming only what the ladder allows; if no rung keeps it, fall back to a
+  // title without it rather than cutting the keyword.
+  return fitTitleWith(core, true) ?? (fitTitleWith(core, false) as string);
+}
+
+function fitTitleWith(core: string, requireSuffix: boolean): string | null {
   const stripped = clean(core).replace(/\s*\|\s*TechZoid$/i, "");
   const withSite = (value: string) => `${value} ${SUFFIX}`;
   const tryFit = (value: string): string | null => {
     const v = clean(value);
     if (!v) return null;
     if (withSite(v).length <= TITLE_LIMIT) return withSite(v);
-    if (v.length <= TITLE_LIMIT) return v;
+    if (!requireSuffix && v.length <= TITLE_LIMIT) return v;
     return null;
   };
 
@@ -119,6 +125,7 @@ export function fitTitle(core: string): string {
     /\s*\|\s*(Quote & Guide|Prices? & Guide|Price & Buying Guide|Guide|Prices?)$/i,
     /\s+[–-]\s+(Buy Licence|Get Quote)$/i,
     /\s+Price in India$/i,
+    /\s+—\s+(Commercial (desktop|laptop)|Rack server|Tower server)$/i,
   ];
   let working = stripped;
   for (const ending of endings) {
@@ -128,6 +135,9 @@ export function fitTitle(core: string): string {
     const fit = tryFit(working);
     if (fit) return fit;
   }
+
+  // Keeping the site name never costs the page its keyword: past the endings above, only a title without it is allowed.
+  if (requireSuffix) return null;
 
   // Keep the phrase the title opens with: everything before the first separator.
   let lead = clean(working.split(/\s+[–—|-]\s+|:\s+/)[0] ?? working);

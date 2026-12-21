@@ -1,3 +1,4 @@
+import { SHORT_TITLES } from "@/lib/content/short-titles";
 import { GOOGLE_BUSINESS_PROFILE_URL } from "@/lib/office-map";
 import { fitDescription, fitTitle } from "@/lib/seo-copy";
 import type { Metadata } from "next";
@@ -123,7 +124,7 @@ export function buildMetadata(input: {
   // Sixty characters at most, keyword first, with the site name only where it fits.
   // Always absolute: the fitting decides whether the name is there, so the layout
   // must not append it a second time.
-  const shownTitle = fitTitle(input.title);
+  const shownTitle = fitTitle(SHORT_TITLES[input.path] ?? input.title);
   return {
     title: { absolute: shownTitle },
     description,
