@@ -1,17 +1,13 @@
 /**
  * India/UAE alternates.
  *
- * Only pages that have a counterpart in the other market declare one, and each
+ * Only pages that have an indexed counterpart in the other market declare one, and each
  * declares itself too, as hreflang requires. The India page is en-IN and the UAE
  * page is en-AE; x-default is the India page.
  */
 const PAIRS: Record<string, string> = {
   "/": "/ae",
   "/microsoft-365": "/ae/microsoft-365",
-  "/autodesk": "/ae/autodesk",
-  "/adobe": "/ae/adobe",
-  "/products/autocad": "/ae/autocad",
-  "/products/adobe-creative-cloud-all-apps-teams": "/ae/adobe-creative-cloud-teams",
 };
 
 /** The `languages` map for a page on either side of a pair, or undefined for a page with no counterpart. */

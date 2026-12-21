@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { UaePage } from "@/components/marketing/uae-page";
 import { UAE_PAGES } from "@/lib/content/uae";
-import { hreflangFor } from "@/lib/hreflang";
 import { buildMetadata } from "@/lib/seo";
 
 const copy = UAE_PAGES["autodesk"];
@@ -13,7 +12,8 @@ export function generateMetadata(): Metadata {
     absoluteTitle: true,
     description: copy.description,
     path: copy.path,
-    languages: hreflangFor(copy.path),
+    // Held out of search until there are UAE (AED) prices to show; no hreflang points at it meanwhile.
+    noIndex: "thin",
   });
 }
 
