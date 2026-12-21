@@ -107,3 +107,40 @@ export const ZOIDFLOW_FAQS = [
       "Yes. Quotations, proformas and tax invoices are made as branded GST PDFs, and the product catalogue holds HSN or SAC codes and GST rates. Plan prices on this page exclude GST.",
   },
 ];
+
+/** ZoidFlow plans. Prices are per user per month, excluding GST, as supplied by the product owner. */
+export const ZOIDFLOW_PLANS = [
+  {
+    name: "Starter",
+    tag: "A small team getting organised",
+    yearly: 499,
+    threeYear: 424,
+    minUsers: 1,
+    discount: "15%",
+    support: "Email support",
+    pitch: "The essentials: customers, pipeline, quotations, invoices and tasks.",
+    popular: false,
+  },
+  {
+    name: "Growth",
+    tag: "Growing sales teams that need automation",
+    yearly: 999,
+    threeYear: 799,
+    minUsers: 3,
+    discount: "20%",
+    support: "Priority email support",
+    pitch: "WhatsApp, auto follow-ups, renewals, orders, payment collection and reports.",
+    popular: true,
+  },
+  {
+    name: "Enterprise",
+    tag: "Full sales and operations engine, any size",
+    yearly: 1499,
+    threeYear: 1124,
+    minUsers: 5,
+    discount: "25%",
+    support: "Priority support with a named contact, plus onboarding and data-import help",
+    pitch: "Everything: campaigns, lead capture, price book, AI assistant, incentives and multi-company.",
+    popular: false,
+  },
+] as const;
