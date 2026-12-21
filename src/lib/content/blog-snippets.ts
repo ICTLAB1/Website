@@ -127,4 +127,8 @@ export const BLOG_META_TITLES: Record<string, string> = {
   "what-is-a-digital-licence": "Digital Licence vs Product Key: The Difference | TechZoid",
   "what-is-cad-software-types-and-uses-india": "What Is CAD Software? Types and Uses in India | TechZoid",
   "microsoft-copilot-pro-subscription-india": "Microsoft Copilot Pro Subscription India | TechZoid",
+  // Prompt 28, F4.
+  "microsoft-365-vs-office-365-what-changed": "Microsoft 365 vs Office 365: What Changed | TechZoid",
+  "copilot-for-microsoft-365-vs-copilot-pro": "Copilot for Microsoft 365 vs Copilot Pro | TechZoid",
+  "microsoft-new-commerce-nce-microsoft-365-renewal": "Microsoft NCE: Your Microsoft 365 Renewal | TechZoid",
 };

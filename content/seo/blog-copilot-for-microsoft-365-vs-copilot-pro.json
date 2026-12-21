@@ -1,0 +1,38 @@
+{
+  "title": "Copilot for Microsoft 365 vs Copilot Pro: Business or Personal?",
+  "excerpt": "Copilot for Microsoft 365 vs Copilot Pro: the work add-on and the personal plan compared, which plans take it, and how to get a GST-invoiced quote.",
+  "category": "Microsoft",
+  "tags": [
+    "Microsoft 365 Copilot",
+    "Copilot Pro",
+    "Copilot for business"
+  ],
+  "readMinutes": 5,
+  "body": "\"Copilot\" is now the name of several different things, and the choice that matters for a company is simple: work Copilot, which sits inside your organisation's Microsoft 365 tenant, or a personal Copilot plan for one individual. This guide follows Microsoft's own documentation at the time of writing. Copilot packaging changes often, so confirm on Microsoft's page before you buy.\n\n## Copilot for work\n\nMicrosoft sells Microsoft 365 Copilot as an add-on, not as part of the Business plans. Microsoft's licensing page lists the Business plans that can take it: Microsoft 365 Business Basic, Business Standard, Business Premium and Microsoft 365 Apps for business. For organisations of up to 300 users with an eligible Business plan, Microsoft describes a Copilot Business add-on, available with an annual commitment. Larger organisations use the enterprise licensing, where Copilot is an add-on to E3 and E5.\n\nMicrosoft's overview describes three levels for a work account. Copilot Chat needs no add-on and has no Copilot inside Word, Excel, PowerPoint or OneNote. The full experience in those apps needs the Copilot add-on licence, and it grounds answers in the organisation's own data: email, files, meetings and calendars, with the organisation's security and permissions applied.\n\nOn our site, the two plans that carry the add-on in one line are [Microsoft 365 Business Standard with Copilot](/products/microsoft-365-business-standard-with-copilot) and [Business Premium with Copilot](/products/microsoft-365-business-premium-with-copilot), and the add-on itself is on the [Microsoft 365 Copilot](/products/microsoft-365-copilot) page.\n\n## Copilot Pro and personal plans\n\nCopilot Pro was a plan for individuals, not for organisations. When we opened Microsoft's Copilot Pro address in December 2026 it led to a Microsoft 365 Premium page, so we cannot say what Microsoft sells under the Copilot Pro name today. We wrote up what we could see in [Microsoft Copilot Pro: what Microsoft now offers instead](/blog/microsoft-copilot-pro-subscription-india). We do not list Copilot Pro as a plan we sell.\n\n## One app, two accounts\n\nMicrosoft's documentation says its Microsoft Copilot app supports both a personal Microsoft account and a work or school account, with a switcher between them. It also says data entered in one does not flow into the other. In practice that means a personal plan does not give your company's data to Copilot, and a work licence does not give you Copilot on a personal account.\n\n## Which should a company buy\n\nIf staff need Copilot to work on company documents and mail, the work add-on on an eligible plan is the route, because it is licensed and governed by your tenant. A personal plan bought on someone's own card is a personal purchase, outside your administrator's control, and does not fit a company that needs invoices and central licence management.\n\nTo see what you hold now, compare the plans on [our business plans page](/microsoft-365-business-plans-and-pricing) and the [Business Standard vs Premium guide](/blog/microsoft-365-business-standard-vs-business-premium); for licensing detail read [Microsoft 365 Copilot licensing in India](/blog/microsoft-365-copilot-licensing-in-india).\n\n\n## Not sure which plan?\n\nSend us your headcount by role and we will reply with a written quotation, with a GST invoice on every order. **Not sure which plan? [Get a quote](/enquiry).**\n",
+  "faqs": [
+    {
+      "question": "What is the difference between Copilot for Microsoft 365 and Copilot Pro?",
+      "answer": "Copilot for Microsoft 365 is the work add-on, licensed to users of an eligible plan inside an organisation's tenant. Copilot Pro was a personal plan for individuals."
+    },
+    {
+      "question": "Is Copilot included in Microsoft 365 Business Standard?",
+      "answer": "No. Copilot is a paid add-on. Microsoft lists Business Standard as an eligible plan for it, for organisations of up to 300 users."
+    },
+    {
+      "question": "Can a business buy Copilot Pro for its staff?",
+      "answer": "It is a personal plan, and we do not list it. A company that wants Copilot for its staff should use the work add-on, which is licensed through the organisation."
+    },
+    {
+      "question": "Does Copilot use our company data?",
+      "answer": "With the full work licence, Microsoft says answers are grounded in the organisation's own data, such as email, files and meetings, within its security and permission settings."
+    },
+    {
+      "question": "Is Copilot Pro still sold?",
+      "answer": "We could not confirm that. Microsoft's Copilot Pro address now leads to its Microsoft 365 Premium page, so check Microsoft's page for the current position."
+    }
+  ],
+  "needsVerification": [
+    "Read from Microsoft Learn 'License options for Microsoft Copilot', 'Microsoft Copilot overview' and 'Get started with the Microsoft Copilot app', 21 December 2026."
+  ],
+  "slug": "copilot-for-microsoft-365-vs-copilot-pro"
+}

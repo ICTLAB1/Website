@@ -338,6 +338,41 @@ export const SEO_POSTS: SeoPost[] = [
     ]
   },
   {
+    "title": "Copilot for Microsoft 365 vs Copilot Pro: Business or Personal?",
+    "excerpt": "Copilot for Microsoft 365 vs Copilot Pro: the work add-on and the personal plan compared, which plans take it, and how to get a GST-invoiced quote.",
+    "category": "Microsoft",
+    "tags": [
+      "Microsoft 365 Copilot",
+      "Copilot Pro",
+      "Copilot for business"
+    ],
+    "readMinutes": 5,
+    "body": "\"Copilot\" is now the name of several different things, and the choice that matters for a company is simple: work Copilot, which sits inside your organisation's Microsoft 365 tenant, or a personal Copilot plan for one individual. This guide follows Microsoft's own documentation at the time of writing. Copilot packaging changes often, so confirm on Microsoft's page before you buy.\n\n## Copilot for work\n\nMicrosoft sells Microsoft 365 Copilot as an add-on, not as part of the Business plans. Microsoft's licensing page lists the Business plans that can take it: Microsoft 365 Business Basic, Business Standard, Business Premium and Microsoft 365 Apps for business. For organisations of up to 300 users with an eligible Business plan, Microsoft describes a Copilot Business add-on, available with an annual commitment. Larger organisations use the enterprise licensing, where Copilot is an add-on to E3 and E5.\n\nMicrosoft's overview describes three levels for a work account. Copilot Chat needs no add-on and has no Copilot inside Word, Excel, PowerPoint or OneNote. The full experience in those apps needs the Copilot add-on licence, and it grounds answers in the organisation's own data: email, files, meetings and calendars, with the organisation's security and permissions applied.\n\nOn our site, the two plans that carry the add-on in one line are [Microsoft 365 Business Standard with Copilot](/products/microsoft-365-business-standard-with-copilot) and [Business Premium with Copilot](/products/microsoft-365-business-premium-with-copilot), and the add-on itself is on the [Microsoft 365 Copilot](/products/microsoft-365-copilot) page.\n\n## Copilot Pro and personal plans\n\nCopilot Pro was a plan for individuals, not for organisations. When we opened Microsoft's Copilot Pro address in December 2026 it led to a Microsoft 365 Premium page, so we cannot say what Microsoft sells under the Copilot Pro name today. We wrote up what we could see in [Microsoft Copilot Pro: what Microsoft now offers instead](/blog/microsoft-copilot-pro-subscription-india). We do not list Copilot Pro as a plan we sell.\n\n## One app, two accounts\n\nMicrosoft's documentation says its Microsoft Copilot app supports both a personal Microsoft account and a work or school account, with a switcher between them. It also says data entered in one does not flow into the other. In practice that means a personal plan does not give your company's data to Copilot, and a work licence does not give you Copilot on a personal account.\n\n## Which should a company buy\n\nIf staff need Copilot to work on company documents and mail, the work add-on on an eligible plan is the route, because it is licensed and governed by your tenant. A personal plan bought on someone's own card is a personal purchase, outside your administrator's control, and does not fit a company that needs invoices and central licence management.\n\nTo see what you hold now, compare the plans on [our business plans page](/microsoft-365-business-plans-and-pricing) and the [Business Standard vs Premium guide](/blog/microsoft-365-business-standard-vs-business-premium); for licensing detail read [Microsoft 365 Copilot licensing in India](/blog/microsoft-365-copilot-licensing-in-india).\n\n\n## Not sure which plan?\n\nSend us your headcount by role and we will reply with a written quotation, with a GST invoice on every order. **Not sure which plan? [Get a quote](/enquiry).**\n",
+    "faqs": [
+      {
+        "question": "What is the difference between Copilot for Microsoft 365 and Copilot Pro?",
+        "answer": "Copilot for Microsoft 365 is the work add-on, licensed to users of an eligible plan inside an organisation's tenant. Copilot Pro was a personal plan for individuals."
+      },
+      {
+        "question": "Is Copilot included in Microsoft 365 Business Standard?",
+        "answer": "No. Copilot is a paid add-on. Microsoft lists Business Standard as an eligible plan for it, for organisations of up to 300 users."
+      },
+      {
+        "question": "Can a business buy Copilot Pro for its staff?",
+        "answer": "It is a personal plan, and we do not list it. A company that wants Copilot for its staff should use the work add-on, which is licensed through the organisation."
+      },
+      {
+        "question": "Does Copilot use our company data?",
+        "answer": "With the full work licence, Microsoft says answers are grounded in the organisation's own data, such as email, files and meetings, within its security and permission settings."
+      },
+      {
+        "question": "Is Copilot Pro still sold?",
+        "answer": "We could not confirm that. Microsoft's Copilot Pro address now leads to its Microsoft 365 Premium page, so check Microsoft's page for the current position."
+      }
+    ],
+    "slug": "copilot-for-microsoft-365-vs-copilot-pro"
+  },
+  {
     "slug": "how-to-choose-a-google-workspace-reseller-in-india",
     "title": "How to Choose a Google Workspace Reseller in India (Checklist)",
     "excerpt": "A buyer's checklist for choosing a Google Workspace reseller in India: how to check partner status, GST invoice, account ownership, renewal pricing, support and red flags.",
@@ -628,6 +663,46 @@ export const SEO_POSTS: SeoPost[] = [
     ]
   },
   {
+    "title": "Microsoft 365 vs Office 365: What Changed and Which Name Is Which",
+    "excerpt": "M365 vs O365 for Indian buyers: which Business plan was called what, what Microsoft 365 Apps is, and how to quote the right plan with a GST invoice.",
+    "category": "Microsoft",
+    "tags": [
+      "Microsoft 365",
+      "Office 365",
+      "M365",
+      "plan names"
+    ],
+    "readMinutes": 5,
+    "body": "People still search for \"Office 365\" and \"O365\" when they mean a Microsoft 365 plan, and the two names appear side by side on Microsoft's own pages. This guide sorts out which name is which, so you can ask for the right plan and compare quotations fairly. Everything here follows Microsoft's published plan documentation at the time of writing; plan contents change, so confirm on the product page before you buy.\n\n## The short answer\n\nMicrosoft 365 is the name of the subscription family. Office 365 is the older name, and it still exists for some enterprise plans. Microsoft's plan list shows the Business plans carrying their old names in brackets:\n\n| Today's name | Formerly called |\n|---|---|\n| Microsoft 365 Business Basic | Office 365 Business Essentials |\n| Microsoft 365 Business Standard | Office 365 Business Premium |\n| Microsoft 365 Business Premium | Microsoft 365 Business |\n| Microsoft 365 Apps for business | Office 365 Business |\n| Microsoft 365 Apps for enterprise | Office 365 ProPlus |\n\nNote the trap in the middle of that table. \"Office 365 Business Premium\" is today's Business Standard, not today's Business Premium. If an old quotation or another supplier’s document uses the old name, check what is actually in the plan before you compare prices.\n\n## What did not change\n\nThe Office 365 enterprise plans, E1, E3, E5 and F3, are still listed by Microsoft next to their Microsoft 365 counterparts. Microsoft's plan list describes Microsoft 365 E3 as including Office 365 E3, and the same for E5 and F3. So \"Office 365 E3\" and \"Microsoft 365 E3\" are two different products, with the Microsoft 365 one adding the Windows and security components. Our [Microsoft 365 E3](/products/microsoft-365-e3) and [Office 365 E3](/products/office-365-e3) pages each have their own listing.\n\n## What \"Microsoft 365 Apps\" means\n\nMicrosoft 365 Apps is the installed version of the Office applications, Word, Excel, PowerPoint, Outlook and OneNote, that comes with many business and enterprise plans. Microsoft's documentation says it is updated regularly, as often as monthly, unlike non-subscription versions of Office, and that it is licensed per user, so one person can install it on more than one device. The web versions of the apps are included in every Microsoft 365 and Office 365 plan.\n\nThat is why Business Basic, which includes only the web and mobile versions, is a different purchase from Business Standard, which adds the installed apps. See [Microsoft 365 Business Basic vs Standard vs Premium](/blog/microsoft-365-business-basic-vs-standard-vs-premium) for the three plans side by side.\n\n## Office 2024 is neither\n\nA one-time Office purchase such as Office 2024 is a third thing: you pay once for a fixed version, with no subscription and no cloud services around it. Our [guide to Office 2024 versus Microsoft 365](/blog/microsoft-office-ltsc-2024-vs-microsoft-365) works through when each makes sense.\n\n## How to ask for the right plan\n\nName the plan by its current name and say which old name your document used. For example: \"Microsoft 365 Business Standard, which our current contract calls Office 365 Business Premium.\" That one sentence removes the usual source of mismatched quotations. The [plans and pricing page](/microsoft-365-business-plans-and-pricing) lists the current Business plans with their prices, and the Business plans are for organisations of up to 300 users.\n\n\n## Not sure which plan?\n\nSend us your headcount by role and we will reply with a written quotation, with a GST invoice on every order. **Not sure which plan? [Get a quote](/enquiry).**\n",
+    "faqs": [
+      {
+        "question": "Is Microsoft 365 the same as Office 365?",
+        "answer": "Microsoft 365 is the current name of the subscription family. Office 365 is the older name, still used for some enterprise plans. Microsoft's plan list shows Business Basic, Standard and Premium as having been called Office 365 Business Essentials, Office 365 Business Premium and Microsoft 365 Business."
+      },
+      {
+        "question": "What is the difference between M365 and O365?",
+        "answer": "M365 and O365 are just short forms of Microsoft 365 and Office 365. The practical difference is the plan: Microsoft 365 plans such as E3 add Windows and security components that the Office 365 plans do not."
+      },
+      {
+        "question": "Which Business plan used to be called Office 365 Business Premium?",
+        "answer": "Today's Microsoft 365 Business Standard. Today's Business Premium was previously called Microsoft 365 Business, so check the contents of any old quotation before comparing."
+      },
+      {
+        "question": "Is Microsoft 365 Apps the same as Office 2024?",
+        "answer": "No. Microsoft 365 Apps comes with a subscription and is updated regularly. Office 2024 is a one-time purchase of a fixed version."
+      },
+      {
+        "question": "Do I need to change plans because the name changed?",
+        "answer": "No. A rename does not change what a plan includes. Confirm the plan's contents on its product page and ask us for a written quotation."
+      },
+      {
+        "question": "Does TechZoid supply both Microsoft 365 and Office 365 plans?",
+        "answer": "We list Microsoft 365 Business plans and several enterprise plans, including Office 365 E3 and E1. Prices are shown excluding GST and every order has a GST invoice."
+      }
+    ],
+    "slug": "microsoft-365-vs-office-365-what-changed"
+  },
+  {
     "slug": "microsoft-copilot-pro-subscription-india",
     "title": "Microsoft Copilot Pro: What Microsoft Now Offers Instead",
     "excerpt": "Copilot Pro subscription in India: what Microsoft's page now shows, how it differs from Microsoft 365 Copilot, and a GST invoice quote. Get a quote.",
@@ -657,6 +732,46 @@ export const SEO_POSTS: SeoPost[] = [
         "answer": "We do not list Copilot Pro as a plan we sell. We quote Microsoft 365 plans and Microsoft 365 Copilot for organisations, always with a GST invoice."
       }
     ]
+  },
+  {
+    "title": "Microsoft New Commerce (NCE): What It Means for Your Microsoft 365 Renewal",
+    "excerpt": "Microsoft new commerce (NCE) for Microsoft 365: the 7-day cancellation window, auto-renewal and billing terms, explained. Get a GST-invoiced quote.",
+    "category": "Microsoft",
+    "tags": [
+      "NCE",
+      "new commerce",
+      "Microsoft 365 renewal",
+      "CSP"
+    ],
+    "readMinutes": 5,
+    "body": "If you buy Microsoft 365 through a Cloud Solution Provider such as TechZoid, your subscription is sold under Microsoft's new commerce experience, usually shortened to NCE. It sets the rules for cancelling, renewing and changing seats. This guide states only what Microsoft's own partner documentation says, and points to the source for each rule. Terms can change, and your written quotation is where the terms for your order are stated.\n\n## The cancellation window\n\nMicrosoft's new commerce policy for software subscriptions and per-user licences gives a seven-day window after purchase or renewal. In Microsoft's billing documentation, cancelling within 24 hours of purchase or renewal gives a full refund, and cancelling later but within the seven days gives a prorated refund. After seven days Microsoft provides no refund as a rule; for unusual situations a support ticket can be raised, but Microsoft says a refund is not guaranteed. You pay for the full term even if you stop using the product. Microsoft says the window does not reopen until the subscription renews into a new term.\n\n## Changing the number of seats\n\nMicrosoft's partner documentation says license reductions are not allowed after that seven-day window for software subscriptions. If you want to reduce or change the number of licences, the change has to be made within the seven days. So order the seats you need today. Adding seats during the term is the usual route, and extra seats can be brought to one renewal date.\n\n## Renewals\n\nMicrosoft's billing overview says new commerce subscriptions renew automatically according to your billing term, and that you can stop automatic renewal. The Microsoft 365 admin centre guidance says the same thing from the customer side: after the first seven days, turning off recurring billing stops the renewal at the end of the term and you keep access until then. Decide before the renewal date, because a renewal starts a new term with its own seven-day window and then a full term to pay.\n\n## Monthly or annual terms\n\nMicrosoft's documentation describes both monthly and annual commitments for the Business plans. A monthly term allows cancellation at the end of any month, and an annual commitment can be paid monthly or in one payment. Microsoft notes that if you have an annual subscription and pay monthly, you are charged each month for the rest of the term. For Business Standard in particular, see [Microsoft 365 Business Standard](/products/microsoft-365-business-standard), where the price shown is for the annual commitment.\n\n## What TechZoid does at renewal\n\nWe tell you before a term ends and quote the renewal, so you see the figure before you agree to it, and we raise a GST invoice for every order. If you are moving an existing subscription to us, read [how to choose a Microsoft 365 partner](/blog/how-to-choose-a-microsoft-365-partner-in-india), and for the plans themselves see [Business Basic vs Standard vs Premium](/blog/microsoft-365-business-basic-vs-standard-vs-premium).\n\n\nSources (Microsoft Learn): [Cancellation policy for the new commerce experience](https://learn.microsoft.com/partner-center/customers/new-commerce-cancellation-policy) for the seven-day window; [Billing scenarios for one-time and recurring purchases](https://learn.microsoft.com/partner-center/billing/common-billing-scenarios-onetime-recurring#how-i-calculate-the-refund-for-cancellations) for the 24-hour full refund, the prorated refund up to seven days and no refund after that.\n\n## Not sure which plan?\n\nSend us your headcount by role and we will reply with a written quotation, with a GST invoice on every order. **Not sure which plan? [Get a quote](/enquiry).**\n",
+    "faqs": [
+      {
+        "question": "What is Microsoft NCE?",
+        "answer": "NCE is Microsoft's new commerce experience, the set of rules that apply to Microsoft 365 subscriptions bought through a Cloud Solution Provider, including cancellation, renewal and billing terms."
+      },
+      {
+        "question": "Can I cancel a Microsoft 365 subscription after buying it?",
+        "answer": "Within seven days of purchase or renewal, yes, with a full refund in the first 24 hours and a prorated refund after that, per Microsoft's billing documentation. After seven days there is no refund and the term runs to its end."
+      },
+      {
+        "question": "Can I reduce the number of licences mid-term?",
+        "answer": "Microsoft's partner documentation says reductions to software subscriptions have to be made within the seven-day window. After that, plan the change for renewal."
+      },
+      {
+        "question": "Does Microsoft 365 renew automatically?",
+        "answer": "Yes, according to Microsoft's billing overview, in line with your billing term. You can turn off recurring billing so the subscription ends at the end of the term."
+      },
+      {
+        "question": "What is the difference between a monthly and an annual term?",
+        "answer": "Microsoft describes a monthly commitment that can be cancelled at the end of any month, and an annual commitment that can be paid monthly or in one payment. Ask for a quotation to compare the two."
+      },
+      {
+        "question": "Where do my order's terms appear?",
+        "answer": "On your written quotation, which states the term, billing frequency and renewal date for the order."
+      }
+    ],
+    "slug": "microsoft-new-commerce-nce-microsoft-365-renewal"
   },
   {
     "slug": "revit-vs-autocad",

@@ -1,0 +1,43 @@
+{
+  "title": "Microsoft New Commerce (NCE): What It Means for Your Microsoft 365 Renewal",
+  "excerpt": "Microsoft new commerce (NCE) for Microsoft 365: the 7-day cancellation window, auto-renewal and billing terms, explained. Get a GST-invoiced quote.",
+  "category": "Microsoft",
+  "tags": [
+    "NCE",
+    "new commerce",
+    "Microsoft 365 renewal",
+    "CSP"
+  ],
+  "readMinutes": 5,
+  "body": "If you buy Microsoft 365 through a Cloud Solution Provider such as TechZoid, your subscription is sold under Microsoft's new commerce experience, usually shortened to NCE. It sets the rules for cancelling, renewing and changing seats. This guide states only what Microsoft's own partner documentation says, and points to the source for each rule. Terms can change, and your written quotation is where the terms for your order are stated.\n\n## The cancellation window\n\nMicrosoft's new commerce policy for software subscriptions and per-user licences gives a seven-day window after purchase or renewal. In Microsoft's billing documentation, cancelling within 24 hours of purchase or renewal gives a full refund, and cancelling later but within the seven days gives a prorated refund. After seven days Microsoft provides no refund as a rule; for unusual situations a support ticket can be raised, but Microsoft says a refund is not guaranteed. You pay for the full term even if you stop using the product. Microsoft says the window does not reopen until the subscription renews into a new term.\n\n## Changing the number of seats\n\nMicrosoft's partner documentation says license reductions are not allowed after that seven-day window for software subscriptions. If you want to reduce or change the number of licences, the change has to be made within the seven days. So order the seats you need today. Adding seats during the term is the usual route, and extra seats can be brought to one renewal date.\n\n## Renewals\n\nMicrosoft's billing overview says new commerce subscriptions renew automatically according to your billing term, and that you can stop automatic renewal. The Microsoft 365 admin centre guidance says the same thing from the customer side: after the first seven days, turning off recurring billing stops the renewal at the end of the term and you keep access until then. Decide before the renewal date, because a renewal starts a new term with its own seven-day window and then a full term to pay.\n\n## Monthly or annual terms\n\nMicrosoft's documentation describes both monthly and annual commitments for the Business plans. A monthly term allows cancellation at the end of any month, and an annual commitment can be paid monthly or in one payment. Microsoft notes that if you have an annual subscription and pay monthly, you are charged each month for the rest of the term. For Business Standard in particular, see [Microsoft 365 Business Standard](/products/microsoft-365-business-standard), where the price shown is for the annual commitment.\n\n## What TechZoid does at renewal\n\nWe tell you before a term ends and quote the renewal, so you see the figure before you agree to it, and we raise a GST invoice for every order. If you are moving an existing subscription to us, read [how to choose a Microsoft 365 partner](/blog/how-to-choose-a-microsoft-365-partner-in-india), and for the plans themselves see [Business Basic vs Standard vs Premium](/blog/microsoft-365-business-basic-vs-standard-vs-premium).\n\n\nSources (Microsoft Learn): [Cancellation policy for the new commerce experience](https://learn.microsoft.com/partner-center/customers/new-commerce-cancellation-policy) for the seven-day window; [Billing scenarios for one-time and recurring purchases](https://learn.microsoft.com/partner-center/billing/common-billing-scenarios-onetime-recurring#how-i-calculate-the-refund-for-cancellations) for the 24-hour full refund, the prorated refund up to seven days and no refund after that.\n\n## Not sure which plan?\n\nSend us your headcount by role and we will reply with a written quotation, with a GST invoice on every order. **Not sure which plan? [Get a quote](/enquiry).**\n",
+  "faqs": [
+    {
+      "question": "What is Microsoft NCE?",
+      "answer": "NCE is Microsoft's new commerce experience, the set of rules that apply to Microsoft 365 subscriptions bought through a Cloud Solution Provider, including cancellation, renewal and billing terms."
+    },
+    {
+      "question": "Can I cancel a Microsoft 365 subscription after buying it?",
+      "answer": "Within seven days of purchase or renewal, yes, with a full refund in the first 24 hours and a prorated refund after that, per Microsoft's billing documentation. After seven days there is no refund and the term runs to its end."
+    },
+    {
+      "question": "Can I reduce the number of licences mid-term?",
+      "answer": "Microsoft's partner documentation says reductions to software subscriptions have to be made within the seven-day window. After that, plan the change for renewal."
+    },
+    {
+      "question": "Does Microsoft 365 renew automatically?",
+      "answer": "Yes, according to Microsoft's billing overview, in line with your billing term. You can turn off recurring billing so the subscription ends at the end of the term."
+    },
+    {
+      "question": "What is the difference between a monthly and an annual term?",
+      "answer": "Microsoft describes a monthly commitment that can be cancelled at the end of any month, and an annual commitment that can be paid monthly or in one payment. Ask for a quotation to compare the two."
+    },
+    {
+      "question": "Where do my order's terms appear?",
+      "answer": "On your written quotation, which states the term, billing frequency and renewal date for the order."
+    }
+  ],
+  "needsVerification": [
+    "Read from Microsoft Learn partner-center 'Cancellation policy for the new commerce experience', 'Billing overview for CSP', 'Sell software subscriptions through CSP' and microsoft-365/commerce 'Cancel your subscription', 21 December 2026."
+  ],
+  "slug": "microsoft-new-commerce-nce-microsoft-365-renewal"
+}

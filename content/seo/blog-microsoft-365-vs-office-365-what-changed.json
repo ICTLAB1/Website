@@ -1,0 +1,43 @@
+{
+  "title": "Microsoft 365 vs Office 365: What Changed and Which Name Is Which",
+  "excerpt": "M365 vs O365 for Indian buyers: which Business plan was called what, what Microsoft 365 Apps is, and how to quote the right plan with a GST invoice.",
+  "category": "Microsoft",
+  "tags": [
+    "Microsoft 365",
+    "Office 365",
+    "M365",
+    "plan names"
+  ],
+  "readMinutes": 5,
+  "body": "People still search for \"Office 365\" and \"O365\" when they mean a Microsoft 365 plan, and the two names appear side by side on Microsoft's own pages. This guide sorts out which name is which, so you can ask for the right plan and compare quotations fairly. Everything here follows Microsoft's published plan documentation at the time of writing; plan contents change, so confirm on the product page before you buy.\n\n## The short answer\n\nMicrosoft 365 is the name of the subscription family. Office 365 is the older name, and it still exists for some enterprise plans. Microsoft's plan list shows the Business plans carrying their old names in brackets:\n\n| Today's name | Formerly called |\n|---|---|\n| Microsoft 365 Business Basic | Office 365 Business Essentials |\n| Microsoft 365 Business Standard | Office 365 Business Premium |\n| Microsoft 365 Business Premium | Microsoft 365 Business |\n| Microsoft 365 Apps for business | Office 365 Business |\n| Microsoft 365 Apps for enterprise | Office 365 ProPlus |\n\nNote the trap in the middle of that table. \"Office 365 Business Premium\" is today's Business Standard, not today's Business Premium. If an old quotation or another supplier’s document uses the old name, check what is actually in the plan before you compare prices.\n\n## What did not change\n\nThe Office 365 enterprise plans, E1, E3, E5 and F3, are still listed by Microsoft next to their Microsoft 365 counterparts. Microsoft's plan list describes Microsoft 365 E3 as including Office 365 E3, and the same for E5 and F3. So \"Office 365 E3\" and \"Microsoft 365 E3\" are two different products, with the Microsoft 365 one adding the Windows and security components. Our [Microsoft 365 E3](/products/microsoft-365-e3) and [Office 365 E3](/products/office-365-e3) pages each have their own listing.\n\n## What \"Microsoft 365 Apps\" means\n\nMicrosoft 365 Apps is the installed version of the Office applications, Word, Excel, PowerPoint, Outlook and OneNote, that comes with many business and enterprise plans. Microsoft's documentation says it is updated regularly, as often as monthly, unlike non-subscription versions of Office, and that it is licensed per user, so one person can install it on more than one device. The web versions of the apps are included in every Microsoft 365 and Office 365 plan.\n\nThat is why Business Basic, which includes only the web and mobile versions, is a different purchase from Business Standard, which adds the installed apps. See [Microsoft 365 Business Basic vs Standard vs Premium](/blog/microsoft-365-business-basic-vs-standard-vs-premium) for the three plans side by side.\n\n## Office 2024 is neither\n\nA one-time Office purchase such as Office 2024 is a third thing: you pay once for a fixed version, with no subscription and no cloud services around it. Our [guide to Office 2024 versus Microsoft 365](/blog/microsoft-office-ltsc-2024-vs-microsoft-365) works through when each makes sense.\n\n## How to ask for the right plan\n\nName the plan by its current name and say which old name your document used. For example: \"Microsoft 365 Business Standard, which our current contract calls Office 365 Business Premium.\" That one sentence removes the usual source of mismatched quotations. The [plans and pricing page](/microsoft-365-business-plans-and-pricing) lists the current Business plans with their prices, and the Business plans are for organisations of up to 300 users.\n\n\n## Not sure which plan?\n\nSend us your headcount by role and we will reply with a written quotation, with a GST invoice on every order. **Not sure which plan? [Get a quote](/enquiry).**\n",
+  "faqs": [
+    {
+      "question": "Is Microsoft 365 the same as Office 365?",
+      "answer": "Microsoft 365 is the current name of the subscription family. Office 365 is the older name, still used for some enterprise plans. Microsoft's plan list shows Business Basic, Standard and Premium as having been called Office 365 Business Essentials, Office 365 Business Premium and Microsoft 365 Business."
+    },
+    {
+      "question": "What is the difference between M365 and O365?",
+      "answer": "M365 and O365 are just short forms of Microsoft 365 and Office 365. The practical difference is the plan: Microsoft 365 plans such as E3 add Windows and security components that the Office 365 plans do not."
+    },
+    {
+      "question": "Which Business plan used to be called Office 365 Business Premium?",
+      "answer": "Today's Microsoft 365 Business Standard. Today's Business Premium was previously called Microsoft 365 Business, so check the contents of any old quotation before comparing."
+    },
+    {
+      "question": "Is Microsoft 365 Apps the same as Office 2024?",
+      "answer": "No. Microsoft 365 Apps comes with a subscription and is updated regularly. Office 2024 is a one-time purchase of a fixed version."
+    },
+    {
+      "question": "Do I need to change plans because the name changed?",
+      "answer": "No. A rename does not change what a plan includes. Confirm the plan's contents on its product page and ask us for a written quotation."
+    },
+    {
+      "question": "Does TechZoid supply both Microsoft 365 and Office 365 plans?",
+      "answer": "We list Microsoft 365 Business plans and several enterprise plans, including Office 365 E3 and E1. Prices are shown excluding GST and every order has a GST invoice."
+    }
+  ],
+  "needsVerification": [
+    "Plan former names read from Microsoft Learn 'Microsoft 365 and Office 365 plan options', 21 December 2026."
+  ],
+  "slug": "microsoft-365-vs-office-365-what-changed"
+}
