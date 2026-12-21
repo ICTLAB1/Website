@@ -1,5 +1,6 @@
 import type { Faq } from "./guides";
 import { M365_CHOOSE, M365_FAQS } from "./m365-plans";
+import { M365_HUB_FAQS } from "./m365-business-seo";
 
 /**
  * The "plans and pricing" pages: each plan as a card with its price, what it includes
@@ -38,11 +39,11 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
     slug: "microsoft-365-business-plans-and-pricing",
     title: "Compare Microsoft 365 Business Plans | TechZoid",
     description:
-      "Compare Microsoft 365 Business Basic, Standard and Premium, and the other plans we sell, side by side: apps, email, Teams, OneDrive, user limit and who each suits.",
+      "Compare Microsoft 365 Business plans in India: Basic, Standard, Premium and Apps for business, side by side. Prices excl. GST, GST invoice, written quote.",
     h1: "Compare Microsoft 365 Business plans",
     breadcrumb: "Compare Microsoft 365 Business plans",
     intro:
-      "Microsoft 365 plans differ in three ways: whether people get the installed Office apps, how much device management and security is built in, and how many users the plan allows. The table below sets every plan we sell side by side, with the price from our catalogue. Prices are per user, excluding GST, and are indicative until a written quotation confirms them.",
+      "Microsoft 365 plans differ in three ways: whether people get the installed Office apps, how much device management and security is built in, and how many users the plan allows. The table below sets every plan we sell side by side, with the price from our catalogue. Prices are per user, excluding GST, and are indicative until a written quotation confirms them. TechZoid is a Microsoft Solutions Partner and CSP partner.",
     groups: [
       {
         heading: "Business plans",
@@ -61,7 +62,7 @@ export const PLANS_PAGES: Record<string, PlansPage> = {
       },
     ],
     choose: [...M365_CHOOSE],
-    faqs: [...M365_FAQS],
+    faqs: [...M365_HUB_FAQS, ...M365_FAQS],
     related: [
       { href: "/microsoft-365-price-list", label: "Microsoft 365 price list" },
       { href: "/microsoft-365", label: "Microsoft 365: plans compared in detail" },

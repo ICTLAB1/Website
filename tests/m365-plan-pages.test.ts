@@ -12,8 +12,10 @@ describe("the Microsoft 365 plans and prices page", () => {
     expect(page.h1).toBe("Compare Microsoft 365 Business plans");
   });
 
-  it("has eight buyer questions and four 'which plan' sections", () => {
-    expect(page.faqs).toHaveLength(8);
+  it("has ten buyer questions (the Business-versus-Enterprise and free-trial answers first) and four 'which plan' sections", () => {
+    expect(page.faqs).toHaveLength(10);
+    expect(page.faqs[0]!.question).toMatch(/Business and Enterprise/);
+    expect(page.faqs[1]!.question).toMatch(/free trial/i);
     expect(page.choose).toHaveLength(4);
   });
 

@@ -47,6 +47,7 @@ import { PRODUCT_FACTS, PRODUCT_POINTERS } from "@/lib/content/product-facts";
 import { DirectAnswer, QuickFacts } from "@/components/catalogue/quick-facts";
 import { LastUpdated, ProductPriceAnswer, VariantPriceTable } from "@/components/catalogue/price-answer";
 import { answerFor } from "@/lib/content/answers";
+import { M365_BUSINESS_FAQS } from "@/lib/content/m365-business-seo";
 import { resolvePriceTokens } from "@/lib/price-tokens";
 import { categoryPageFor, GUIDES_UPDATED, PRODUCT_GUIDES } from "@/lib/content/guides";
 import { GuidePriceBlock, ProductGuideIntro, ProductGuideSections, ProductGuideWhatIs, resolveProductGuide } from "@/components/catalogue/product-guide";
@@ -68,7 +69,7 @@ import { loadPlanRows } from "@/lib/catalogue/plan-prices";
 import { CompareWith } from "@/components/marketing/page-upgrades";
 import { RelatedPages } from "@/components/marketing/related-pages";
 import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
-import { EASY_SEARCH_BUYER_TOPICS, EASY_SEARCH_META } from "@/lib/content/easy-search-seo";
+import { EASY_SEARCH_BUYER_TOPICS, SEARCH_META } from "@/lib/content/easy-search-seo";
 import { CustomerSay } from "@/components/reviews/customer-say";
 import { getSiteConfig } from "@/lib/site-config";
 import { QuickEnquiry } from "@/components/enquiry/quick-enquiry";
@@ -171,8 +172,8 @@ export async function generateMetadata({
      * was one pattern for the catalogue.
      */
     absoluteTitle: true,
-    title: EASY_SEARCH_META[product.slug]?.title
-      ? EASY_SEARCH_META[product.slug]!.title!
+    title: SEARCH_META[product.slug]?.title
+      ? SEARCH_META[product.slug]!.title!
       : PRICE_TITLE_PHRASES[product.slug]
       ? priceTitle(PRICE_TITLE_PHRASES[product.slug]!, product)
       : PRODUCT_TITLE_OVERRIDES[product.slug]
@@ -184,8 +185,8 @@ export async function generateMetadata({
       : productTitle(name, kind),
     // The price in the snippet, from the catalogue: "<Product> price in India: ₹X /user/year + 18% GST. ..."
     finalDescription: true,
-    description: EASY_SEARCH_META[product.slug]?.description
-      ? EASY_SEARCH_META[product.slug]!.description!(credentialFor(product.brand))
+    description: SEARCH_META[product.slug]?.description
+      ? SEARCH_META[product.slug]!.description!(credentialFor(product.brand), priceLabel(product))
       : PURPOSE_LEADS[product.slug]
       ? composeSnippet(PURPOSE_LEADS[product.slug]!(priceLabel(product)), credentialFor(product.brand), "Renewals handled by TechZoid.")
       : priceSnippet(
@@ -354,7 +355,13 @@ export default async function ProductDetailPage({ params }: PageProps) {
    * six questions come first and the product's own follow, de-duplicated by
    * question, so there is one FAQ list and one FAQPage block.
    */
-  const baseFaqs = product.faqs.length > 0 ? product.faqs : product.brand.faqs;
+  const ownBase = product.faqs.length > 0 ? product.faqs : product.brand.faqs;
+  // Prompt 28: the Microsoft 365 Business pages carry extra questions, from Microsoft's own pages, ahead of their own.
+  const m365Extra = M365_BUSINESS_FAQS[product.slug] ?? [];
+  const baseFaqs =
+    m365Extra.length > 0
+      ? [...m365Extra, ...ownBase.filter((faq) => !m365Extra.some((extra) => extra.question.trim().toLowerCase() === faq.question.trim().toLowerCase()))]
+      : ownBase;
   const ownFaqs = guide?.ownFaqsOnly
     ? guide.faqs
     : guide
@@ -677,7 +684,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           */}
           <div className="mt-3 flex items-start gap-3">
             <h1 className="text-3xl leading-tight sm:text-[2.35rem]">
-              {EASY_SEARCH_META[product.slug]?.h1 ?? (guide ? (guide.h1 ?? `${guide.seoName ?? guide.displayName} – Price in India`) : product.name)}
+              {SEARCH_META[product.slug]?.h1 ?? (guide ? (guide.h1 ?? `${guide.seoName ?? guide.displayName} – Price in India`) : product.name)}
             </h1>
           </div>
           <OwnerLink path={`/products/${product.slug}`} className="mt-3 max-w-2xl" />
