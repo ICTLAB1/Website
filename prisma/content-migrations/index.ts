@@ -1,3 +1,4 @@
+import { ltscHubDescription } from "./2026-12-ltsc-hub-description";
 import { ltscHubCopy } from "./2026-12-ltsc-hub-copy";
 import { publishTheSeoDrafts } from "./2026-11-publish-the-seo-drafts";
 import { seoArticleDrafts } from "./2026-11-seo-article-drafts";
@@ -379,6 +380,7 @@ export const contentMigrations: ContentMigration[] = [
   basicArticlePriceTokens,
   ltscHubCopy,
   brandLogoTiles,
+  ltscHubDescription,
 ];
 
 export type { ContentMigration };
