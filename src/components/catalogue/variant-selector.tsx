@@ -3,6 +3,7 @@
 import { BUY_BUTTON_LABEL, buyHref } from "@/lib/checkout";
 import { useState } from "react";
 import { AddToEnquiryButton } from "@/components/enquiry/add-to-enquiry-button";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SHOW_LIST_PRICE_DISCOUNTS, discountPercent, effectivePriceMinor, formatMoney, formatTerm, gstAmountMinor } from "@/lib/money";
@@ -50,6 +51,7 @@ export function VariantSelector({
   brandName,
   purchaseMode,
   display,
+  goods = false,
 }: {
   variants: SelectableVariant[];
   productName: string;
@@ -58,6 +60,8 @@ export function VariantSelector({
   purchaseMode: "DIRECT" | "ENQUIRY" | "BOTH";
   /** Resolved on the server. Absent means rupees. */
   display?: PriceDisplay;
+  /** Hardware and other goods: "units", and no "users included" row. */
+  goods?: boolean;
 }) {
   const [selectedSku, setSelectedSku] = useState(variants[0]?.sku ?? "");
   const [quantity, setQuantity] = useState(1);
@@ -184,21 +188,19 @@ export function VariantSelector({
             <dt className="text-ink-500">Duration</dt>
             <dd className="mt-0.5 text-ink-700">{formatTerm(selected.termMonths)}</dd>
           </div>
-          <div>
-            <dt className="text-ink-500">Users included</dt>
-            <dd className="mt-0.5 text-ink-700">
-              {selected.seats > 1 ? `${selected.seats} per unit` : "1 per unit"}
-            </dd>
-          </div>
+          {goods ? null : (
+            <div>
+              <dt className="text-ink-500">Users included</dt>
+              <dd className="mt-0.5 text-ink-700">
+                {selected.seats > 1 ? `${selected.seats} per unit` : "1 per unit"}
+              </dd>
+            </div>
+          )}
         </dl>
 
         {quoteOnly ? (
           <div className="rounded-(--radius-md) border border-line bg-surface-muted p-4">
             <p className="text-lead font-semibold text-graphite-900">Price on enquiry</p>
-            <p className="mt-1 text-meta leading-relaxed text-ink-600">
-              This product is quoted against your configuration and volume. Send us the
-              requirement and we will return a written quotation.
-            </p>
           </div>
         ) : (
           <>
@@ -365,10 +367,8 @@ export function VariantSelector({
         <p className="mt-4 text-label leading-relaxed text-ink-500">
           {quoteOnly ? (
             <>
-              Pricing depends on licensing programme, term, quantity and your existing
-              entitlement, so it is quoted rather than listed. Send the requirement and we
-              return a written quotation with the figure, the delivery timeline and the
-              licensing terms on it.
+              Quoted to your requirement. Send the product, seats and term; a written quotation follows within one
+              working day.
             </>
           ) : (
             <>
@@ -399,16 +399,13 @@ export function VariantSelector({
         )}
       </div>
 
-      <div className="border-t border-line bg-graphite-900 px-5 py-4 text-white">
-        <p className="text-body font-semibold">Buying 10+ licences?</p>
-        <p className="mt-1 text-meta leading-relaxed text-graphite-200">
-          Volume pricing, consolidated renewals and deployment support are handled by our
-          enterprise team.
-        </p>
-        <ButtonLink href="/enterprise" variant="onDark" size="sm" className="mt-3">
-          Talk to an Enterprise Specialist
-        </ButtonLink>
-      </div>
+      <p className="px-5 pb-5 text-meta leading-relaxed text-ink-600">
+        {goods ? "Buying 10+ units?" : "Buying 10+ licences?"} Our{" "}
+        <Link href="/enterprise" className="font-medium text-accent-700 underline underline-offset-2">
+          enterprise team
+        </Link>{" "}
+        handles volume pricing and renewals.
+      </p>
     </div>
   );
 }

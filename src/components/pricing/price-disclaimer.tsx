@@ -34,7 +34,11 @@ export const PRICE_DISCLAIMER_CTA = "Get a written quote for your exact requirem
 /** The whole text as one string: for tooltips and for tests. */
 export const PRICE_DISCLAIMER_TEXT = `${PRICE_DISCLAIMER_LEAD} ${PRICE_DISCLAIMER_BODY} ${PRICE_DISCLAIMER_CTA}`;
 
-export function PriceDisclaimer({ className }: { className?: string }) {
+/** The shorter note under the quote form, where the page above it already says how quoting works. */
+export const PRICE_DISCLAIMER_SHORT_BODY = "List prices excluding GST; your final price depends on licences and term.";
+export const PRICE_DISCLAIMER_SHORT_CTA = "Get a written quote.";
+
+export function PriceDisclaimer({ className, short = false }: { className?: string; short?: boolean }) {
   return (
     <p
       data-price-disclaimer
@@ -42,9 +46,9 @@ export function PriceDisclaimer({ className }: { className?: string }) {
     >
       <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-700" />
       <span>
-        <strong className="font-semibold text-graphite-900">{PRICE_DISCLAIMER_LEAD}</strong> {PRICE_DISCLAIMER_BODY}{" "}
+        <strong className="font-semibold text-graphite-900">{PRICE_DISCLAIMER_LEAD}</strong> {short ? PRICE_DISCLAIMER_SHORT_BODY : PRICE_DISCLAIMER_BODY}{" "}
         <a href="#quote" className="font-medium text-accent-700 underline underline-offset-2 hover:text-accent-800">
-          {PRICE_DISCLAIMER_CTA}
+          {short ? PRICE_DISCLAIMER_SHORT_CTA : PRICE_DISCLAIMER_CTA}
         </a>
       </span>
     </p>

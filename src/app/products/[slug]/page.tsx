@@ -1134,6 +1134,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               productSlug={product.slug}
               brandName={product.brand.name}
               purchaseMode={product.purchaseMode}
+              goods={hardware || isHardwareCategory(product.category.slug) || isHardwareCategory(product.category.parent?.slug)}
             />
           )}
           <PriceTrustStrip productName={guide?.displayName ?? product.name} path={`/products/${product.slug}`} />
