@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { replacePriceTables } from "../prisma/content-migrations/2026-12-consolidate-price-pages";
 import { PRODUCT_GUIDES } from "@/lib/content/guides";
-import { EASY_SEARCH_META } from "@/lib/content/easy-search-seo";
+import { SEARCH_META } from "@/lib/content/easy-search-seo";
 
 const SENTENCE = "See the [AutoCAD price in India](/products/autocad) page.";
 
@@ -45,7 +45,7 @@ describe("the six price-search product pages", () => {
     // AutoCAD's "price in India" search is owned by the guide, so its product page is titled for the quote instead.
     // Prompt 26 rewrote the title, H1 and FAQ list of these pages for the searches they target
     // (see tests/easy-search-pages.test.ts); the rules below are for the rest.
-    const rewritten = slug in EASY_SEARCH_META;
+    const rewritten = slug in SEARCH_META;
     if (!rewritten) {
       expect(guide.seoTitle).toMatch(/Price in India/);
       expect(guide.h1).toMatch(/price in India$/);

@@ -10,6 +10,7 @@
 import { COMPETITOR_ANSWERS } from "./answers-competitor";
 import { PROMPT18_ANSWERS } from "./answers-prompt18";
 import { GUIDE_ANSWERS } from "./answers-guides";
+import { M365_STANDARD_ANSWER } from "./m365-business-seo";
 
 export type Answer = {
   brand: "adobe" | "autodesk" | "microsoft" | "zoho" | "multi";
@@ -110,7 +111,7 @@ const ANSWERS: Record<string, Answer> = {
   "/products/microsoft-365-business-standard": {
     brand: "microsoft",
     answer:
-      "Microsoft 365 Business Standard includes the installed desktop versions of Word, Excel, PowerPoint and Outlook, plus business email on your own domain, Microsoft Teams and 1 TB of OneDrive storage per user. It suits office staff who work in those apps all day, including offline; if people only need email and the web apps, Business Basic costs less. It is for organisations of up to 300 users.",
+      M365_STANDARD_ANSWER,
     qas: [
       { q: "How much does Microsoft 365 Business Standard cost in India?", a: "Ask for a written quotation for the current price. GST is charged at 18% on top, and the quotation confirms the final amount." },
       { q: "What is the difference between Business Basic and Business Standard?", a: "Business Basic has web and mobile Office only. Business Standard adds the installed desktop Office applications." },

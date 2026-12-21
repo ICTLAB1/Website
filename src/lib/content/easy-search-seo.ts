@@ -8,16 +8,24 @@
  * publishers tie to a signed agreement and which the site does not claim for any brand.
  */
 
+import { composeSnippet } from "@/lib/catalogue/price-snippet";
+
 export type EasySearchMeta = {
   /** Omit to use the catalogue-priced title built from `PRICE_TITLE_PHRASES`. */
   title?: string;
   /** The description, given the brand's stated credential (or null where the site states none). Omit to keep the catalogue snippet, which already carries the price, credential and "GST invoice". */
-  description?: (credential: string | null) => string;
+  description?: (credential: string | null, price?: string) => string;
   /** The page heading, where the stored one does not carry the search phrase. */
   h1?: string;
 };
 
 const withCredential = (text: string, credential: string | null) => (credential ? `${text} ${credential}.` : text);
+
+/**
+ * A snippet that leads with the catalogue price (`price` is the "₹X /user/year + 18% GST" label), then the
+ * credential and "GST invoice". The page code fits it to 155 characters with `composeSnippet`.
+ */
+const priced = (lead: (price: string) => string) => (credential: string | null, price = "price on request") => composeSnippet(lead(price), credential, null);
 
 export const EASY_SEARCH_META: Record<string, EasySearchMeta> = {
   // Prompt 27, E3: product pages that own a search phrase. The stored price still appears on the page.
@@ -83,14 +91,6 @@ export const EASY_SEARCH_META: Record<string, EasySearchMeta> = {
   "microsoft-office-ltsc-professional-plus-2024": {
     h1: "Office LTSC Professional Plus 2024 price in India",
   },
-  "microsoft-365-business-basic": {
-    title: "Microsoft 365 Business Basic Price India | TechZoid",
-    description: (credential) =>
-      withCredential(
-        "Microsoft 365 Business Basic in India: per-user plan with business email, Teams and web Office apps. GST invoice and quote.",
-        credential,
-      ),
-  },
   "microsoft-365-personal": {
     title: "Microsoft 365 Personal Subscription Plan India | TechZoid",
     description: (credential) =>
@@ -139,3 +139,45 @@ export const EASY_SEARCH_BUYER_TOPICS: Record<string, Array<"transfer" | "gst" |
   "microsoft-365-personal": ["gst", "renewal", "delivery"],
   "windows-11-pro-upgrade": ["gst", "transfer", "delivery", "renewal"],
 };
+
+/**
+ * Prompt 28, F1: the Microsoft 365 Business pages. Unlike the pages above, each description leads with the catalogue
+ * price (passed in as `price`), so the figure on the page and the one in the search result are the same.
+ */
+export const M365_BUSINESS_META: Record<string, EasySearchMeta> = {
+  "microsoft-365-business-basic": {
+    title: "Microsoft 365 Business Basic Price India | TechZoid",
+    h1: "Microsoft 365 Business Basic price in India",
+    description: priced((price) => `M365 Business Basic price in India: ${price}. Email, Teams, web Office apps.`),
+  },
+  "microsoft-365-business-premium": {
+    title: "Microsoft 365 Business Premium Price & Features | TechZoid",
+    h1: "Microsoft 365 Business Premium price in India and features",
+    description: priced((price) => `M365 Business Premium price in India: ${price}. Intune, Entra ID P1, Defender.`),
+  },
+  "microsoft-365-apps-for-business": {
+    title: "Microsoft 365 Apps for Business Price India | TechZoid",
+    h1: "Microsoft 365 Apps for business price in India",
+    description: priced((price) => `M365 Apps for business price in India: ${price}. Desktop Office apps.`),
+  },
+  "microsoft-office-home-and-business-2024": {
+    title: "Office Home & Business 2024 Price India | TechZoid",
+    h1: "Microsoft Office Home & Business 2024 price in India",
+    description: priced((price) => `MS Office 2024 Home and Business price in India: ${price}. One-time purchase.`),
+  },
+  "microsoft-defender-for-business": {
+    title: "Microsoft Defender for Business Price India | TechZoid",
+    description: priced((price) => `M365 Defender for Business price in India: ${price}. Endpoint security.`),
+  },
+  "microsoft-365-business-standard-with-copilot": {
+    title: "Microsoft 365 Business Standard Copilot Price | TechZoid",
+    description: priced((price) => `Microsoft 365 Copilot for business with Standard: ${price}.`),
+  },
+  "microsoft-365-business-premium-with-copilot": {
+    title: "Microsoft 365 Business Premium Copilot Price | TechZoid",
+    description: priced((price) => `Microsoft 365 Copilot for business with Premium: ${price}.`),
+  },
+};
+
+/** Every page whose search result is written here, whether or not the snippet carries a price. */
+export const SEARCH_META: Record<string, EasySearchMeta> = { ...EASY_SEARCH_META, ...M365_BUSINESS_META };

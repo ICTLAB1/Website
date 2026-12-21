@@ -72,6 +72,21 @@ export function M365ComparisonTable({ rows }: { rows: Map<string, PlanRow> }) {
 export function M365Extras() {
   return (
     <>
+      <section aria-labelledby="business-vs-enterprise" className="mt-16 max-w-3xl">
+        <h2 id="business-vs-enterprise" className="text-[1.7rem] font-bold text-graphite-900">
+          Microsoft 365 Business or Enterprise?
+        </h2>
+        <p className="mt-3 text-[17px] leading-relaxed text-ink-700">
+          The Business plans on this page are for organisations of up to 300 users. The Enterprise plans, such as E3 and E5, have no seat
+          limit and add the identity, security and compliance tools that larger organisations use. If you will pass 300 users, or regulation
+          calls for those tools, compare our{" "}
+          <Link href="/microsoft-365-enterprise-plans-and-pricing" className="text-accent-700 underline underline-offset-2">
+            Microsoft 365 enterprise plans and pricing
+          </Link>
+          .
+        </p>
+      </section>
+
       <section aria-labelledby="office-2024" className="mt-16 max-w-3xl">
         <h2 id="office-2024" className="text-[1.7rem] font-bold text-graphite-900">
           Microsoft 365 or Office 2024 (one-time purchase)?
