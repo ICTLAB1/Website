@@ -32,20 +32,30 @@ export function QuickFacts({
   variants,
   deliveryNotes,
   supportNotes,
+  publisherFacts,
 }: {
   name: string;
   variants: Variant[];
   deliveryNotes: string | null;
   supportNotes: string | null;
+  /** Rows read from the publisher's own page (see `content/product-facts`), shown first. */
+  publisherFacts?: Array<[string, string]>;
 }) {
   const licences = [...new Set(variants.map((variant) => LICENCE_LABEL[variant.licenceType]).filter(Boolean))];
   const terms = [...new Set(variants.map((variant) => formatTerm(variant.termMonths)))];
-  const rows: Array<[string, string]> = [
-    ["Licence type", licences.length > 0 ? licences.join(", ") : "Confirmed on your quotation"],
-    ["Billing", terms.length > 0 ? `${terms.join(" / ")} term, invoiced with GST` : "Invoiced with GST"],
-    ["Delivery", firstSentence(deliveryNotes, "Delivery timeline confirmed on your quotation.")],
-    ["Support", firstSentence(supportNotes, "Procurement support is included; deployment and managed support are available separately.")],
-  ];
+  /*
+   * A row appears only where the record or the publisher says something. "Confirmed on your quotation" and
+   * "Procurement support is included" said nothing about the product, so they are gone: a row is left out
+   * rather than filled with filler.
+   */
+  const rows: Array<[string, string]> = [...(publisherFacts ?? [])];
+  if (licences.length > 0) rows.push(["Licence type", licences.join(", ")]);
+  if (terms.length > 0) rows.push(["Billing", `${terms.join(" / ")} term, invoiced with GST`]);
+  const delivery = firstSentence(deliveryNotes, "");
+  if (delivery) rows.push(["Delivery", delivery]);
+  const support = firstSentence(supportNotes, "");
+  if (support) rows.push(["Support", support]);
+  if (rows.length === 0) return null;
   return (
     <section aria-labelledby="quick-facts" className="mt-6 max-w-2xl rounded-(--radius-lg) border border-line bg-white p-5">
       <h2 id="quick-facts" className="text-[1.1rem] font-semibold text-graphite-900">
@@ -64,24 +74,21 @@ export function QuickFacts({
 }
 
 /**
- * A 40–60 word direct answer for a product that has no written answer of its own: what it is,
- * and either its catalogue price or an invitation to ask for today's price. It never states a
- * figure it was not given.
+ * "What is <product>?": three or four sentences of product facts from the publisher's own page. A product with
+ * no such facts gets no box at all: repeating the quick answer's opening line under another heading added nothing.
  */
-export function DirectAnswer({ name, shortDescription, priceLine }: { name: string; shortDescription: string; priceLine: string | null }) {
-  const lead = shortDescription.trim().replace(/\.?$/, ".");
-  const price = priceLine ?? `For today's price on ${name}, request a quote and we will reply with a written quotation.`;
-  const close = "TechZoid supplies it with a GST invoice and procurement support.";
-  const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
-  let text = `${lead} ${price} ${close}`;
-  if (words(text) > 60) text = `${lead} ${price}`;
-  if (words(text) > 60) text = text.split(/\s+/).slice(0, 60).join(" ").replace(/[,;:]?$/, ".");
+export function DirectAnswer({ name, paragraphs }: { name: string; paragraphs: string[] }) {
+  if (paragraphs.length === 0) return null;
   return (
     <section aria-labelledby="direct-answer" className="mt-6 max-w-2xl rounded-(--radius-lg) border border-line bg-surface-muted p-5">
       <h2 id="direct-answer" className="text-[1.1rem] font-semibold text-graphite-900">
         What is {name}?
       </h2>
-      <p className="mt-2 text-[17.5px] leading-relaxed text-graphite-900">{text}</p>
+      {paragraphs.map((text) => (
+        <p key={text} className="mt-2 text-[17.5px] leading-relaxed text-graphite-900">
+          {text}
+        </p>
+      ))}
     </section>
   );
 }

@@ -43,6 +43,7 @@ import { composeSnippet, credentialFor, priceLabel, priceTitle, priceSnippet } f
 import { hreflangFor } from "@/lib/hreflang";
 import { brandHubPath } from "@/lib/brand-hubs";
 import { ConsumerPlanSections } from "@/components/catalogue/consumer-plan-sections";
+import { PRODUCT_FACTS } from "@/lib/content/product-facts";
 import { DirectAnswer, QuickFacts } from "@/components/catalogue/quick-facts";
 import { LastUpdated, ProductPriceAnswer, VariantPriceTable } from "@/components/catalogue/price-answer";
 import { answerFor } from "@/lib/content/answers";
@@ -332,7 +333,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const schemaAvailability = schemaAvailabilityFor(product, hardware);
   // Every product page opens with a short answer: the written one where there is one, else this one.
   const generatedAnswer = answerFor(`/products/${product.slug}`) ? null : (
-    <ProductQuickAnswer product={{ ...product, brandName: product.brand.name, categorySlug: product.category.slug }} />
+    <ProductQuickAnswer product={{ ...product, brandName: product.brand.name, categorySlug: product.category.slug, categoryName: product.category.name }} />
   );
 
   // Business Basic and Business Standard show the three Business plans side by side, priced from the catalogue.
@@ -742,7 +743,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
           {/* Quote-only products with no written answer still get a plain direct answer, with no figure in it. */}
           {!guide && !hardware && !hasRealPrice && !answerFor(`/products/${product.slug}`) ? (
-            <DirectAnswer name={product.name} shortDescription={product.shortDescription} priceLine={null} />
+            <DirectAnswer name={product.name} paragraphs={PRODUCT_FACTS[product.slug]?.whatIs ?? []} />
           ) : null}
 
           {!hardware ? (
@@ -751,6 +752,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               variants={product.variants}
               deliveryNotes={product.deliveryNotes}
               supportNotes={product.supportNotes}
+              publisherFacts={PRODUCT_FACTS[product.slug]?.facts}
             />
           ) : null}
 

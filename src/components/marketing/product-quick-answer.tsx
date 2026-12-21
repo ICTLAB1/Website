@@ -1,3 +1,4 @@
+import { PRODUCT_FACTS } from "@/lib/content/product-facts";
 import { isQuoteOnly } from "@/lib/catalogue/quote-only";
 import { effectivePriceMinor, formatMoney } from "@/lib/money";
 import { isAnnualPerUser } from "@/lib/price-display";
@@ -50,12 +51,26 @@ const WHO_SUITS_BY_PRODUCT: Record<string, string> = {
 
 const FALLBACK_WHO = "It suits businesses that buy through an authorised channel with a GST invoice.";
 
+/**
+ * "X is Fortinet's range for web application firewall" reads badly; the same fact reads as
+ * "X is Fortinet's web application firewall (WAF) range". The acronym comes from the category's own name.
+ */
+export function tidyRangeSentence(sentence: string, categoryName?: string | null): string {
+  const match = sentence.match(/^(.+? is (?:part of )?[^']+?'s) range for (.+?)\.?$/);
+  if (!match) return sentence;
+  let subject = match[2]!;
+  const acronym = categoryName?.match(/^(.*?)\s*\(([A-Z0-9]{2,6})\)$/);
+  if (acronym && acronym[1]!.toLowerCase() === subject.toLowerCase()) subject = `${subject} (${acronym[2]})`;
+  return `${match[1]} ${subject} range.`;
+}
+
 type Input = {
   slug: string;
   name: string;
   brandName: string;
   shortDescription: string;
   categorySlug: string;
+  categoryName?: string | null;
   variants: { listPriceMinor: number; salePriceMinor: number | null; gstRatePercent: number; termMonths: number | null; seats: number; name: string }[];
 } & Parameters<typeof isQuoteOnly>[0];
 
@@ -65,7 +80,8 @@ export function productQuickAnswer(product: Input): string {
   const what = desc.toLowerCase().startsWith(product.name.toLowerCase().slice(0, 12)) || desc.toLowerCase().startsWith(product.brandName.toLowerCase())
     ? desc
     : `${product.name}: ${desc}`;
-  const sentence1 = /[.!?]$/.test(what) ? what : `${what}.`;
+  const sentence1 = tidyRangeSentence(/[.!?]$/.test(what) ? what : `${what}.`, product.categoryName);
+  const facts = PRODUCT_FACTS[product.slug];
 
   const best = isQuoteOnly(product)
     ? undefined
@@ -77,7 +93,7 @@ export function productQuickAnswer(product: Input): string {
     ? `Price in India: from ${formatMoney(best.price)}${isAnnualPerUser(best.variant) ? " /user/year" : ""} + ${best.variant.gstRatePercent}% GST, invoiced with GST.`
     : "Price: quote on request, invoiced with GST.";
 
-  return [sentence1, WHO_SUITS_BY_PRODUCT[product.slug] ?? WHO_SUITS[product.categorySlug] ?? FALLBACK_WHO, price].join(" ");
+  return [facts ? facts.quickAnswer : sentence1, facts ? "" : (WHO_SUITS_BY_PRODUCT[product.slug] ?? WHO_SUITS[product.categorySlug] ?? FALLBACK_WHO), price].filter(Boolean).join(" ");
 }
 
 /** The quick answer block, in the same form as the hand-written ones, for a product page that has none. */
