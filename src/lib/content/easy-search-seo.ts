@@ -29,9 +29,6 @@ const priced = (lead: (price: string) => string) => (credential: string | null, 
 
 export const EASY_SEARCH_META: Record<string, EasySearchMeta> = {
   // Prompt 27, E3: product pages that own a search phrase. The stored price still appears on the page.
-  "adobe-creative-cloud-all-apps-teams": {
-    title: "Creative Cloud All Apps Subscription | TechZoid",
-  },
   "onedrive-for-business-plan-1": {
     title: "Microsoft OneDrive for Business Storage | TechZoid",
     description: (credential) =>
@@ -179,5 +176,17 @@ export const M365_BUSINESS_META: Record<string, EasySearchMeta> = {
   },
 };
 
+/**
+ * Prompt 29, G1: the Creative Cloud page owns the Adobe Creative Cloud buying searches. The snippet leads with the
+ * catalogue price, so the figure on the page and the one in the search result are the same.
+ */
+export const ADOBE_CC_META: Record<string, EasySearchMeta> = {
+  "adobe-creative-cloud-all-apps-teams": {
+    title: "Adobe Creative Cloud Price in India | TechZoid",
+    h1: "Adobe Creative Cloud subscription price in India",
+    description: priced((price) => `Adobe Creative Cloud price in India: ${price}. All-apps plan for teams.`),
+  },
+};
+
 /** Every page whose search result is written here, whether or not the snippet carries a price. */
-export const SEARCH_META: Record<string, EasySearchMeta> = { ...EASY_SEARCH_META, ...M365_BUSINESS_META };
+export const SEARCH_META: Record<string, EasySearchMeta> = { ...EASY_SEARCH_META, ...M365_BUSINESS_META, ...ADOBE_CC_META };

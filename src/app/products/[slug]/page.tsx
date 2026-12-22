@@ -47,6 +47,7 @@ import { PRODUCT_FACTS, PRODUCT_POINTERS } from "@/lib/content/product-facts";
 import { DirectAnswer, QuickFacts } from "@/components/catalogue/quick-facts";
 import { LastUpdated, ProductPriceAnswer, VariantPriceTable } from "@/components/catalogue/price-answer";
 import { answerFor } from "@/lib/content/answers";
+import { ADOBE_CC_FAQS } from "@/lib/content/adobe-cc-seo";
 import { M365_BUSINESS_FAQS } from "@/lib/content/m365-business-seo";
 import { resolvePriceTokens } from "@/lib/price-tokens";
 import { categoryPageFor, GUIDES_UPDATED, PRODUCT_GUIDES } from "@/lib/content/guides";
@@ -357,7 +358,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
    */
   const ownBase = product.faqs.length > 0 ? product.faqs : product.brand.faqs;
   // Prompt 28: the Microsoft 365 Business pages carry extra questions, from Microsoft's own pages, ahead of their own.
-  const m365Extra = M365_BUSINESS_FAQS[product.slug] ?? [];
+  const m365Extra = M365_BUSINESS_FAQS[product.slug] ?? ADOBE_CC_FAQS[product.slug] ?? [];
   const baseFaqs =
     m365Extra.length > 0
       ? [...m365Extra, ...ownBase.filter((faq) => !m365Extra.some((extra) => extra.question.trim().toLowerCase() === faq.question.trim().toLowerCase()))]
