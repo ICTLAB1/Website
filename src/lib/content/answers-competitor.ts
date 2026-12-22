@@ -1,4 +1,5 @@
 import type { Answer } from "./answers";
+import { ADOBE_CC_ANSWERS } from "./adobe-cc-seo";
 import { M365_BASIC_ANSWER, M365_BUSINESS_ANSWERS } from "./m365-business-seo";
 
 /** Answer boxes added for prompt 15 (searches competitors win). Same rules as answers.ts. */
@@ -14,7 +15,6 @@ export const COMPETITOR_ANSWERS: Record<string, Answer> = {
   "/business-email": { brand: "multi", answer: "Business email hosting gives each employee a mailbox on the company domain, run by a provider that handles servers, spam filtering and backups. In India the main choices are Microsoft 365, Google Workspace and Zoho Mail. TechZoid compares them, quotes per mailbox and issues a GST invoice.", qas: [] },
   "/business-laptops": { brand: "multi", answer: "A business laptop is built for managed office use, with serviceable parts, optional onsite warranty and a standard company software image. TechZoid lists HP notebooks, and quotes Lenovo and Acer on request. Laptops are priced to configuration and quantity on a written quotation with a GST invoice.", qas: [] },
   "/firewall-security": { brand: "multi", answer: "A business firewall controls what enters and leaves an office network, and links branches and remote users securely. TechZoid quotes firewall hardware from Fortinet, Sophos, SonicWall and Cisco, with licences and support terms priced to your setup. A written quotation fixes the price, with a GST invoice.", qas: [] },
-  "/products/adobe-creative-cloud-all-apps-teams": { brand: "adobe", answer: "Adobe Creative Cloud All Apps for Teams gives a named user Adobe's creative applications, including Photoshop, Illustrator, InDesign and Premiere Pro. Administrators can reassign seats. TechZoid is {reseller}, with a GST invoice.", qas: [] },
   "/products/adobe-illustrator-teams": { brand: "adobe", answer: "Adobe Illustrator is vector design software for logos, icons, packaging and print artwork. TechZoid quotes it with a GST invoice. TechZoid is {reseller}.", qas: [] },
   "/products/adobe-lightroom-teams": { brand: "adobe", answer: "Adobe Lightroom is photo editing and organising software. TechZoid quotes it with a written quotation and a GST invoice. TechZoid is {reseller}.", qas: [] },
   "/products/adobe-premiere-pro-teams": { brand: "adobe", answer: "Adobe Premiere Pro is professional video editing software for films, corporate video and social content. It is sold to teams as an annual named-user subscription, with the price excluding GST on this page. TechZoid quotes it with a written quotation and a GST invoice. TechZoid is {reseller}.", qas: [] },
@@ -54,5 +54,6 @@ export const COMPETITOR_ANSWERS: Record<string, Answer> = {
   "/antivirus-endpoint-security": { brand: "multi", answer: "Business antivirus and endpoint security protects computers and servers and is managed from a central console. TechZoid quotes Seqrite, Kaspersky and Sophos by device count and term, with a GST invoice. Antivirus blocks known threats, while EDR also detects and responds to suspicious behaviour.", qas: [] },
   "/backup-software": { brand: "multi", answer: "Backup software copies servers, workstations and cloud data to a second place so you can restore after loss or ransomware. TechZoid quotes Acronis backup and advises on Microsoft 365 backup, priced by what is protected. A written quotation fixes the price, with a GST invoice.", qas: [] },
   "/email-security": { brand: "multi", answer: "Email security protects mailboxes against phishing, spam, spoofing and malicious attachments. TechZoid quotes Fortinet FortiMail and Microsoft Defender for Office 365 per mailbox and term, with a GST invoice. Set up SPF, DKIM and DMARC for your domain whichever product you choose.", qas: [] },
+  ...Object.fromEntries(Object.entries(ADOBE_CC_ANSWERS).map(([path, answer]) => [path, { brand: "adobe" as const, answer, qas: [] }])),
   ...Object.fromEntries(Object.entries(M365_BUSINESS_ANSWERS).map(([path, answer]) => [path, { brand: "multi" as const, answer, qas: [] }])),
 };
