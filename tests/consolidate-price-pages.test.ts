@@ -53,7 +53,9 @@ describe("the six price-search product pages", () => {
     expect(guide.seoTitle!.length).toBeLessThanOrEqual(60);
     expect(guide.ownFaqsOnly).toBe(true);
     if (["autocad", "autocad-lt", "revit", "microsoft-365-business-standard"].includes(slug)) {
-      expect(guide.faqs).toHaveLength(6);
+      // Prompt 29 part H1 added three buying questions (online or Mac, the toolsets, students) to AutoCAD.
+      if (slug === "autocad") expect(guide.faqs).toHaveLength(9);
+      else expect(guide.faqs).toHaveLength(6);
       expect(guide.faqs.map((faq) => faq.question)).toContain("Can I pay monthly?");
       expect(guide.faqs.map((faq) => faq.question.toLowerCase()).some((q) => q.includes("gst invoice"))).toBe(true);
     }
@@ -84,5 +86,25 @@ describe("the six price-search product pages", () => {
       const values = PRICE_PAGES.map((slug) => PRODUCT_GUIDES[slug]![key]);
       expect(new Set(values).size).toBe(values.length);
     }
+  });
+});
+
+describe("AutoCAD buying section (Prompt 29, part H1)", () => {
+  const guide = PRODUCT_GUIDES["autocad"]!;
+
+  it("explains the three buying steps in the way TechZoid sells", () => {
+    expect(guide.howToBuy?.heading).toBe("How to buy AutoCAD from TechZoid");
+    const body = guide.howToBuy!.body;
+    expect(body).toMatch(/quotation/);
+    expect(body).toMatch(/GST invoice/);
+    expect(body).toMatch(/Autodesk account/);
+    expect(body).not.toMatch(/₹|\d,\d{3}/);
+  });
+
+  it("answers the online/Mac, toolset and student questions without a price", () => {
+    const questions = guide.faqs.map((faq) => faq.question);
+    expect(questions).toContain("Is AutoCAD available online or on Mac?");
+    expect(questions).toContain("Are AutoCAD Electrical, Mechanical, MEP, Map 3D and Plant 3D included?");
+    expect(questions.some((q) => /student/i.test(q))).toBe(true);
   });
 });

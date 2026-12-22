@@ -86,6 +86,18 @@
   {
    "question": "Do I get a GST invoice?",
    "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
+  },
+  {
+   "question": "Is AutoCAD available online or on Mac?",
+   "answer": "Yes to both. Autodesk says every AutoCAD subscription includes AutoCAD on the web and the AutoCAD mobile app, and that the subscription covers AutoCAD for Mac as well as Windows. So the same subscription lets you draw in a browser, on a phone or tablet, and on a Mac, as well as on a Windows desktop."
+  },
+  {
+   "question": "Are AutoCAD Electrical, Mechanical, MEP, Map 3D and Plant 3D included?",
+   "answer": "Yes. Autodesk's AutoCAD subscription includes seven specialised toolsets: Architecture, Mechanical, MEP, Electrical, Plant 3D, Map 3D and Raster Design. They come with the subscription at no extra charge, and you install the ones your team needs. If you only need 2D drawing, AutoCAD LT is the lighter product, which does not include the toolsets."
+  },
+  {
+   "question": "Is there an AutoCAD student version, and can students buy it from you?",
+   "answer": "Autodesk gives eligible students and educators free educational access to AutoCAD, for learning and not for commercial work. You get it from [Autodesk's education page](https://www.autodesk.com/education/edu-software/overview), not from us. TechZoid sells commercial AutoCAD licences to businesses."
   }
  ],
  "related": [
@@ -102,5 +114,9 @@
   "Link /bim-software assumed to exist as the BIM category page (category-bim-software.json); confirm the route.",
   "Hardware guidance for 3D work is general, not a stated Autodesk requirement."
  ],
- "ownFaqsOnly": true
+ "ownFaqsOnly": true,
+ "howToBuy": {
+  "heading": "How to buy AutoCAD from TechZoid",
+  "body": "You can buy AutoCAD software online from TechZoid, and it runs on a written quotation rather than a shopping cart. There are three steps.\n\n1. **Get a quotation.** Tell us how many people need AutoCAD and for how long, using the [enquiry form](/enquiry). We reply with a written quotation that fixes the figure.\n2. **Receive a GST invoice.** Once you accept, we raise a GST invoice for the order, and a registered business can usually claim the GST as input credit. Orders can be raised against your purchase order.\n3. **Get the licence assigned.** The subscription is assigned to the Autodesk account of the person who will use it, and we help with activation and with assigning or reassigning seats later."
+ }
 }

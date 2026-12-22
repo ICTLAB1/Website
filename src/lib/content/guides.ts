@@ -29,6 +29,8 @@ export type ProductGuide = {
   };
   /** The H2 above `licensing`; the Autodesk wording is the default. */
   licensingHeading?: string;
+  /** "How to buy" steps, shown just before the "Why buy" list. The body is Markdown. */
+  howToBuy?: { heading: string; body: string };
   /** The name used in the page title and H1 where it differs from `displayName`. */
   seoName?: string;
   /** A complete page title, used as written where the standard pattern would not give the title wanted. */

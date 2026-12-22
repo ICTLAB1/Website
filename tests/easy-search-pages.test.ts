@@ -27,7 +27,8 @@ describe("easy-search product pages (Prompt 26, part B)", () => {
     expect(guide.h1).toBeTruthy();
     expect(`${guide.intro}`).toMatch(/India/);
     expect(guide.faqs.length).toBeGreaterThan(0);
-    expect(guide.faqs.length).toBeLessThanOrEqual(6);
+    // AutoCAD carries three more since Prompt 29 part H1.
+    expect(guide.faqs.length).toBeLessThanOrEqual(slug === "autocad" ? 9 : 6);
   });
 
   it.each(Object.keys(EASY_SEARCH_META))("%s: title is under 60 characters, ends with | TechZoid and carries the heading phrase", (slug) => {
