@@ -117,7 +117,7 @@ export async function Header() {
               * this at least as much as one on a desktop.
               */}
             {currencySwitcherApplies(pathname) ? (
-              <div className="hidden sm:block">
+              <div>
                 <CurrencySwitcher current={display.currency} options={display.options} />
               </div>
             ) : null}
