@@ -1,3 +1,5 @@
+import { getDisplayCurrency } from "@/lib/display-currency";
+import { showInclusive, statesTaxSeparately } from "@/lib/price-display";
 import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import { BUY_BUTTON_LABEL } from "@/lib/checkout";
 import type { Metadata } from "next";
@@ -56,6 +58,8 @@ function Term({ row }: { row: PlanRow }) {
 }
 
 export default async function Microsoft365PriceListPage() {
+  const display = await getDisplayCurrency();
+  const inRupees = statesTaxSeparately(display);
   const rows = await loadPlanRows(SLUGS);
   const listed = SLUGS.map((slug) => rows.get(slug)).filter((row): row is PlanRow => Boolean(row));
   const updated = lastChange(listed);
@@ -94,8 +98,14 @@ export default async function Microsoft365PriceListPage() {
             <tr>
               <th scope="col" className="px-4 py-3">Plan</th>
               <th scope="col" className="px-4 py-3">Billing term</th>
-              <th scope="col" className="px-4 py-3">Price ex-GST</th>
-              <th scope="col" className="px-4 py-3">Price incl. GST</th>
+              {inRupees ? (
+                <>
+                  <th scope="col" className="px-4 py-3">Price ex-GST</th>
+                  <th scope="col" className="px-4 py-3">Price incl. GST</th>
+                </>
+              ) : (
+                <th scope="col" className="px-4 py-3">Price</th>
+              )}
               <th scope="col" className="px-4 py-3">Buy or quote</th>
             </tr>
           </thead>
@@ -110,8 +120,14 @@ export default async function Microsoft365PriceListPage() {
                 <td className="px-4 py-3 text-ink-700">
                   <Term row={row} />
                 </td>
-                <td className="px-4 py-3 text-ink-800">{row.priced ? formatMoney(row.exGstMinor) : "Get a quote"}</td>
-                <td className="px-4 py-3 text-ink-800">{row.priced ? formatMoney(row.inclGstMinor) : "Get a quote"}</td>
+                {inRupees ? (
+                  <>
+                    <td className="px-4 py-3 text-ink-800">{row.priced ? formatMoney(row.exGstMinor) : "Get a quote"}</td>
+                    <td className="px-4 py-3 text-ink-800">{row.priced ? formatMoney(row.inclGstMinor) : "Get a quote"}</td>
+                  </>
+                ) : (
+                  <td className="px-4 py-3 text-ink-800">{row.priced ? showInclusive(row.inclGstMinor, display) : "Get a quote"}</td>
+                )}
                 <td className="px-4 py-3">
                   {row.buyHref ? (
                     <Link

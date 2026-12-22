@@ -1,3 +1,5 @@
+import { getDisplayCurrency } from "@/lib/display-currency";
+import { showPrice, statesTaxSeparately } from "@/lib/price-display";
 import { RelatedGuides } from "@/components/marketing/related-guides";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,7 +10,7 @@ import { Table, TableWrap, Th } from "@/components/ui/table";
 import { prisma } from "@/lib/db";
 import { publicVariantWhere } from "@/lib/catalogue/audience";
 import { GUIDES_UPDATED } from "@/lib/content/guides";
-import { effectivePriceMinor, formatMoney } from "@/lib/money";
+import { effectivePriceMinor } from "@/lib/money";
 import { buildMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
@@ -33,6 +35,7 @@ export const metadata: Metadata = buildMetadata({
  * Nothing is typed here, so the list cannot go out of date.
  */
 export default async function PriceListPage() {
+  const display = await getDisplayCurrency();
   const products = await prisma.product.findMany({
     where: { status: "ACTIVE", deletedAt: null },
     orderBy: [{ brand: { name: "asc" } }, { name: "asc" }],
@@ -68,7 +71,10 @@ export default async function PriceListPage() {
       <header className="max-w-3xl">
         <h1 className="text-3xl leading-tight sm:text-[2.4rem]">Software price list for India</h1>
         <p className="mt-3 text-[17.5px] leading-relaxed text-ink-600">
-          Every product we supply, with its annual price per user in rupees, excluding 18% GST. Prices are indicative and
+          {statesTaxSeparately(display)
+            ? "Every product we supply, with its annual price per user in rupees, excluding 18% GST."
+            : "Every product we supply, with its annual price per user, converted from our rupee price list at the rate we publish."}{" "}
+          Prices are indicative and
           confirmed on a written quotation. Where a product has no listed price, ask for today&apos;s price. The{" "}
           <Link href="/cad-software" className="text-accent-700 underline underline-offset-2">
             CAD
@@ -130,7 +136,7 @@ export default async function PriceListPage() {
               <thead>
                 <tr>
                   <Th>Product</Th>
-                  <Th className="text-right">Price (excl. GST)</Th>
+                  <Th className="text-right">{statesTaxSeparately(display) ? "Price (excl. GST)" : "Price"}</Th>
                 </tr>
               </thead>
               <tbody>
@@ -148,7 +154,7 @@ export default async function PriceListPage() {
                         {prices.length > 0 ? (
                           <strong>
                             {prices.length > 1 && prices[0] !== prices[prices.length - 1] ? "from " : ""}
-                            {formatMoney(prices[0]!)}
+                            {showPrice(prices[0]!, product.variants[0]?.gstRatePercent ?? 18, display)}
                           </strong>
                         ) : (
                           <Link href={`/products/${product.slug}`}>Get today&apos;s price</Link>

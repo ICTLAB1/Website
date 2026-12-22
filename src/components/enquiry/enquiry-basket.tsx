@@ -22,6 +22,7 @@ import {
 import { CONVERSION_EVENTS } from "@/lib/analytics";
 import { pushConversion } from "@/lib/analytics-events";
 import { formatMoney, gstAmountMinor } from "@/lib/money";
+import { showInclusive, showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { postJson } from "@/lib/csrf-client";
 import { cn } from "@/lib/utils";
 
@@ -45,11 +46,15 @@ type FieldErrors = Record<string, string[]>;
 export function EnquiryBasket({
   prefill,
   preset,
+  display,
 }: {
   prefill: { contactName: string; contactEmail: string; companyName: string; phone: string };
   /** The product, SKU and quantity a visitor chose with "Get price & buy", resolved on the server. */
   preset?: { line: Omit<BasketLine, "quantity">; quantity: number } | null;
+  /** The visitor's reading currency. Absent means rupees. The enquiry itself is always sent to us in rupees. */
+  display?: PriceDisplay;
 }) {
+  const inRupees = statesTaxSeparately(display);
   const { lines, upsert, setQuantity, setNote, remove, clear, ready, totalQuantity } = useBasket();
   const router = useRouter();
 
@@ -271,7 +276,9 @@ export function EnquiryBasket({
                       <p className="text-[16.5px] font-semibold text-graphite-900">
                         {line.unitPriceMinor === null
                           ? "On quote"
-                          : formatMoney(line.unitPriceMinor * line.quantity, line.currency)}
+                          : inRupees
+                            ? formatMoney(line.unitPriceMinor * line.quantity, line.currency)
+                            : showPrice(line.unitPriceMinor * line.quantity, line.gstRatePercent ?? 18, display)}
                       </p>
                     </div>
 
@@ -469,12 +476,12 @@ export function EnquiryBasket({
               <dd className="font-medium tabular-nums text-graphite-900">{totalQuantity}</dd>
             </div>
             <div className="flex justify-between gap-3 border-t border-line pt-3">
-              <dt className="text-ink-500">Indicative subtotal</dt>
+              <dt className="text-ink-500">{inRupees ? "Indicative subtotal" : "Indicative total"}</dt>
               <dd className={cn("font-semibold text-graphite-900", hasQuoteOnly && "text-[15px]")}>
-                {indicativeTotal > 0 ? formatMoney(indicativeTotal) : "—"}
+                {indicativeTotal > 0 ? (inRupees ? formatMoney(indicativeTotal) : showInclusive(indicativeTotal + indicativeGst, display)) : "—"}
               </dd>
             </div>
-            {indicativeTotal > 0 ? (
+            {indicativeTotal > 0 && inRupees ? (
               <>
                 <div className="flex justify-between gap-3">
                   <dt className="text-ink-500">Indicative GST</dt>
@@ -491,7 +498,9 @@ export function EnquiryBasket({
             <p className="text-[13.5px] leading-relaxed text-ink-600">
               {hasQuoteOnly
                 ? "Some items in this enquiry are quoted against configuration, so no subtotal can be shown for them."
-                : "Indicative only: the subtotal is before GST, and the GST line is added for your reference."}{" "}
+                : inRupees
+                  ? "Indicative only: the subtotal is before GST, and the GST line is added for your reference."
+                  : "Indicative only: converted from our rupee price list at the rate we publish."}{" "}
               Final pricing is confirmed on the written quotation.
             </p>
           </div>

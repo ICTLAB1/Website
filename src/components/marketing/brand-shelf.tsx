@@ -1,3 +1,5 @@
+import { getDisplayCurrency } from "@/lib/display-currency";
+import { showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { buyHref } from "@/lib/checkout";
 import Link from "next/link";
 
@@ -136,7 +138,7 @@ function termLabel(months: number | null): string {
   return `for ${months} months`;
 }
 
-function toShelfProduct(product: ProductListItem, group: string): ShelfProduct {
+function toShelfProduct(product: ProductListItem, group: string, display: PriceDisplay): ShelfProduct {
   const quoteOnly = isQuoteOnly(product);
   const best = quoteOnly
     ? undefined
@@ -152,9 +154,10 @@ function toShelfProduct(product: ProductListItem, group: string): ShelfProduct {
     // The card shows three lines at most (about 150 characters), so the rest is not sent to the page twice.
     description: shortenAtWord(product.shortDescription, 170),
     group,
-    price: best ? formatMoney(best.price) : null,
+    price: best ? showPrice(best.price, best.variant.gstRatePercent, display) : null,
     term: best ? termLabel(best.variant.termMonths) : null,
-    gstIncl: best ? formatMoney(best.price + gstAmountMinor(best.price, best.variant.gstRatePercent)) : null,
+    gstIncl: best && statesTaxSeparately(display) ? formatMoney(best.price + gstAmountMinor(best.price, best.variant.gstRatePercent)) : null,
+    taxSeparate: statesTaxSeparately(display),
     buyHref: canBuy ? buyHref(best!.variant.sku) : null,
   };
 }
@@ -162,6 +165,7 @@ function toShelfProduct(product: ProductListItem, group: string): ShelfProduct {
 export async function BrandShelf({ slug }: { slug: string }) {
   const hub = BRANDS[slug];
   if (!hub) return null;
+  const display = await getDisplayCurrency();
   const rows = await load(hub.brand);
   if (rows.length === 0) return null;
 
@@ -169,7 +173,7 @@ export async function BrandShelf({ slug }: { slug: string }) {
   let items: ShelfProduct[];
   if (hub.brand === "microsoft") {
     groups = MS_GROUPS;
-    items = rows.map((row) => toShelfProduct(row, microsoftGroup(row)));
+    items = rows.map((row) => toShelfProduct(row, microsoftGroup(row), display));
   } else {
     const seen = new Map<string, ShelfGroup & { weight: number }>();
     for (const row of rows) {
@@ -178,7 +182,7 @@ export async function BrandShelf({ slug }: { slug: string }) {
       seen.set(row.category.slug, entry);
     }
     groups = [...seen.values()].sort((a, b) => b.weight - a.weight || a.name.localeCompare(b.name));
-    items = rows.map((row) => toShelfProduct(row, row.category.slug));
+    items = rows.map((row) => toShelfProduct(row, row.category.slug, display));
   }
   if (hub.only) {
     const keep = new Set(hub.only);

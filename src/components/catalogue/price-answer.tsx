@@ -1,7 +1,8 @@
 import { PriceSourceNote } from "@/components/marketing/page-upgrades";
 import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
 import { effectivePriceMinor, formatMoney, formatTerm, gstAmountMinor } from "@/lib/money";
-import { isAnnualPerUser, monthlyEquivalentMinor } from "@/lib/price-display";
+import { getDisplayCurrency } from "@/lib/display-currency";
+import { isAnnualPerUser, monthlyEquivalentMinor, showInclusive, showPrice, statesTaxSeparately } from "@/lib/price-display";
 
 type Variant = {
   name: string;
@@ -25,15 +26,21 @@ const priced = (variants: Variant[]) =>
  * Nothing is rendered for a product with no price: a page that says "price on request" has
  * no price to answer with.
  */
-export function ProductPriceAnswer({ name, shortDescription, variants, year }: { name: string; shortDescription: string; variants: Variant[]; year: number }) {
+export async function ProductPriceAnswer({ name, shortDescription, variants, year }: { name: string; shortDescription: string; variants: Variant[]; year: number }) {
   const rows = priced(variants);
   if (rows.length === 0) return null;
   const first = rows[0]!;
   const exGst = effectivePriceMinor(first.listPriceMinor, first.salePriceMinor);
   const incl = exGst + gstAmountMinor(exGst, first.gstRatePercent);
   const perUserYear = isAnnualPerUser(first);
+  const display = await getDisplayCurrency();
 
-  const price = perUserYear
+  // Outside rupees the figure is the whole amount, with no tax wording beside it (see lib/currency.ts).
+  const price = !statesTaxSeparately(display)
+    ? perUserYear
+      ? `${name} costs ${showPrice(exGst, first.gstRatePercent, display)} per user per year (about ${showInclusive(monthlyEquivalentMinor(incl), display)} a month).`
+      : `${name} starts at ${showPrice(exGst, first.gstRatePercent, display)}${first.termMonths ? ` for ${formatTerm(first.termMonths).toLowerCase()}` : ""}.`
+    : perUserYear
     ? `${name} costs ${formatMoney(exGst)} per user per year excluding GST (about ${formatMoney(monthlyEquivalentMinor(exGst))} a month), or ${formatMoney(incl)} including ${first.gstRatePercent}% GST.`
     : `${name} starts at ${formatMoney(exGst)}${first.termMonths ? ` for ${formatTerm(first.termMonths).toLowerCase()}` : ""} excluding GST, or ${formatMoney(incl)} including ${first.gstRatePercent}% GST.`;
   const included = shortDescription.trim().replace(/\.?$/, ".");
@@ -51,9 +58,11 @@ export function ProductPriceAnswer({ name, shortDescription, variants, year }: {
 }
 
 /** A real HTML table of every priced option: what it is, the term, the price before and after GST. */
-export function VariantPriceTable({ name, variants }: { name: string; variants: Variant[] }) {
+export async function VariantPriceTable({ name, variants }: { name: string; variants: Variant[] }) {
   const rows = priced(variants);
   if (rows.length === 0) return null;
+  const display = await getDisplayCurrency();
+  const inRupees = statesTaxSeparately(display);
   return (
     <section aria-labelledby="price-table" className="mt-6 max-w-2xl">
       <h2 id="price-table" className="text-[1.1rem] font-semibold text-graphite-900">
@@ -65,8 +74,14 @@ export function VariantPriceTable({ name, variants }: { name: string; variants: 
             <tr>
               <Th>Option</Th>
               <Th>Term</Th>
-              <Th className="text-right">Excl. GST</Th>
-              <Th className="text-right">Incl. GST</Th>
+              {inRupees ? (
+                <>
+                  <Th className="text-right">Excl. GST</Th>
+                  <Th className="text-right">Incl. GST</Th>
+                </>
+              ) : (
+                <Th className="text-right">Price</Th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -77,15 +92,21 @@ export function VariantPriceTable({ name, variants }: { name: string; variants: 
                 <Tr key={`${variant.name}-${variant.termMonths}`}>
                   <Td>{variant.name}</Td>
                   <Td>{formatTerm(variant.termMonths)}</Td>
-                  <Td className="text-right font-semibold text-graphite-900">{formatMoney(exGst)}</Td>
-                  <Td className="text-right">{formatMoney(incl)}</Td>
+                  {inRupees ? (
+                    <>
+                      <Td className="text-right font-semibold text-graphite-900">{formatMoney(exGst)}</Td>
+                      <Td className="text-right">{formatMoney(incl)}</Td>
+                    </>
+                  ) : (
+                    <Td className="text-right font-semibold text-graphite-900">{showPrice(exGst, variant.gstRatePercent, display)}</Td>
+                  )}
                 </Tr>
               );
             })}
           </tbody>
         </Table>
       </TableWrap>
-      <PriceSourceNote />
+      <PriceSourceNote display={display} />
     </section>
   );
 }

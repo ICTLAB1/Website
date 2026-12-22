@@ -1,3 +1,5 @@
+import { getDisplayCurrency } from "@/lib/display-currency";
+import { showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import { CustomerSay } from "@/components/reviews/customer-say";
 import { BUY_BUTTON_LABEL, buyHref } from "@/lib/checkout";
@@ -44,7 +46,8 @@ function termLabel(months: number | null): string {
   return `for ${months} months`;
 }
 
-function PlanCard({ product }: { product: Card }) {
+function PlanCard({ product, display }: { product: Card; display: PriceDisplay }) {
+  const inRupees = statesTaxSeparately(display);
   const quoteOnly = isQuoteOnly(product);
   const priced = product.variants
     .map((variant) => ({ variant, price: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) }))
@@ -53,7 +56,7 @@ function PlanCard({ product }: { product: Card }) {
   const best = quoteOnly ? undefined : priced[0];
   const gst = best ? gstAmountMinor(best.price, best.variant.gstRatePercent) : 0;
   const annualParts =
-    best && isAnnualPerUser(best.variant)
+    best && inRupees && isAnnualPerUser(best.variant)
       ? annualPriceParts(best.price, best.variant.currency, seatUnit(product.brand.slug))
       : null;
   const canBuy =
@@ -70,20 +73,20 @@ function PlanCard({ product }: { product: Card }) {
       <div className="mt-4 border-t border-line pt-4">
         {best ? (
           <>
-            {isAnnualPerUser(best.variant) ? (
+            {inRupees && isAnnualPerUser(best.variant) ? (
               <p>
                 <span className="text-[1.9rem] font-bold text-graphite-900">{annualParts!.amount}</span>
                 <span className="ml-1.5 text-[16px] text-ink-700">{annualParts!.rest}</span>
               </p>
             ) : (
               <p>
-                <span className="text-[1.9rem] font-bold text-graphite-900">{formatMoney(best.price)}</span>
+                <span className="text-[1.9rem] font-bold text-graphite-900">{showPrice(best.price, best.variant.gstRatePercent, display)}</span>
                 <span className="ml-1.5 text-[16px] text-ink-700">per user {termLabel(best.variant.termMonths)}</span>
               </p>
             )}
             <p className="mt-1 text-[16px]">
               <ApproxPriceMarker />
-              <span className="text-ink-700"> · {formatMoney(best.price + gst)} incl. {best.variant.gstRatePercent}% GST</span>
+              {inRupees ? <span className="text-ink-700"> · {formatMoney(best.price + gst)} incl. {best.variant.gstRatePercent}% GST</span> : null}
             </p>
           </>
         ) : (
@@ -126,6 +129,7 @@ function PlanCard({ product }: { product: Card }) {
 }
 
 export async function PlansPricingPage({ page }: { page: PlansPage }) {
+  const display = await getDisplayCurrency();
   const config = await getSiteConfig();
   const slugs = page.groups.flatMap((group) => group.slugs);
   const rows = await prisma.product.findMany({
@@ -190,7 +194,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
             <p className="mt-1 max-w-3xl text-[16.5px] text-ink-600">{group.blurb}</p>
             <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {cards.map((product) => (
-                <PlanCard key={product.slug} product={product} />
+                <PlanCard key={product.slug} product={product} display={display} />
               ))}
             </ul>
             <PriceDisclaimer />
@@ -211,7 +215,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
           ))}
         </dl>
         <p className="mt-4 text-[16px] text-ink-600">
-          Prices are indicative, exclude GST, and are confirmed on a written quotation that takes account of your quantity and
+          Prices are indicative{statesTaxSeparately(display) ? ", exclude GST," : ""} and are confirmed on a written quotation that takes account of your quantity and
           licensing programme.
         </p>
       </section>
