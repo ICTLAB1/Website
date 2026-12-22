@@ -185,6 +185,8 @@ export const legacyRedirects: LegacyRedirect[] = [
 ];
 
 const nextConfig: NextConfig = {
+  // Reads its address database from its own folder at run time, so it is loaded from node_modules rather than bundled.
+  serverExternalPackages: ["geoip-country"],
   reactStrictMode: true,
 
   // Never ship source maps of server code, and do not advertise the framework.
