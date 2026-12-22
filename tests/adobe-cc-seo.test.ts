@@ -26,10 +26,14 @@ describe("Adobe Creative Cloud search copy (Prompt 29, G1)", () => {
     expect(text).toContain("adobe.com/in/creativecloud/buy/students.html");
   });
 
-  it("answers the five buyer questions, and does not claim the All Apps rename Adobe's pages do not state", () => {
+  it("answers the buyer questions, and states the rename from Adobe's help page", () => {
     const questions = ADOBE_CC_FAQS[SLUG]!.map((faq) => faq.question).join(" | ");
-    for (const q of ["Individuals vs teams", "free trial", "download and install", "student or teacher", "cost"]) expect(questions).toContain(q);
-    expect(JSON.stringify(ADOBE_CC_FAQS)).not.toMatch(/formerly (called )?All Apps/i);
+    for (const q of ["Individuals vs teams", "free trial", "download and install", "student or teacher", "cost", "All Apps vs Creative Cloud Pro"]) expect(questions).toContain(q);
+    const text = JSON.stringify([ADOBE_CC_FAQS, ADOBE_CC_ANSWERS]);
+    expect(text).toContain("new name for Creative Cloud All Apps for teams");
+    expect(text).toContain("formerly All Apps Pro Edition");
+    expect(text).toContain("helpx.adobe.com/creative-cloud/policy-pricing/changes-to-teams-plan.html");
+    expect(text).not.toContain("confirm the exact current plan name");
   });
 
   it("the opening answer is registered and has no price", () => {
