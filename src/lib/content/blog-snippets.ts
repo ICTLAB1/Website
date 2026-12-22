@@ -131,4 +131,6 @@ export const BLOG_META_TITLES: Record<string, string> = {
   "microsoft-365-vs-office-365-what-changed": "Microsoft 365 vs Office 365: What Changed | TechZoid",
   "copilot-for-microsoft-365-vs-copilot-pro": "Copilot for Microsoft 365 vs Copilot Pro | TechZoid",
   "microsoft-new-commerce-nce-microsoft-365-renewal": "Microsoft NCE: Your Microsoft 365 Renewal | TechZoid",
+  // Prompt 29, G3.
+  "adobe-firefly-for-business-india-creative-cloud": "Adobe Firefly for Business in India | TechZoid",
 };

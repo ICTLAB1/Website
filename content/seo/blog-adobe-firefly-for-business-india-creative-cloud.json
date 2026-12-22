@@ -1,0 +1,40 @@
+{
+  "title": "Adobe Firefly for Business in India: What's Included in Creative Cloud",
+  "excerpt": "Which Adobe plans include Firefly, how many generative credits each plan carries, and what Adobe says about commercial use, read from Adobe's own pages.",
+  "category": "Adobe",
+  "tags": [
+    "Adobe Firefly",
+    "Generative Fill",
+    "Adobe AI",
+    "Creative Cloud",
+    "generative credits"
+  ],
+  "readMinutes": 5,
+  "body": "Adobe Firefly is Adobe's generative AI. Adobe describes it as \"an all-in-one, AI-powered studio for complete production of video, audio, and images\". For a business the useful questions are narrower: which of our Adobe plans already include Firefly, how many generative credits does each plan carry, and what does Adobe say about using the results commercially? This guide answers those from Adobe's own Firefly and Creative Cloud pages, read on 22 December 2026, and tells you where to check the details that change.\n\n## What Firefly is, in plain words\n\nFirefly is what sits behind Adobe's AI features. Inside Photoshop it powers tools such as Generative Fill, which Adobe's pages list alongside Generative Expand and Prompt to Edit. On its own Firefly site it makes images, video and audio from a written description. You do not need a separate designer's workflow for it: the same Adobe account that signs in to the apps signs in to Firefly.\n\n## Is Firefly included in Creative Cloud?\n\nIn part, and it depends on the plan. Adobe's India page for Creative Cloud for teams describes Creative Cloud Pro for teams as the apps plus Adobe Firefly creative AI, and lists Firefly generative AI among what the Pro Plus plan includes. The same page says Photoshop for teams includes Adobe Express and Adobe Firefly generative AI features. So a team that already buys [Creative Cloud for teams](/adobe-creative-cloud) gets Firefly features with the plan, and a team that only buys a single app should check what that app includes.\n\nAdobe's Firefly plans page also sells Firefly separately, which is the route for a team that wants the generative tools without a full Creative Cloud seat. Our catalogue carries the [Firefly plans](/adobe-firefly) as Pro, Pro Plus and Premium.\n\n## Generative credits, by plan\n\nFirefly work is metered in generative credits. As listed on Adobe's Firefly plans page when we read it, the individual plans carry 2,000 (Standard), 4,000 (Pro) and 10,000 (Pro Plus) credits a month, and the team plans carry 4,000 (Pro for teams), 10,000 (Pro Plus for teams) and 50,000 (Premium for teams). Adobe also says its paid plans give unlimited generations with select Firefly image models for AI features such as Generative Fill, so the credits matter most for video and for the heavier generation work.\n\nCredit allowances and what each credit buys are Adobe's to change, so treat these numbers as a snapshot and confirm them on Adobe's page before you size a purchase. The practical way to choose is to ask how much video and bulk generation your team will do. A team that mostly uses Generative Fill in Photoshop sits comfortably on the lower allowances; a team producing video every week needs to look at the higher ones.\n\n## Commercial use: what Adobe says\n\nAdobe describes its own Firefly models as \"commercially safe\" and says they are never trained on your data. Adobe's page also lets you choose models from other companies inside Firefly. The \"commercially safe\" wording is Adobe's claim about the Firefly models, so it should not be read as covering every partner model you might choose. For a business with a legal team, read Adobe's current terms for the exact position rather than relying on a summary, including this one.\n\n## Adobe Express comes with some plans too\n\nAdobe's pages list [Adobe Express](/adobe-express) as part of some plans: Adobe's Express pricing page shows an Express Premium plan in its Creative Cloud Pro card, and the India teams page says Photoshop for teams includes it. If your marketing staff make social posts and flyers rather than finished design work, check whether the plan you already hold covers them before buying more seats.\n\n## How to buy Firefly and Creative Cloud in India\n\nTechZoid is an Adobe Certified Reseller. We quote Creative Cloud for teams and the Firefly plans per named user with a GST invoice, and an administrator assigns the seats in Adobe's Admin Console. Tell us how many people will use the generative tools and whether video is involved, and we will quote the combination. Start with [Creative Cloud for teams](/products/adobe-creative-cloud-all-apps-teams), [Photoshop for teams](/products/adobe-photoshop-teams) or [Firefly Pro](/products/adobe-firefly-pro), or send the requirement through the [enquiry form](/enquiry).\n",
+  "faqs": [
+    {
+      "question": "Is Adobe Firefly included in Adobe Creative Cloud?",
+      "answer": "Partly, and it depends on the plan. Adobe's India page for Creative Cloud for teams describes Creative Cloud Pro for teams as the apps plus Adobe Firefly creative AI, and says Photoshop for teams includes Adobe Firefly generative AI features. Firefly is also sold on its own. We confirm what a plan includes on your quotation."
+    },
+    {
+      "question": "What is Adobe Firefly generative fill?",
+      "answer": "Generative Fill is an AI tool in Photoshop, powered by Firefly, that adds or changes part of an image from a written prompt. Adobe lists it alongside Generative Expand and Prompt to Edit. Adobe's plans page says paid plans get unlimited generations with select Firefly image models for features like Generative Fill."
+    },
+    {
+      "question": "How many generative credits does Adobe Firefly give?",
+      "answer": "As listed on Adobe's Firefly plans page when we read it, individual plans carry 2,000, 4,000 and 10,000 monthly credits, and team plans carry 4,000 (Pro), 10,000 (Pro Plus) and 50,000 (Premium). Adobe can change these, so confirm on Adobe's page before you order."
+    },
+    {
+      "question": "Is Adobe Firefly safe for commercial use?",
+      "answer": "Adobe describes its Firefly models as commercially safe and never trained on your data. That is Adobe's own claim about its models, and Firefly also lets you choose models from other companies, so read Adobe's current terms for the exact position before you rely on it."
+    },
+    {
+      "question": "Can I buy Adobe Firefly for my company through TechZoid?",
+      "answer": "Yes. TechZoid is an Adobe Certified Reseller and quotes the Firefly plans and Creative Cloud for teams per named user with a GST invoice. Send your requirement through the enquiry form and we will recommend a plan."
+    }
+  ],
+  "needsVerification": [
+    "Firefly plan credits, Creative Cloud inclusion and the commercially-safe wording read from adobe.com Firefly plans/features/home pages and the India Creative Cloud for teams page, 22 December 2026."
+  ],
+  "slug": "adobe-firefly-for-business-india-creative-cloud"
+}
