@@ -207,7 +207,7 @@ export async function PriceComparisonBlock({
             of quoted products has no figure to qualify.
           */}
           {products.some((product) => !isQuoteOnly(product)) ? (
-            <PriceDisclaimer className="mt-4" />
+            <PriceDisclaimer className="mt-4" display={display} />
           ) : null}
         </>
       )}

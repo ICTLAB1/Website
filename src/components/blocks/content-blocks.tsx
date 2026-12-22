@@ -1070,7 +1070,7 @@ export async function PlansBlock({
         a grid that states none reads as a page whose prices failed to load.
       */}
       {products.some((product) => !isQuoteOnly(product)) ? (
-        <PriceDisclaimer />
+        <PriceDisclaimer display={display} />
       ) : null}
     </BlockSection>
   );
