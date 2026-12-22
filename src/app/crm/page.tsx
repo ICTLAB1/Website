@@ -201,10 +201,67 @@ const GALLERY: Array<{ caption: string; alt: string; mock: React.ReactNode }> = 
   { caption: "Mobile view", alt: "ZoidFlow CRM mobile view showing key numbers and sales trend", mock: <MobileMock /> },
 ];
 
-const PICTURES = [
-  { src: "/images/crm/zoidflow-sales-team-dashboard.webp", alt: "A sales executive using ZoidFlow CRM on a desktop in an Indian office", caption: "Sales and accounts teams" },
-  { src: "/images/crm/zoidflow-owner-reports.webp", alt: "A business owner reviewing ZoidFlow CRM reports on a monitor", caption: "Owners and managers" },
-  { src: "/images/crm/zoidflow-crm-on-laptop.webp", alt: "A team member working in ZoidFlow CRM on a laptop", caption: "Every team" },
+/* ---- "ZoidFlow in action — for every team": real photos with a floating UI chip ---- */
+
+const CHIP = "absolute right-3 top-3 rounded-xl bg-white p-2.5 text-[10px] leading-tight text-[#072B4E] shadow-[0_12px_26px_-12px_rgba(7,43,78,0.6)]";
+const chipTick = (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1f9d61" strokeWidth="2.6" aria-hidden="true"><path d="M5 12l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+
+function PipelineChip() {
+  const rows: Array<[string, string, number]> = [["New Lead", "#3f6fd8", 60], ["Qualified", "#7a5af5", 42], ["Proposal", "#f58220", 28], ["Won", "#1f9d61", 96]];
+  return (
+    <div className={`${CHIP} w-36`}>
+      <div className="mb-1.5 font-bold text-[#072B4E]">Deals Pipeline</div>
+      {rows.map(([label, color, w]) => (
+        <div key={label} className="mb-1 flex items-center gap-1.5">
+          <span className="w-12 text-[#5a6b80]">{label}</span>
+          <span className="h-1.5 flex-1 rounded" style={{ background: color, maxWidth: `${w}%` }} />
+        </div>
+      ))}
+    </div>
+  );
+}
+function InvoiceChip() {
+  return (
+    <div className={CHIP}>
+      <div className="mb-1 flex items-center gap-2 font-bold">Tax Invoice <span className="rounded bg-[#1f9d61]/15 px-1.5 py-0.5 text-[9px] font-bold text-[#1f9d61]">Paid</span></div>
+      <div className="text-[#5a6b80]">INV-1047</div>
+      <div className="text-base font-extrabold">₹1,24,000</div>
+    </div>
+  );
+}
+function OrderChip() {
+  return (
+    <div className={CHIP}>
+      <div className="mb-1 font-bold">Order #SO-328</div>
+      {["Confirmed", "Dispatched", "Delivered"].map((s) => (
+        <div key={s} className="flex items-center gap-1.5 text-[#2a3a4e]">{chipTick}{s}</div>
+      ))}
+    </div>
+  );
+}
+function ReportChip() {
+  return (
+    <div className={CHIP}>
+      <div className="mb-0.5 flex items-center justify-between gap-3 font-bold">Sales Report <span className="text-[9px] font-bold text-[#1f9d61]">▲ 32%</span></div>
+      <div className="text-base font-extrabold">₹18.4 L</div>
+      <div className="mt-1 flex h-6 items-end gap-0.5">
+        {[40, 58, 50, 72, 64, 92].map((h, i) => <span key={i} className="w-1.5 rounded-sm bg-[#7a5af5]" style={{ height: `${h}%` }} />)}
+      </div>
+    </div>
+  );
+}
+
+const ROLES: Array<{ src: string; alt: string; title: string; body: string; icon: React.ReactNode; chip: React.ReactNode }> = [
+  { src: "/images/crm/zoidflow-role-sales.webp", alt: "A sales executive tracking the ZoidFlow CRM deals pipeline on a laptop", title: "Sales Team", body: "Track leads, manage the pipeline and close deals faster.",
+    icon: <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="8" cy="9" r="2.6" /><circle cx="16" cy="9" r="2.6" /><path d="M3 19c0-2.8 2.2-4.2 5-4.2s5 1.4 5 4.2M13.5 15.1c2.4-.3 4.5 1 4.5 3.9" /></svg>, chip: <PipelineChip /> },
+  { src: "/images/crm/zoidflow-role-accounts.webp", alt: "An accounts team member raising a GST tax invoice in ZoidFlow CRM", title: "Accounts Team", body: "Create quotations, GST invoices and track payments.",
+    icon: <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.2" /><path d="M8 8h8M8 12h8M8 16h5" strokeLinecap="round" /></svg>, chip: <InvoiceChip /> },
+  { src: "/images/crm/zoidflow-role-ops.webp", alt: "An operations team member tracking a sales order and dispatch in ZoidFlow CRM", title: "Operations Team", body: "Manage orders, dispatch and renewals in one place.",
+    icon: <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z" /><path d="M3 7l9 5 9-5M12 12v10" /></svg>, chip: <OrderChip /> },
+  { src: "/images/crm/zoidflow-role-manager.webp", alt: "A business owner reviewing ZoidFlow CRM sales reports and revenue on a monitor", title: "Manager / Owner", body: "Get real-time reports, team performance and revenue insights.",
+    icon: <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M3 21h18" /><rect x="4" y="12" width="3.4" height="6" rx="1" /><rect x="10.3" y="8" width="3.4" height="10" rx="1" /><rect x="16.6" y="4" width="3.4" height="14" rx="1" /></svg>, chip: <ReportChip /> },
 ];
 
 export default async function CrmPage() {
@@ -258,8 +315,10 @@ export default async function CrmPage() {
 
       {/* Hero */}
       <section className={`${NAVY} relative isolate overflow-hidden text-white`}>
+        <div aria-hidden="true" className="absolute inset-0 -z-20" style={{ background: "radial-gradient(1100px 520px at 82% -8%, rgba(245,130,32,.34), transparent 60%), radial-gradient(900px 500px at 8% 18%, rgba(97,78,230,.30), transparent 62%), radial-gradient(700px 420px at 60% 115%, rgba(40,110,200,.26), transparent 70%)" }} />
+        <div aria-hidden="true" className="absolute inset-0 -z-20 opacity-50" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "46px 46px" }} />
         <div aria-hidden="true" className="absolute -right-40 -top-40 -z-10 size-[34rem] rounded-full bg-[#F58220]/25 blur-3xl" />
-        <div aria-hidden="true" className="absolute -bottom-52 -left-32 -z-10 size-[30rem] rounded-full bg-[#2a5fa0]/40 blur-3xl" />
+        <div aria-hidden="true" className="absolute -bottom-52 -left-32 -z-10 size-[30rem] rounded-full bg-[#7a5af5]/30 blur-3xl" />
         <div className="container-page">
           <div className="[&_*]:!text-white/80">
             <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "ZoidFlow CRM" }]} />
@@ -289,8 +348,9 @@ export default async function CrmPage() {
                 ))}
               </ul>
             </div>
-            <div className="mx-auto w-full max-w-xl">
-              <div className="rounded-t-2xl border-[10px] border-b-0 border-[#0e3a66] bg-[#0e3a66]">
+            <div className="relative mx-auto w-full max-w-xl">
+              <div aria-hidden="true" className="absolute -inset-6 -z-10 rounded-full opacity-80 blur-2xl" style={{ background: "radial-gradient(60% 55% at 70% 30%, rgba(245,130,32,.5), transparent 70%), radial-gradient(55% 55% at 20% 70%, rgba(122,90,245,.45), transparent 72%)" }} />
+              <div className="rounded-t-2xl border-[10px] border-b-0 border-[#0e3a66] bg-[#0e3a66] shadow-[0_30px_70px_-28px_rgba(0,0,0,0.75)]">
                 <DashboardMock />
               </div>
               <div className="mx-auto h-3 w-[108%] -translate-x-[4%] rounded-b-2xl bg-gradient-to-b from-[#9fb3cc] to-[#5d7694]" />
@@ -320,7 +380,7 @@ export default async function CrmPage() {
       {/* Gallery */}
       <section aria-labelledby="gallery" className="bg-white py-16">
         <div className="container-page">
-          <h2 id="gallery" className="text-center text-3xl font-extrabold sm:text-4xl">See ZoidFlow in action</h2>
+          <h2 id="gallery" className="text-center text-3xl font-extrabold sm:text-4xl">A closer look inside ZoidFlow</h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-[#072B4E]/75">Illustrative screens in ZoidFlow&rsquo;s colours, with sample data. Start the free trial to see the live product.</p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {GALLERY.map((g) => (
@@ -330,14 +390,34 @@ export default async function CrmPage() {
               </figure>
             ))}
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {PICTURES.map((p) => (
-              <figure key={p.src} className="overflow-hidden rounded-2xl shadow-[0_14px_40px_-20px_rgba(7,43,78,0.5)]">
-                <Image src={p.src} alt={p.alt} width={1280} height={720} loading="lazy" sizes="(min-width: 768px) 33vw, 100vw" className="h-auto w-full" />
-                <figcaption className="bg-[#072B4E] px-4 py-2.5 text-center text-sm font-semibold text-white">{p.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+        </div>
+      </section>
+
+      {/* ZoidFlow in action — for every team */}
+      <section aria-labelledby="teams" className="container-page py-16">
+        <h2 id="teams" className="text-center text-3xl font-extrabold sm:text-4xl">
+          <span className="text-[#072B4E]">Zoid<span className="text-[#F58220]">Flow</span></span> in action &mdash; for every team
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-[#072B4E]/75">
+          One platform your whole business works from &mdash; sales, accounts, operations and management.
+        </p>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {ROLES.map((r) => (
+            <figure key={r.title} className="group overflow-hidden rounded-2xl bg-white shadow-[0_12px_34px_-18px_rgba(7,43,78,0.45)] ring-1 ring-[#072B4E]/10 transition-transform duration-200 hover:-translate-y-1.5">
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <Image src={r.src} alt={r.alt} fill loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-transparent to-[#061a30]/30" />
+                <div aria-hidden="true">{r.chip}</div>
+              </div>
+              <figcaption className="p-4">
+                <h3 className="flex items-center gap-2.5 text-base font-bold">
+                  <span className="flex size-8 items-center justify-center rounded-lg bg-[#F58220]/12 text-[#F58220]" aria-hidden="true">{r.icon}</span>
+                  {r.title}
+                </h3>
+                <p className="mt-2 text-sm text-[#072B4E]/70">{r.body}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
