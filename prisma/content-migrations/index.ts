@@ -167,6 +167,7 @@ import { linkManagedItServices } from "./2026-11-link-managed-it-services";
 import { sophosAp6AndRetitles } from "./2026-12-sophos-ap6-and-retitles";
 import { prompt29AdobeProducts } from "./2026-12-prompt-29-adobe-products";
 import { crmPageNav } from "./2026-12-crm-page-nav";
+import { autodeskPricePlus25 } from "./2026-12-autodesk-price-plus-25";
 import { m365ComparisonPosts } from "./2026-12-m365-comparison-posts";
 
 /**
@@ -389,6 +390,7 @@ export const contentMigrations: ContentMigration[] = [
   m365ComparisonPosts,
   crmPageNav,
   prompt29AdobeProducts,
+  autodeskPricePlus25,
 ];
 
 export type { ContentMigration };
