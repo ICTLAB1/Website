@@ -15,14 +15,21 @@ import type { Faq } from "./guides";
  *   teachers", for qualified students and teachers only, eligibility checked at checkout; the desktop apps run on
  *   Mac and Windows).
  *
- * Not confirmed on Adobe's pages, so left out: that "Creative Cloud Pro" replaced the name "All Apps"; which
- * apps (InDesign, Animate, Fresco, Character Animator) the teams plan includes; Adobe's install help page.
+ * - The rename: Adobe's help page helpx.adobe.com/creative-cloud/policy-pricing/changes-to-teams-plan.html. The
+ *   product owner read it and supplied the wording below (Creative Cloud Pro for teams is the new name for
+ *   Creative Cloud All Apps for teams; Pro Plus for teams was formerly All Apps Pro Edition; existing customers
+ *   renew into Pro on the same SKU). That page cannot be opened from the build environment, so the owner's
+ *   reading is the source; re-check it against the page if Adobe changes the wording.
+ *
+ * Not confirmed on Adobe's pages, so left out: which apps (InDesign, Animate, Fresco, Character Animator) the
+ * teams plan includes; Adobe's install help page.
  *
  * No price is typed here: where an answer needs one it uses a `{{price:slug}}` token, read from the catalogue.
  */
 
 const SLUG = "adobe-creative-cloud-all-apps-teams";
 const PLANS = "https://www.adobe.com/in/creativecloud/business/teams/plans.html";
+const RENAME = "https://helpx.adobe.com/creative-cloud/policy-pricing/changes-to-teams-plan.html";
 const INDIVIDUAL = "https://www.adobe.com/in/creativecloud/plans.html";
 const TRIAL = "https://www.adobe.com/in/creativecloud/free-trial-download.html";
 const STUDENTS = "https://www.adobe.com/in/creativecloud/buy/students.html";
@@ -35,8 +42,8 @@ export const ADOBE_CC_FAQS: Record<string, Faq[]> = {
         "Creative Cloud All Apps for Teams is {{price:adobe-creative-cloud-all-apps-teams}} per user per year excluding GST, which is {{gst:adobe-creative-cloud-all-apps-teams}} including 18% GST. The figure is indicative and a written quotation fixes it, with a GST invoice.",
     },
     {
-      question: "Is Creative Cloud All Apps the same as Creative Cloud Pro?",
-      answer: `Adobe's India page for business plans (${PLANS}) now lists its full-apps teams plan as Creative Cloud Pro for teams. We list the licence under its catalogue name, Creative Cloud All Apps for Teams, and confirm the exact current plan name on your written quotation before you order.`,
+      question: "All Apps vs Creative Cloud Pro: what is the difference?",
+      answer: `There is no difference in the plan: Creative Cloud Pro for teams is Adobe's new name for Creative Cloud All Apps for teams. Adobe's [help page on the change](${RENAME}) also says Pro Plus for teams was formerly All Apps Pro Edition. Existing All Apps customers renew into Pro on the same SKU, so there is no need to redeploy seats. Our catalogue still lists the licence as Creative Cloud All Apps for Teams.`,
     },
     {
       question: "Individuals vs teams: which Adobe plan should a business buy?",
@@ -60,5 +67,5 @@ export const ADOBE_CC_FAQS: Record<string, Faq[]> = {
 /** The opening answer for the page. No price: the price is the catalogue's. */
 export const ADOBE_CC_ANSWERS: Record<string, string> = {
   [`/products/${SLUG}`]:
-    "Adobe Creative Cloud is Adobe's subscription for creative apps such as Photoshop, Illustrator and Premiere Pro. For a business, Adobe sells teams plans with an administrator who assigns and reclaims seats; Adobe's India page lists its full-apps teams plan as Creative Cloud Pro for teams. TechZoid quotes it per named user with a GST invoice. TechZoid is {reseller}.",
+    "Creative Cloud Pro for teams is Adobe's new name for Creative Cloud All Apps for teams (Pro Plus for teams was formerly All Apps Pro Edition), per Adobe's help page. It gives a named user Adobe's creative apps such as Photoshop, Illustrator and Premiere Pro, and an administrator assigns and reclaims seats. TechZoid quotes it per named user with a GST invoice. TechZoid is {reseller}.",
 };

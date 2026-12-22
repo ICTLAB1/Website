@@ -182,9 +182,9 @@ export const M365_BUSINESS_META: Record<string, EasySearchMeta> = {
  */
 export const ADOBE_CC_META: Record<string, EasySearchMeta> = {
   "adobe-creative-cloud-all-apps-teams": {
-    title: "Adobe Creative Cloud Price in India | TechZoid",
-    h1: "Adobe Creative Cloud subscription price in India",
-    description: priced((price) => `Adobe Creative Cloud price in India: ${price}. All-apps plan for teams.`),
+    title: "Adobe Creative Cloud Pro Price in India | TechZoid",
+    h1: "Adobe Creative Cloud Pro for teams (formerly All Apps): price in India",
+    description: priced((price) => `Adobe Creative Cloud Pro price in India: ${price}. Formerly All Apps for teams.`),
   },
 };
 
