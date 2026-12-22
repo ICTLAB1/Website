@@ -719,7 +719,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               <ProductGuideIntro guide={guide} />
               <ProductGuideWhatIs guide={guide} />
               <GuidePriceBlock variants={product.variants} productName={guide.displayName} display={await getDisplayCurrency()} />
-              {threePlanRows ? <M365ThreePlanTable rows={threePlanRows} current={product.slug} /> : null}
+              {threePlanRows ? <M365ThreePlanTable rows={threePlanRows} current={product.slug} display={await getDisplayCurrency()} /> : null}
             </>
           ) : (
             <>

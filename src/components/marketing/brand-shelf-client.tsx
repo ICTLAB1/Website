@@ -110,7 +110,7 @@ export function BrandShelfClient({
 
       <div className="mt-6 min-w-0 lg:mt-0">
       <p className="text-[16px] text-ink-600" aria-live="polite">
-        Showing {visible.length} of {products.length} products. Prices are per user unless stated, indicative and exclude GST.
+        Showing {visible.length} of {products.length} products. Prices are per user unless stated, indicative{products.every((product) => product.taxSeparate !== false) ? " and exclude GST" : ", and converted from our rupee price list"}.
       </p>
 
       {visible.length === 0 ? (

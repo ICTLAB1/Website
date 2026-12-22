@@ -1,3 +1,4 @@
+import { statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { cn } from "@/lib/utils";
 
 /** A small "i" in a circle. Inline SVG: this site loads no icon library. */
@@ -38,7 +39,11 @@ export const PRICE_DISCLAIMER_TEXT = `${PRICE_DISCLAIMER_LEAD} ${PRICE_DISCLAIME
 export const PRICE_DISCLAIMER_SHORT_BODY = "List prices excluding GST; your final price depends on licences and term.";
 export const PRICE_DISCLAIMER_SHORT_CTA = "Get a written quote.";
 
-export function PriceDisclaimer({ className, short = false }: { className?: string; short?: boolean }) {
+export function PriceDisclaimer({ className, short = false, display }: { className?: string; short?: boolean; display?: PriceDisplay }) {
+  // A converted figure is an all-in amount, so "excluding GST" would be false of it (see lib/currency.ts).
+  const converted = !statesTaxSeparately(display);
+  const body = short ? PRICE_DISCLAIMER_SHORT_BODY : PRICE_DISCLAIMER_BODY;
+  const text = converted ? body.replace("excluding GST", "converted from our rupee price list") : body;
   return (
     <p
       data-price-disclaimer
@@ -46,7 +51,7 @@ export function PriceDisclaimer({ className, short = false }: { className?: stri
     >
       <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-700" />
       <span>
-        <strong className="font-semibold text-graphite-900">{PRICE_DISCLAIMER_LEAD}</strong> {short ? PRICE_DISCLAIMER_SHORT_BODY : PRICE_DISCLAIMER_BODY}{" "}
+        <strong className="font-semibold text-graphite-900">{PRICE_DISCLAIMER_LEAD}</strong> {text}{" "}
         <a href="#quote" className="font-medium text-accent-700 underline underline-offset-2 hover:text-accent-800">
           {short ? PRICE_DISCLAIMER_SHORT_CTA : PRICE_DISCLAIMER_CTA}
         </a>

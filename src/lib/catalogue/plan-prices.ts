@@ -1,3 +1,4 @@
+import { showInclusive, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { buyHref } from "@/lib/checkout";
 import "server-only";
 
@@ -65,9 +66,11 @@ export async function loadPlanRows(slugs: readonly string[]): Promise<Map<string
 }
 
 /** "₹10,320 /user/year + 18% GST (₹12,178 incl. GST)", or "Get a quote" where nothing is listed. */
-export function planPriceText(row: PlanRow | undefined): string {
+export function planPriceText(row: PlanRow | undefined, display?: PriceDisplay): string {
   if (!row || !row.priced) return "Get a quote";
   const unit = row.annualPerUser ? "/user/year" : "per licence";
+  // Outside rupees: one all-in converted figure, no tax wording (see lib/currency.ts).
+  if (!statesTaxSeparately(display)) return `${showInclusive(row.inclGstMinor, display)} ${unit}`;
   return `${formatMoney(row.exGstMinor)} ${unit} + ${row.gstRate}% GST (${formatMoney(row.inclGstMinor)} incl. GST)`;
 }
 

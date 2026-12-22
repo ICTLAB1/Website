@@ -181,7 +181,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
   <GetInTouchCard subject={page.breadcrumb} source={`plans_${page.slug}`} phone={config.phone.sales} email={config.email.sales} />
       </div>
 
-      {planRows ? <M365ComparisonTable rows={planRows} /> : null}
+      {planRows ? <M365ComparisonTable rows={planRows} display={display} /> : null}
 
       {page.groups.map((group) => {
         const cards = group.slugs.map((slug) => bySlug.get(slug)).filter((product): product is Card => Boolean(product));
@@ -197,7 +197,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
                 <PlanCard key={product.slug} product={product} display={display} />
               ))}
             </ul>
-            <PriceDisclaimer />
+            <PriceDisclaimer display={display} />
           </section>
         );
       })}

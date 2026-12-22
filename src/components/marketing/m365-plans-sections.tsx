@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { ButtonLink } from "@/components/ui/button";
+import { statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { planPriceText, type PlanRow } from "@/lib/catalogue/plan-prices";
 import { M365_BUYING_STEPS, M365_PLAN_ROWS } from "@/lib/content/m365-plans";
 
@@ -11,7 +12,7 @@ import { M365_BUYING_STEPS, M365_PLAN_ROWS } from "@/lib/content/m365-plans";
  * The price column is read from the catalogue; the other columns are plan facts written down in
  * `lib/content/m365-plans`, each checked against Microsoft Learn.
  */
-export function M365ComparisonTable({ rows }: { rows: Map<string, PlanRow> }) {
+export function M365ComparisonTable({ rows, display }: { rows: Map<string, PlanRow>; display?: PriceDisplay }) {
   const shown = M365_PLAN_ROWS.filter((plan) => rows.has(plan.slug));
   return (
     <section aria-labelledby="plan-table" className="mt-12">
@@ -26,7 +27,7 @@ export function M365ComparisonTable({ rows }: { rows: Map<string, PlanRow> }) {
           <thead className="bg-surface-muted text-label font-semibold uppercase tracking-wide text-ink-500">
             <tr>
               <th scope="col" className="sticky left-0 z-10 bg-surface-muted px-4 py-3">Plan</th>
-              <th scope="col" className="px-4 py-3">Price /user/year + GST</th>
+              <th scope="col" className="px-4 py-3">{statesTaxSeparately(display) ? "Price /user/year + GST" : "Price /user/year"}</th>
               <th scope="col" className="px-4 py-3">Desktop apps</th>
               <th scope="col" className="px-4 py-3">Business email</th>
               <th scope="col" className="px-4 py-3">Teams</th>
@@ -45,7 +46,7 @@ export function M365ComparisonTable({ rows }: { rows: Map<string, PlanRow> }) {
                       {row.name}
                     </Link>
                   </th>
-                  <td className="px-4 py-3 text-ink-800">{planPriceText(row)}</td>
+                  <td className="px-4 py-3 text-ink-800">{planPriceText(row, display)}</td>
                   <td className="px-4 py-3 text-ink-700">{plan.desktop}</td>
                   <td className="px-4 py-3 text-ink-700">{plan.email}</td>
                   <td className="px-4 py-3 text-ink-700">{plan.teams}</td>
@@ -135,7 +136,7 @@ const THREE = [
  * Basic, Standard and Premium side by side, for the Basic and Standard product pages.
  * The price row comes from the catalogue; the rest is the same plan facts as the plans page.
  */
-export function M365ThreePlanTable({ rows, current }: { rows: Map<string, PlanRow>; current: string }) {
+export function M365ThreePlanTable({ rows, current, display }: { rows: Map<string, PlanRow>; current: string; display?: PriceDisplay }) {
   return (
     <section aria-labelledby="three-plans" className="mt-10 max-w-4xl">
       <h2 id="three-plans" className="text-[1.5rem] font-bold text-graphite-900">
@@ -167,8 +168,8 @@ export function M365ThreePlanTable({ rows, current }: { rows: Map<string, PlanRo
               {THREE.map((plan) => <td key={plan.slug} className="px-4 py-3">{plan.device}</td>)}
             </tr>
             <tr className="border-t border-line">
-              <th scope="row" className="px-4 py-3 font-medium text-graphite-900">Price /user/year + GST</th>
-              {THREE.map((plan) => <td key={plan.slug} className="px-4 py-3 text-ink-800">{planPriceText(rows.get(plan.slug))}</td>)}
+              <th scope="row" className="px-4 py-3 font-medium text-graphite-900">{statesTaxSeparately(display) ? "Price /user/year + GST" : "Price /user/year"}</th>
+              {THREE.map((plan) => <td key={plan.slug} className="px-4 py-3 text-ink-800">{planPriceText(rows.get(plan.slug), display)}</td>)}
             </tr>
           </tbody>
         </table>
