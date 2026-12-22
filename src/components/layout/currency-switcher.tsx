@@ -38,6 +38,14 @@ export function CurrencySwitcher({
         Show prices in
       </label>
       <select
+        /*
+          Keyed on the current currency so the dropdown is rebuilt when the
+          page re-renders after a change. An uncontrolled select keeps (or, after
+          a form action, resets to) the value it first mounted with, so in the
+          persistent header it kept showing the old currency while the prices had
+          already changed.
+        */
+        key={current}
         id="display-currency"
         name="currency"
         defaultValue={current}
