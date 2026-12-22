@@ -384,8 +384,13 @@ export default async function CrmPage() {
           <p className="mx-auto mt-3 max-w-2xl text-center text-[#072B4E]/75">Illustrative screens in ZoidFlow&rsquo;s colours, with sample data. Start the free trial to see the live product.</p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {GALLERY.map((g) => (
-              <figure key={g.caption} role="img" aria-label={g.alt} className="flex flex-col gap-3">
-                <div aria-hidden="true" className="flex-1">{g.mock}</div>
+              <figure key={g.caption} role="img" aria-label={g.alt} className="group flex flex-col gap-3">
+                <div
+                  aria-hidden="true"
+                  className="flex-1 cursor-pointer transition-transform duration-300 ease-out will-change-transform group-hover:scale-[1.07] group-hover:drop-shadow-[0_26px_50px_rgba(7,43,78,0.28)]"
+                >
+                  {g.mock}
+                </div>
                 <figcaption className="text-center text-sm font-semibold">{g.caption}</figcaption>
               </figure>
             ))}
