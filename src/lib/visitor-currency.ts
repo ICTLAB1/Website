@@ -3,8 +3,7 @@ import { resolveCurrency, type CurrencyOption, type DisplayCurrency, type Exchan
 /**
  * Which currency a visitor reads prices in before they have chosen one.
  *
- * - In India: rupees, and only rupees. The catalogue, the invoice and the
- *   payment are in rupees, and an Indian buyer has no use for a converted figure.
+ * - In India: rupees. The catalogue, the invoice and the payment are in rupees.
  * - In the UAE: dirhams.
  * - Anywhere else: US dollars.
  * - Where the country cannot be worked out (a private or unrecognised address),
@@ -34,7 +33,7 @@ export type VisitorCurrency = { currency: DisplayCurrency; options: CurrencyOpti
  * The currency and the choices on offer.
  *
  * `requested` is the visitor's own earlier choice (the cookie). It is respected
- * everywhere except India, where rupees are fixed and there is nothing to choose.
+ * everywhere, India included; the switcher is offered on every page.
  */
 export function currencyForVisitor(input: {
   country: string | null;
@@ -48,7 +47,6 @@ export function currencyForVisitor(input: {
     // An explicit choice still works for a person testing with a header-less client; a crawler has no cookie.
     return { currency: resolveCurrency(requested, rates), options: all };
   }
-  if (country === "IN") return { currency: "INR", options: all.filter((option) => option.code === "INR") };
   if (requested !== undefined && requested !== null && requested !== "") {
     return { currency: resolveCurrency(requested, rates), options: all };
   }

@@ -59,10 +59,10 @@ describe("product pages", () => {
     expect(productNameFor("/products/microsoft-365-business-basic")).toBe("Microsoft 365 Business Basic");
     expect(productNameFor("/microsoft-365/business-premium")).toBe("Microsoft 365 Business Premium");
   });
-  it("hides the currency selector where the page text is rupees only", () => {
-    expect(currencySwitcherApplies("/microsoft-365")).toBe(false);
-    expect(currencySwitcherApplies("/autocad")).toBe(false);
-    expect(currencySwitcherApplies("/adobe")).toBe(false);
+  it("offers the currency selector on every page", () => {
+    expect(currencySwitcherApplies("/microsoft-365")).toBe(true);
+    expect(currencySwitcherApplies("/autocad")).toBe(true);
+    expect(currencySwitcherApplies("/adobe")).toBe(true);
     expect(currencySwitcherApplies("/products/autocad")).toBe(true);
     expect(currencySwitcherApplies("/products")).toBe(true);
     expect(currencySwitcherApplies("/")).toBe(true);

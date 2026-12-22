@@ -16,21 +16,12 @@ export function isProductPath(pathname: string | null | undefined): boolean {
 }
 
 /**
- * Whether the INR / USD / AED selector makes sense on this page.
- *
- * The selector converts the catalogue's own prices (cards, grids, the product
- * page). A landing page such as /microsoft-365 also states its prices in copy —
- * the quick answer, the plan cards, the FAQ — in rupees, and those do not follow
- * the selector. Offering a currency the page text then ignores is worse than not
- * offering it, so it is hidden on those pages and kept wherever every price on the
- * page converts.
+ * Whether the INR / USD / AED selector is shown on this page. Every page: the prices in cards, tables,
+ * plan blocks, FAQs and articles all follow the chosen currency now.
  */
 export function currencySwitcherApplies(pathname: string | null | undefined): boolean {
-  const path = pathname ?? "";
-  // The international page quotes in USD or AED on request and shows no price at all.
-  if (path === "/global") return false;
-  if (path === "/products" || path.startsWith("/products/")) return true;
-  return !isProductPath(path);
+  void pathname;
+  return true;
 }
 
 const KNOWN_NAMES: Record<string, string> = {

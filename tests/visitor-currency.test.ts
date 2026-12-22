@@ -9,10 +9,11 @@ const pick = (country: string | null, requested?: string, userAgent: string | nu
   currencyForVisitor({ country, userAgent, requested, rates: r });
 
 describe("currency by visitor country", () => {
-  it("India reads rupees only, whatever a cookie says, with nothing to switch to", () => {
-    const view = pick("IN", "USD");
-    expect(view.currency).toBe("INR");
-    expect(view.options.map((option) => option.code)).toEqual(["INR"]);
+  it("India reads rupees to begin with, and can still switch", () => {
+    expect(pick("IN").currency).toBe("INR");
+    const chosen = pick("IN", "USD");
+    expect(chosen.currency).toBe("USD");
+    expect(chosen.options.map((option) => option.code)).toEqual(["INR", "USD", "AED"]);
   });
   it("the UAE reads dirhams, everywhere else dollars", () => {
     expect(pick("AE").currency).toBe("AED");
