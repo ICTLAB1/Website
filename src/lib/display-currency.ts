@@ -1,12 +1,13 @@
 import "server-only";
 import { cache } from "react";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { lookup } from "geoip-country";
 
+import { clientIp } from "@/lib/auth/request";
 import { getSiteConfig } from "@/lib/site-config";
+import { currencyForVisitor } from "@/lib/visitor-currency";
 import {
-  availableCurrencies,
   CURRENCY_COOKIE,
-  resolveCurrency,
   type CurrencyOption,
   type DisplayCurrency,
   type ExchangeRates,
@@ -18,6 +19,9 @@ import {
  * Wrapped in React's `cache` because a catalogue page asks for it from the
  * header, the product grid and every card on it; without this that is one
  * cookie read and one settings read per price on the page.
+ *
+ * With no choice made yet, the country decides (see `lib/visitor-currency.ts`):
+ * rupees in India, dirhams in the UAE, dollars elsewhere.
  *
  * Falls back to rupees for anything unset, unrecognised or unpriced, so a
  * cookie carrying "BTC" — or "USD" on a deployment that never set a dollar
@@ -33,11 +37,10 @@ export const getDisplayCurrency = cache(
     const config = await getSiteConfig();
     const rates = config.rates;
     const requested = (await cookies()).get(CURRENCY_COOKIE)?.value;
+    const ip = await clientIp();
+    const country = ip === "unknown" ? null : (lookup(ip)?.country ?? null);
+    const userAgent = (await headers()).get("user-agent");
 
-    return {
-      currency: resolveCurrency(requested, rates),
-      rates,
-      options: availableCurrencies(rates),
-    };
+    return { ...currencyForVisitor({ country, userAgent, requested, rates }), rates };
   },
 );

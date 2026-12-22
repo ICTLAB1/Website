@@ -15,7 +15,7 @@ const BASE = (process.argv[2] ?? process.env.SITE_URL ?? "https://techzoidtechno
 const CONCURRENCY = 8;
 
 const get = async (path) => {
-  const res = await fetch(path.startsWith("http") ? path : BASE + path, { headers: { "user-agent": "price-check" } });
+  const res = await fetch(path.startsWith("http") ? path : BASE + path, { headers: { "user-agent": "price-check", cookie: "display_currency=INR" } });
   if (!res.ok) throw new Error(`${path}: ${res.status}`);
   return res.text();
 };
