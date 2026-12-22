@@ -2,7 +2,8 @@ import Link from "next/link";
 
 import { AddToEnquiryButton } from "@/components/enquiry/add-to-enquiry-button";
 import { TENTATIVE_PRICE_NOTE } from "@/lib/catalogue/quote-only";
-import { formatMoney } from "@/lib/money";
+import { DEFAULT_GST_RATE } from "@/lib/money";
+import { showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 
 /**
  * The buying panel on a hardware page.
@@ -39,6 +40,7 @@ export function HardwareQuotePanel({
   brandName,
   supplierName,
   fromPriceMinor,
+  display,
 }: {
   /** The manufacturer's part number, where the record carries one. */
   partNumber: string | null;
@@ -55,6 +57,8 @@ export function HardwareQuotePanel({
    * would be the kind of price a buyer holds you to.
    */
   fromPriceMinor: number | null;
+  /** The visitor's currency; absent means rupees. */
+  display?: PriceDisplay;
 }) {
   return (
     <div className="rounded-(--radius-lg) border border-line bg-white p-6">
@@ -65,7 +69,7 @@ export function HardwareQuotePanel({
           <p className="flex items-baseline gap-2">
             <span className="text-label uppercase tracking-wide text-ink-500">From</span>
             <span className="text-[1.75rem] font-semibold leading-none text-graphite-900">
-              {formatMoney(fromPriceMinor, "INR")}
+              {showPrice(fromPriceMinor, DEFAULT_GST_RATE, display)}
             </span>
           </p>
           {/*
@@ -74,7 +78,7 @@ export function HardwareQuotePanel({
             configuration clause is the one thing true here and nowhere else.
           */}
           <p className="mt-2 text-label leading-relaxed text-ink-500">
-            {TENTATIVE_PRICE_NOTE} Hardware is quoted against the configuration and quantity you
+            {statesTaxSeparately(display) ? TENTATIVE_PRICE_NOTE : TENTATIVE_PRICE_NOTE.replace("Indicative price, excluding GST.", "Indicative price, converted from our rupee list price.")} Hardware is quoted against the configuration and quantity you
             need.
           </p>
         </div>

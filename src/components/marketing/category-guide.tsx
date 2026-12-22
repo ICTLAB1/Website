@@ -1,3 +1,5 @@
+import { getDisplayCurrency } from "@/lib/display-currency";
+import { showPrice, statesTaxSeparately } from "@/lib/price-display";
 import { RelatedGuides } from "@/components/marketing/related-guides";
 import { CompareWith, WhyBuyTechZoid } from "@/components/marketing/page-upgrades";
 import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
@@ -19,7 +21,7 @@ import { QuickEnquiry } from "@/components/enquiry/quick-enquiry";
 import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
 import { JsonLd, absoluteUrl } from "@/lib/seo";
 import { GUIDES_UPDATED, type CategoryGuide } from "@/lib/content/guides";
-import { effectivePriceMinor, formatMoney } from "@/lib/money";
+import { effectivePriceMinor } from "@/lib/money";
 import { getProductsBySlugs } from "@/lib/queries/catalogue";
 import { resolvePriceTokens } from "@/lib/price-tokens";
 import { formatDate } from "@/lib/utils";
@@ -38,6 +40,7 @@ const PRICE_ANCHORS: Array<{ slug: string; label: string }> = [
 ];
 
 export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
+  const display = await getDisplayCurrency();
   const config = await getSiteConfig();
   const products = await getProductsBySlugs(guide.products.map((entry) => entry.slug));
   const bySlug = new Map(products.map((product) => [product.slug, product]));
@@ -101,7 +104,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
           </h2>
           <p className="mt-2 text-[17.5px] leading-relaxed text-graphite-900">
             TechZoid supplies {products.length} products in this category, including {products.slice(0, 3).map((product) => product.name).join(", ")}. Prices
-            shown in the comparison table come from our catalogue, exclude GST and are confirmed on a written quotation. Where no price is listed, use the
+            shown in the comparison table come from our catalogue{statesTaxSeparately(display) ? ", exclude GST" : ""} and are confirmed on a written quotation. Where no price is listed, use the
             price link to ask for today&apos;s quote with a GST invoice.
           </p>
         </section>
@@ -117,7 +120,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
             const product = bySlug.get(entry.slug);
             return product ? product.variants.some((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) > 0) : false;
           })
-            ? `Prices exclude 18% GST. Prices are indicative and confirmed on a written quotation. Source: TechZoid price list, last reviewed ${priceListReviewedLabel()}.`
+            ? `${statesTaxSeparately(display) ? "Prices exclude 18% GST. " : "Prices are converted from our rupee price list. "}Prices are indicative and confirmed on a written quotation. Source: TechZoid price list, last reviewed ${priceListReviewedLabel()}.`
             : "Hardware is quoted to your configuration and quantity, with a GST invoice. Ask for today's price on a written quotation."}
         </p>
         <TableWrap className="mt-5">
@@ -128,7 +131,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
                 {guide.products.some((entry) => entry.type) ? <Th>Type</Th> : null}
                 <Th>Used for</Th>
                 <Th>Who it is for</Th>
-                <Th className="text-right">Price (excl. GST)</Th>
+                <Th className="text-right">{statesTaxSeparately(display) ? "Price (excl. GST)" : "Price"}</Th>
               </tr>
             </thead>
             <tbody>
@@ -153,7 +156,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
                       {prices.length > 0 ? (
                         <span className="font-semibold text-graphite-900">
                           {prices.length > 1 ? "from " : ""}
-                          {formatMoney(prices[0]!)}
+                          {showPrice(prices[0]!, product.variants[0]?.gstRatePercent ?? 18, display)}
                         </span>
                       ) : (
                         <Link href={`/enquiry?product=${encodeURIComponent(product.slug)}`} rel="nofollow" className="text-accent-700 underline underline-offset-2">

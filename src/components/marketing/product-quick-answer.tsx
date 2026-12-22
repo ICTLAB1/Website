@@ -1,7 +1,8 @@
+import { getDisplayCurrency } from "@/lib/display-currency";
+import { isAnnualPerUser, showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { PRODUCT_FACTS } from "@/lib/content/product-facts";
 import { isQuoteOnly } from "@/lib/catalogue/quote-only";
 import { effectivePriceMinor, formatMoney } from "@/lib/money";
-import { isAnnualPerUser } from "@/lib/price-display";
 
 /**
  * Who a product suits, by the catalogue category it sits in. One plain sentence per category, written
@@ -75,7 +76,7 @@ type Input = {
 } & Parameters<typeof isQuoteOnly>[0];
 
 /** The text of the quick answer: what it is, who it suits, and the price + GST or "quote on request". */
-export function productQuickAnswer(product: Input): string {
+export function productQuickAnswer(product: Input, display?: PriceDisplay): string {
   const desc = product.shortDescription.trim().replace(/\s+/g, " ");
   const what = desc.toLowerCase().startsWith(product.name.toLowerCase().slice(0, 12)) || desc.toLowerCase().startsWith(product.brandName.toLowerCase())
     ? desc
@@ -89,7 +90,9 @@ export function productQuickAnswer(product: Input): string {
         .map((variant) => ({ variant, price: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) }))
         .filter((entry) => entry.price > 0)
         .sort((a, b) => a.price - b.price)[0];
-  const price = best
+  const price = best && display && !statesTaxSeparately(display)
+    ? `Price: from ${showPrice(best.price, best.variant.gstRatePercent, display)}${isAnnualPerUser(best.variant) ? " /user/year" : ""}, converted from our rupee price list.`
+    : best
     ? `Price in India: from ${formatMoney(best.price)}${isAnnualPerUser(best.variant) ? " /user/year" : ""} + ${best.variant.gstRatePercent}% GST, invoiced with GST.`
     : "Price: quote on request, invoiced with GST.";
 
@@ -97,11 +100,12 @@ export function productQuickAnswer(product: Input): string {
 }
 
 /** The quick answer block, in the same form as the hand-written ones, for a product page that has none. */
-export function ProductQuickAnswer({ product }: { product: Input }) {
+export async function ProductQuickAnswer({ product }: { product: Input }) {
+  const display = await getDisplayCurrency();
   return (
     <section aria-label="Quick answer" className="mt-6 max-w-3xl rounded-(--radius-lg) border border-line bg-surface-muted p-5">
       <p className="text-label font-semibold uppercase tracking-[0.12em] text-accent-700">Quick answer</p>
-      <p className="mt-2 text-[18.5px] leading-relaxed text-graphite-900">{productQuickAnswer(product)}</p>
+      <p className="mt-2 text-[18.5px] leading-relaxed text-graphite-900">{productQuickAnswer(product, display)}</p>
     </section>
   );
 }

@@ -6,6 +6,7 @@ import { Markdown } from "@/components/markdown";
 import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
 import type { ProductGuide } from "@/lib/content/guides";
 import { effectivePriceMinor, formatMoney, gstAmountMinor } from "@/lib/money";
+import { showInclusive, showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { monthlyEquivalentMinor } from "@/lib/price-display";
 import { resolvePriceTokens } from "@/lib/price-tokens";
 
@@ -43,7 +44,7 @@ function variantForTerm(variants: Variant[], months: number): Variant | null {
   return null;
 }
 
-export function GuidePriceBlock({ variants, productName }: { variants: Variant[]; productName: string }) {
+export function GuidePriceBlock({ variants, productName, display }: { variants: Variant[]; productName: string; display?: PriceDisplay }) {
   // A perpetual licence is paid once: it has no yearly price to show, and no "per month" line.
   const pricedVariants = variants.filter((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) > 0);
   const oneTime = pricedVariants.length === 1 && pricedVariants[0]!.termMonths == null && (pricedVariants[0]!.licenceType === "PERPETUAL" || /perpetual|one-time/i.test(pricedVariants[0]!.name ?? "")) ? pricedVariants[0]! : null;
@@ -52,6 +53,7 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
     return variant ? [{ term, variant }] : [];
   });
   const annual = rows.find((row) => row.term.months === 12)?.variant;
+  const inRupees = statesTaxSeparately(display);
 
   return (
     <section
@@ -69,11 +71,14 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
             <>
               <p className="mt-2 text-label font-semibold uppercase tracking-[0.1em] text-ink-500">Price</p>
               <p className="mt-1 text-[1.4rem] font-bold text-graphite-900">
-                {formatMoney(exGst)} <span className="text-meta font-medium text-ink-600">per device, one-time, excluding GST</span>
+                {inRupees ? formatMoney(exGst) : showPrice(exGst, oneTime.gstRatePercent, display)}{" "}
+                <span className="text-meta font-medium text-ink-600">per device, one-time{inRupees ? ", excluding GST" : ""}</span>
               </p>
-              <p className="mt-1 text-meta text-ink-600">
-                {formatMoney(exGst + gst)} including {oneTime.gstRatePercent}% GST.
-              </p>
+              {inRupees ? (
+                <p className="mt-1 text-meta text-ink-600">
+                  {formatMoney(exGst + gst)} including {oneTime.gstRatePercent}% GST.
+                </p>
+              ) : null}
             </>
           );
         })()
@@ -89,15 +94,21 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
         </>
       ) : (
         <>
-          <p className="mt-1 text-meta text-ink-600">Per user, with and without 18% GST. Only the terms we list are shown.</p>
+          <p className="mt-1 text-meta text-ink-600">{inRupees ? "Per user, with and without 18% GST. Only the terms we list are shown." : "Per user. Only the terms we list are shown."}</p>
           {/* A real table, so a crawler and a screen reader both get rows and columns. */}
           <TableWrap className="mt-4">
             <Table>
               <thead>
                 <tr>
                   <Th>Term</Th>
-                  <Th className="text-right">Excl. GST</Th>
-                  <Th className="text-right">Incl. GST</Th>
+                  {inRupees ? (
+                    <>
+                      <Th className="text-right">Excl. GST</Th>
+                      <Th className="text-right">Incl. GST</Th>
+                    </>
+                  ) : (
+                    <Th className="text-right">Price</Th>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -109,10 +120,16 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
                       <Th scope="row" className="normal-case tracking-normal text-[16px] font-semibold text-graphite-900">
                         {term.label}
                       </Th>
-                      <Td className="text-right text-[1.05rem] font-bold text-graphite-900">{formatMoney(exGst)}</Td>
-                      <Td className="text-right">
-                        {formatMoney(exGst + gst)} <span className="text-label text-ink-500">({variant.gstRatePercent}% GST)</span>
-                      </Td>
+                      {inRupees ? (
+                        <>
+                          <Td className="text-right text-[1.05rem] font-bold text-graphite-900">{formatMoney(exGst)}</Td>
+                          <Td className="text-right">
+                            {formatMoney(exGst + gst)} <span className="text-label text-ink-500">({variant.gstRatePercent}% GST)</span>
+                          </Td>
+                        </>
+                      ) : (
+                        <Td className="text-right text-[1.05rem] font-bold text-graphite-900">{showPrice(exGst, variant.gstRatePercent, display)}</Td>
+                      )}
                     </Tr>
                   );
                 })}
@@ -127,8 +144,14 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
                         <Th scope="row" className="normal-case tracking-normal text-[16px] font-semibold text-graphite-900">
                           Per month (yearly price ÷ 12)
                         </Th>
-                        <Td className="text-right">{formatMoney(month)}</Td>
-                        <Td className="text-right">{formatMoney(monthGst)}</Td>
+                        {inRupees ? (
+                          <>
+                            <Td className="text-right">{formatMoney(month)}</Td>
+                            <Td className="text-right">{formatMoney(monthGst)}</Td>
+                          </>
+                        ) : (
+                          <Td className="text-right">{showInclusive(monthGst, display)}</Td>
+                        )}
                       </Tr>
                     );
                   })()
@@ -142,7 +165,7 @@ export function GuidePriceBlock({ variants, productName }: { variants: Variant[]
         Prices are indicative and confirmed on a written quotation, which takes account of your quantity and licensing
         programme.
       </p>
-      {rows.length > 0 || oneTime ? <PriceSourceNote className="mt-2 text-label leading-relaxed text-ink-500" /> : null}
+      {rows.length > 0 || oneTime ? <PriceSourceNote className="mt-2 text-label leading-relaxed text-ink-500" display={display} /> : null}
     </section>
   );
 }

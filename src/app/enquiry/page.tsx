@@ -1,3 +1,4 @@
+import { getDisplayCurrency } from "@/lib/display-currency";
 import { PartnerShowcase } from "@/components/marketing/partner-showcase";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -108,6 +109,7 @@ export default async function EnquiryPage({ searchParams }: PageProps) {
 
         <EnquiryBasket
           preset={preset}
+          display={await getDisplayCurrency()}
           prefill={{
             contactName: user?.name ?? "",
             contactEmail: user?.email ?? "",

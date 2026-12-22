@@ -22,7 +22,8 @@ import {
   QUOTE_ONLY_LABEL,
 } from "@/lib/catalogue/quote-only";
 import { effectivePriceMinor, formatMoney } from "@/lib/money";
-import { annualPriceParts, isAnnualPerUser, seatUnit } from "@/lib/price-display";
+import { getDisplayCurrency } from "@/lib/display-currency";
+import { annualPriceParts, isAnnualPerUser, seatUnit, showPrice, statesTaxSeparately } from "@/lib/price-display";
 import { ApproxPriceMarker, PriceDisclaimer } from "@/components/pricing/price-disclaimer";
 import type { ProductListItem } from "@/lib/queries/catalogue";
 import { getSiteConfig } from "@/lib/site-config";
@@ -942,7 +943,7 @@ export async function CtaBannerBlock({
  * A plan whose product carries no price shows the quote label instead, through
  * the same `isQuoteOnly` every other surface asks.
  */
-export function PlansBlock({
+export async function PlansBlock({
   data,
   products,
   tone,
@@ -953,6 +954,7 @@ export function PlansBlock({
   tone?: "plain" | "muted";
 }) {
   const bySlug = new Map(products.map((product) => [product.slug, product]));
+  const display = await getDisplayCurrency();
 
   return (
     <BlockSection tone={tone}>
@@ -999,10 +1001,12 @@ export function PlansBlock({
                   {priced ? (
                     <>
                       <p className="text-[1.5rem] font-semibold leading-none text-graphite-900">
-                        {formatMoney(amount, variant.currency)}
+                        {statesTaxSeparately(display) ? formatMoney(amount, variant.currency) : showPrice(amount, variant.gstRatePercent, display)}
                       </p>
                       <p className="mt-1.5 text-[16px] leading-snug text-ink-700">
-                        {isAnnualPerUser(variant)
+                        {isAnnualPerUser(variant) && !statesTaxSeparately(display)
+                          ? `/${seatUnit(product.brand.slug)}/year`
+                          : isAnnualPerUser(variant)
                           ? annualPriceParts(amount, variant.currency, seatUnit(product.brand.slug)).rest
                           : variant.seats > 1
                             ? `${variant.seats} seats`

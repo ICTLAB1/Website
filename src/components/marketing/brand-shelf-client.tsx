@@ -18,6 +18,8 @@ export type ShelfProduct = {
   price: string | null;
   term: string | null;
   gstIncl: string | null;
+  /** True in rupees, where GST is stated beside the price; false for a converted all-in figure. */
+  taxSeparate: boolean;
   buyHref: string | null;
 };
 
@@ -146,7 +148,7 @@ export function BrandShelfClient({
                             <span className="text-[1.5rem] font-bold text-graphite-900">{product.price}</span>
                             <span className="ml-1.5 text-[15px] text-ink-600">{product.term}</span>
                             <span className="block text-[13.5px] text-ink-500">
-                              excl. GST{product.gstIncl ? ` · ${product.gstIncl} incl.` : ""}
+                              {product.taxSeparate ? `excl. GST${product.gstIncl ? ` · ${product.gstIncl} incl.` : ""}` : "converted from rupees"}
                             </span>
                           </p>
                         ) : (

@@ -1,3 +1,4 @@
+import { statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import Link from "next/link";
 
 import { COMPARE_WITH, PUBLISHER_LINES } from "@/lib/content/page-upgrades";
@@ -5,7 +6,16 @@ import { priceListReviewedLabel } from "@/lib/price-review";
 import { currentCertifications } from "@/lib/queries/certifications";
 
 /** "Source: TechZoid price list, last reviewed 7 December 2026." Shown under every price table. */
-export function PriceSourceNote({ className }: { className?: string }) {
+export function PriceSourceNote({ className, display }: { className?: string; display?: PriceDisplay }) {
+  // Outside rupees the figures are converted all-in amounts, so "exclude 18% GST" would be false of them.
+  if (!statesTaxSeparately(display)) {
+    return (
+      <p className={className ?? "mt-3 text-meta text-ink-500"}>
+        Indicative prices, converted from our rupee price list (last reviewed {priceListReviewedLabel()}) at the rate we publish. A written
+        quotation fixes the final price. Orders are placed and invoiced in Indian rupees.
+      </p>
+    );
+  }
   return (
     <p className={className ?? "mt-3 text-meta text-ink-500"}>
       Prices are per user (or per device where stated) and exclude 18% GST; the GST-inclusive figure is shown beside each. Source: TechZoid

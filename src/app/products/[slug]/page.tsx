@@ -718,7 +718,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               {generatedAnswer}
               <ProductGuideIntro guide={guide} />
               <ProductGuideWhatIs guide={guide} />
-              <GuidePriceBlock variants={product.variants} productName={guide.displayName} />
+              <GuidePriceBlock variants={product.variants} productName={guide.displayName} display={await getDisplayCurrency()} />
               {threePlanRows ? <M365ThreePlanTable rows={threePlanRows} current={product.slug} /> : null}
             </>
           ) : (
@@ -728,7 +728,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               {generatedAnswer}
               {guide && !hardware ? (
                 <>
-                  <GuidePriceBlock variants={product.variants} productName={guide.displayName} />
+                  <GuidePriceBlock variants={product.variants} productName={guide.displayName} display={await getDisplayCurrency()} />
                   <ProductGuideIntro guide={guide} />
                 </>
               ) : null}
@@ -1137,6 +1137,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               productSlug={product.slug}
               brandName={product.brand.name}
               supplierName={config.entityName}
+              display={await getDisplayCurrency()}
             />
           ) : (
             <VariantSelector

@@ -1,6 +1,8 @@
 import { QuoteJumpLink } from "@/components/pricing/quote-jump-link";
 import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
+import { getDisplayCurrency } from "@/lib/display-currency";
 import { effectivePriceMinor, formatMoney, formatTerm, gstAmountMinor } from "@/lib/money";
+import { showPrice, statesTaxSeparately } from "@/lib/price-display";
 
 type Plan = {
   name: string;
@@ -17,7 +19,7 @@ type Plan = {
  * the one place a buyer who has opened the tabs expects them. Options with no
  * price are left out rather than shown as zero.
  */
-export function PlansTab({ productName, plans }: { productName: string; plans: Plan[] }) {
+export async function PlansTab({ productName, plans }: { productName: string; plans: Plan[] }) {
   const rows = plans.filter((plan) => effectivePriceMinor(plan.listPriceMinor, plan.salePriceMinor) > 0);
   if (rows.length === 0) {
     return (
@@ -29,6 +31,8 @@ export function PlansTab({ productName, plans }: { productName: string; plans: P
       </div>
     );
   }
+  const display = await getDisplayCurrency();
+  const inRupees = statesTaxSeparately(display);
   return (
     <div className="max-w-3xl">
       <TableWrap>
@@ -37,8 +41,14 @@ export function PlansTab({ productName, plans }: { productName: string; plans: P
             <tr>
               <Th>Option</Th>
               <Th>Term</Th>
-              <Th className="text-right">Excl. GST</Th>
-              <Th className="text-right">Incl. GST</Th>
+              {inRupees ? (
+                <>
+                  <Th className="text-right">Excl. GST</Th>
+                  <Th className="text-right">Incl. GST</Th>
+                </>
+              ) : (
+                <Th className="text-right">Price</Th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -48,8 +58,14 @@ export function PlansTab({ productName, plans }: { productName: string; plans: P
                 <Tr key={`${plan.name}-${plan.termMonths}`}>
                   <Td>{plan.name}</Td>
                   <Td>{formatTerm(plan.termMonths)}</Td>
-                  <Td className="text-right font-semibold text-graphite-900">{formatMoney(exGst)}</Td>
-                  <Td className="text-right">{formatMoney(exGst + gstAmountMinor(exGst, plan.gstRatePercent))}</Td>
+                  {inRupees ? (
+                    <>
+                      <Td className="text-right font-semibold text-graphite-900">{formatMoney(exGst)}</Td>
+                      <Td className="text-right">{formatMoney(exGst + gstAmountMinor(exGst, plan.gstRatePercent))}</Td>
+                    </>
+                  ) : (
+                    <Td className="text-right font-semibold text-graphite-900">{showPrice(exGst, plan.gstRatePercent, display)}</Td>
+                  )}
                 </Tr>
               );
             })}
