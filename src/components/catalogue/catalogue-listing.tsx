@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavButton } from "@/components/catalogue/nav-button";
 
 import { EmptyState } from "@/components/ui/states";
 import { Pagination } from "@/components/ui/pagination";
@@ -173,9 +173,9 @@ export async function CatalogueListing({
               ).map((option) => {
                 const active = (filters.sort ?? "relevance") === option.value;
                 return (
-                  <Link
+                  <NavButton
                     key={option.value}
-                    rel="nofollow"
+                    pressed={active}
                     href={buildCatalogueHref(
                       params,
                       { sort: option.value === "relevance" ? null : option.value },
@@ -188,7 +188,7 @@ export async function CatalogueListing({
                     }`}
                   >
                     {option.label}
-                  </Link>
+                  </NavButton>
                 );
               })}
             </div>
@@ -199,9 +199,8 @@ export async function CatalogueListing({
           <ul className="mb-5 flex flex-wrap gap-2">
             {chips.map((chip) => (
               <li key={chip.label}>
-                <Link
+                <NavButton
                   href={chip.removeHref}
-                  rel="nofollow"
                   className="inline-flex items-center gap-1.5 rounded-(--radius-sm) border border-line-strong bg-white py-1 pl-2.5 pr-2 text-[13.5px] text-ink-700 hover:border-danger-600 hover:text-danger-700"
                 >
                   {chip.label}
@@ -209,7 +208,7 @@ export async function CatalogueListing({
                     ×
                   </span>
                   <span className="sr-only">Remove filter</span>
-                </Link>
+                </NavButton>
               </li>
             ))}
           </ul>
@@ -221,9 +220,9 @@ export async function CatalogueListing({
             <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
               {rescues.map((entry) => (
                 <li key={entry.label}>
-                  <Link href={entry.href} rel="nofollow" className="text-accent-700 underline underline-offset-2">
+                  <NavButton href={entry.href} className="text-accent-700 underline underline-offset-2">
                     Remove &ldquo;{entry.label}&rdquo;
-                  </Link>{" "}
+                  </NavButton>{" "}
                   <span className="text-ink-500">
                     ({entry.count} product{entry.count === 1 ? "" : "s"})
                   </span>

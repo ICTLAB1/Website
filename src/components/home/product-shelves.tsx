@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CategoryEntry } from "@/components/catalogue/category-entry";
 
 import { ProductTile } from "@/components/marketing/product-tile";
 import { Shelf } from "@/components/marketing/shelf";
@@ -109,12 +110,12 @@ export async function ProductShelves() {
           <ul className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {categories.map((category) => (
               <li key={category.slug} className="shrink-0">
-                <Link
-                  href={`/products?category=${category.slug}`}
+                <CategoryEntry
+                  slug={category.slug}
                   className="inline-flex h-11 items-center rounded-full border border-line-strong bg-white px-5 text-[16px] font-medium text-graphite-900 shadow-sm hover:border-shop-blue-600 hover:text-shop-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shop-blue-600"
                 >
                   {category.name}
-                </Link>
+                </CategoryEntry>
               </li>
             ))}
           </ul>

@@ -80,3 +80,18 @@ export function ButtonLink({
     </Link>
   );
 }
+
+/** The classes of a `Button` or `ButtonLink`, for another element that has to look like one (see `NavButton`). */
+export function buttonClass({
+  variant = "primary",
+  size = "md",
+  fullWidth,
+  className,
+}: {
+  variant?: Variant;
+  size?: Size;
+  fullWidth?: boolean;
+  className?: string;
+} = {}): string {
+  return cn(BASE, VARIANTS[variant], SIZES[size], fullWidth && "w-full", className);
+}

@@ -7,7 +7,8 @@ import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { SectionHeader } from "@/components/ui/section-header";
 import { FaqList } from "@/components/ui/accordion";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, buttonClass } from "@/components/ui/button";
+import { NavButton } from "@/components/catalogue/nav-button";
 import { PartnerBadge, PartnerBadgeArtwork } from "@/components/marketing/partner-badge";
 import { ProductGrid } from "@/components/marketing/product-card";
 import { prisma } from "@/lib/db";
@@ -326,9 +327,9 @@ export default async function BrandPage({ params }: PageProps) {
             <div className="mt-8 flex flex-wrap gap-3">
               {hasCatalogue ? (
                 <>
-                  <ButtonLink href={`/products?brand=${brand.slug}`}>
+                  <NavButton href={`/products?brand=${brand.slug}`} className={buttonClass()}>
                     Browse {brand.name} products
-                  </ButtonLink>
+                  </NavButton>
                   <ButtonLink href="/enquiry" variant="onDark">
                     Request pricing
                   </ButtonLink>
@@ -362,20 +363,19 @@ export default async function BrandPage({ params }: PageProps) {
               <ul className="mt-3 space-y-1">
                 {categories.map((category) => (
                   <li key={category.slug}>
-                    <Link
+                    <NavButton
                       href={`/products?brand=${brand.slug}&category=${category.slug}`}
-                      rel="nofollow"
-                      className="flex items-center justify-between gap-2 rounded-(--radius-md) px-2 py-1.5 text-[16px] text-ink-700 hover:bg-surface-muted hover:text-shop-blue-700"
+                      className="flex w-full items-center justify-between gap-2 rounded-(--radius-md) px-2 py-1.5 text-left text-[16px] text-ink-700 hover:bg-surface-muted hover:text-shop-blue-700"
                     >
                       <span>{category.name}</span>
                       <span className="text-label text-ink-500">{category.count}</span>
-                    </Link>
+                    </NavButton>
                   </li>
                 ))}
               </ul>
-              <Link href={`/products?brand=${brand.slug}`} rel="nofollow" className="mt-3 inline-block text-[15px] font-semibold text-shop-blue-700 underline underline-offset-2">
+              <NavButton href={`/products?brand=${brand.slug}`} className="mt-3 inline-block text-[15px] font-semibold text-shop-blue-700 underline underline-offset-2">
                 All {brand.name} products
-              </Link>
+              </NavButton>
             </div>
             <div className="mt-4 rounded-(--radius-lg) border border-line bg-white p-5 text-[15px] text-ink-600">
               <p className="font-semibold text-graphite-900">Buying with us</p>
@@ -479,9 +479,9 @@ export default async function BrandPage({ params }: PageProps) {
               title={`Featured ${brand.name} products`}
               as="h2"
               action={
-                <ButtonLink href={`/products?brand=${brand.slug}`} variant="outline" size="sm">
+                <NavButton href={`/products?brand=${brand.slug}`} className={buttonClass({ variant: "outline", size: "sm" })}>
                   View all
-                </ButtonLink>
+                </NavButton>
               }
             />
             <ProductGrid products={featured} />

@@ -728,7 +728,7 @@ export const pageSeeds: PageSeed[] = [
           "showSearch": false,
           "subheadline": "Named-user entitlements with an admin console that lets a seat move to a new starter the same day someone leaves — which is the practical reason organisations move off individual subscriptions.",
           "secondaryCta": {
-            "href": "/products?brand=adobe",
+            "href": "/brands/adobe",
             "label": "Browse Adobe products"
           }
         }
@@ -1541,7 +1541,7 @@ export const pageSeeds: PageSeed[] = [
               "label": "Creative Cloud All Apps"
             },
             {
-              "href": "/products?category=workstations",
+              "href": "/hardware",
               "label": "Workstations"
             }
           ],
@@ -1696,7 +1696,7 @@ export const pageSeeds: PageSeed[] = [
               "label": "Creative Cloud All Apps"
             },
             {
-              "href": "/products?category=workstations",
+              "href": "/hardware",
               "label": "Workstations"
             }
           ],
@@ -2009,7 +2009,7 @@ export const pageSeeds: PageSeed[] = [
               "label": "AEC Collection"
             },
             {
-              "href": "/products?category=workstations",
+              "href": "/hardware",
               "label": "Workstations"
             }
           ],
@@ -2076,7 +2076,7 @@ export const pageSeeds: PageSeed[] = [
           "showSearch": false,
           "subheadline": "Seats now follow people rather than machines, which changed the economics of occasional users and made collections better value than they used to be. Some old habits now cost money.",
           "secondaryCta": {
-            "href": "/products?brand=autodesk",
+            "href": "/brands/autodesk",
             "label": "Browse Autodesk products"
           }
         }
@@ -3003,7 +3003,7 @@ export const pageSeeds: PageSeed[] = [
               "label": "Manufacturing solutions"
             },
             {
-              "href": "/products?category=workstations",
+              "href": "/hardware",
               "label": "Workstations"
             }
           ],
@@ -3154,7 +3154,7 @@ export const pageSeeds: PageSeed[] = [
               "label": "Creative Cloud"
             },
             {
-              "href": "/products?category=workstations",
+              "href": "/hardware",
               "label": "Workstations"
             }
           ],
@@ -3221,7 +3221,7 @@ export const pageSeeds: PageSeed[] = [
           "showSearch": false,
           "subheadline": "Microsoft licensing spans several purchasing programmes, and the right one depends on your size, contract appetite and how quickly your seat count changes. We model the options before quoting one.",
           "secondaryCta": {
-            "href": "/products?brand=microsoft",
+            "href": "/brands/microsoft",
             "label": "Browse Microsoft products"
           }
         }
@@ -4233,7 +4233,7 @@ export const pageSeeds: PageSeed[] = [
           "showSearch": false,
           "subheadline": "Both models remain available, and the right one depends far more on how long you keep a release than on the headline price.",
           "secondaryCta": {
-            "href": "/products?category=office-suites",
+            "href": "/microsoft-office",
             "label": "Browse Office products"
           }
         }
@@ -6529,7 +6529,7 @@ export const pageSeeds: PageSeed[] = [
           "showSearch": false,
           "subheadline": "Per-core and server-plus-CAL produce very different totals for the same workload. We price both against your actual connection pattern rather than defaulting to one.",
           "secondaryCta": {
-            "href": "/products?category=database-servers",
+            "href": "/sql-server",
             "label": "Browse database licensing"
           }
         }
@@ -6951,7 +6951,7 @@ export const pageSeeds: PageSeed[] = [
           "showSearch": false,
           "subheadline": "Core counting and CAL requirements are where most Windows Server purchases go wrong — in both directions. We size it from your actual host configuration.",
           "secondaryCta": {
-            "href": "/products?category=server-os",
+            "href": "/windows-server",
             "label": "Browse server licensing"
           }
         }
@@ -7078,7 +7078,7 @@ export const pageSeeds: PageSeed[] = [
               "label": "SQL Server licensing"
             },
             {
-              "href": "/products?category=infrastructure-hardware",
+              "href": "/hardware",
               "label": "Infrastructure hardware"
             },
             {
@@ -7149,7 +7149,7 @@ export const pageSeeds: PageSeed[] = [
           "showSearch": false,
           "subheadline": "A business application that is bought but not adopted returns nothing. We supply the licensing and the migration, configuration and onboarding around it.",
           "secondaryCta": {
-            "href": "/products?brand=zoho",
+            "href": "/brands/zoho",
             "label": "Browse Zoho products"
           }
         }
@@ -8116,7 +8116,7 @@ export const navigationSeeds: NavigationSeed[] = [
     "parentKey": "header:products.microsoft",
     "menu": "HEADER",
     "label": "Windows",
-    "href": "/products?brand=microsoft&category=operating-systems",
+    "href": "/brands/microsoft",
     "description": null,
     "displayOrder": 30
   },
@@ -8143,7 +8143,7 @@ export const navigationSeeds: NavigationSeed[] = [
     "parentKey": "header:products.microsoft",
     "menu": "HEADER",
     "label": "Dynamics 365",
-    "href": "/products?brand=microsoft&category=business-applications",
+    "href": "/brands/microsoft",
     "description": null,
     "displayOrder": 60
   },
@@ -8341,7 +8341,7 @@ export const navigationSeeds: NavigationSeed[] = [
     "parentKey": "header:products.zoho",
     "menu": "HEADER",
     "label": "Zoho One",
-    "href": "/products?brand=zoho&category=business-suites",
+    "href": "/brands/zoho",
     "description": null,
     "displayOrder": 60
   },
@@ -8350,7 +8350,7 @@ export const navigationSeeds: NavigationSeed[] = [
     "parentKey": "header:products",
     "menu": "HEADER",
     "label": "Infrastructure",
-    "href": "/products?category=infrastructure-hardware",
+    "href": "/hardware",
     "description": null,
     "displayOrder": 50
   },
@@ -8377,7 +8377,7 @@ export const navigationSeeds: NavigationSeed[] = [
     "parentKey": "header:products.infrastructure",
     "menu": "HEADER",
     "label": "Servers",
-    "href": "/products?category=servers",
+    "href": "/hardware?family=servers",
     "description": null,
     "displayOrder": 30
   },
@@ -8386,7 +8386,7 @@ export const navigationSeeds: NavigationSeed[] = [
     "parentKey": "header:products.infrastructure",
     "menu": "HEADER",
     "label": "Storage",
-    "href": "/products?category=storage",
+    "href": "/hardware",
     "description": null,
     "displayOrder": 40
   },
@@ -8395,7 +8395,7 @@ export const navigationSeeds: NavigationSeed[] = [
     "parentKey": "header:products.infrastructure",
     "menu": "HEADER",
     "label": "Networking",
-    "href": "/products?category=networking",
+    "href": "/hardware",
     "description": null,
     "displayOrder": 50
   },

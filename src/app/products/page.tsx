@@ -41,9 +41,10 @@ export async function generateMetadata({
     description:
       "Enterprise software licensing from Microsoft, Adobe, Autodesk, Zoho, SketchUp, Corel, HPE and Dell. Filter by category, brand, licence type and price.",
     path: "/products",
-    // Filtered permutations are near-duplicates of the base listing, so only
-    // the canonical /products view is offered for indexing.
-    noIndex: hasFilters,
+    // Filtered permutations are near-duplicates of the base listing, so only the clean /products view is offered
+    // for indexing. "thin" is `noindex, follow` (the canonical stays the clean /products): the product links on a
+    // filtered view still count, and Google must be able to read this tag to drop the old filter addresses.
+    noIndex: hasFilters ? "thin" : false,
   });
 }
 

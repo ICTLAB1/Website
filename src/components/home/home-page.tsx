@@ -180,13 +180,13 @@ const SOFTWARE_AND_HARDWARE: Array<[string, string, string, string]> = [
     "Software",
     "Business applications",
     "Microsoft 365, Windows, Office and server licensing",
-    "/products?category=productivity-collaboration",
+    "/microsoft-365",
   ],
   [
     "Software",
     "Creative and design",
     "Adobe, Autodesk, CAD and BIM subscriptions",
-    "/products?category=design-creative",
+    "/adobe",
   ],
   [
     "Hardware",
@@ -198,7 +198,7 @@ const SOFTWARE_AND_HARDWARE: Array<[string, string, string, string]> = [
     "Hardware",
     "Servers and storage",
     "Rack servers, storage arrays and backup",
-    "/products?category=servers",
+    "/hardware?family=servers",
   ],
   [
     "Hardware",
