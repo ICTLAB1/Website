@@ -151,9 +151,9 @@ export default async function ContactPage() {
                 {config.primaryRegistrations.length > 0 ? (
                   <dl className="mt-3 border-t border-line pt-3 font-mono text-[13.5px] text-ink-500">
                     {config.primaryRegistrations.map((entry) => (
-                      <div key={entry.label} className="flex gap-2">
+                      <div key={entry.label} className="flex flex-wrap gap-x-2">
                         <dt>{entry.label}</dt>
-                        <dd className="text-ink-600">{entry.value}</dd>
+                        <dd className="min-w-0 break-words text-ink-600">{entry.value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -190,9 +190,9 @@ export default async function ContactPage() {
                 {config.secondaryEntity.registrations.length > 0 ? (
                   <dl className="mt-3 border-t border-line pt-3 font-mono text-[13.5px] text-ink-500">
                     {config.secondaryEntity.registrations.map((entry) => (
-                      <div key={entry.label} className="flex gap-2">
+                      <div key={entry.label} className="flex flex-wrap gap-x-2">
                         <dt className="shrink-0">{entry.label}</dt>
-                        <dd className="text-ink-600">{entry.value}</dd>
+                        <dd className="min-w-0 break-words text-ink-600">{entry.value}</dd>
                       </div>
                     ))}
                   </dl>

@@ -508,15 +508,15 @@ export const pageSeeds: PageSeed[] = [
           "items": [
             {
               "key": "Microsoft",
-              "value": "Solution Partner"
+              "value": "Solutions Partner and CSP partner"
             },
             {
               "key": "Adobe",
-              "value": "Certified Partner"
+              "value": "Certified Reseller"
             },
             {
               "key": "Autodesk",
-              "value": "Partner"
+              "value": "Reseller"
             },
             {
               "key": "HP",
