@@ -17,7 +17,9 @@ import { Badge, StatusBadge } from "@/components/ui/badge";
 import { Tabs } from "@/components/ui/tabs";
 import { FaqList } from "@/components/ui/accordion";
 import { SectionHeader } from "@/components/ui/section-header";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, buttonClass } from "@/components/ui/button";
+import { NavButton } from "@/components/catalogue/nav-button";
+import { CATEGORY_LANDING } from "@/lib/catalogue/clean-links";
 import { ProductGrid } from "@/components/marketing/product-card";
 import { VariantSelector } from "@/components/catalogue/variant-selector";
 import { ProductPhoto } from "@/components/catalogue/product-photo";
@@ -614,13 +616,13 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   ? [
                       {
                         label: parentCategory.name,
-                        href: `/products?category=${parentCategory.slug}`,
+                        href: CATEGORY_LANDING[parentCategory.slug],
                       },
                     ]
                   : []),
                 {
                   label: product.category.name,
-                  href: `/products?category=${product.category.slug}`,
+                  href: CATEGORY_LANDING[product.category.slug],
                 },
               ]),
           // The brand's hub between the category and the product, so the trail reads category, brand, product.
@@ -1311,13 +1313,18 @@ export default async function ProductDetailPage({ params }: PageProps) {
             }
             as="h2"
             action={
-              <ButtonLink
-                href={`/products?category=${product.category.slug}`}
-                variant="outline"
-                size="sm"
-              >
-                View category
-              </ButtonLink>
+              CATEGORY_LANDING[product.category.slug] ? (
+                <ButtonLink href={CATEGORY_LANDING[product.category.slug]!} variant="outline" size="sm">
+                  View category
+                </ButtonLink>
+              ) : (
+                <NavButton
+                  href={`/products?category=${product.category.slug}`}
+                  className={buttonClass({ variant: "outline", size: "sm" })}
+                >
+                  View category
+                </NavButton>
+              )
             }
           />
           <ProductGrid products={related} />

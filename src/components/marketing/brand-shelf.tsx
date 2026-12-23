@@ -237,7 +237,7 @@ export async function BrandShelf({ slug }: { slug: string }) {
             accent={hub.accent}
             groups={groups}
             products={items}
-            catalogueHref={`/products?brand=${hub.brand}`}
+            catalogueHref="/products"
           />
         </div>
       </div>

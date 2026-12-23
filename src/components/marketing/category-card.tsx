@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { CategoryEntry } from "@/components/catalogue/category-entry";
 import { glyph } from "@/lib/glyphs";
 
 export function CategoryCard({
@@ -10,9 +9,9 @@ export function CategoryCard({
   const path = glyph(category.icon);
 
   return (
-    <Link
-      href={`/products?category=${encodeURIComponent(category.slug)}`}
-      className="group flex flex-col rounded-(--radius-lg) border border-line bg-white p-5 lift hover:border-graphite-300"
+    <CategoryEntry
+      slug={category.slug}
+      className="group flex w-full flex-col rounded-(--radius-lg) border border-line bg-white p-5 lift hover:border-graphite-300"
     >
       <span
         aria-hidden="true"
@@ -35,6 +34,6 @@ export function CategoryCard({
           {category.count} {category.count === 1 ? "product" : "products"}
         </span>
       ) : null}
-    </Link>
+    </CategoryEntry>
   );
 }

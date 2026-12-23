@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavButton } from "@/components/catalogue/nav-button";
 
 import { DEFAULT_GST_RATE, formatMoney } from "@/lib/money";
 import { toDisplay } from "@/lib/currency";
@@ -126,13 +126,13 @@ function FacetLink({
 }) {
   return (
     <li>
-      <Link
+      <NavButton
         href={href}
-        // A filter is a way of narrowing a view, not a page to discover. Without
-        // this every facet value on every listing is a followable link, and the
-        // combinations multiply into the hundreds of thousands (see crawl-rules).
-        rel="nofollow"
-        className={`flex items-center gap-2.5 rounded-(--radius-sm) px-2 py-1.5 text-meta transition-colors ${
+        pressed={active}
+        // A filter is a way of narrowing a view, not a page to discover, so it is a button with no address for a
+        // crawler to follow. Facet values used to be links (even with rel="nofollow") and the combinations multiplied
+        // into hundreds of thousands of crawled URLs (see crawl-rules).
+        className={`flex w-full items-center gap-2.5 rounded-(--radius-sm) px-2 py-1.5 text-left text-meta transition-colors ${
           active ? "bg-accent-50 text-accent-800" : "text-ink-700 hover:bg-surface-muted"
         } ${indented ? "ml-3" : ""}`}
       >
@@ -149,13 +149,10 @@ function FacetLink({
           ) : null}
         </span>
         <span className="min-w-0 flex-1 truncate">{label}</span>
-        {/* aria-pressed is invalid on a link, so the state is carried in the
-            accessible name instead. */}
-        <span className="sr-only">{active ? " — filter applied, activate to remove" : " — activate to apply filter"}</span>
         {typeof count === "number" ? (
           <span className="shrink-0 text-label tabular-nums text-ink-500">{count}</span>
         ) : null}
-      </Link>
+      </NavButton>
     </li>
   );
 }
@@ -199,12 +196,12 @@ export async function FilterPanel({
       <div className="mb-1 flex items-center justify-between gap-3">
         <h2 className="text-body font-semibold text-graphite-900">Filters</h2>
         {hasFilters ? (
-          <Link
+          <NavButton
             href={buildCatalogueHref({}, { q: Array.isArray(params.q) ? params.q[0] : params.q }, basePath)}
             className="text-label font-medium text-accent-700 hover:underline"
           >
             Clear all
-          </Link>
+          </NavButton>
         ) : null}
       </div>
 
