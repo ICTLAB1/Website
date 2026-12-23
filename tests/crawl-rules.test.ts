@@ -71,3 +71,21 @@ describe("what must stay crawlable", () => {
     for (const rule of FACET_DISALLOW) expect(rule).toMatch(/^\/(products|hardware)\?/);
   });
 });
+
+import { isFilterFlood } from "@/lib/crawl-rules";
+
+describe("filter flood", () => {
+  const q = (s: string) => new URLSearchParams(s);
+  it("lets a normal narrowing through", () => {
+    expect(isFilterFlood("/products", q("brand=microsoft&category=productivity&licence=subscription-annual"))).toBe(false);
+    expect(isFilterFlood("/products", q(""))).toBe(false);
+  });
+  it("stops five or more selected values", () => {
+    expect(isFilterFlood("/products", q("brand=hp&brand=wondershare&category=document-workflow&category=business-applications&series=z2"))).toBe(true);
+    expect(isFilterFlood("/hardware", q("brand=a&brand=b&brand=c&series=d&series=e"))).toBe(true);
+  });
+  it("ignores sorting, paging and other pages", () => {
+    expect(isFilterFlood("/products", q("sort=price-desc&page=3&q=autocad"))).toBe(false);
+    expect(isFilterFlood("/blog", q("brand=a&brand=b&brand=c&brand=d&brand=e"))).toBe(false);
+  });
+});
