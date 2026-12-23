@@ -759,6 +759,14 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Do I get a GST invoice?",
         "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
+      },
+      {
+        "question": "Where can I buy AutoCAD LT?",
+        "answer": "You can buy an AutoCAD LT subscription from TechZoid, an Autodesk reseller in India. Send us the number of people and the term you want through the [enquiry form](/enquiry), and we reply with a written quotation. After you accept, we send a GST invoice and the subscription is assigned to the user's Autodesk account."
+      },
+      {
+        "question": "Can I use AutoCAD LT 2024 or 2025, or an older version?",
+        "answer": "Often yes, as long as your subscription is active. Autodesk's previous version rights let a subscriber download certain earlier releases alongside the current one, and the exact releases are listed per product on [Autodesk's previous versions page](https://www.autodesk.com/in/support/account/manage/versions/previous-versions). Look up AutoCAD LT there to see which years are included. Previous versions do not add seats, and we do not sell old versions separately."
       }
     ],
     "related": [
@@ -766,7 +774,11 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "autocad-revit-lt-suite",
       "autodesk-revit-lt"
     ],
-    "ownFaqsOnly": true
+    "ownFaqsOnly": true,
+    "howToBuy": {
+      "heading": "How to buy AutoCAD LT from TechZoid",
+      "body": "You can buy AutoCAD LT software online from TechZoid, and it runs on a written quotation rather than a shopping cart. There are three steps.\n\n1. **Get a quotation.** Tell us how many people need AutoCAD LT and for how long, using the [enquiry form](/enquiry). We reply with a written quotation that fixes the figure.\n2. **Receive a GST invoice.** Once you accept, we raise a GST invoice for the order, and a registered business can usually claim the GST as input credit. Orders can be raised against your purchase order.\n3. **Get the licence assigned.** The subscription is assigned to the Autodesk account of the person who will use it, and we help with activation and with assigning or reassigning seats later."
+    }
   },
   "autocad-revit-lt-suite": {
     "slug": "autocad-revit-lt-suite",
@@ -946,6 +958,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Is there an AutoCAD student version, and can students buy it from you?",
         "answer": "Autodesk gives eligible students and educators free educational access to AutoCAD, for learning and not for commercial work. You get it from [Autodesk's education page](https://www.autodesk.com/education/edu-software/overview), not from us. TechZoid sells commercial AutoCAD licences to businesses."
+      },
+      {
+        "question": "Can I use AutoCAD 2026 or an older version?",
+        "answer": "Yes, as long as your subscription is active. Autodesk's previous version rights let a subscriber download certain earlier releases alongside the current one. For AutoCAD, Autodesk's table lists the current release plus three earlier ones: for example, an AutoCAD 2027 subscription also covers 2026, 2025 and 2024. Versions up to three years back are downloaded from the product tile in your Autodesk account, and versions four to five years back are requested through Autodesk Assistant in the account. Previous versions do not add seats: your total use cannot exceed the number of current licences you hold. Autodesk's [previous versions page](https://www.autodesk.com/in/support/account/manage/versions/previous-versions) has the exact list. We do not sell old versions separately."
       }
     ],
     "related": [

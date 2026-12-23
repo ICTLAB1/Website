@@ -98,6 +98,10 @@
   {
    "question": "Is there an AutoCAD student version, and can students buy it from you?",
    "answer": "Autodesk gives eligible students and educators free educational access to AutoCAD, for learning and not for commercial work. You get it from [Autodesk's education page](https://www.autodesk.com/education/edu-software/overview), not from us. TechZoid sells commercial AutoCAD licences to businesses."
+  },
+  {
+   "question": "Can I use AutoCAD 2026 or an older version?",
+   "answer": "Yes, as long as your subscription is active. Autodesk's previous version rights let a subscriber download certain earlier releases alongside the current one. For AutoCAD, Autodesk's table lists the current release plus three earlier ones: for example, an AutoCAD 2027 subscription also covers 2026, 2025 and 2024. Versions up to three years back are downloaded from the product tile in your Autodesk account, and versions four to five years back are requested through Autodesk Assistant in the account. Previous versions do not add seats: your total use cannot exceed the number of current licences you hold. Autodesk's [previous versions page](https://www.autodesk.com/in/support/account/manage/versions/previous-versions) has the exact list. We do not sell old versions separately."
   }
  ],
  "related": [
