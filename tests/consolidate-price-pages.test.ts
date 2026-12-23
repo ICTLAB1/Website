@@ -55,7 +55,7 @@ describe("the six price-search product pages", () => {
     if (["autocad", "autocad-lt", "revit", "microsoft-365-business-standard"].includes(slug)) {
       // Prompt 29 part H1 added three buying questions (online or Mac, the toolsets, students) to AutoCAD.
       // Prompt 29 part H2 added one more to AutoCAD (older versions) and two to AutoCAD LT.
-      const expected: Record<string, number> = { autocad: 10, "autocad-lt": 9 };
+      const expected: Record<string, number> = { autocad: 10, "autocad-lt": 9, revit: 8 };
       expect(guide.faqs).toHaveLength(expected[slug] ?? 6);
       expect(guide.faqs.map((faq) => faq.question)).toContain("Can I pay monthly?");
       expect(guide.faqs.map((faq) => faq.question.toLowerCase()).some((q) => q.includes("gst invoice"))).toBe(true);
@@ -129,5 +129,20 @@ describe("AutoCAD LT Mac and older versions (Prompt 29, H3 follow-up)", () => {
     const older = lt.faqs.find((faq) => /2026, 2025, 2024/.test(faq.question))!;
     expect(older.answer).toMatch(/current version plus three previous versions/);
     expect(older.answer).toMatch(/do not sell old versions separately/);
+  });
+});
+
+describe("Revit, Revit LT and Civil 3D buying questions (Prompt 29, part H4)", () => {
+  const has = (slug: string, question: string) => PRODUCT_GUIDES[slug]!.faqs.some((faq) => faq.question === question);
+  it("adds the download, combined-purchase, suite and Civil 3D buying questions", () => {
+    expect(has("revit", "How do I download Revit after buying?")).toBe(true);
+    expect(has("revit", "Can I buy AutoCAD and Revit together?")).toBe(true);
+    expect(has("autodesk-revit-lt", "Where can I buy the AutoCAD Revit LT Suite?")).toBe(true);
+    expect(has("autodesk-civil-3d", "Can I buy AutoCAD Civil 3D from TechZoid?")).toBe(true);
+  });
+  it("links the download answer to Autodesk's account page and adds no price", () => {
+    const answer = PRODUCT_GUIDES["revit"]!.faqs.find((faq) => faq.question === "How do I download Revit after buying?")!.answer;
+    expect(answer).toContain("manage.autodesk.com");
+    expect(answer).not.toMatch(/₹|\d,\d{3}/);
   });
 });

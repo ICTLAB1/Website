@@ -86,6 +86,14 @@
   {
    "question": "Do I get a GST invoice?",
    "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
+  },
+  {
+   "question": "How do I download Revit after buying?",
+   "answer": "Sign in to your Autodesk account at [manage.autodesk.com](https://manage.autodesk.com) with the account your Revit subscription was assigned to, find the product's tile and choose Download. If you cannot see it, ask your administrator to assign you a seat, or tell us and we will help with the assignment. TechZoid does not host the installer: the download always comes from Autodesk."
+  },
+  {
+   "question": "Can I buy AutoCAD and Revit together?",
+   "answer": "Yes. AutoCAD and Revit are separate Autodesk subscriptions, and you can quote both for the same people. The AEC Collection bundles Revit and AutoCAD with other Autodesk tools, and the AutoCAD Revit LT Suite bundles the lighter [Revit LT](/products/autodesk-revit-lt) and AutoCAD LT. Tell us who needs what through the [enquiry form](/enquiry) and we quote the combinations side by side, with a GST invoice."
   }
  ],
  "related": [
