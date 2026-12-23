@@ -3860,9 +3860,9 @@ model CrmQuotation {
   terms Json @default("[]")
   items Json @default("[]")
 
-  taxableMinor Int @default(0)
-  taxMinor     Int @default(0)
-  totalMinor   Int @default(0)
+  taxableMinor BigInt @default(0)
+  taxMinor     BigInt @default(0)
+  totalMinor   BigInt @default(0)
 
   /// Who the CRM says it is for; used to link it to an account when no enquiry does.
   customerEmail   String?
