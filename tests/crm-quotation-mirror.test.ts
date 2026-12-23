@@ -54,7 +54,7 @@ describe("mirroring a quotation", () => {
       enquiryId: "enq-1",
       userId: "user-1",
       companyId: "co-1",
-      totalMinor: 53_100_000,
+      totalMinor: 53_100_000n,
       customerEmail: "asha@acme.example",
     });
   });
@@ -114,5 +114,13 @@ describe("where the CRM's portal-link function is", () => {
     expect(portalLinkEndpoint(origin, "https://evil.example.com/x")).toBe("https://crm.example.com/.netlify/functions/portal-link");
     expect(portalLinkEndpoint(origin, "http://crm.example.com/x")).toBe("https://crm.example.com/.netlify/functions/portal-link");
     expect(portalLinkEndpoint(origin, "nonsense")).toBe("https://crm.example.com/.netlify/functions/portal-link");
+  });
+});
+
+describe("quotation totals above 32 bits", () => {
+  it("converts a ₹5.17 crore total to paise without losing it", () => {
+    // The figure that failed to save: 5,170,500,000 paise is more than a 32-bit column holds.
+    expect(toMinor(51_705_000)).toBe(5_170_500_000);
+    expect(BigInt(toMinor(51_705_000))).toBe(5_170_500_000n);
   });
 });
