@@ -1,0 +1,40 @@
+{
+ "slug": "best-cad-cam-software-india-manufacturers",
+ "title": "Best CAD/CAM Software for Indian Manufacturers: CAD vs CAM",
+ "excerpt": "What CAD and CAM each do, when Autodesk Fusion is enough, and when a manufacturer needs Fusion for Manufacturing or the Manufacturing Extension.",
+ "category": "Autodesk",
+ "tags": [
+  "CAD CAM software",
+  "Autodesk Fusion",
+  "CAM software",
+  "manufacturing",
+  "CNC machining"
+ ],
+ "readMinutes": 6,
+ "body": "CAD and CAM are two halves of making a physical part, and buying the wrong half is a common and expensive mistake. This guide explains the difference in plain terms, when Autodesk Fusion is enough for an Indian manufacturer, and when you need Fusion for Manufacturing or the Manufacturing Extension. It is written from Autodesk's own CAD/CAM page, listed under Sources at the end.\n\n## CAD and CAM: what each one does\n\n**CAD** (computer-aided design) is software for designing: it replaces manual drafting and produces the drawings and technical documentation for a part or building. AutoCAD and AutoCAD LT are CAD tools. They are not CAM.\n\n**CAM** (computer-aided manufacturing) uses software and computer-controlled machines to automate the making of the part. It creates 3D toolpaths, which are then turned into machine-specific NC code for a CNC machine. Making can be subtractive, such as CNC machining that cuts material away, or additive, such as 3D printing.\n\nIn short, CAD decides what the part is, and CAM decides how the machine makes it.\n\n## Where Autodesk Fusion fits\n\nAutodesk describes Fusion as one cloud-based tool that combines CAD, cloud CAM, CAE (simulation), PCB design and product data management. For a team that designs a part and then machines it, that means one product covers the design and the toolpaths, so you do not move files between separate programs. Autodesk lists these capabilities for Fusion:\n\n- Machining in 2, 2.5, 3, 4 and 5 axes, with milling, turning, turn-mill and mill-turn.\n- Probing and inspection.\n- Additive manufacturing in metal and polymer, plus sheet metal and injection moulding.\n- Simulation of form, fit, function and manufacturability.\n- Editable post-processors, with Haas, Mazak and Okuma named by Autodesk.\n- Import from more than 50 file types.\n\nFusion is billed monthly, annually or for three years.\n\n## Fusion, Fusion for Manufacturing or the Manufacturing Extension?\n\n- **Autodesk Fusion** is the starting point: one subscription for designing parts and preparing them for machining. Start here if you want CAD and CAM together in one product: [Autodesk Fusion](/products/fusion-360).\n- **Autodesk Fusion for Manufacturing** is a subscription that adds advanced CAD and CAM for machining, including 2D to 5-axis machining, turning and inspection. It is the step up when machining is a main part of the business: [Fusion for Manufacturing](/products/autodesk-fusion-for-manufacturing).\n- **Fusion Manufacturing Extension** is an add-on for 3 to 5-axis CNC machining, sheet nesting and metal additive manufacturing. It needs a Fusion subscription underneath it, so it is a step up for a team already on Fusion and not a separate product.\n\nAutodesk also offers Fusion for personal use free of charge, with 2D and 3D CAD and entry-level 2 and 3-axis CAM, but only for non-commercial use. A business cannot use it for paid work, so it is not an option for a company.\n\n## What about mechanical design and larger product ranges?\n\nFor detailed mechanical design of machinery, parts and assemblies, Autodesk's tool is [Inventor](/products/autodesk-inventor). Companies that want design, simulation and manufacturing tools together can look at the [Product Design & Manufacturing Collection](/products/autodesk-product-design-manufacturing-collection). For the wider picture of CAD choices, see our [CAD software guide](/cad-software).\n\n## How to choose, in three questions\n\n1. Do you only draw and document, or do you also machine parts? If you only draw, you need CAD alone.\n2. How many axes do your machines run, and do you need turning, probing or additive? That decides between Fusion and the Manufacturing options.\n3. How many people design, and how many program the machines? Each person needs their own seat.\n\n## Buying in India\n\nTechZoid is an Autodesk reseller. Tell us what you machine and how many people need each tool through the [enquiry form](/enquiry). We reply with a written quotation and a GST invoice, and the subscription is assigned to each user's Autodesk account.\n\n## Sources\n\nAutodesk, CAD and CAM: https://www.autodesk.com/solutions/cad-cam.\n",
+ "faqs": [
+  {
+   "question": "What is the difference between CAD and CAM?",
+   "answer": "CAD is software for designing a part and producing its drawings. CAM is software that creates the toolpaths a CNC machine follows to make it. AutoCAD and AutoCAD LT are CAD, not CAM."
+  },
+  {
+   "question": "Is Autodesk Fusion CAD, CAM or both?",
+   "answer": "Both. Autodesk describes Fusion as one cloud-based tool combining CAD, cloud CAM, simulation, PCB design and product data management."
+  },
+  {
+   "question": "When do I need Fusion for Manufacturing or the Manufacturing Extension?",
+   "answer": "When your machining goes beyond the basics, for example advanced 3 to 5-axis work, turning, inspection, sheet nesting or metal additive manufacturing. The Manufacturing Extension is an add-on that needs a Fusion subscription."
+  },
+  {
+   "question": "Can a business use the free Fusion for personal use?",
+   "answer": "No. Autodesk's free Fusion for personal use is for non-commercial work only. A business needs a commercial subscription."
+  },
+  {
+   "question": "Is AutoCAD a CAM tool?",
+   "answer": "No. AutoCAD and AutoCAD LT are CAD tools for design and drafting. Making the part on a CNC machine needs CAM software such as Fusion."
+  }
+ ],
+ "needsVerification": [
+  "Everything in the article comes from the user-supplied Autodesk facts pack for autodesk.com/solutions/cad-cam, checked 20 Dec 2026."
+ ]
+}
