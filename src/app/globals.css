@@ -950,6 +950,8 @@
   .prose-content {
     color: var(--color-ink-700);
     line-height: 1.75;
+    /* A long web address in the text (a Sources line, say) must wrap, not widen the page on a phone. */
+    overflow-wrap: anywhere;
   }
   .prose-content > * + * {
     margin-top: 1.15em;
