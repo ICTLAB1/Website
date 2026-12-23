@@ -153,10 +153,10 @@ export default async function HomePageRoute() {
   };
 
   return (
-    <>
+    <div className="defer-below-fold">
       <HomePage copy={copy} slots={slots} />
       {/* Only when HR has open jobs; renders nothing otherwise. */}
       <HiringStrip />
-    </>
+    </div>
   );
 }
