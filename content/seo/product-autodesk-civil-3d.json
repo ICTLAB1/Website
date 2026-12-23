@@ -77,6 +77,10 @@
   {
    "question": "Which survey and point cloud inputs does Civil 3D accept?",
    "answer": "The catalogue lists survey data import and point cloud support among the features. The exact file formats supported change between releases, so share the formats your survey provider delivers with us and check them against Autodesk's current documentation before you commit."
+  },
+  {
+   "question": "Can I buy AutoCAD Civil 3D from TechZoid?",
+   "answer": "Yes. TechZoid is an Autodesk reseller and quotes Civil 3D, Autodesk's civil engineering design software, per named user. Send the number of users through the [enquiry form](/enquiry) and we reply with a written quotation, then raise a GST invoice and help assign the subscription to the user's Autodesk account. Civil 3D is also part of the AEC Collection if your team needs Revit and AutoCAD as well."
   }
  ],
  "related": [

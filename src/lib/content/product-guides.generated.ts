@@ -1060,6 +1060,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Which survey and point cloud inputs does Civil 3D accept?",
         "answer": "The catalogue lists survey data import and point cloud support among the features. The exact file formats supported change between releases, so share the formats your survey provider delivers with us and check them against Autodesk's current documentation before you commit."
+      },
+      {
+        "question": "Can I buy AutoCAD Civil 3D from TechZoid?",
+        "answer": "Yes. TechZoid is an Autodesk reseller and quotes Civil 3D, Autodesk's civil engineering design software, per named user. Send the number of users through the [enquiry form](/enquiry) and we reply with a written quotation, then raise a GST invoice and help assign the subscription to the user's Autodesk account. Civil 3D is also part of the AEC Collection if your team needs Revit and AutoCAD as well."
       }
     ],
     "related": [
@@ -1315,6 +1319,10 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Can we buy Revit LT together with AutoCAD LT?",
         "answer": "Yes. Autodesk offers the two as the AutoCAD Revit LT Suite, which suits a studio that models in Revit LT but still produces 2D drawings. We can quote the suite and the two products separately so you can compare them for your headcount."
+      },
+      {
+        "question": "Where can I buy the AutoCAD Revit LT Suite?",
+        "answer": "From TechZoid, an Autodesk reseller in India. The suite is on our [AutoCAD Revit LT Suite page](/products/autocad-revit-lt-suite): it puts Revit LT and AutoCAD LT under one subscription per user. Send the number of users through the [enquiry form](/enquiry) and we reply with a written quotation, then a GST invoice."
       }
     ],
     "related": [
@@ -3133,6 +3141,14 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Do I get a GST invoice?",
         "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
+      },
+      {
+        "question": "How do I download Revit after buying?",
+        "answer": "Sign in to your Autodesk account at [manage.autodesk.com](https://manage.autodesk.com) with the account your Revit subscription was assigned to, find the product's tile and choose Download. If you cannot see it, ask your administrator to assign you a seat, or tell us and we will help with the assignment. TechZoid does not host the installer: the download always comes from Autodesk."
+      },
+      {
+        "question": "Can I buy AutoCAD and Revit together?",
+        "answer": "Yes. AutoCAD and Revit are separate Autodesk subscriptions, and you can quote both for the same people. The AEC Collection bundles Revit and AutoCAD with other Autodesk tools, and the AutoCAD Revit LT Suite bundles the lighter [Revit LT](/products/autodesk-revit-lt) and AutoCAD LT. Tell us who needs what through the [enquiry form](/enquiry) and we quote the combinations side by side, with a GST invoice."
       }
     ],
     "related": [
