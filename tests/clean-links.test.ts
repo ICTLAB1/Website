@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { cleanCatalogueHref, rewriteCatalogueLinks } from "@/lib/catalogue/clean-links";
+import { cleanCatalogueHref, rewriteCatalogueLinks, CATEGORY_LANDING } from "@/lib/catalogue/clean-links";
+import { BRAND_GUIDES } from "@/lib/content/guides";
+import { BRANDS_WITH_HUB, CATEGORY_LANDING as MIGRATION_LANDING } from "../prisma/content-migrations/2026-12-filter-links-to-landing-pages";
+
+describe("the migration's copy of the rule", () => {
+  it("matches the app's category map and brand hub list", () => {
+    expect(MIGRATION_LANDING).toEqual(CATEGORY_LANDING);
+    expect([...BRANDS_WITH_HUB].sort()).toEqual(Object.keys(BRAND_GUIDES).sort());
+  });
+});
 
 const pages = new Set(["microsoft", "adobe", "zoho"]);
 const has = (slug: string) => pages.has(slug);

@@ -1,6 +1,57 @@
-import { BRAND_GUIDES } from "@/lib/content/guides";
-import { rewriteCatalogueLinks } from "@/lib/catalogue/clean-links";
 import type { ContentMigration } from "./types";
+
+/*
+ * A migration does not import from `src/` (see `2026-10-adobe-withdraw-imported`): the container ships these files
+ * without the app's path aliases, so an `@/` import stops the entrypoint. The rule below is therefore a copy of
+ * `src/lib/catalogue/clean-links.ts`, and `tests/clean-links.test.ts` fails if the two drift apart.
+ */
+
+/** Brands with a written hub page even when they have no product listed. Mirrors the keys of `BRAND_GUIDES`. */
+export const BRANDS_WITH_HUB = [
+  "acer", "acronis", "cisco", "dell", "fortinet", "google-workspace", "hp", "kaspersky", "lenovo", "sonicwall", "sophos",
+];
+
+export const CATEGORY_LANDING: Record<string, string> = {
+  "engineering-cad": "/cad-software",
+  "cad-drafting": "/cad-software",
+  "bim-collections": "/bim-software",
+  "design-creative": "/adobe",
+  "single-creative-apps": "/adobe",
+  "creative-suites": "/adobe-creative-cloud",
+  "productivity-collaboration": "/microsoft-365",
+  "microsoft-365-plans": "/microsoft-365",
+  "office-suites": "/microsoft-office",
+  "security-endpoint": "/antivirus-endpoint-security",
+  "endpoint-protection": "/antivirus-endpoint-security",
+  "backup-recovery": "/backup-software",
+  "server-os": "/windows-server",
+  "database-servers": "/sql-server",
+  "infrastructure-hardware": "/hardware",
+  networking: "/hardware",
+  storage: "/hardware",
+  workstations: "/hardware",
+  servers: "/hardware?family=servers",
+};
+
+const FILTER_LINK = /\/products\?[^\s"'()<>\]#\\]*/g;
+
+function cleanHref(query: string, brandHasPage: (slug: string) => boolean): string {
+  const params = new URLSearchParams(query.replace(/&amp;/g, "&"));
+  const brands = params.getAll("brand");
+  const categories = params.getAll("category");
+  if (brands.length === 1 && brandHasPage(brands[0]!)) return `/brands/${brands[0]}`;
+  if (brands.length === 0 && categories.length === 1) return CATEGORY_LANDING[categories[0]!] ?? "/products";
+  return "/products";
+}
+
+function rewriteCatalogueLinks(text: string, brandHasPage: (slug: string) => boolean): { text: string; count: number } {
+  let count = 0;
+  const out = text.replace(FILTER_LINK, (match) => {
+    count += 1;
+    return cleanHref(match.slice("/products?".length), brandHasPage);
+  });
+  return { text: out, count };
+}
 
 /**
  * Stored links to filtered catalogue views, replaced by the pages that cover the same ground.
@@ -23,7 +74,7 @@ export const filterLinksToLandingPages: ContentMigration = {
     const brandRows = await prisma.brand.findMany({
       where: {
         deletedAt: null,
-        OR: [{ products: { some: { status: "ACTIVE", deletedAt: null } } }, { slug: { in: Object.keys(BRAND_GUIDES) } }],
+        OR: [{ products: { some: { status: "ACTIVE", deletedAt: null } } }, { slug: { in: BRANDS_WITH_HUB } }],
       },
       select: { slug: true },
     });
