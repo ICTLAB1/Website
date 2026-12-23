@@ -8,6 +8,7 @@ import {
   analyticsEnabled,
 } from "@/lib/analytics";
 import { META_CSP, META_ENABLED } from "@/lib/meta";
+import { isFilterFlood } from "@/lib/crawl-rules";
 import { brandPageExists, brandSlugToRedirect, isSameSiteNavigation } from "@/lib/brand-redirect";
 
 /**
@@ -192,6 +193,17 @@ export async function proxy(request: NextRequest) {
         },
       },
     );
+  }
+
+  /*
+   * Answered at once, before the catalogue query runs: a listing request with more filter values than a
+   * person would ever choose is an automated sweep of combinations, and each one costs a database read.
+   */
+  if (isFilterFlood(pathname, request.nextUrl.searchParams)) {
+    return new NextResponse("Too many filters selected. Narrow the listing from /products.", {
+      status: 429,
+      headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "3600", "x-robots-tag": "noindex" },
+    });
   }
 
   /*

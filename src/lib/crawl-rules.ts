@@ -118,3 +118,23 @@ export function isFacetBlocked(target: string): boolean {
 export function facetRel(href: string): "nofollow" | undefined {
   return isFacetBlocked(href) ? "nofollow" : undefined;
 }
+
+/**
+ * The catalogue's filter parameters, and how many selected values a real visitor ever sends.
+ *
+ * A person narrows a listing by a brand, a category and perhaps a licence type: a handful of values.
+ * On 23 December the site was swamped by requests from many addresses, with old browser strings, asking
+ * for `/products` or `/hardware` with five to seven values chosen at once, in combinations no one clicks.
+ * Each one runs the catalogue query, and a few hundred a minute left the app too busy to answer anyone.
+ * robots.txt already asks crawlers to skip these and the pages are noindex; those requests ignore both.
+ */
+const FILTER_KEYS = new Set(["brand", "category", "series", "availability", "licence", "form"]);
+export const MAX_FILTER_VALUES = 4;
+
+/** Whether a listing request carries more filter values than a person would choose. */
+export function isFilterFlood(pathname: string, params: URLSearchParams): boolean {
+  if (pathname !== "/products" && pathname !== "/hardware") return false;
+  let values = 0;
+  for (const [key, value] of params) if (value && FILTER_KEYS.has(key)) values += 1;
+  return values > MAX_FILTER_VALUES;
+}
