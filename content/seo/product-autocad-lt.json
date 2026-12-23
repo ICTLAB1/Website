@@ -86,6 +86,14 @@
   {
    "question": "Do I get a GST invoice?",
    "answer": "Yes. TechZoid issues a GST invoice on every order, with 18% GST, which a registered business can usually claim as input credit. We send a written quotation first, and orders can be raised against your purchase order. Ask through the [enquiry form](/enquiry)."
+  },
+  {
+   "question": "Where can I buy AutoCAD LT?",
+   "answer": "You can buy an AutoCAD LT subscription from TechZoid, an Autodesk reseller in India. Send us the number of people and the term you want through the [enquiry form](/enquiry), and we reply with a written quotation. After you accept, we send a GST invoice and the subscription is assigned to the user's Autodesk account."
+  },
+  {
+   "question": "Can I use AutoCAD LT 2024 or 2025, or an older version?",
+   "answer": "Often yes, as long as your subscription is active. Autodesk's previous version rights let a subscriber download certain earlier releases alongside the current one, and the exact releases are listed per product on [Autodesk's previous versions page](https://www.autodesk.com/in/support/account/manage/versions/previous-versions). Look up AutoCAD LT there to see which years are included. Previous versions do not add seats, and we do not sell old versions separately."
   }
  ],
  "related": [
@@ -99,5 +107,9 @@
   "Whether AutoCAD LT is eligible for Autodesk Flex is not in site facts; text says it is checked case by case.",
   "Statement that LT reads and writes DWG files (general knowledge)."
  ],
- "ownFaqsOnly": true
+ "ownFaqsOnly": true,
+ "howToBuy": {
+  "heading": "How to buy AutoCAD LT from TechZoid",
+  "body": "You can buy AutoCAD LT software online from TechZoid, and it runs on a written quotation rather than a shopping cart. There are three steps.\n\n1. **Get a quotation.** Tell us how many people need AutoCAD LT and for how long, using the [enquiry form](/enquiry). We reply with a written quotation that fixes the figure.\n2. **Receive a GST invoice.** Once you accept, we raise a GST invoice for the order, and a registered business can usually claim the GST as input credit. Orders can be raised against your purchase order.\n3. **Get the licence assigned.** The subscription is assigned to the Autodesk account of the person who will use it, and we help with activation and with assigning or reassigning seats later."
+ }
 }

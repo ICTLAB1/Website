@@ -54,8 +54,9 @@ describe("the six price-search product pages", () => {
     expect(guide.ownFaqsOnly).toBe(true);
     if (["autocad", "autocad-lt", "revit", "microsoft-365-business-standard"].includes(slug)) {
       // Prompt 29 part H1 added three buying questions (online or Mac, the toolsets, students) to AutoCAD.
-      if (slug === "autocad") expect(guide.faqs).toHaveLength(9);
-      else expect(guide.faqs).toHaveLength(6);
+      // Prompt 29 part H2 added one more to AutoCAD (older versions) and two to AutoCAD LT.
+      const expected: Record<string, number> = { autocad: 10, "autocad-lt": 8 };
+      expect(guide.faqs).toHaveLength(expected[slug] ?? 6);
       expect(guide.faqs.map((faq) => faq.question)).toContain("Can I pay monthly?");
       expect(guide.faqs.map((faq) => faq.question.toLowerCase()).some((q) => q.includes("gst invoice"))).toBe(true);
     }
@@ -106,5 +107,15 @@ describe("AutoCAD buying section (Prompt 29, part H1)", () => {
     expect(questions).toContain("Is AutoCAD available online or on Mac?");
     expect(questions).toContain("Are AutoCAD Electrical, Mechanical, MEP, Map 3D and Plant 3D included?");
     expect(questions.some((q) => /student/i.test(q))).toBe(true);
+  });
+});
+
+describe("AutoCAD LT and older versions (Prompt 29, part H2)", () => {
+  it("adds the older-versions question to AutoCAD and the buying section and questions to AutoCAD LT", () => {
+    expect(PRODUCT_GUIDES["autocad"]!.faqs.map((faq) => faq.question)).toContain("Can I use AutoCAD 2026 or an older version?");
+    const lt = PRODUCT_GUIDES["autocad-lt"]!;
+    expect(lt.howToBuy?.heading).toBe("How to buy AutoCAD LT from TechZoid");
+    expect(lt.faqs.map((faq) => faq.question)).toContain("Where can I buy AutoCAD LT?");
+    expect(lt.howToBuy!.body).not.toMatch(/₹|\d,\d{3}/);
   });
 });
