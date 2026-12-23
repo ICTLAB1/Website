@@ -66,6 +66,7 @@ const SUPPLY = [
     items: [
       "Microsoft 365 Business Basic, Standard and Premium",
       "Microsoft 365 E3 and E5",
+      "Office LTSC Professional Plus 2024 and Standard 2024",
       "Windows Server",
       "SQL Server",
     ],
@@ -94,6 +95,15 @@ const FAQS = [
     answer: "Yes. They are sourced through official partner programmes.",
   },
   {
+    question: "Do you supply Office LTSC 2024 as well as Microsoft 365?",
+    answer:
+      "Yes. Office LTSC Professional Plus 2024 and Office LTSC Standard 2024 are one-time volume licences; Microsoft 365 is a subscription. Tell us your user count and we quote either, or both.",
+  },
+  {
+    question: "Can I contact you by email instead of phone?",
+    answer: "Yes. Use the quote form or email our sales team, and we reply in writing within one working day.",
+  },
+  {
     question: "How fast is the quote?",
     answer: "Within one working day.",
   },
@@ -113,7 +123,7 @@ export default async function GlobalPage() {
             Genuine Microsoft, Adobe and Autodesk licences for businesses worldwide
           </h1>
           <p className="mt-5 max-w-2xl text-[17.5px] leading-relaxed text-graphite-100 sm:text-[18.5px]">
-            Licensing, deployment and renewals from a Microsoft Solutions Partner and Adobe Certified Reseller, with
+            Microsoft 365, Office LTSC 2024 and more. Licensing, deployment and renewals from a Microsoft Solutions Partner and Adobe Certified Reseller, with
             offices in India and the UAE (Ajman Free Zone).
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -195,8 +205,19 @@ export default async function GlobalPage() {
                 Tell us who you are and what you need. We reply within one working day with a written quotation.
                 Nothing is ordered or charged by sending this.
               </p>
-              {wa ? (
+              {config.email.sales ? (
                 <p className="mt-5 text-[16.5px] leading-relaxed text-ink-600">
+                  Prefer email?{" "}
+                  <a
+                    href={`mailto:${config.email.sales}`}
+                    className="font-medium text-accent-700 underline underline-offset-2"
+                  >
+                    {config.email.sales}
+                  </a>
+                </p>
+              ) : null}
+              {wa ? (
+                <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
                   Prefer to chat?{" "}
                   <a
                     href={wa}
