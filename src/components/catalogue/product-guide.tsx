@@ -301,6 +301,13 @@ export function ProductGuideSections({
       <h2 className={H2}>System requirements</h2>
       <Markdown body={guide.sysreq} className="prose-content mt-4 text-[17.5px]" />
 
+      {guide.howToBuy ? (
+        <>
+          <h2 className={H2}>{guide.howToBuy.heading}</h2>
+          <Markdown body={guide.howToBuy.body} className="prose-content mt-4 text-[17.5px]" />
+        </>
+      ) : null}
+
       <h2 className={H2}>Why buy {productName} from TechZoid</h2>
       <ul className="prose-content mt-4 text-[17.5px]">
         <li>{resellerLine}</li>
