@@ -4,6 +4,43 @@ export type SeoRefresh = { slug: string; newTitle: string; newExcerpt: string; a
 
 export const SEO_POSTS: SeoPost[] = [
   {
+    "slug": "3d-design-software-compared",
+    "title": "3D Design Software Compared: Which Autodesk Tool for Which Job",
+    "excerpt": "3D modelling software compared by job: product design, mechanical, architecture and BIM, visualisation, film and games, automotive.",
+    "category": "Autodesk",
+    "tags": [
+      "3D design software",
+      "3D modeling software",
+      "Autodesk Maya",
+      "3ds Max",
+      "Autodesk Fusion"
+    ],
+    "readMinutes": 6,
+    "body": "The right 3D design software depends on the job, not on a single winner. Someone designing a machine part, someone modelling a building and someone making a character for a film are using different tools for good reasons. This guide goes through the main Autodesk options by job, using Autodesk's own 3D modelling page (listed under Sources), and links to the ones we quote.\n\n## What is 3D modelling?\n\n3D modelling creates digital 3D assets with depth and volume. It is the base for other stages of production: rigging, animation, effects, lighting and rendering.\n\n## Product design: Fusion\n\nFor product design and manufacturing, Autodesk's tool is [Fusion](/products/fusion-360), which combines design with manufacturing preparation in one cloud product. If the part will be machined, read our guide to [CAD vs CAM](/blog/best-cad-cam-software-india-manufacturers).\n\n## Mechanical design: Inventor\n\nFor designing machinery, parts and assemblies, use [Inventor](/products/autodesk-inventor).\n\n## Architecture and BIM: Revit\n\nFor building design as a coordinated model, use [Revit](/products/revit). It is Autodesk's BIM product, so plans, sections and schedules come from one model. AutoCAD also does 2D and 3D drafting, including equipment design: [AutoCAD](/products/autocad).\n\n## Visualisation and games: 3ds Max\n\n[3ds Max](/products/3ds-max) is for polygon and hard-surface modelling and for building environments. It is popular for game development and design visualisation, and it uses a non-destructive Modifier Stack, so you can change earlier steps without starting again. Revit models can be brought into 3ds Max for visualisation.\n\n## Film, TV and games: Maya\n\n[Maya](/products/maya) is Autodesk's tool for film, television and games. It offers polygon and NURBS modelling, UV editing, sculpting, character creation, animation and visual effects.\n\n## The Media & Entertainment Collection\n\nThe [Media & Entertainment Collection](/products/autodesk-media-entertainment-collection) bundles several of these tools. Autodesk lists Maya, 3ds Max, Arnold, Flow Studio and Golaem among its contents.\n\n## AI-generated 3D assets: Flow Studio\n\n[Flow Studio](/products/autodesk-flow-studio) is not a traditional modelling tool. It uses AI to generate 3D assets from text or images, including AI rigging, and the output can be exported for use in other tools.\n\n## Automotive surface modelling: Alias\n\nFor automotive surface modelling, Autodesk's tool is [Alias](/products/autodesk-alias-concept).\n\n## A free alternative\n\nBlender is a free, open-source 3D tool. It is not an Autodesk product and we do not sell it.\n\n## How to choose\n\n- **Product design and manufacturing:** Fusion.\n- **Machinery, parts and assemblies:** Inventor.\n- **Buildings and BIM:** Revit, with AutoCAD for 2D drafting.\n- **Visualisation, environments and games:** 3ds Max.\n- **Film, TV, character animation and effects:** Maya.\n- **AI-generated 3D assets:** Flow Studio.\n- **Car surface design:** Alias.\n\nFor the broader CAD picture, see our [CAD software guide](/cad-software).\n\n## Buying in India\n\nTechZoid is an Autodesk reseller. Tell us who models what through the [enquiry form](/enquiry). We reply with a written quotation and a GST invoice, and each subscription is assigned to the user's Autodesk account.\n\n## Sources\n\nAutodesk, 3D modelling software: https://www.autodesk.com/solutions/3d-modeling-software.\n",
+    "faqs": [
+      {
+        "question": "What is the best 3D design software?",
+        "answer": "It depends on the job. Autodesk offers Fusion for product design, Inventor for mechanical design, Revit for buildings, 3ds Max for visualisation and games, Maya for film and animation, and Alias for automotive surfaces."
+      },
+      {
+        "question": "What is the difference between Maya and 3ds Max?",
+        "answer": "Maya is Autodesk's tool for film, television and games, with polygon and NURBS modelling, sculpting, character creation, animation and visual effects. 3ds Max is for polygon and hard-surface modelling and environments, and is popular for game development and design visualisation."
+      },
+      {
+        "question": "What is Autodesk Flow Studio?",
+        "answer": "Flow Studio is not a traditional modelling tool. It uses AI to generate 3D assets from text or images, including AI rigging, and the output can be exported. We list it on our site and quote it on request."
+      },
+      {
+        "question": "Which Autodesk collection includes Maya and 3ds Max?",
+        "answer": "The Media & Entertainment Collection. Autodesk lists Maya, 3ds Max, Arnold, Flow Studio and Golaem among its contents."
+      },
+      {
+        "question": "Can Revit models be used in 3ds Max?",
+        "answer": "Yes. Autodesk says Revit models can be brought into 3ds Max for visualisation."
+      }
+    ]
+  },
+  {
     "slug": "adobe-creative-cloud-subscription-plans-for-business-india",
     "title": "Adobe Creative Cloud Subscription Plans for Business in India",
     "excerpt": "How an Adobe Creative Cloud subscription works for a company in India: All Apps or single apps, named-user seats, Enterprise, GST and which plan fits.",
@@ -160,6 +197,43 @@ export const SEO_POSTS: SeoPost[] = [
     ]
   },
   {
+    "slug": "autocad-subscription-toolsets-included",
+    "title": "What's Included in an AutoCAD Subscription: The Seven Toolsets",
+    "excerpt": "The seven specialised toolsets, web and mobile apps, and Windows and Mac installers that come with an AutoCAD subscription.",
+    "category": "Autodesk",
+    "tags": [
+      "AutoCAD",
+      "AutoCAD toolsets",
+      "AutoCAD subscription",
+      "AutoCAD Mac",
+      "AutoCAD web"
+    ],
+    "readMinutes": 4,
+    "body": "An AutoCAD subscription from Autodesk is more than the plain drawing program. It includes seven specialised toolsets, AutoCAD on the web and mobile, and a Windows and Mac installer. This guide explains what you get, using Autodesk's page on AutoCAD including specialised toolsets (listed under Sources).\n\n## The seven toolsets\n\nAutoCAD including specialised toolsets has seven toolsets:\n\n1. **Architecture**\n2. **Mechanical**\n3. **MEP** (mechanical, electrical and plumbing)\n4. **Electrical**\n5. **Plant 3D**\n6. **Map 3D**\n7. **Raster Design**\n\nThey come with the subscription, so a team does not buy them separately. You install the ones that people actually need, which is useful for firms that draw across disciplines.\n\n## Web, mobile and Mac\n\nEvery AutoCAD subscription includes AutoCAD on the web and mobile, so drawings can be opened and edited in a browser or on a phone or tablet. The subscription installer covers Windows and Mac, and AutoCAD for Mac is included.\n\n## AutoCAD or AutoCAD LT?\n\nAutoCAD LT is the 2D product. If nobody on the team needs 3D, the toolsets or automation, LT may be enough. Our guide to [AutoCAD vs AutoCAD LT](/blog/autocad-vs-autocad-lt) helps you decide, and the [AutoCAD LT page](/products/autocad-lt) shows how LT is sold.\n\n## Older versions\n\nA current subscription also lets you download certain earlier versions. See [Can you buy AutoCAD with a lifetime licence or an older version?](/blog/autocad-lifetime-licence-or-older-version) for how that works.\n\n## Buying in India\n\nTechZoid is an Autodesk reseller. Start with the [AutoCAD page](/products/autocad), or tell us how many people need which toolsets through the [enquiry form](/enquiry). We reply with a written quotation and a GST invoice, and the subscription is assigned to each user's Autodesk account.\n\n## Sources\n\nAutodesk, AutoCAD including specialised toolsets: https://www.autodesk.com/products/autocad/included-toolsets.\n",
+    "faqs": [
+      {
+        "question": "What toolsets are included in an AutoCAD subscription?",
+        "answer": "Seven: Architecture, Mechanical, MEP, Electrical, Plant 3D, Map 3D and Raster Design."
+      },
+      {
+        "question": "Does an AutoCAD subscription include AutoCAD on the web and mobile?",
+        "answer": "Yes. Every AutoCAD subscription includes AutoCAD on the web and mobile."
+      },
+      {
+        "question": "Is AutoCAD for Mac included in the subscription?",
+        "answer": "Yes. The subscription installer covers Windows and Mac, and AutoCAD for Mac is included."
+      },
+      {
+        "question": "Do I have to pay extra for the AutoCAD toolsets?",
+        "answer": "No. The seven toolsets are part of AutoCAD including specialised toolsets, which is what an AutoCAD subscription includes."
+      },
+      {
+        "question": "Is AutoCAD LT the same as AutoCAD with toolsets?",
+        "answer": "No. AutoCAD LT is the 2D product and does not include the toolsets. Our AutoCAD vs AutoCAD LT guide explains the difference."
+      }
+    ]
+  },
+  {
     "slug": "autocad-vs-autocad-lt",
     "title": "AutoCAD vs AutoCAD LT: Which Should You Buy?",
     "excerpt": "AutoCAD LT suits 2D drafting; full AutoCAD adds 3D, seven industry toolsets and automation. Learn which to buy, with India pricing and licensing notes.",
@@ -238,6 +312,43 @@ export const SEO_POSTS: SeoPost[] = [
       {
         "question": "Should every architect in the firm get the AEC Collection?",
         "answer": "Usually not. It makes sense for people who actively use several of its tools, such as Revit, AutoCAD and Navisworks. Specialists who use one product are often better served by a standalone seat."
+      }
+    ]
+  },
+  {
+    "slug": "best-cad-cam-software-india-manufacturers",
+    "title": "Best CAD/CAM Software for Indian Manufacturers: CAD vs CAM",
+    "excerpt": "What CAD and CAM each do, when Autodesk Fusion is enough, and when a manufacturer needs Fusion for Manufacturing or the Manufacturing Extension.",
+    "category": "Autodesk",
+    "tags": [
+      "CAD CAM software",
+      "Autodesk Fusion",
+      "CAM software",
+      "manufacturing",
+      "CNC machining"
+    ],
+    "readMinutes": 6,
+    "body": "CAD and CAM are two halves of making a physical part, and buying the wrong half is a common and expensive mistake. This guide explains the difference in plain terms, when Autodesk Fusion is enough for an Indian manufacturer, and when you need Fusion for Manufacturing or the Manufacturing Extension. It is written from Autodesk's own CAD/CAM page, listed under Sources at the end.\n\n## CAD and CAM: what each one does\n\n**CAD** (computer-aided design) is software for designing: it replaces manual drafting and produces the drawings and technical documentation for a part or building. AutoCAD and AutoCAD LT are CAD tools. They are not CAM.\n\n**CAM** (computer-aided manufacturing) uses software and computer-controlled machines to automate the making of the part. It creates 3D toolpaths, which are then turned into machine-specific NC code for a CNC machine. Making can be subtractive, such as CNC machining that cuts material away, or additive, such as 3D printing.\n\nIn short, CAD decides what the part is, and CAM decides how the machine makes it.\n\n## Where Autodesk Fusion fits\n\nAutodesk describes Fusion as one cloud-based tool that combines CAD, cloud CAM, CAE (simulation), PCB design and product data management. For a team that designs a part and then machines it, that means one product covers the design and the toolpaths, so you do not move files between separate programs. Autodesk lists these capabilities for Fusion:\n\n- Machining in 2, 2.5, 3, 4 and 5 axes, with milling, turning, turn-mill and mill-turn.\n- Probing and inspection.\n- Additive manufacturing in metal and polymer, plus sheet metal and injection moulding.\n- Simulation of form, fit, function and manufacturability.\n- Editable post-processors, with Haas, Mazak and Okuma named by Autodesk.\n- Import from more than 50 file types.\n\nFusion is billed monthly, annually or for three years.\n\n## Fusion, Fusion for Manufacturing or the Manufacturing Extension?\n\n- **Autodesk Fusion** is the starting point: one subscription for designing parts and preparing them for machining. Start here if you want CAD and CAM together in one product: [Autodesk Fusion](/products/fusion-360).\n- **Autodesk Fusion for Manufacturing** is a subscription that adds advanced CAD and CAM for machining, including 2D to 5-axis machining, turning and inspection. It is the step up when machining is a main part of the business: [Fusion for Manufacturing](/products/autodesk-fusion-for-manufacturing).\n- **Fusion Manufacturing Extension** is an add-on for 3 to 5-axis CNC machining, sheet nesting and metal additive manufacturing. It needs a Fusion subscription underneath it, so it is a step up for a team already on Fusion and not a separate product.\n\nAutodesk also offers Fusion for personal use free of charge, with 2D and 3D CAD and entry-level 2 and 3-axis CAM, but only for non-commercial use. A business cannot use it for paid work, so it is not an option for a company.\n\n## What about mechanical design and larger product ranges?\n\nFor detailed mechanical design of machinery, parts and assemblies, Autodesk's tool is [Inventor](/products/autodesk-inventor). Companies that want design, simulation and manufacturing tools together can look at the [Product Design & Manufacturing Collection](/products/autodesk-product-design-manufacturing-collection). For the wider picture of CAD choices, see our [CAD software guide](/cad-software).\n\n## How to choose, in three questions\n\n1. Do you only draw and document, or do you also machine parts? If you only draw, you need CAD alone.\n2. How many axes do your machines run, and do you need turning, probing or additive? That decides between Fusion and the Manufacturing options.\n3. How many people design, and how many program the machines? Each person needs their own seat.\n\n## Buying in India\n\nTechZoid is an Autodesk reseller. Tell us what you machine and how many people need each tool through the [enquiry form](/enquiry). We reply with a written quotation and a GST invoice, and the subscription is assigned to each user's Autodesk account.\n\n## Sources\n\nAutodesk, CAD and CAM: https://www.autodesk.com/solutions/cad-cam.\n",
+    "faqs": [
+      {
+        "question": "What is the difference between CAD and CAM?",
+        "answer": "CAD is software for designing a part and producing its drawings. CAM is software that creates the toolpaths a CNC machine follows to make it. AutoCAD and AutoCAD LT are CAD, not CAM."
+      },
+      {
+        "question": "Is Autodesk Fusion CAD, CAM or both?",
+        "answer": "Both. Autodesk describes Fusion as one cloud-based tool combining CAD, cloud CAM, simulation, PCB design and product data management."
+      },
+      {
+        "question": "When do I need Fusion for Manufacturing or the Manufacturing Extension?",
+        "answer": "When your machining goes beyond the basics, for example advanced 3 to 5-axis work, turning, inspection, sheet nesting or metal additive manufacturing. The Manufacturing Extension is an add-on that needs a Fusion subscription."
+      },
+      {
+        "question": "Can a business use the free Fusion for personal use?",
+        "answer": "No. Autodesk's free Fusion for personal use is for non-commercial work only. A business needs a commercial subscription."
+      },
+      {
+        "question": "Is AutoCAD a CAM tool?",
+        "answer": "No. AutoCAD and AutoCAD LT are CAD tools for design and drafting. Making the part on a CNC machine needs CAM software such as Fusion."
       }
     ]
   },
