@@ -61,7 +61,7 @@
   "verdict": "Buy LT when every seat's real work is 2D and none needs toolsets, 3D or automation. Buy full [AutoCAD](/products/autocad) for any seat that touches those. If you are unsure, license LT broadly and put full AutoCAD only on the people who can name a specific command they need; moving a seat up at renewal is easier than carrying unused capability for years."
  },
  "licensing": "AutoCAD LT is licensed per **named user**. The subscription is assigned to one person, cannot be shared or pooled, and can be reassigned when somebody leaves. That is the main change from the old network-licence habit of buying fewer seats than people, described in [what changed with named-user licensing](/blog/autodesk-named-user-licensing-what-changed).\n\nThe catalogue lists LT as an annual commitment, billed yearly. If you want a monthly or multi-year term quoted, [ask for a quotation](/enquiry).\n\nAutodesk Flex, the pay-per-day-of-use token model, exists for occasional users; see [Flex versus named-user subscriptions](/blog/autodesk-flex-versus-named-user-subscriptions). Whether LT is covered by Flex changes over time, so we check the current eligible list before suggesting it. For anyone opening drawings weekly, a named seat is the sensible default.",
- "sysreq": "- Windows is the usual platform for an office drafting seat; confirm macOS availability for LT before planning Mac hardware\n- A modern business-class PC with an SSD is comfortable for 2D work, since LT is lighter than 3D or BIM products\n- A single named user may install on several machines but sign in on one at a time\n- Confirm current system requirements on Autodesk's published page before buying hardware, as they change between releases",
+ "sysreq": "- Windows is the usual platform for an office drafting seat; AutoCAD LT also runs on macOS, so check Autodesk's system requirements for your Mac before planning hardware\n- A modern business-class PC with an SSD is comfortable for 2D work, since LT is lighter than 3D or BIM products\n- A single named user may install on several machines but sign in on one at a time\n- Confirm current system requirements on Autodesk's published page before buying hardware, as they change between releases",
  "faqs": [
   {
    "question": "How much does AutoCAD LT software cost in India?",
@@ -70,6 +70,10 @@
   {
    "question": "What is the difference between AutoCAD and AutoCAD LT?",
    "answer": "LT covers 2D drafting and documentation. Full AutoCAD adds 3D modelling, the seven industry toolsets and automation or customisation. Both produce DWG files. The comparison table above sets them side by side."
+  },
+  {
+   "question": "Does AutoCAD LT work on Mac?",
+   "answer": "Yes. AutoCAD LT runs on both Windows and macOS, and Autodesk publishes system requirements for AutoCAD LT 2027 for Mac. Every AutoCAD LT subscription also includes AutoCAD on the web and mobile, so you can open and edit drawings in a browser or on a phone or tablet. Check Autodesk's system requirements for your Mac before you order."
   },
   {
    "question": "Is AutoCAD LT enough for architectural working drawings?",
@@ -92,8 +96,8 @@
    "answer": "You can buy an AutoCAD LT subscription from TechZoid, an Autodesk reseller in India. Send us the number of people and the term you want through the [enquiry form](/enquiry), and we reply with a written quotation. After you accept, we send a GST invoice and the subscription is assigned to the user's Autodesk account."
   },
   {
-   "question": "Can I use AutoCAD LT 2024 or 2025, or an older version?",
-   "answer": "Often yes, as long as your subscription is active. Autodesk's previous version rights let a subscriber download certain earlier releases alongside the current one, and the exact releases are listed per product on [Autodesk's previous versions page](https://www.autodesk.com/in/support/account/manage/versions/previous-versions). Look up AutoCAD LT there to see which years are included. Previous versions do not add seats, and we do not sell old versions separately."
+   "question": "Can I use AutoCAD LT 2026, 2025, 2024 or an older version?",
+   "answer": "Yes, as long as your subscription is active. An AutoCAD LT subscription covers the current version plus three previous versions, which you download from your Autodesk account. With AutoCAD LT 2027 as the current version, that means 2026, 2025 and 2024. Previous versions do not add seats: your total use cannot exceed the number of current licences you hold. We do not sell old versions separately."
   }
  ],
  "related": [

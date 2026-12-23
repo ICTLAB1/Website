@@ -55,7 +55,7 @@ describe("the six price-search product pages", () => {
     if (["autocad", "autocad-lt", "revit", "microsoft-365-business-standard"].includes(slug)) {
       // Prompt 29 part H1 added three buying questions (online or Mac, the toolsets, students) to AutoCAD.
       // Prompt 29 part H2 added one more to AutoCAD (older versions) and two to AutoCAD LT.
-      const expected: Record<string, number> = { autocad: 10, "autocad-lt": 8 };
+      const expected: Record<string, number> = { autocad: 10, "autocad-lt": 9 };
       expect(guide.faqs).toHaveLength(expected[slug] ?? 6);
       expect(guide.faqs.map((faq) => faq.question)).toContain("Can I pay monthly?");
       expect(guide.faqs.map((faq) => faq.question.toLowerCase()).some((q) => q.includes("gst invoice"))).toBe(true);
@@ -117,5 +117,17 @@ describe("AutoCAD LT and older versions (Prompt 29, part H2)", () => {
     expect(lt.howToBuy?.heading).toBe("How to buy AutoCAD LT from TechZoid");
     expect(lt.faqs.map((faq) => faq.question)).toContain("Where can I buy AutoCAD LT?");
     expect(lt.howToBuy!.body).not.toMatch(/₹|\d,\d{3}/);
+  });
+});
+
+describe("AutoCAD LT Mac and older versions (Prompt 29, H3 follow-up)", () => {
+  const lt = PRODUCT_GUIDES["autocad-lt"]!;
+  it("answers the Mac question and states the current-plus-three rule", () => {
+    const mac = lt.faqs.find((faq) => faq.question === "Does AutoCAD LT work on Mac?");
+    expect(mac?.answer).toMatch(/Windows and macOS/);
+    expect(mac?.answer).toMatch(/web and mobile/);
+    const older = lt.faqs.find((faq) => /2026, 2025, 2024/.test(faq.question))!;
+    expect(older.answer).toMatch(/current version plus three previous versions/);
+    expect(older.answer).toMatch(/do not sell old versions separately/);
   });
 });

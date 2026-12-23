@@ -1,0 +1,41 @@
+{
+ "slug": "autocad-lifetime-licence-or-older-version",
+ "title": "Can You Buy AutoCAD With a Lifetime Licence or an Older Version?",
+ "excerpt": "Autodesk sells AutoCAD as a subscription, not a new lifetime licence, but an active subscription lets you download earlier versions. Here is how it works in India.",
+ "category": "Autodesk",
+ "tags": [
+  "AutoCAD",
+  "AutoCAD licence",
+  "Autodesk subscription",
+  "previous versions",
+  "AutoCAD lifetime"
+ ],
+ "readMinutes": 5,
+ "body": "Short answer: no, you cannot buy a new \"lifetime\" AutoCAD licence today, and you do not need to buy an old version to use one. Autodesk sells AutoCAD as a subscription, and an active subscription already lets you download several earlier versions. This guide explains what that means for a business in India, using Autodesk's own pages (listed under Sources at the end).\n\n## Is there a lifetime (perpetual) AutoCAD licence?\n\nAutodesk sells subscriptions, and it also sells Flex. It does not sell new perpetual licences, which is what people mean by a \"lifetime\" licence. If a seller offers you a lifetime AutoCAD licence today, treat it with care: it is not something Autodesk sells new. TechZoid is an Autodesk reseller and quotes AutoCAD and AutoCAD LT as named-user subscriptions, with a GST invoice.\n\n## Can I use an older version of AutoCAD?\n\nYes, if you hold an active subscription. Autodesk calls this previous version rights: certain earlier releases are available as a benefit of an active current subscription.\n\n- **How many versions.** In Autodesk's table, AutoCAD (including the specialised toolsets) covers the current release plus three earlier ones. For example, an AutoCAD 2027 subscription also lets you use 2026, 2025 and 2024. Use the exact list on Autodesk's page, because it is what applies when you read this.\n- **Where you get them.** Versions up to three years back are downloaded from the product tile in your Autodesk account. Versions four to five years back are requested through Autodesk Assistant inside the account.\n- **Support.** Autodesk's technical support, updates and hotfixes cover only up to three previous releases.\n- **No extra seats.** Your total use, current and previous versions together, cannot exceed the number of current licences you own. An older version is a different way to use a seat you already have, not an additional seat.\n\nThat is why a team that must keep opening files in, say, AutoCAD 2024 can keep a current subscription and install 2024 from the account. TechZoid does not sell old versions separately.\n\n## What about AutoCAD LT?\n\nAutoCAD LT is the 2D product. For the earlier versions it covers, check the AutoCAD LT row in Autodesk's previous versions table, because the list is per product. Our [AutoCAD LT page](/products/autocad-lt) summarises how an LT subscription works, and our guide to [AutoCAD vs AutoCAD LT](/blog/autocad-vs-autocad-lt) helps you choose between them.\n\n## What about students and educators?\n\nAutodesk offers eligible students and educators free educational access: single-user, valid for one year and renewable, for educational use only. It is not for commercial work, so a business needs a commercial subscription instead.\n\n## Which should you do?\n\n- If you need the current features, buy a current subscription.\n- If you must open or match files from an older release, keep a current subscription and download the earlier version from your Autodesk account.\n- If you are looking for a one-time purchase, know that Autodesk does not sell one for new AutoCAD licences, and compare the cost of a subscription over the period you will actually use it.\n\n## How to buy\n\nTell us how many people need AutoCAD or AutoCAD LT and for how long, using the [enquiry form](/enquiry). We reply with a written quotation, then raise a GST invoice and the subscription is assigned to the user's Autodesk account. Start with the [AutoCAD page](/products/autocad) or the [AutoCAD LT page](/products/autocad-lt).\n\n## Sources\n\nAutodesk, previous versions: https://www.autodesk.com/in/support/account/manage/versions/previous-versions. Autodesk education software: https://www.autodesk.com/education/edu-software/overview.\n",
+ "faqs": [
+  {
+   "question": "Can I buy AutoCAD with a lifetime licence?",
+   "answer": "No. Autodesk sells AutoCAD as a subscription (and Flex), and it does not sell new perpetual or lifetime licences. TechZoid quotes AutoCAD as a named-user subscription with a GST invoice."
+  },
+  {
+   "question": "Can I use an older version of AutoCAD?",
+   "answer": "Yes, with an active subscription. Autodesk's previous version rights let you download certain earlier releases. For AutoCAD, Autodesk's table lists the current release plus three earlier ones, for example 2026, 2025 and 2024 alongside AutoCAD 2027."
+  },
+  {
+   "question": "Where do I download an older version of AutoCAD?",
+   "answer": "From your Autodesk account. Versions up to three years back are on the product tile, and versions four to five years back are requested through Autodesk Assistant in the account."
+  },
+  {
+   "question": "Do older versions give me extra licences?",
+   "answer": "No. Your total use cannot exceed the number of current licences you own, so a previous version is another way to use a seat you already have."
+  },
+  {
+   "question": "Does TechZoid sell old versions of AutoCAD?",
+   "answer": "No. We sell current AutoCAD and AutoCAD LT subscriptions. Your subscription lets you download earlier versions from your Autodesk account."
+  }
+ ],
+ "needsVerification": [
+  "Previous-version rights, the 3-years/4-5-years download routes, support window, seat rule and education terms come from the user-supplied Autodesk facts pack checked 20 Dec 2026 (autodesk.com previous-versions and education pages); the AutoCAD LT row was not read, so the article points to Autodesk's table.",
+  "Flex described only as Autodesk selling subscriptions and Flex."
+ ]
+}

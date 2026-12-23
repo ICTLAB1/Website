@@ -133,4 +133,6 @@ export const BLOG_META_TITLES: Record<string, string> = {
   "microsoft-new-commerce-nce-microsoft-365-renewal": "Microsoft NCE: Your Microsoft 365 Renewal | TechZoid",
   // Prompt 29, G3.
   "adobe-firefly-for-business-india-creative-cloud": "Adobe Firefly for Business in India | TechZoid",
+  // Prompt 29, H3.
+  "autocad-lifetime-licence-or-older-version": "AutoCAD Lifetime Licence or Older Version? | TechZoid",
 };

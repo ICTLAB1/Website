@@ -168,6 +168,7 @@ import { sophosAp6AndRetitles } from "./2026-12-sophos-ap6-and-retitles";
 import { prompt29AdobeProducts } from "./2026-12-prompt-29-adobe-products";
 import { prompt29ExpressFirefly } from "./2026-12-prompt-29-express-firefly";
 import { crmPageNav } from "./2026-12-crm-page-nav";
+import { prompt29AutocadLifetime } from "./2026-12-prompt-29-autocad-lifetime";
 import { m365ComparisonPosts } from "./2026-12-m365-comparison-posts";
 
 /**
@@ -391,6 +392,7 @@ export const contentMigrations: ContentMigration[] = [
   crmPageNav,
   prompt29AdobeProducts,
   prompt29ExpressFirefly,
+  prompt29AutocadLifetime,
 ];
 
 export type { ContentMigration };
