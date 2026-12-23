@@ -202,24 +202,39 @@ export async function getPostCategories() {
 }
 
 export async function getRelatedPosts(slug: string, category: string, limit = 3) {
-  return prisma.blogPost.findMany({
-    where: {
-      status: "PUBLISHED",
-      deletedAt: null,
-      slug: { not: slug },
-      publishedAt: { lte: new Date() },
-    },
-    orderBy: [{ category: category ? "asc" : "desc" }, { publishedAt: "desc" }],
-    take: limit,
-    select: {
-      slug: true,
-      title: true,
-      excerpt: true,
-      category: true,
-      readMinutes: true,
-      publishedAt: true,
-    },
+  const select = {
+    slug: true,
+    title: true,
+    excerpt: true,
+    category: true,
+    readMinutes: true,
+    publishedAt: true,
+  } as const;
+  const where = {
+    status: "PUBLISHED" as const,
+    deletedAt: null,
+    publishedAt: { lte: new Date() },
+  };
+
+  // Same topic first, newest first. Ordering by the category name instead (as this once did) is alphabetical, so
+  // every article showed the same few posts from the first category in the alphabet.
+  const sameTopic = category
+    ? await prisma.blogPost.findMany({
+        where: { ...where, slug: { not: slug }, category },
+        orderBy: { publishedAt: "desc" },
+        take: limit,
+        select,
+      })
+    : [];
+  if (sameTopic.length >= limit) return sameTopic;
+
+  const filler = await prisma.blogPost.findMany({
+    where: { ...where, slug: { notIn: [slug, ...sameTopic.map((post) => post.slug)] } },
+    orderBy: { publishedAt: "desc" },
+    take: limit - sameTopic.length,
+    select,
   });
+  return [...sameTopic, ...filler];
 }
 
 export const getFaqsByTopic = cache(
