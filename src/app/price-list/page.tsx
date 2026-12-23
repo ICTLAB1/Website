@@ -124,7 +124,7 @@ export default async function PriceListPage() {
       ) : null}
 
       {ordered.map(([slug, group]) => (
-        <section key={slug} id={slug} className="mt-12 scroll-mt-32">
+        <section key={slug} id={slug} className="defer-render-tall mt-12 scroll-mt-32">
           <h2 className="text-[1.5rem] font-bold text-graphite-900">
             <Link href={`/brands/${slug}`} className="hover:underline">
               {group.name}

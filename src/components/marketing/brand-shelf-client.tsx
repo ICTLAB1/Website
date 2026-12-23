@@ -126,7 +126,7 @@ export function BrandShelfClient({
           {shownGroups.map((group) => {
             const items = visible.filter((product) => product.group === group.key);
             return (
-              <section key={group.key} aria-labelledby={`shelf-${group.key}`}>
+              <section key={group.key} aria-labelledby={`shelf-${group.key}`} className="defer-render-tall">
                 <div className="flex items-center gap-3 border-l-4 pl-4" style={{ borderColor: accent }}>
                   <div>
                     <h3 id={`shelf-${group.key}`} className="text-[1.3rem] font-bold text-graphite-900">
