@@ -27,9 +27,9 @@ import type { ContentMigration } from "./types";
  *
  * - A product already on the site keeps its slug, name and SKU. Its existing variant becomes Level 1 and is repriced in
  *   place; the other levels are added beside it. Nothing is renamed or duplicated.
- * - Two products carry a price the business chose directly and are not touched: Acrobat Pro for Teams and Creative
- *   Cloud All Apps for Teams (the file's "Creative Cloud Pro for teams"). So is Creative Cloud for Enterprise, which
- *   is quoted on request.
+ * - Acrobat Pro for Teams and Creative Cloud All Apps for Teams (which Adobe now sells as "Creative Cloud Pro for
+ *   teams") are repriced the same way, on their existing URL and SKU; the second says in its description that it is
+ *   now called Creative Cloud Pro. Creative Cloud for Enterprise is quoted on request and is not touched.
  * - A product that is new is named from the file's own family name, with "Adobe" put in front only where it is not
  *   there already, and described only with what the file states.
  *
@@ -39,15 +39,14 @@ import type { ContentMigration } from "./types";
 
 const NOTE = "Adobe channel price list of 6 September 2026: ESP, annual, per licence, excluding GST.";
 
-/** Products whose price the business set itself, or that are quoted on request. */
-const LEFT_ALONE = new Set([
-  "Acrobat Pro for teams",
-  "Creative Cloud Pro for teams",
-  "Creative Cloud All Apps - Edition 4 for enterprise",
-]);
+/** Creative Cloud for Enterprise is quoted on request and stays that way. */
+const LEFT_ALONE = new Set(["Creative Cloud All Apps - Edition 4 for enterprise"]);
 
 /** The file's family name → the product already on the site. */
 const EXISTING_SLUG: Record<string, string> = {
+  "Acrobat Pro for teams": "adobe-acrobat-pro-teams",
+  // Adobe now sells "Creative Cloud All Apps" as "Creative Cloud Pro". Same product, same URL and SKU.
+  "Creative Cloud Pro for teams": "adobe-creative-cloud-all-apps-teams",
   "Acrobat Standard for teams": "adobe-acrobat-standard-teams",
   "Acrobat Studio for teams": "adobe-acrobat-studio",
   "Photoshop for teams": "adobe-photoshop-teams",
@@ -149,6 +148,17 @@ export const adobeChannelPricelist: ContentMigration = {
           select: { id: true },
         });
         created += 1;
+      }
+
+      if (family === "Creative Cloud Pro for teams") {
+        const note = "Adobe now sells Creative Cloud All Apps as Creative Cloud Pro.";
+        const current = await prisma.product.findUnique({ where: { slug }, select: { id: true, description: true } });
+        if (current && !(current.description ?? "").includes("Creative Cloud Pro")) {
+          await prisma.product.update({
+            where: { id: current.id },
+            data: { description: `${(current.description ?? "").trim()} ${note}`.trim() },
+          });
+        }
       }
 
       for (const [level, part, rupees] of levels) {
