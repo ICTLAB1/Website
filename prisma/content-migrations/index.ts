@@ -171,6 +171,7 @@ import { crmPageNav } from "./2026-12-crm-page-nav";
 import { prompt29AutodeskArticles } from "./2026-12-prompt-29-autodesk-articles";
 import { auditPartnerWording } from "./2026-12-audit-partner-wording";
 import { filterLinksToLandingPages } from "./2026-12-filter-links-to-landing-pages";
+import { adobeChannelPricelist } from "./2026-12-adobe-channel-pricelist";
 import { prompt29AutodeskHub } from "./2026-12-prompt-29-autodesk-hub";
 import { prompt29AutocadLifetime } from "./2026-12-prompt-29-autocad-lifetime";
 import { m365ComparisonPosts } from "./2026-12-m365-comparison-posts";
@@ -401,6 +402,7 @@ export const contentMigrations: ContentMigration[] = [
   prompt29AutodeskArticles,
   auditPartnerWording,
   filterLinksToLandingPages,
+  adobeChannelPricelist,
 ];
 
 export type { ContentMigration };
