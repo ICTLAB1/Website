@@ -1,4 +1,5 @@
 import { badgeSize } from "@/lib/badge-size";
+import { headlinePriceMinor } from "@/lib/catalogue/headline-price";
 import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import type { ReactNode } from "react";
 import { isHeldBackFromSearch } from "@/lib/content/index-readiness";
@@ -272,7 +273,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
     )
     .filter((price) => price > 0)
     .sort((a, b) => a - b);
-  const lowestPrice = variantPrices[0];
+  // The headline "from" price: the Level 1, one-year, single-user option where that leads, else the lowest.
+  const lowestPrice = headlinePriceMinor(product.variants) ?? undefined;
   const highestPrice = variantPrices[variantPrices.length - 1];
   // A real price on show: the same test the structured data uses for its Offer.
   const hasRealPrice = Boolean(lowestPrice) && !isQuoteOnly(product);
@@ -502,6 +504,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
           offers: {
             "@type": "AggregateOffer",
             priceCurrency: defaultVariant?.currency ?? "INR",
+            // The headline price (see `headlineVariant`), stated as both `price` and `lowPrice` so a reader of either
+            // property gets the same figure the page and its cards show.
+            price: (lowestPrice / 100).toFixed(2),
             lowPrice: (lowestPrice / 100).toFixed(2),
             /*
              * `highPrice` as well, where the variants differ.

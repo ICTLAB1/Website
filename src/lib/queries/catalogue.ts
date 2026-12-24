@@ -1,4 +1,5 @@
 import "server-only";
+import { headlinePriceMinor } from "@/lib/catalogue/headline-price";
 import { cache } from "react";
 import { cached } from "@/lib/queries/cached";
 import { tags } from "@/lib/cache";
@@ -277,16 +278,7 @@ function buildOrderBy(sort: SortOption | undefined): Prisma.ProductOrderByWithRe
 
 /** Cheapest effective variant price, or null when the product is quote-only. */
 export function lowestPriceMinor(product: ProductListItem): number | null {
-  const prices = product.variants
-    .map((variant) =>
-      variant.salePriceMinor != null &&
-      variant.salePriceMinor > 0 &&
-      variant.salePriceMinor < variant.listPriceMinor
-        ? variant.salePriceMinor
-        : variant.listPriceMinor,
-    )
-    .filter((price) => price > 0);
-  return prices.length ? Math.min(...prices) : null;
+  return headlinePriceMinor(product.variants);
 }
 
 export async function listProducts(filters: CatalogueFilters): Promise<{

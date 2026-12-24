@@ -1,4 +1,5 @@
 import { getDisplayCurrency } from "@/lib/display-currency";
+import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { isAnnualPerUser, showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { PRODUCT_FACTS } from "@/lib/content/product-facts";
 import { isQuoteOnly } from "@/lib/catalogue/quote-only";
@@ -86,10 +87,10 @@ export function productQuickAnswer(product: Input, display?: PriceDisplay): stri
 
   const best = isQuoteOnly(product)
     ? undefined
-    : product.variants
-        .map((variant) => ({ variant, price: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) }))
-        .filter((entry) => entry.price > 0)
-        .sort((a, b) => a.price - b.price)[0];
+    : (() => {
+        const variant = headlineVariant<Input["variants"][number]>(product.variants);
+        return variant ? { variant, price: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) } : undefined;
+      })();
   const price = best && display && !statesTaxSeparately(display)
     ? `Price: from ${showPrice(best.price, best.variant.gstRatePercent, display)}${isAnnualPerUser(best.variant) ? " /user/year" : ""}, converted from our rupee price list.`
     : best

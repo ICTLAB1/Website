@@ -1,4 +1,5 @@
 import "server-only";
+import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { cache } from "react";
 
 import { tags } from "@/lib/cache";
@@ -28,7 +29,7 @@ export const NO_PRICE_TEXT = "price on request";
 
 type Quote = { exGstMinor: number; gstRate: number; annual: boolean; unit: "user" | "seat" };
 
-/** The lowest priced public variant per product slug — the figure a listing shows as "from". */
+/** The headline priced public variant per product slug — the figure a listing shows as "from". */
 const loadQuoteEntries = cached(async (key: string): Promise<Array<[string, Quote]>> => {
   const slugs = key ? key.split(",") : [];
   const result = new Map<string, Quote>();
@@ -41,17 +42,23 @@ const loadQuoteEntries = cached(async (key: string): Promise<Array<[string, Quot
       gstRatePercent: true,
       termMonths: true,
       seats: true,
+      isDefault: true,
       name: true,
       product: { select: { slug: true, brand: { select: { slug: true } } } },
     },
   });
-  for (const row of rows) {
-    const price = effectivePriceMinor(row.listPriceMinor, row.salePriceMinor);
-    if (price <= 0) continue;
-    const current = result.get(row.product.slug);
-    if (!current || price < current.exGstMinor) {
-      result.set(row.product.slug, { exGstMinor: price, gstRate: row.gstRatePercent, annual: isAnnualPerUser(row), unit: seatUnit(row.product.brand.slug) });
-    }
+  const bySlug = new Map<string, typeof rows>();
+  for (const row of rows) bySlug.set(row.product.slug, [...(bySlug.get(row.product.slug) ?? []), row]);
+  for (const [slug, variants] of bySlug) {
+    // The headline option (see `headlineVariant`): the same one the product page and its cards show.
+    const lead = headlineVariant(variants);
+    if (!lead) continue;
+    result.set(slug, {
+      exGstMinor: effectivePriceMinor(lead.listPriceMinor, lead.salePriceMinor),
+      gstRate: lead.gstRatePercent,
+      annual: isAnnualPerUser(lead),
+      unit: seatUnit(lead.product.brand.slug),
+    });
   }
   return [...result];
 }, ["price-token-quotes"], [tags.catalogue]);

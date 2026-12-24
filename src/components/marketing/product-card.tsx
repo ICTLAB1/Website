@@ -1,4 +1,5 @@
 import { BUY_BUTTON_LABEL, buyHref } from "@/lib/checkout";
+import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { BrandLogoFrame } from "@/components/catalogue/brand-logo-frame";
 import { resolveProductPhoto } from "@/lib/representative-image";
 import { isDirectlyPurchasable } from "@/lib/catalogue/audience";
@@ -65,7 +66,7 @@ export function ProductCard({
    */
   rating?: Aggregate | null;
 }) {
-  const variant = product.variants[0];
+  const variant = headlineVariant(product.variants) ?? product.variants[0];
   /* The product's number, or this build's, or none. Never the SKU — see below. */
   const partNumber = product.partNumber ?? variant?.partNumber ?? null;
   const price = variant

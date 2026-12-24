@@ -1,4 +1,5 @@
 import { publicVariantWhere } from "@/lib/catalogue/audience";
+import { headlinePriceMinor } from "@/lib/catalogue/headline-price";
 import { prisma } from "@/lib/db";
 import { effectivePriceMinor } from "@/lib/money";
 import { isQuoteOnly } from "@/lib/catalogue/quote-only";
@@ -31,7 +32,7 @@ export async function GET() {
       shortDescription: true,
       imageUrl: true,
       brand: { select: { name: true } },
-      variants: { where: publicVariantWhere, select: { listPriceMinor: true, salePriceMinor: true } },
+      variants: { where: publicVariantWhere, select: { listPriceMinor: true, salePriceMinor: true, termMonths: true, seats: true, isDefault: true } },
     },
   });
 
@@ -40,7 +41,8 @@ export async function GET() {
       .map((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor))
       .filter((price) => price > 0)
       .sort((a, b) => a - b);
-    const fixedPrice = prices.length > 0 && !isQuoteOnly(product) ? prices[0]! : null;
+    const headline = headlinePriceMinor(product.variants);
+    const fixedPrice = prices.length > 0 && !isQuoteOnly(product) ? (headline ?? prices[0]!) : null;
     const lines = [
       tag("g:id", product.slug),
       tag("g:title", product.name.slice(0, 150)),

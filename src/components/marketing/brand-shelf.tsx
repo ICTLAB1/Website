@@ -1,4 +1,5 @@
 import { getDisplayCurrency } from "@/lib/display-currency";
+import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { buyHref } from "@/lib/checkout";
 import Link from "next/link";
@@ -142,10 +143,10 @@ function toShelfProduct(product: ProductListItem, group: string, display: PriceD
   const quoteOnly = isQuoteOnly(product);
   const best = quoteOnly
     ? undefined
-    : product.variants
-        .map((variant) => ({ variant, price: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) }))
-        .filter((entry) => entry.price > 0)
-        .sort((a, b) => a.price - b.price)[0];
+    : (() => {
+        const variant = headlineVariant(product.variants);
+        return variant ? { variant, price: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) } : undefined;
+      })();
   const canBuy =
     DIRECT_PURCHASE_ENABLED && best != null && product.purchaseMode !== "ENQUIRY" && isDirectlyPurchasable(best.variant.audience);
   return {

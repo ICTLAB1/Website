@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { headlineVariant } from "@/lib/catalogue/headline-price";
 import Link from "next/link";
 import { ProductGrid } from "@/components/marketing/product-card";
 import { BrandCard, BrandStrip } from "@/components/marketing/brand-card";
@@ -134,7 +135,7 @@ export async function PriceComparisonBlock({
         <>
           <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => {
-              const variant = product.variants[0];
+              const variant = headlineVariant(product.variants) ?? product.variants[0];
               const price = variant
                 ? effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor)
                 : 0;
