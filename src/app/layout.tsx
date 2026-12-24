@@ -19,6 +19,7 @@ import {
 import { AttributionCapture } from "@/components/analytics/attribution-capture";
 import { MetaPixel } from "@/components/analytics/meta-pixel";
 import { ChatWidgetGate } from "@/components/chat/chat-widget-gate";
+import { ChristmasGreetingGate } from "@/components/marketing/christmas-greeting-gate";
 import { JsonLd, localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/seo";
 import { appUrl } from "@/lib/env";
 import { getSiteIdentity } from "@/lib/site-config";
@@ -198,6 +199,7 @@ export default async function RootLayout({
           </BasketProvider>
         </ToastProvider>
 
+        {staffArea ? null : <ChristmasGreetingGate />}
         <ChatWidgetGate />
 
         <JsonLd data={await organizationSchema()} />

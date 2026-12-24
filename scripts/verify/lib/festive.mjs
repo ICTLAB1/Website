@@ -33,7 +33,7 @@
  * page before the suite had asserted anything.
  *
  */
-export const FESTIVE_SEEN_KEY = "techzoid.diwali.2026.seen";
+export const FESTIVE_SEEN_KEY = "techzoid.christmas.2026.seen";
 
 export async function suppressFestiveGreeting(context) {
   await context.addInitScript((key) => {
