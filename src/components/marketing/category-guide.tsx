@@ -1,4 +1,5 @@
 import { getDisplayCurrency } from "@/lib/display-currency";
+import { headlinePriceMinor } from "@/lib/catalogue/headline-price";
 import { showPrice, statesTaxSeparately } from "@/lib/price-display";
 import { RelatedGuides } from "@/components/marketing/related-guides";
 import { CompareWith, WhyBuyTechZoid } from "@/components/marketing/page-upgrades";
@@ -138,10 +139,8 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
               {guide.products.map((entry) => {
                 const product = bySlug.get(entry.slug);
                 if (!product) return null;
-                const prices = product.variants
-                  .map((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor))
-                  .filter((price) => price > 0)
-                  .sort((a, b) => a - b);
+                const headline = headlinePriceMinor(product.variants);
+                const prices = headline === null ? [] : [headline];
                 return (
                   <Tr key={entry.slug}>
                     <Th scope="row" className="normal-case tracking-normal text-[16px] font-medium">
@@ -155,7 +154,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
                     <Td className="text-right">
                       {prices.length > 0 ? (
                         <span className="font-semibold text-graphite-900">
-                          {prices.length > 1 ? "from " : ""}
+                          {product.variants.filter((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) > 0).length > 1 ? "from " : ""}
                           {showPrice(prices[0]!, product.variants[0]?.gstRatePercent ?? 18, display)}
                         </span>
                       ) : (

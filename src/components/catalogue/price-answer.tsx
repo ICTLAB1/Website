@@ -1,4 +1,5 @@
 import { PriceSourceNote } from "@/components/marketing/page-upgrades";
+import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
 import { effectivePriceMinor, formatMoney, formatTerm, gstAmountMinor } from "@/lib/money";
 import { getDisplayCurrency } from "@/lib/display-currency";
@@ -29,7 +30,7 @@ const priced = (variants: Variant[]) =>
 export async function ProductPriceAnswer({ name, shortDescription, variants, year }: { name: string; shortDescription: string; variants: Variant[]; year: number }) {
   const rows = priced(variants);
   if (rows.length === 0) return null;
-  const first = rows[0]!;
+  const first = headlineVariant(rows)!;
   const exGst = effectivePriceMinor(first.listPriceMinor, first.salePriceMinor);
   const incl = exGst + gstAmountMinor(exGst, first.gstRatePercent);
   const perUserYear = isAnnualPerUser(first);

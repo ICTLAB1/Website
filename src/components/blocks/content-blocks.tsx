@@ -1,4 +1,5 @@
 import { badgeSize } from "@/lib/badge-size";
+import { headlineVariant } from "@/lib/catalogue/headline-price";
 import Link from "next/link";
 
 import { Markdown } from "@/components/markdown";
@@ -975,10 +976,7 @@ export async function PlansBlock({
            * already applies. Reading the same one means the card and the
            * page a reader clicks through to cannot show different figures.
            */
-          const variant = product?.variants.find(
-            (candidate) =>
-              (candidate.salePriceMinor ?? candidate.listPriceMinor) > 0,
-          );
+          const variant = product ? headlineVariant(product.variants) : undefined;
           const priced = product && variant && !isQuoteOnly(product);
           const amount = variant
             ? effectivePriceMinor(

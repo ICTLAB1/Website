@@ -1,4 +1,5 @@
 import { getDisplayCurrency } from "@/lib/display-currency";
+import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import { CustomerSay } from "@/components/reviews/customer-say";
@@ -49,11 +50,8 @@ function termLabel(months: number | null): string {
 function PlanCard({ product, display }: { product: Card; display: PriceDisplay }) {
   const inRupees = statesTaxSeparately(display);
   const quoteOnly = isQuoteOnly(product);
-  const priced = product.variants
-    .map((variant) => ({ variant, price: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) }))
-    .filter((entry) => entry.price > 0)
-    .sort((a, b) => a.price - b.price);
-  const best = quoteOnly ? undefined : priced[0];
+  const lead = quoteOnly ? undefined : headlineVariant(product.variants);
+  const best = lead ? { variant: lead, price: effectivePriceMinor(lead.listPriceMinor, lead.salePriceMinor) } : undefined;
   const gst = best ? gstAmountMinor(best.price, best.variant.gstRatePercent) : 0;
   const annualParts =
     best && inRupees && isAnnualPerUser(best.variant)

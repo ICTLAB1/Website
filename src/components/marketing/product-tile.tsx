@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { BrandLogoFrame } from "@/components/catalogue/brand-logo-frame";
 import { RatingSummary } from "@/components/reviews/stars";
 import { productImageAlt } from "@/lib/catalogue/image-alt";
@@ -37,7 +38,7 @@ export function ProductTile({
   display?: PriceDisplay;
   rating?: Aggregate | null;
 }) {
-  const variant = product.variants[0];
+  const variant = headlineVariant(product.variants) ?? product.variants[0];
   const quoteOnly = isQuoteOnly(product);
   const unit = variant ? effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) : 0;
   const priced = !quoteOnly && variant != null && unit > 0;

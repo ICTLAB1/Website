@@ -1,4 +1,5 @@
 import { currentPartnerLabel, type PartnerFields } from "@/lib/brand-partner";
+import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { isQuoteOnly } from "@/lib/catalogue/quote-only";
 import { effectivePriceMinor, formatMoney } from "@/lib/money";
 import { isAnnualPerUser } from "@/lib/price-display";
@@ -23,7 +24,7 @@ export const SNIPPET_MAX = 155;
 
 type SnippetProduct = {
   name: string;
-  variants: { listPriceMinor: number; salePriceMinor: number | null; gstRatePercent: number; termMonths: number | null; seats: number; name: string }[];
+  variants: { listPriceMinor: number; salePriceMinor: number | null; gstRatePercent: number; termMonths: number | null; seats: number; name: string; isDefault?: boolean }[];
 } & Parameters<typeof isQuoteOnly>[0];
 
 /**
@@ -58,10 +59,10 @@ export function composeSnippet(lead: string, credential: string | null, extra: s
 export function priceLabel(product: SnippetProduct): string {
   const best = isQuoteOnly(product)
     ? undefined
-    : product.variants
-        .map((variant) => ({ variant, price: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) }))
-        .filter((entry) => entry.price > 0)
-        .sort((a, b) => a.price - b.price)[0];
+    : (() => {
+        const variant = headlineVariant<SnippetProduct["variants"][number]>(product.variants);
+        return variant ? { variant, price: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) } : undefined;
+      })();
   return best
     ? `${formatMoney(best.price)}${isAnnualPerUser(best.variant) ? " /user/year" : ""} + ${best.variant.gstRatePercent}% GST`
     : "price on request";
