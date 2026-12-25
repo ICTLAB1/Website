@@ -3,19 +3,18 @@ import type { ContentMigration } from "./types";
 /**
  * One landing page, as a draft: how an organisation buys software licences in India.
  *
- * ## Why this page and no other
+ * ## What it is for, and what it is not
  *
- * Of the target search groups for Indian B2B software licensing, three had no page that answers them
- * nationwide: "enterprise software procurement India", "IT software procurement India" and the general
- * "software licensing company India" (the only page for that last one is the Delhi service-area page).
- * Public procurement already has `/gem-software-supplier`; the brand hubs cover Microsoft, Adobe and Autodesk.
- * What nothing covers is the private-sector buyer's question: how do we buy licences properly, whom do we
- * ask for what, and what should be on file afterwards.
+ * No page on the site answers the private-sector buyer's question: how do we buy licences properly, whom do we
+ * ask for what, and what should be on file afterwards. Public procurement already has `/gem-software-supplier`,
+ * and the brand hubs cover Microsoft, Adobe and Autodesk. This page links to those instead of repeating them.
  *
- * It maps to "enterprise software procurement India" and "IT software procurement India" only. The
- * broader "software licensing company India" stays with the home page, and every brand and product search
- * stays with its existing owner page, so this adds no second page for any search that already has one. The
- * links below send readers to those owners instead of repeating them.
+ * It deliberately does NOT target "enterprise software procurement India" or "IT software procurement India".
+ * A live Google India check on 25 December 2026 showed those searches return e-procurement software products
+ * and comparison lists (tools for managing purchasing), which is a different intent from buying licences, and a
+ * licence-buying guide would not satisfy them. The keywords below are the ones this page does answer.
+ * "Software licensing company India" stays with the home page, and every brand and product search stays with its
+ * existing owner page, so this adds no second page for any search that already has one.
  *
  * ## Rules followed
  *
@@ -25,13 +24,12 @@ import type { ContentMigration } from "./types";
  * **No figures.** No price, discount, delivery time, customer count, rating, threshold or percentage appears.
  * The one time commitment, a reply within one working day, is the business's published one.
  *
- * **No new claims about the company.** Nothing about partner levels, certifications, offices or staff. The
- * page describes the steps the business already follows on the site (enquiry, written quotation, GST invoice).
+ * **No new claims about the company.** Nothing about partner levels, certifications, offices or staff.
  *
  * Idempotent: creates nothing that already exists, by slug.
  */
 
-const SLUG = "enterprise-software-procurement-india";
+const SLUG = "software-licence-procurement-india";
 
 const SECTIONS = [
   {
@@ -39,8 +37,8 @@ const SECTIONS = [
     displayOrder: 10,
     data: {
       tone: "dark",
-      eyebrow: "Software procurement",
-      headline: "Enterprise software procurement in India, done so it survives an audit",
+      eyebrow: "Buying software licences",
+      headline: "How an organisation buys software licences in India, so it survives an audit",
       subheadline:
         "Most licensing trouble starts at the purchase: the wrong licence basis, a term nobody recorded, or an invoice that does not match who uses the software. This is the order to settle things in.",
       primaryCta: { href: "/enquiry", label: "Request a written quotation" },
@@ -52,7 +50,7 @@ const SECTIONS = [
     type: "RICH_TEXT",
     displayOrder: 20,
     data: {
-      heading: "What procurement of software actually involves",
+      heading: "What buying software licences actually involves",
       markdown: `Buying software for an organisation is not buying a box. What you receive is a **right to use** it, defined by who may use it, on what, for how long and under which agreement. Procurement is the work of getting that right in writing, once, so that finance, IT and an auditor read the same thing.
 
 That is why a purchase is easier to defend when it starts from the requirement ("forty people who edit documents and attend meetings; one server running our accounts database") than from a product name. The requirement decides the licence basis, and the licence basis decides the price.
@@ -198,9 +196,9 @@ For design and engineering software, the same questions apply to [Adobe](/adobe)
   },
 ];
 
-export const enterpriseProcurementDraft: ContentMigration = {
-  id: "2026-12-enterprise-procurement-draft",
-  describe: "one landing page on enterprise software procurement in India, as a draft for review",
+export const licenceProcurementDraft: ContentMigration = {
+  id: "2026-12-licence-procurement-draft",
+  describe: "one landing page on buying software licences in India, as a draft for review",
 
   async apply(prisma) {
     const existing = await prisma.page.findUnique({ where: { slug: SLUG }, select: { id: true } });
@@ -209,12 +207,12 @@ export const enterpriseProcurementDraft: ContentMigration = {
     const page = await prisma.page.create({
       data: {
         slug: SLUG,
-        title: "Enterprise Software Procurement in India | TechZoid",
+        title: "Buying Software Licences for Business in India | TechZoid",
         description:
           "How an organisation buys software licences in India: licence basis, buying model, term, GST invoicing and the records to keep. Written quotation within one working day.",
-        keywords: ["enterprise software procurement india", "it software procurement india", "software procurement for business india"],
+        keywords: ["software licence procurement india", "buy software licences for business india", "business software licensing india"],
         status: "DRAFT",
-        breadcrumb: [{ href: "/", label: "Home" }, { label: "Enterprise software procurement" }],
+        breadcrumb: [{ href: "/", label: "Home" }, { label: "Buying software licences" }],
         faqTopic: null,
         publishedAt: null,
       },
