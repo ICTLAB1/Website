@@ -308,3 +308,28 @@ export const directOrderSchema = z.object({
   // Honeypot: a real visitor never fills this in.
   website: z.string().max(0).optional(),
 });
+
+/**
+ * Buying from outside India, paid by card (`/api/orders/international`).
+ *
+ * Carries a SKU, a quantity and who is buying. The currency is the buyer's preference only; the price,
+ * the fee and whether the route is available are decided on the server.
+ */
+export const internationalOrderSchema = z.object({
+  sku: trimmed(64).min(1, "Choose a product."),
+  quantity: quantitySchema,
+  contactName: trimmed(120).min(2, "Enter your full name."),
+  companyName: trimmed(160).min(2, "Enter your company name."),
+  contactEmail: emailSchema,
+  contactPhone: phoneSchema,
+  country: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^[A-Z]{2}$/, "Choose your country.")
+    .refine((code) => code !== "IN", "Orders from India are placed by quotation or purchase order."),
+  taxId: trimmed(64).optional().or(z.literal("")),
+  billingAddress: trimmed(400).optional().or(z.literal("")),
+  currency: z.enum(["USD", "AED"]).optional(),
+  website: z.string().max(0).optional(),
+});

@@ -92,11 +92,22 @@ export async function createCheckoutSession(
     successUrl: string;
     cancelUrl: string;
     customerEmail?: string;
+    /**
+     * An itemised fee inside `amountMinor`, shown to the buyer as its own line on Stripe's page.
+     * The goods line is then the total less the fee, and the session total is unchanged.
+     */
+    fee?: { amountMinor: number; label: string };
   },
 ): Promise<CreateSessionResult> {
   if (!Number.isSafeInteger(input.amountMinor) || input.amountMinor < MIN_AMOUNT_MINOR) {
     return { ok: false, reason: "That amount cannot be paid by card." };
   }
+
+  const fee = input.fee && input.fee.amountMinor > 0 ? input.fee : null;
+  if (fee && fee.amountMinor >= input.amountMinor) {
+    return { ok: false, reason: "That amount cannot be paid by card." };
+  }
+  const goodsMinor = fee ? input.amountMinor - fee.amountMinor : input.amountMinor;
 
   let response: Response;
   try {
@@ -118,9 +129,17 @@ export async function createCheckoutSession(
         // catalogue: the order total is already computed here, with GST, and a
         // second source of prices is a second thing to reconcile.
         "line_items[0][price_data][currency]": input.currency.toLowerCase(),
-        "line_items[0][price_data][unit_amount]": input.amountMinor,
+        "line_items[0][price_data][unit_amount]": goodsMinor,
         "line_items[0][price_data][product_data][name]": input.productName,
         "line_items[0][quantity]": 1,
+        ...(fee
+          ? {
+              "line_items[1][price_data][currency]": input.currency.toLowerCase(),
+              "line_items[1][price_data][unit_amount]": fee.amountMinor,
+              "line_items[1][price_data][product_data][name]": fee.label,
+              "line_items[1][quantity]": 1,
+            }
+          : {}),
         client_reference_id: input.receipt,
         "metadata[order_reference]": input.receipt,
         success_url: input.successUrl,

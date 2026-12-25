@@ -1,3 +1,4 @@
+import { INTERNATIONAL_FEE_LABEL, INTERNATIONAL_FEE_PERCENT } from "@/lib/international-checkout";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -255,6 +256,12 @@ export default async function AdminOrderDetailPage({ params }: PageProps) {
                 <dt className="text-ink-500">GST</dt>
                 <dd className="tabular-nums">{formatMoney(order.taxMinor, order.currency)}</dd>
               </div>
+              {order.feeMinor > 0 ? (
+                <div className="flex justify-between gap-3">
+                  <dt className="text-ink-500">{INTERNATIONAL_FEE_LABEL} ({INTERNATIONAL_FEE_PERCENT}%)</dt>
+                  <dd className="tabular-nums">{formatMoney(order.feeMinor, order.currency)}</dd>
+                </div>
+              ) : null}
               <div className="flex justify-between gap-3 border-t border-line pt-2 text-[15px] font-semibold text-graphite-900">
                 <dt>Total</dt>
                 <dd className="tabular-nums">{formatMoney(order.totalMinor, order.currency)}</dd>

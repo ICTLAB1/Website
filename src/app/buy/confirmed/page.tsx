@@ -5,7 +5,10 @@ import { ButtonLink } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/site-config";
 import { getSessionUser } from "@/lib/auth/session";
-import { confirmationOutcome } from "@/lib/payments/service";
+import { confirmationOutcome, recordCapture } from "@/lib/payments/service";
+import { getPaymentConfig } from "@/lib/payments/config";
+import { retrieveSession } from "@/lib/payments/stripe";
+import { prisma } from "@/lib/db";
 
 export const metadata: Metadata = buildMetadata({
   title: "Order received",
@@ -14,7 +17,7 @@ export const metadata: Metadata = buildMetadata({
   noIndex: true,
 });
 
-type PageProps = { searchParams: Promise<{ ref?: string | string[] }> };
+type PageProps = { searchParams: Promise<{ ref?: string | string[]; session_id?: string | string[] }> };
 
 /**
  * Confirmation screen.
@@ -33,6 +36,33 @@ export default async function BuyConfirmedPage({ searchParams }: PageProps) {
   const raw = Array.isArray(params.ref) ? params.ref[0] : params.ref;
   const reference = raw && /^ORD-\d{4}-[A-Z0-9]{6}$/.test(raw) ? raw : null;
   const user = await getSessionUser();
+
+  /*
+   * Coming back from Stripe with a session id. The id is a claim with no authority; Stripe is asked what
+   * happened and the capture is recorded only if it says paid, for the amount stored on the payment. The
+   * webhook may record it first or later: recording is idempotent either way.
+   */
+  const rawSession = Array.isArray(params.session_id) ? params.session_id[0] : params.session_id;
+  if (reference && rawSession && /^cs_[A-Za-z0-9_]{1,200}$/.test(rawSession)) {
+    const stripe = await getPaymentConfig();
+    if (stripe) {
+      const looked = await retrieveSession(stripe, rawSession);
+      if (looked.ok && looked.status.paymentStatus === "paid" && looked.status.receipt === reference) {
+        await recordCapture({
+          providerOrderId: rawSession,
+          providerPaymentId: looked.status.paymentIntentId ?? rawSession,
+          reportedAmountMinor: looked.status.amountMinor,
+          source: "checkout",
+        });
+      }
+    }
+  }
+
+  // Wording only: whether this was an overseas card order. Discloses nothing about anyone's order.
+  const overseas = reference
+    ? (await prisma.order.findUnique({ where: { reference }, select: { country: true } }))?.country != null
+    : false;
+
   const [config, outcome] = await Promise.all([
     getSiteConfig(),
     reference ? confirmationOutcome(reference, user?.id ?? null) : Promise.resolve("unknown" as const),
@@ -66,7 +96,9 @@ export default async function BuyConfirmedPage({ searchParams }: PageProps) {
           {paid
             ? "Thank you. Your payment has cleared and your order is confirmed. We have sent a receipt to the email address you gave us."
             : outcome === "awaiting_payment"
-              ? "Thank you. We have sent a confirmation to the email address you gave us. Your payment has not completed, so this order is waiting to be paid \u2014 by card again, or against the invoice we will issue."
+              ? overseas
+                ? "Thank you. Your payment has not completed, so this order is waiting to be paid. Reply to the confirmation email we sent and we will help you pay."
+                : "Thank you. We have sent a confirmation to the email address you gave us. Your payment has not completed, so this order is waiting to be paid \u2014 by card again, or against the invoice we will issue."
               : "Thank you. We have sent a confirmation to the email address you gave us."}
         </p>
 
@@ -84,9 +116,13 @@ export default async function BuyConfirmedPage({ searchParams }: PageProps) {
             </li>
             <li className="flex gap-3">
               <span className="font-semibold text-accent-700">3.</span>
-              {paid
-                ? "We issue your GST invoice, marked paid, with your GSTIN recorded for input credit."
-                : "We issue a GST invoice against your purchase order, with your GSTIN recorded for input credit."}
+              {overseas
+                ? paid
+                  ? "We issue your invoice, marked paid, and send it to your email."
+                  : "We will email you about paying this order."
+                : paid
+                  ? "We issue your GST invoice, marked paid, with your GSTIN recorded for input credit."
+                  : "We issue a GST invoice against your purchase order, with your GSTIN recorded for input credit."}
             </li>
           </ol>
         </div>

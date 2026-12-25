@@ -23,6 +23,7 @@ import { NavButton } from "@/components/catalogue/nav-button";
 import { CATEGORY_LANDING } from "@/lib/catalogue/clean-links";
 import { ProductGrid } from "@/components/marketing/product-card";
 import { VariantSelector } from "@/components/catalogue/variant-selector";
+import { internationalCheckoutAvailable } from "@/lib/international-availability";
 import { ProductPhoto } from "@/components/catalogue/product-photo";
 import { RepresentativeImageNotice } from "@/components/catalogue/representative-image-notice";
 import { SpecTable } from "@/components/catalogue/spec-table";
@@ -1167,6 +1168,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               productSlug={product.slug}
               brandName={product.brand.name}
               purchaseMode={product.purchaseMode}
+              overseasCheckout={await internationalCheckoutAvailable()}
               goods={hardware || isHardwareCategory(product.category.slug) || isHardwareCategory(product.category.parent?.slug)}
             />
           )}

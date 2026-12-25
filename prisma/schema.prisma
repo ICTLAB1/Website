@@ -1347,8 +1347,16 @@ model Order {
   subtotalMinor Int    @default(0)
   discountMinor Int    @default(0)
   taxMinor      Int    @default(0)
+  /// The international payment processing fee, in the order's own currency.
+  /// Zero for every order placed before it existed and for every rupee order.
+  /// Already included in `totalMinor`; kept separately so it can be shown as
+  /// its own line and is never mistaken for goods or tax.
+  feeMinor      Int    @default(0)
   totalMinor    Int    @default(0)
 
+  /// ISO 3166-1 alpha-2 country the buyer gave at an overseas checkout. Null
+  /// for every other order.
+  country        String?
   poNumber       String?
   billingGstin   String?
   billingName    String

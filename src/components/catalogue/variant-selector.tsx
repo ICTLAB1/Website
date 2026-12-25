@@ -52,6 +52,7 @@ export function VariantSelector({
   purchaseMode,
   display,
   goods = false,
+  overseasCheckout = false,
 }: {
   variants: SelectableVariant[];
   productName: string;
@@ -62,6 +63,8 @@ export function VariantSelector({
   display?: PriceDisplay;
   /** Hardware and other goods: "units", and no "users included" row. */
   goods?: boolean;
+  /** Decided on the server: Stripe is configured and a USD or AED rate is set. */
+  overseasCheckout?: boolean;
 }) {
   const [selectedSku, setSelectedSku] = useState(variants[0]?.sku ?? "");
   const [quantity, setQuantity] = useState(1);
@@ -323,6 +326,18 @@ export function VariantSelector({
               fullWidth
             >
               {BUY_BUTTON_LABEL}
+            </ButtonLink>
+          ) : null}
+          {canBuyDirect && overseasCheckout ? (
+            <ButtonLink
+              href={`/buy/international?sku=${encodeURIComponent(selected.sku)}${quantity > 1 ? `&qty=${quantity}` : ""}`}
+              rel="nofollow"
+              prefetch={false}
+              size="lg"
+              fullWidth
+              variant="outline"
+            >
+              Outside India? Buy online by card
             </ButtonLink>
           ) : null}
           <ButtonLink
