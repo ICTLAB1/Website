@@ -1,3 +1,4 @@
+import { enterpriseProcurementDraft } from "./2026-12-enterprise-procurement-draft";
 import { ltscHubDescription } from "./2026-12-ltsc-hub-description";
 import { ltscHubCopy } from "./2026-12-ltsc-hub-copy";
 import { publishTheSeoDrafts } from "./2026-11-publish-the-seo-drafts";
@@ -403,6 +404,7 @@ export const contentMigrations: ContentMigration[] = [
   auditPartnerWording,
   filterLinksToLandingPages,
   adobeChannelPricelist,
+  enterpriseProcurementDraft,
 ];
 
 export type { ContentMigration };
