@@ -200,7 +200,8 @@ export default async function RootLayout({
           </BasketProvider>
         </ToastProvider>
 
-        {staffArea ? null : <ChristmasGreetingGate />}
+        {/* Not on the international landing pages: a popup over a paid landing page costs enquiries. */}
+        {staffArea || ownTrustStrip ? null : <ChristmasGreetingGate />}
         <ChatWidgetGate />
 
         <JsonLd data={await organizationSchema()} />
