@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { prisma } from "@/lib/db";
 import { logger } from "@/lib/logger";
 import { formatMoney } from "@/lib/money";
-import { escapeHtml, notifyInternal, sendMail } from "@/lib/mail";
-import { getSiteConfig } from "@/lib/site-config";
+import { notifyInternal } from "@/lib/mail";
+import { sendPaymentReceivedEmail } from "@/lib/emails/order-emails";
 import { getPaymentConfig, getCCAvenueConfig, type PaymentGateway } from "@/lib/payments/config";
 import { createCheckoutSession } from "@/lib/payments/stripe";
 import { notifyPaymentWhatsApp } from "@/lib/whatsapp/notify";
@@ -482,30 +482,9 @@ async function notifyPaid(
    */
   currency: string,
 ): Promise<void> {
-  const config = await getSiteConfig();
   const amount = formatMoney(amountMinor, currency);
 
-  void sendMail({
-    to: email,
-    subject: `Payment received for order ${reference}`,
-    text: [
-      `Hello ${name},`,
-      "",
-      `We have received your payment of ${amount} for order ${reference}.`,
-      "",
-      "Your order is confirmed. We are provisioning it now and will send the",
-      "licence details and your GST invoice shortly.",
-      "",
-      config.tradingName,
-    ].join("\n"),
-    html: [
-      `<p>Hello ${escapeHtml(name)},</p>`,
-      `<p>We have received your payment of <strong>${escapeHtml(amount)}</strong> for order <strong>${escapeHtml(reference)}</strong>.</p>`,
-      "<p>Your order is confirmed. We are provisioning it now and will send the licence details and your GST invoice shortly.</p>",
-      `<p>${escapeHtml(config.tradingName)}</p>`,
-    ].join(""),
-    purpose: "transactional",
-  });
+  await sendPaymentReceivedEmail({ to: email, name, reference, amountMinor, currency });
 
   void notifyInternal({
     subject: `Payment received — ${reference} — ${amount}`,

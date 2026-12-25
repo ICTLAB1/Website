@@ -6,8 +6,8 @@ import { publicReference } from "@/lib/auth/tokens";
 import { documentTotals, lineIsStorable, priceLine, totalsAreStorable } from "@/lib/pricing";
 import { resolveVariantsBySku } from "@/lib/queries/catalogue";
 import { isDirectlyPurchasable } from "@/lib/catalogue/audience";
-import { escapeHtml, notifyInternal, sendMail } from "@/lib/mail";
-import { getSiteConfig } from "@/lib/site-config";
+import { notifyInternal } from "@/lib/mail";
+import { sendOrderReceivedEmail } from "@/lib/emails/order-emails";
 import { getBankingDetails } from "@/lib/banking-config";
 import { formatMoney } from "@/lib/money";
 import { addMonthsUtc } from "@/lib/utils";
@@ -62,7 +62,6 @@ async function notifyOrder(
    */
   cardPaymentPending = false,
 ) {
-  const config = await getSiteConfig();
   const banking = getBankingDetails();
 
   void notifyInternal({
@@ -81,66 +80,16 @@ async function notifyOrder(
       .join("\n"),
   });
 
-  // Payment instructions are appended only when every bank field is
-  // configured, and only into this email to the customer who placed this
-  // specific order - never onto any public page or API response.
-  const paymentTextLines = banking
-    ? [
-        "",
-        "Payment against the GST invoice can be made by bank transfer to:",
-        `  Account name:   ${banking.accountName}`,
-        `  Bank:           ${banking.bankName}, ${banking.branch}`,
-        `  Account number: ${banking.accountNumber}`,
-        `  IFSC:           ${banking.ifsc}`,
-        `  Account type:   ${banking.accountType}`,
-        banking.upiId ? `  UPI:            ${banking.upiId}` : null,
-        "Please reference your order number with the payment.",
-      ].filter((line) => line !== null)
-    : [];
-
-  const paymentHtmlBlock = banking
-    ? `<p>Payment against the GST invoice can be made by bank transfer:</p>
-       <table style="border-collapse:collapse;font-size:14px">
-         <tr><td style="padding:2px 12px 2px 0;color:#555">Account name</td><td>${escapeHtml(banking.accountName)}</td></tr>
-         <tr><td style="padding:2px 12px 2px 0;color:#555">Bank</td><td>${escapeHtml(banking.bankName)}, ${escapeHtml(banking.branch)}</td></tr>
-         <tr><td style="padding:2px 12px 2px 0;color:#555">Account number</td><td>${escapeHtml(banking.accountNumber)}</td></tr>
-         <tr><td style="padding:2px 12px 2px 0;color:#555">IFSC</td><td>${escapeHtml(banking.ifsc)}</td></tr>
-         <tr><td style="padding:2px 12px 2px 0;color:#555">Account type</td><td>${escapeHtml(banking.accountType)}</td></tr>
-         ${banking.upiId ? `<tr><td style="padding:2px 12px 2px 0;color:#555">UPI</td><td>${escapeHtml(banking.upiId)}</td></tr>` : ""}
-       </table>
-       <p>Please reference your order number with the payment.</p>`
-    : "";
-
-  void sendMail({
+  // Payment instructions go only into this email to the customer who placed this
+  // specific order, and only when every bank field is configured - never onto any
+  // public page or API response.
+  await sendOrderReceivedEmail({
     to: billing.email,
-    subject: `We have received your order (${reference})`,
-    text: [
-      `Hello ${billing.name},`,
-      "",
-      `Thank you. Your order reference is ${reference}.`,
-      `Order total including GST: ${formatMoney(totalMinor)}`,
-      "",
-      "Our team is confirming availability and will be in touch with provisioning",
-      "details and a GST invoice. Please quote your reference in any follow-up.",
-      ...(cardPaymentPending
-        ? ["", "If you have just paid by card, please disregard the transfer details below."]
-        : []),
-      ...paymentTextLines,
-      "",
-      config.tradingName,
-    ].join("\n"),
-    html: [
-      `<p>Hello ${escapeHtml(billing.name)},</p>`,
-      `<p>Thank you. Your order reference is <strong>${escapeHtml(reference)}</strong>.</p>`,
-      `<p>Order total including GST: <strong>${escapeHtml(formatMoney(totalMinor))}</strong></p>`,
-      "<p>Our team is confirming availability and will be in touch with provisioning details and a GST invoice.</p>",
-      cardPaymentPending
-        ? "<p>If you have just paid by card, please disregard the transfer details below.</p>"
-        : "",
-      paymentHtmlBlock,
-      `<p>${escapeHtml(config.tradingName)}</p>`,
-    ].join(""),
-    purpose: "transactional",
+    name: billing.name,
+    reference,
+    totalMinor,
+    banking,
+    cardPaymentPending,
   });
 
   void notifyOrderWhatsApp({

@@ -92,7 +92,7 @@ const NEXT: Record<AckKind, string[]> = {
   ],
 };
 
-const WHAT_WE_DO: Array<[string, string]> = [
+export const WHAT_WE_DO: Array<[string, string]> = [
   ["Software licensing", "Microsoft, Adobe, Autodesk and other publishers, licensed correctly for your organisation."],
   ["IT hardware", "Laptops, desktops, servers, storage and networking from established manufacturers."],
   ["Cloud and security", "Microsoft 365 and Azure, backup and recovery, firewalls and endpoint protection."],
