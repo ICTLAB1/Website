@@ -4,7 +4,8 @@ import { publicReference } from "@/lib/auth/tokens";
 import { resolveVariantsBySku } from "@/lib/queries/catalogue";
 import { isDirectlyPurchasable } from "@/lib/catalogue/audience";
 import { effectivePriceMinor, formatMoney } from "@/lib/money";
-import { escapeHtml, notifyInternal, sendMail } from "@/lib/mail";
+import { notifyInternal } from "@/lib/mail";
+import { sendOverseasOrderEmail } from "@/lib/emails/order-emails";
 import { getSiteConfig } from "@/lib/site-config";
 import { logger } from "@/lib/logger";
 import {
@@ -110,7 +111,11 @@ export async function createInternationalOrder(
     },
   });
 
-  await notifyInternationalOrder(reference, buyer, currency, totals, `${variant.product.name} — ${variant.name} × ${quantity}`);
+  await notifyInternationalOrder(reference, buyer, currency, totals, {
+    name: `${variant.product.name} — ${variant.name}`,
+    sku: variant.sku,
+    quantity,
+  });
   logger.info("order_created_international", { reference, currency, country: buyer.country });
   return { ok: true, reference, orderId: created.id, currency };
 }
@@ -120,9 +125,8 @@ async function notifyInternationalOrder(
   buyer: InternationalBuyer,
   currency: OverseasCurrency,
   totals: { subtotalMinor: number; feeMinor: number; totalMinor: number },
-  item: string,
+  item: { name: string; sku: string; quantity: number },
 ) {
-  const site = await getSiteConfig();
   const subtotal = formatMoney(totals.subtotalMinor, currency);
   const fee = formatMoney(totals.feeMinor, currency);
   const total = formatMoney(totals.totalMinor, currency);
@@ -137,7 +141,7 @@ async function notifyInternationalOrder(
       buyer.phone ? `Phone:     ${buyer.phone}` : null,
       `Country:   ${buyer.country}`,
       buyer.taxId ? `Tax ID:    ${buyer.taxId}` : null,
-      `Item:      ${item}`,
+      `Item:      ${item.name} × ${item.quantity} (${item.sku})`,
       `Goods:     ${subtotal}`,
       `${INTERNATIONAL_FEE_LABEL} (${INTERNATIONAL_FEE_PERCENT}%): ${fee}`,
       `Total:     ${total} (card payment pending)`,
@@ -146,29 +150,14 @@ async function notifyInternationalOrder(
       .join("\n"),
   });
 
-  void sendMail({
+  await sendOverseasOrderEmail({
     to: buyer.email,
-    subject: `Your order ${reference}`,
-    text: [
-      `Hello ${buyer.name},`,
-      "",
-      `Thank you for your order ${reference}: ${item}.`,
-      "",
-      `Goods:  ${subtotal}`,
-      `${INTERNATIONAL_FEE_LABEL} (${INTERNATIONAL_FEE_PERCENT}%):  ${fee}`,
-      `Total:  ${total}`,
-      "",
-      "You are being taken to our card payment page. If it did not complete, reply to this email and we will help you pay.",
-      "",
-      site.tradingName,
-    ].join("\n"),
-    html: [
-      `<p>Hello ${escapeHtml(buyer.name)},</p>`,
-      `<p>Thank you for your order <strong>${escapeHtml(reference)}</strong>: ${escapeHtml(item)}.</p>`,
-      `<p>Goods: ${escapeHtml(subtotal)}<br>${escapeHtml(INTERNATIONAL_FEE_LABEL)} (${INTERNATIONAL_FEE_PERCENT}%): ${escapeHtml(fee)}<br><strong>Total: ${escapeHtml(total)}</strong></p>`,
-      "<p>You are being taken to our card payment page. If it did not complete, reply to this email and we will help you pay.</p>",
-      `<p>${escapeHtml(site.tradingName)}</p>`,
-    ].join(""),
-    purpose: "transactional",
+    name: buyer.name,
+    reference,
+    item,
+    currency,
+    totals,
+    feeLabel: INTERNATIONAL_FEE_LABEL,
+    feePercent: INTERNATIONAL_FEE_PERCENT,
   });
 }
