@@ -25,6 +25,7 @@ import type { ProductListItem } from "@/lib/queries/catalogue";
 import { formatDate } from "@/lib/utils";
 import { PostCarousel } from "@/components/blocks/post-carousel";
 import { postPhoto } from "@/lib/post-photos";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 /**
  * Blocks that render live database rows.
@@ -388,7 +389,7 @@ export function LogoMarqueeBlock({
           key: brand.slug,
           name: brand.name,
           logo: safeBrandLogo(brand.logoUrl),
-          href: brand.live ? `/brands/${brand.slug}` : null,
+          href: brand.live ? brandPagePath(brand.slug) : null,
           accentColor: brand.accentColor,
         }));
 

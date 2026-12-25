@@ -33,6 +33,7 @@ import type { ProductListItem } from "@/lib/queries/catalogue";
 import { ratingsForProducts } from "@/lib/queries/reviews";
 import { RatingSummary } from "@/components/reviews/stars";
 import type { Aggregate } from "@/lib/reviews";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 /**
  * Catalogue product card.
@@ -165,7 +166,7 @@ export function ProductCard({
           )}
         </div>
         <Link
-          href={`/brands/${product.brand.slug}`}
+          href={brandPagePath(product.brand.slug)}
           className="mt-3 text-label font-semibold uppercase tracking-wide text-accent-700 hover:underline"
         >
           {product.brand.name}
@@ -241,7 +242,7 @@ export function ProductCard({
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <Link
-            href={`/brands/${product.brand.slug}`}
+            href={brandPagePath(product.brand.slug)}
             className="text-label font-semibold uppercase tracking-wide text-accent-700 hover:underline"
           >
             {product.brand.name}

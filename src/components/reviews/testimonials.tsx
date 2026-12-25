@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { SectionHeader } from "@/components/ui/section-header";
 import { cn } from "@/lib/utils";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 export type TestimonialCard = {
   id: string;
@@ -89,7 +90,7 @@ export function Testimonials({
                 ) : null}
                 {item.brand ? (
                   <Link
-                    href={`/brands/${item.brand.slug}`}
+                    href={brandPagePath(item.brand.slug)}
                     className="mt-1.5 inline-block text-accent-700 hover:underline"
                   >
                     On {item.brand.name}

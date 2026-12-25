@@ -2,6 +2,7 @@ import "server-only";
 import { prisma } from "@/lib/db";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import { publicVariantWhere } from "@/lib/catalogue/audience";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 /**
  * Site-wide search across products, brands, services and articles.
@@ -148,7 +149,7 @@ export async function searchAll(term: string): Promise<{
     type: "brand",
     title: brand.name,
     subtitle: brand.tagline ?? "",
-    href: `/brands/${brand.slug}`,
+    href: brandPagePath(brand.slug),
     badge: "Brand",
   }));
 

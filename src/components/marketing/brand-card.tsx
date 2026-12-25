@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { safeBrandLogo } from "@/lib/brand-logo";
 import { PartnerBadge } from "@/components/marketing/partner-badge";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 /**
  * Brand tiles.
@@ -143,7 +144,7 @@ export function BrandCard({
     </>
   );
   return live ? (
-    <Link href={`/brands/${brand.slug}`} className={`${cls} lift hover:border-graphite-300`}>
+    <Link href={brandPagePath(brand.slug)} className={`${cls} lift hover:border-graphite-300`}>
       {inner}
     </Link>
   ) : (
@@ -168,7 +169,7 @@ export function BrandStrip({
             </span>
           ) : (
             <Link
-              href={`/brands/${brand.slug}`}
+              href={brandPagePath(brand.slug)}
               className="inline-flex items-center gap-2 rounded-(--radius-md) border border-line bg-white px-3.5 py-2 text-meta font-medium text-ink-700 lift hover:border-graphite-300 hover:text-graphite-900"
             >
               <BrandMark brand={brand} size="sm" />
