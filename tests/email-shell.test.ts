@@ -71,6 +71,13 @@ describe("shared email layout", () => {
     }
     expect(text).not.toMatch(/<(table|div|html|p)\b/);
   });
+  it("ends with a text signature from the team, in both forms, and adds no image for it", () => {
+    const html = renderEmailHtml(order, config);
+    expect(html).toContain("Kind regards,");
+    expect(html).toContain("The TechZoid team");
+    expect(renderEmailText(order, config)).toContain("Kind regards,\nThe TechZoid team");
+    expect(html.match(/<img\b/g)).toHaveLength(1);
+  });
   it("still renders the older, simpler messages (no lines, no reference)", () => {
     const html = renderEmailHtml({ heading: "Your request has been logged", paragraphs: ["Thank you."], details: [["Reference", "T-1"]] }, config);
     expect(html).toContain("Your request has been logged");

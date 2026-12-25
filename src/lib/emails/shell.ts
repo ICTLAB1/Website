@@ -186,6 +186,9 @@ export function renderEmailText(content: EmailContent, config: SiteConfig): stri
     content.action ? "" : null,
     content.footnote,
     content.footnote ? "" : null,
+    "Kind regards,",
+    `The ${config.tradingName} team`,
+    "",
     "--",
     config.entityName,
     config.tagline,
@@ -361,6 +364,12 @@ export function renderEmailHtml(content: EmailContent, config: SiteConfig): stri
       ? `<tr><td class="px" style="padding:26px 36px 0"><div style="font-size:12px;color:${MUTED};line-height:1.7;border-top:1px solid ${RULE};padding-top:14px">${escapeHtml(content.footnote)}</div></td></tr>`
       : ""
   }
+
+  <tr><td class="px" style="padding:30px 36px 0">
+    <div style="font-size:14px;color:${INK};line-height:1.7">Kind regards,</div>
+    <div style="font-family:${SERIF};font-size:18px;font-weight:700;color:${NAVY};margin-top:6px">The ${escapeHtml(config.tradingName)} team</div>
+    <div style="font-size:12px;color:${MUTED};line-height:1.7;margin-top:4px">${escapeHtml(config.entityName)}${contact ? `<br><a href="mailto:${escapeHtml(contact)}" style="color:${NAVY};text-decoration:none">${escapeHtml(contact)}</a>` : ""}<br><a href="${escapeHtml(url)}" style="color:${NAVY};text-decoration:none">${escapeHtml(url.replace(/^https?:\/\//, ""))}</a></div>
+  </td></tr>
 
   <tr><td class="px" style="padding:34px 36px 0"><div style="border-top:1px solid ${RULE}"></div></td></tr>
 
