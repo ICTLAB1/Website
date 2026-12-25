@@ -3,7 +3,7 @@ import { appUrl } from "@/lib/env";
 import { notifyInternal, sendMail } from "@/lib/mail";
 import { formatMoney } from "@/lib/money";
 import { getSiteConfig } from "@/lib/site-config";
-import { renderEmailHtml, renderEmailText, type EmailContent } from "@/lib/emails/shell";
+import { emailCredentials, renderEmailHtml, renderEmailText, type EmailContent } from "@/lib/emails/shell";
 import { humanise } from "@/lib/utils";
 
 /**
@@ -42,6 +42,8 @@ async function deliver(
   purpose: "sales" | "transactional" = "transactional",
 ) {
   const config = await getSiteConfig();
+  // A customer-facing message carries the same accreditations the site prints.
+  content = { ...content, credentials: content.credentials ?? (await emailCredentials()) };
   void sendMail({
     to,
     subject,
