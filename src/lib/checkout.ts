@@ -33,3 +33,13 @@ export function quoteHrefForBuyParams(params: { sku?: string | string[]; qty?: s
   const rawQty = Number.parseInt(first(params.qty) ?? first(params.quantity) ?? "", 10);
   return buyHref(sku, Number.isFinite(rawQty) ? rawQty : undefined, false);
 }
+
+/**
+ * Card checkout for buyers outside India (`/buy/international`).
+ *
+ * Separate from `ONLINE_CHECKOUT_ENABLED`, which stays off: Indian buyers still go to the quote request.
+ * This route is offered only when Stripe is switched on and configured in the admin payment settings and
+ * a USD or AED exchange rate is set (see `internationalCheckoutAvailable`), so turning this on without
+ * those changes nothing a visitor can see.
+ */
+export const INTERNATIONAL_CHECKOUT_ENABLED = true;

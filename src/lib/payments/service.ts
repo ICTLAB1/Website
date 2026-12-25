@@ -9,6 +9,7 @@ import { getPaymentConfig, getCCAvenueConfig, type PaymentGateway } from "@/lib/
 import { createCheckoutSession } from "@/lib/payments/stripe";
 import { notifyPaymentWhatsApp } from "@/lib/whatsapp/notify";
 import { appUrl } from "@/lib/env";
+import { INTERNATIONAL_FEE_LABEL } from "@/lib/international-checkout";
 
 /**
  * Taking a card payment for an order.
@@ -71,6 +72,8 @@ export async function beginPayment(
       status: true,
       currency: true,
       totalMinor: true,
+      feeMinor: true,
+      country: true,
       billingName: true,
       billingEmail: true,
       billingPhone: true,
@@ -126,6 +129,10 @@ type PayableOrder = {
   reference: string;
   currency: string;
   totalMinor: number;
+  /** Included in `totalMinor`; non-zero only on an overseas order. */
+  feeMinor: number;
+  /** Set on an overseas checkout, whose buyer is usually not signed in. */
+  country: string | null;
   billingName: string;
   billingEmail: string;
   billingPhone: string | null;
@@ -144,6 +151,7 @@ async function beginStripePayment(order: PayableOrder): Promise<BeginPaymentResu
    * to.
    */
   const base = appUrl();
+  const overseas = order.country !== null;
 
   const created = await createCheckoutSession(config, {
     amountMinor: order.totalMinor,
@@ -152,9 +160,18 @@ async function beginStripePayment(order: PayableOrder): Promise<BeginPaymentResu
     productName: `Order ${order.reference}`,
     // `{CHECKOUT_SESSION_ID}` is substituted by Stripe on the way back, and is
     // the id the return page asks Stripe about rather than trusts.
-    successUrl: `${base}/account/orders/${order.reference}?session_id={CHECKOUT_SESSION_ID}`,
-    cancelUrl: `${base}/account/orders/${order.reference}?payment=cancelled`,
+    /*
+     * An overseas buyer has usually not signed in, so they come back to the confirmation page, which asks
+     * Stripe what happened rather than an account page they cannot open.
+     */
+    successUrl: overseas
+      ? `${base}/buy/confirmed?ref=${order.reference}&session_id={CHECKOUT_SESSION_ID}`
+      : `${base}/account/orders/${order.reference}?session_id={CHECKOUT_SESSION_ID}`,
+    cancelUrl: overseas
+      ? `${base}/buy/confirmed?ref=${order.reference}`
+      : `${base}/account/orders/${order.reference}?payment=cancelled`,
     customerEmail: order.billingEmail,
+    fee: order.feeMinor > 0 ? { amountMinor: order.feeMinor, label: INTERNATIONAL_FEE_LABEL } : undefined,
   });
 
   if (!created.ok) return { ok: false, reason: created.reason };
