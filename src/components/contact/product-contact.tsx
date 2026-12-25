@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { isProductPath, productNameFor, telHref, whatsappHref } from "@/lib/product-context";
+import { isInternationalPath } from "@/lib/international-path";
 
 /**
  * Call and WhatsApp, on the pages a paid click lands on.
@@ -162,7 +163,7 @@ export function MobileContactBar({ phone }: { phone: string | null }) {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 p-2 backdrop-blur md:hidden"
       >
         <ul className="mx-auto flex max-w-md gap-2">
-          {pathname === "/global" ? (
+          {isInternationalPath(pathname) ? (
             /*
               The international page's sticky bar asks for a quote rather than a call: a
               visitor in another country is not about to dial an Indian number from an advert.
