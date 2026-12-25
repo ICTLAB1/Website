@@ -19,6 +19,7 @@ import {
 import { ApproxPriceMarker } from "@/components/pricing/price-disclaimer";
 import { ListingBuy, type ListingOption } from "@/components/catalogue/listing-buy";
 import { getDisplayCurrency } from "@/lib/display-currency";
+import { internationalCheckoutAvailable } from "@/lib/international-availability";
 import { humanise } from "@/lib/utils";
 import { hardwareClassLabel, isHardware } from "@/lib/catalogue/hardware";
 import { productImageAlt } from "@/lib/catalogue/image-alt";
@@ -44,8 +45,11 @@ export function ProductCard({
   display,
   rating,
   layout = "card",
+  overseasCheckout = false,
 }: {
   product: ProductListItem;
+  /** Stripe card checkout for buyers outside India is available (decided on the server). */
+  overseasCheckout?: boolean;
   /**
    * "listing" is the catalogue's shopping card: logo tile, SKU and segment, a
    * quantity box, a term-and-price dropdown and an add button. It applies only
@@ -187,6 +191,7 @@ export function ProductCard({
           productName={product.name}
           brandName={product.brand.name}
           options={options}
+          overseasBuy={overseasCheckout && canBuyDirect}
         />
         <Link
           href={`/products/${product.slug}`}
@@ -513,10 +518,11 @@ export async function ProductGrid({
   products: ProductListItem[];
   layout?: "card" | "listing";
 }) {
-  const [display, ratings] = await Promise.all([
+  const [display, ratings, overseasAvailable] = await Promise.all([
     getDisplayCurrency(),
     // One grouped query for the whole grid rather than one per card.
     ratingsForProducts(products.map((product) => product.id)),
+    internationalCheckoutAvailable(),
   ]);
 
   return (
@@ -543,6 +549,8 @@ export async function ProductGrid({
           display={display}
           rating={ratings.get(product.id) ?? null}
           layout={layout}
+          /* Only for a visitor reading in dollars or dirhams: rupee readers buy by quotation. */
+          overseasCheckout={overseasAvailable && !statesTaxSeparately(display)}
         />
       ))}
     </RevealGroup>

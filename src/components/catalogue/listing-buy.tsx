@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useBasket, type BasketLine } from "@/components/enquiry/basket-provider";
 import { useToast } from "@/components/ui/toast";
@@ -31,11 +32,14 @@ export function ListingBuy({
   productName,
   brandName,
   options,
+  overseasBuy = false,
 }: {
   productSlug: string;
   productName: string;
   brandName: string;
   options: ListingOption[];
+  /** Offer card checkout for buyers outside India (decided on the server). */
+  overseasBuy?: boolean;
 }) {
   const { add } = useBasket();
   const { push } = useToast();
@@ -136,6 +140,16 @@ export function ListingBuy({
           {added ? "Added ✓" : "Add to enquiry"}
         </button>
       </div>
+      {overseasBuy ? (
+        <Link
+          href={`/buy/international?sku=${encodeURIComponent(option.sku)}${quantity > 1 ? `&qty=${quantity}` : ""}`}
+          rel="nofollow"
+          prefetch={false}
+          className="mt-3 inline-flex h-10 w-full items-center justify-center rounded-(--radius-md) bg-accent-700 px-4 text-meta font-medium text-white hover:bg-accent-800"
+        >
+          Buy online by card
+        </Link>
+      ) : null}
     </div>
   );
 }
