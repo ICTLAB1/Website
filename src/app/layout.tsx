@@ -23,6 +23,7 @@ import { ChristmasGreetingGate } from "@/components/marketing/christmas-greeting
 import { JsonLd, localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/seo";
 import { appUrl } from "@/lib/env";
 import { getSiteIdentity } from "@/lib/site-config";
+import { isInternationalPath } from "@/lib/international-path";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -162,7 +163,7 @@ export default async function RootLayout({
   const path = (await headers()).get("x-pathname") ?? "";
   const staffArea = path.startsWith("/admin");
   // The international page puts its own strip under its opening, with only the badges that page names.
-  const ownTrustStrip = path === "/global";
+  const ownTrustStrip = isInternationalPath(path);
 
   return (
     <html lang="en-IN" className={`${inter.variable} ${interRupee.variable}`}>

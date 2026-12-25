@@ -10,6 +10,7 @@ import { safeClientLogo } from "@/lib/client-logo";
 import { getSiteConfig } from "@/lib/site-config";
 import { socialLinks } from "@/lib/social";
 import { CertificationStrip } from "@/components/layout/certification-strip";
+import { isInternationalPath } from "@/lib/international-path";
 
 export async function Footer() {
   const config = await getSiteConfig();
@@ -23,7 +24,7 @@ export async function Footer() {
    * the footer is part of the page. The GSTIN is the Indian company's, printed under
    * its address for Indian buyers; a buyer in another country has no use for it.
    */
-  const international = ((await headers()).get("x-pathname") ?? "") === "/global";
+  const international = isInternationalPath((await headers()).get("x-pathname"));
   const primaryRegistrations = international
     ? config.primaryRegistrations.filter((entry) => !/gst|gem/i.test(entry.label))
     : config.primaryRegistrations;

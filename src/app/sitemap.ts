@@ -179,6 +179,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The international landing page for overseas buyers and resellers (/global). It is a route file,
   // not a CMS page or a menu entry, so it has to be named here. No `lastModified`: nothing records one.
   add({ url: canonical("/global"), changeFrequency: "monthly", priority: 0.8 });
+  add({ url: canonical("/global/office-ltsc-2024"), changeFrequency: "monthly", priority: 0.7 });
 
   // The ZoidFlow CRM page is a route file, not a CMS page, so it is named here.
   add({ url: canonical("/crm"), changeFrequency: "monthly", priority: 0.8 });
