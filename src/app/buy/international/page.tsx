@@ -64,6 +64,8 @@ export default async function InternationalBuyPage({ searchParams }: PageProps) 
     getSiteConfig(),
     getSessionUser(),
   ]);
+  // Reading prices in rupees means buying by quotation: card checkout opens only in dollars or dirhams.
+  if (displayCurrency === "INR") redirect(quoteHrefForBuyParams(params));
   const currency = overseasCurrencyFor(displayCurrency, config.rates);
   const unitMinor = currency ? overseasUnitPriceMinor(unitInr, currency, config.rates) : null;
   if (!currency || unitMinor == null) redirect(quoteHrefForBuyParams(params));

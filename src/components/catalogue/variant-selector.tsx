@@ -328,7 +328,7 @@ export function VariantSelector({
               {BUY_BUTTON_LABEL}
             </ButtonLink>
           ) : null}
-          {canBuyDirect && overseasCheckout ? (
+          {canBuyDirect && overseasCheckout && !statesTaxSeparately(display) ? (
             <ButtonLink
               href={`/buy/international?sku=${encodeURIComponent(selected.sku)}${quantity > 1 ? `&qty=${quantity}` : ""}`}
               rel="nofollow"

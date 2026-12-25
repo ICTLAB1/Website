@@ -140,3 +140,11 @@ describe("the migration and the order code", () => {
     expect(src).not.toMatch(/from "@\/lib\/validation"|from "@\/lib\/http/);
   });
 });
+
+describe("who is offered card checkout", () => {
+  it("is never a visitor reading prices in rupees", () => {
+    expect(readFileSync("src/components/catalogue/variant-selector.tsx", "utf8")).toMatch(/overseasCheckout && !statesTaxSeparately\(display\)/);
+    expect(readFileSync("src/components/marketing/product-card.tsx", "utf8")).toMatch(/overseasAvailable && !statesTaxSeparately\(display\)/);
+    expect(readFileSync("src/app/buy/international/page.tsx", "utf8")).toMatch(/displayCurrency === "INR"\) redirect\(/);
+  });
+});
