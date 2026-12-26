@@ -1,3 +1,4 @@
+import { buyingSoftwareLicencesDraft } from "./2026-12-buying-software-licences-draft";
 import { ltscHubDescription } from "./2026-12-ltsc-hub-description";
 import { ltscHubCopy } from "./2026-12-ltsc-hub-copy";
 import { publishTheSeoDrafts } from "./2026-11-publish-the-seo-drafts";
@@ -404,6 +405,7 @@ export const contentMigrations: ContentMigration[] = [
   auditPartnerWording,
   filterLinksToLandingPages,
   adobeChannelPricelist,
+  buyingSoftwareLicencesDraft,
   privacyPaymentsAndTracking,
 ];
 
