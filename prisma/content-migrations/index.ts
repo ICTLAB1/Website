@@ -143,6 +143,7 @@ import { microsoftProductIcon } from "./2026-10-microsoft-product-icon";
 import { autodeskProductIcon } from "./2026-10-autodesk-product-icon";
 import { moreBrandFaqs } from "./2026-10-more-brand-faqs";
 import { privacyTheAssistant } from "./2026-10-privacy-the-assistant";
+import { consentIndiaAndMetaCookies } from "./2026-12-consent-india-and-meta-cookies";
 import { privacyPaymentsAndTracking } from "./2026-12-privacy-payments-and-tracking";
 import { microsoftUnitSellPrices } from "./2026-12-microsoft-unit-sell-prices";
 import { pageOnePush } from "./2026-12-page-one-push";
@@ -407,6 +408,8 @@ export const contentMigrations: ContentMigration[] = [
   adobeChannelPricelist,
   buyingSoftwareLicencesDraft,
   privacyPaymentsAndTracking,
+  // After the one above: some of its wording is what this rewrites.
+  consentIndiaAndMetaCookies,
 ];
 
 export type { ContentMigration };

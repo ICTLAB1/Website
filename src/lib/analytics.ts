@@ -338,13 +338,16 @@ export function analyticsDebugging(search: URLSearchParams): boolean {
 }
 
 /**
- * Where asking first is the law, and where it is the courtesy.
+ * Where measurement waits for a yes.
  *
- * The EEA, the United Kingdom and Switzerland. The first because the ePrivacy
+ * The EEA, the United Kingdom, Switzerland and India. The first because the ePrivacy
  * Directive and the GDPR require consent before anything that is not strictly
  * necessary; the second and third because they kept equivalent rules of their
  * own after diverging, and a visitor in London or Zurich should not be treated
  * as though they had not.
+ *
+ * India is here because the owner chose to ask first there ahead of the DPDP Act's duties; the first
+ * three are here because the law already requires it.
  *
  * Written as a list because Consent Mode takes ISO 3166 codes and there is no
  * "EEA" token to hand it. Kept in alphabetical order so an addition is a
@@ -359,6 +362,11 @@ export const CONSENT_DENIED_REGIONS = [
   "IS", "LI", "NO",
   // Equivalent regimes outside it.
   "CH", "GB",
+  // India, from 26 December 2026, at the owner's instruction. The Digital Personal Data Protection Act
+  // asks for clear, affirmative consent before personal data is processed on that basis, and the
+  // main duties begin around May 2027. Asking first now costs measurement of visitors who ignore the
+  // banner; it avoids having to change the default under a deadline.
+  "IN",
 ] as const;
 
 /**
@@ -377,8 +385,8 @@ export const CONSENT_DENIED_REGIONS = [
  * that matches what the cookie policy promises every reader.
  *
  * That is still true, and it is why these two must move together: the policy
- * now says the same thing these commands say — asked first in the EEA, the UK
- * and Switzerland; on by default elsewhere with a notice and a way to refuse.
+ * now says the same thing these commands say — asked first in the EEA, the UK,
+ * Switzerland and India; on by default elsewhere with a notice and a way to refuse.
  * Changing either of these alone publishes a claim about somebody's data that
  * is not what the page does.
  *

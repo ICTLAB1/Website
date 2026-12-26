@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { AccountForm } from "@/components/account/account-form";
 import { Field, Input } from "@/components/ui/form";
 import { updateProfile } from "@/app/account/actions";
+import { deleteAccount } from "@/app/account/profile/delete-actions";
 import { requireUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
 import { formatDate } from "@/lib/utils";
@@ -63,6 +65,39 @@ export default async function AccountProfilePage() {
           made by our team. To change your password, sign out and use the password reset link.
         </p>
       </section>
+
+      {user.role === "CUSTOMER" ? (
+        <section className="rounded-(--radius-lg) border border-line p-5">
+          <h3 className="text-[16.5px] font-semibold text-graphite-900">Delete your account</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
+            This removes your name, email address and phone number from your account and ends your
+            sign-in. It cannot be undone. Invoices, orders and licence records that we are required
+            by law to keep stay on file, without your sign-in, for the periods in our{" "}
+            <Link href="/privacy" className="underline">privacy policy</Link>. To have an enquiry erased as
+            well, write to our grievance officer.
+          </p>
+          <details className="mt-4">
+            <summary className="cursor-pointer text-[15px] font-medium text-graphite-900">
+              I want to delete my account
+            </summary>
+            <div className="mt-4">
+              <AccountForm
+                action={deleteAccount}
+                submitLabel="Delete my account"
+                pendingLabel="Deleting…"
+                variant="danger"
+              >
+                <Field label="Your password" name="password" required>
+                  <Input name="password" type="password" autoComplete="current-password" required />
+                </Field>
+                <Field label="Type DELETE to confirm" name="confirmation" required>
+                  <Input name="confirmation" autoComplete="off" required />
+                </Field>
+              </AccountForm>
+            </div>
+          </details>
+        </section>
+      ) : null}
     </div>
   );
 }

@@ -236,19 +236,19 @@ describe("consent", () => {
 
   it("names every country that must be asked first, and no duplicates", () => {
     /*
-     * Twenty-seven member states, three more in the EEA, and two equivalent
-     * regimes outside it. Counted rather than eyeballed: a country missing
+     * Twenty-seven member states, three more in the EEA, two equivalent
+     * regimes outside it, and India. Counted rather than eyeballed: a country missing
      * from this list is a visitor measured without being asked, and it is the
      * kind of omission that reads as correct.
      */
     expect(new Set(CONSENT_DENIED_REGIONS).size).toBe(CONSENT_DENIED_REGIONS.length);
-    expect(CONSENT_DENIED_REGIONS).toHaveLength(32);
+    expect(CONSENT_DENIED_REGIONS).toHaveLength(33);
 
     for (const code of ["DE", "FR", "IE", "NO", "IS", "LI", "GB", "CH"]) {
       expect(CONSENT_DENIED_REGIONS).toContain(code);
     }
-    // Where the business actually sells, and the reason this change was made.
-    expect(CONSENT_DENIED_REGIONS).not.toContain("IN");
+    // India asks first, by the owner's decision, ahead of the DPDP Act's duties.
+    expect(CONSENT_DENIED_REGIONS).toContain("IN");
 
     for (const code of CONSENT_DENIED_REGIONS) {
       expect(code).toMatch(/^[A-Z]{2}$/);
