@@ -16,6 +16,7 @@ import {
 } from "@/lib/price-display";
 import type { ProductListItem } from "@/lib/queries/catalogue";
 import type { Aggregate } from "@/lib/reviews";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 /**
  * The shopping tile used in the homepage shelves: a logo area, the brand in
@@ -90,7 +91,7 @@ export function ProductTile({
 
       <div className="flex flex-1 flex-col p-4">
         <Link
-          href={`/brands/${product.brand.slug}`}
+          href={brandPagePath(product.brand.slug)}
           className="inline-flex min-h-6 items-center text-label font-semibold uppercase tracking-wide text-ink-500 hover:text-shop-blue-700"
         >
           {product.brand.name}

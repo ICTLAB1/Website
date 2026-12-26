@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { LoginForm } from "@/components/auth/login-form";
 import { PHOTOS } from "@/lib/page-photos";
 import { getHomeData } from "@/lib/queries/home";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 /**
  * The customer sign-in page.
@@ -340,7 +341,7 @@ export async function LoginExperience({
               {brands.map((brand) => (
                 <li key={brand.slug} className="flex items-center">
                   <Link
-                    href={`/brands/${brand.slug}`}
+                    href={brandPagePath(brand.slug)}
                     className="flex h-12 items-center rounded-(--radius-md) px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101F3B]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}

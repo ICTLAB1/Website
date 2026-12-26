@@ -5,6 +5,7 @@ import { ipFromRequest } from "@/lib/auth/request";
 import { normaliseQuery, searchProducts } from "@/lib/queries/search";
 import { prisma } from "@/lib/db";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 /**
  * Autocomplete suggestions.
@@ -56,7 +57,7 @@ export const GET = withErrorHandling("search.suggest", async (request: Request) 
     ...brands.filter((brand) => liveBrands.has(brand.slug)).slice(0, 2).map((brand) => ({
       title: brand.name,
       subtitle: brand.tagline ?? "Brand",
-      href: `/brands/${brand.slug}`,
+      href: brandPagePath(brand.slug),
       badge: "Brand",
     })),
     ...services.map((service) => ({

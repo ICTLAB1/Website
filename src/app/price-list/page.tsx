@@ -13,6 +13,7 @@ import { GUIDES_UPDATED } from "@/lib/content/guides";
 import { effectivePriceMinor } from "@/lib/money";
 import { buildMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 const PRICE_GUIDES = [
   { slug: "autocad-subscription-price-in-india", label: "AutoCAD price in India" },
@@ -126,7 +127,7 @@ export default async function PriceListPage() {
       {ordered.map(([slug, group]) => (
         <section key={slug} id={slug} className="defer-render-tall mt-12 scroll-mt-32">
           <h2 className="text-[1.5rem] font-bold text-graphite-900">
-            <Link href={`/brands/${slug}`} className="hover:underline">
+            <Link href={brandPagePath(slug)} className="hover:underline">
               {group.name}
             </Link>
           </h2>

@@ -12,6 +12,7 @@ import { SearchBox } from "@/components/layout/search-box";
 import { PhotoBackdrop } from "@/components/marketing/page-photo";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 /**
  * The home page body.
@@ -412,7 +413,7 @@ export async function HomePage({
                 <li key={brand.slug} className="flex justify-center">
                   <BrandLogoLink
                     live={liveBrands.has(brand.slug)}
-                    href={`/brands/${brand.slug}`}
+                    href={brandPagePath(brand.slug)}
                     className="flex h-14 w-full max-w-[9rem] items-center justify-center px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-700"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -443,7 +444,7 @@ export async function HomePage({
             {partners.map((partner) => (
               <li key={partner.slug}>
                 <Link
-                  href={`/brands/${partner.slug}`}
+                  href={brandPagePath(partner.slug)}
                   className="flex flex-col items-start gap-2 rounded-(--radius-md) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-career-navy"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
