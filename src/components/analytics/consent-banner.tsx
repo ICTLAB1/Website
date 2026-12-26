@@ -172,7 +172,7 @@ export function ConsentBanner({ mode = "banner" }: Props) {
                  * know which half — Consent Mode resolves the region inside the
                  * tag, not here.
                  */
-                "You have not answered on this browser. In the EEA, the UK and Switzerland that means analytics is switched off; elsewhere it is on until you turn it off here."}{" "}
+                "You have not answered on this browser. In India, the EEA, the UK and Switzerland that means analytics is switched off; elsewhere it is on until you turn it off here."}{" "}
           Nothing about the site changes either way, and you can change this as often as you like.
         </p>
         <div className="mt-3">{buttons}</div>
