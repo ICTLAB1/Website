@@ -26,6 +26,7 @@ import { effectivePriceMinor } from "@/lib/money";
 import { getProductsBySlugs } from "@/lib/queries/catalogue";
 import { resolvePriceTokens } from "@/lib/price-tokens";
 import { formatDate } from "@/lib/utils";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 /**
  * A buying-guide page for a category of software: what it is, how to choose, every
@@ -231,7 +232,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
             {brandCards.map((brand) => (
               <li key={brand.slug}>
                 <Link
-                  href={`/brands/${brand.slug}`}
+                  href={brandPagePath(brand.slug)}
                   className="flex h-full flex-col rounded-(--radius-lg) border border-line bg-white p-5 transition-colors hover:border-graphite-300"
                 >
                   <span className="text-[16.5px] font-semibold text-graphite-900">{brand.name} reseller in India</span>

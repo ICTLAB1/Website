@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
 import { cn } from "@/lib/utils";
+import { brandPagePath } from "@/lib/brand-hubs";
 
 /**
  * The programme badges this business may currently show, as a band of their own.
@@ -47,7 +48,7 @@ export async function PartnerShowcase({
           {partners.map((partner) => (
             <li key={partner.slug}>
               <Link
-                href={`/brands/${partner.slug}`}
+                href={brandPagePath(partner.slug)}
                 className="block rounded-(--radius-md) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-career-navy"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
