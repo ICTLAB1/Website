@@ -6,11 +6,11 @@ import type { ContentMigration } from "./types";
  * ## What it is for, and what it is not
  *
  * No page on the site answers the private-sector buyer's question: how do we buy licences properly, whom do we
- * ask for what, and what should be on file afterwards. Public procurement already has `/gem-software-supplier`,
+ * ask for what, and what should be on file afterwards. Government buying already has `/gem-software-supplier`,
  * and the brand hubs cover Microsoft, Adobe and Autodesk. This page links to those instead of repeating them.
  *
  * It deliberately does NOT target "enterprise software procurement India" or "IT software procurement India".
- * A live Google India check on 25 December 2026 showed those searches return e-procurement software products
+ * A live Google India check on 25 December 2026 showed those searches return software products for managing purchasing
  * and comparison lists (tools for managing purchasing), which is a different intent from buying licences, and a
  * licence-buying guide would not satisfy them. The keywords below are the ones this page does answer.
  * "Software licensing company India" stays with the home page, and every brand and product search stays with its
@@ -29,7 +29,7 @@ import type { ContentMigration } from "./types";
  * Idempotent: creates nothing that already exists, by slug.
  */
 
-const SLUG = "software-licence-procurement-india";
+const SLUG = "buy-software-licences-india";
 
 const SECTIONS = [
   {
@@ -51,7 +51,7 @@ const SECTIONS = [
     displayOrder: 20,
     data: {
       heading: "What buying software licences actually involves",
-      markdown: `Buying software for an organisation is not buying a box. What you receive is a **right to use** it, defined by who may use it, on what, for how long and under which agreement. Procurement is the work of getting that right in writing, once, so that finance, IT and an auditor read the same thing.
+      markdown: `Buying software for an organisation is not buying a box. What you receive is a **right to use** it, defined by who may use it, on what, for how long and under which agreement. Buying well is the work of getting that right in writing, once, so that finance, IT and an auditor read the same thing.
 
 That is why a purchase is easier to defend when it starts from the requirement ("forty people who edit documents and attend meetings; one server running our accounts database") than from a product name. The requirement decides the licence basis, and the licence basis decides the price.
 
@@ -121,7 +121,7 @@ For design and engineering software, the same questions apply to [Adobe](/adobe)
     displayOrder: 70,
     data: {
       source: "manual",
-      heading: "Questions procurement teams ask",
+      heading: "Questions buyers ask",
       items: [
         {
           question: "Do we need a supplier, or can we buy directly from the publisher?",
@@ -196,8 +196,8 @@ For design and engineering software, the same questions apply to [Adobe](/adobe)
   },
 ];
 
-export const licenceProcurementDraft: ContentMigration = {
-  id: "2026-12-licence-procurement-draft",
+export const buyingSoftwareLicencesDraft: ContentMigration = {
+  id: "2026-12-buying-software-licences-draft",
   describe: "one landing page on buying software licences in India, as a draft for review",
 
   async apply(prisma) {
@@ -210,7 +210,7 @@ export const licenceProcurementDraft: ContentMigration = {
         title: "Buying Software Licences for Business in India | TechZoid",
         description:
           "How an organisation buys software licences in India: licence basis, buying model, term, GST invoicing and the records to keep. Written quotation within one working day.",
-        keywords: ["software licence procurement india", "buy software licences for business india", "business software licensing india"],
+        keywords: ["buy software licences for business india", "business software licensing india", "software licensing for companies india"],
         status: "DRAFT",
         breadcrumb: [{ href: "/", label: "Home" }, { label: "Buying software licences" }],
         faqTopic: null,
