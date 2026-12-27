@@ -233,7 +233,7 @@ export async function Footer() {
         <div className="container-page flex flex-col gap-3 py-5 text-label text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p>
-              &copy; {year} {config.entityName}. All rights reserved.
+              &copy; {year} {uaeSite ? "TechZoid Technologies" : config.entityName}. All rights reserved.
             </p>
             <p className="mt-2 flex items-center gap-1 text-white/80">
               <span>Region:</span>

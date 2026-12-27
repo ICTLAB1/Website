@@ -14,7 +14,7 @@ import { isIndiaOnlyPath, UAE_ORIGIN } from "@/lib/region";
  * The UAE pages that ask search engines not to index them (see `lib/content/uae`): nothing may name them
  * as an alternate, so the matching Indian pages declare no UAE twin either.
  */
-const UAE_NOINDEX_TWINS = new Set(["/autodesk", "/adobe", "/autocad", "/adobe-creative-cloud-teams"]);
+export const UAE_NOINDEX_TWINS = new Set(["/autodesk", "/adobe", "/autocad", "/adobe-creative-cloud-teams"]);
 
 function normalise(path: string): string {
   const bare = (path.split("?")[0] ?? "") || "/";

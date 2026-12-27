@@ -516,7 +516,9 @@ export async function CollectionGridBlock({
         </Reveal>
       ) : data.kind === "certifications" ? (
         <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {(rows as CertificationRow[]).map((certification) => (
+          {(rows as CertificationRow[])
+            .filter((certification) => regionForRender() !== "AE" || !/Startup India|DPIIT|Udyam|MSME/i.test(`${certification.title} ${certification.standard}`))
+            .map((certification) => (
             <CertificationCard key={certification.id} certification={certification} />
           ))}
         </Reveal>
