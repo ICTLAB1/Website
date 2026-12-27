@@ -58,7 +58,7 @@ export async function QuickEnquiry({
               {heading}
             </h2>
             <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
-              {regionForRender() === "AE" ? "Tell us the product, seats and term. An itemised quotation in AED follows within one working day, and nothing is charged by sending this." : "Tell us the product, seats and term. An itemised quotation follows within one working day; a GST invoice follows the order and nothing is charged by sending this."}
+              {regionForRender() === "AE" ? "Tell us the product, seats and term. An itemised quotation follows within one working day, and nothing is charged by sending this." : "Tell us the product, seats and term. An itemised quotation follows within one working day; a GST invoice follows the order and nothing is charged by sending this."}
             </p>
             {phone ? (
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-600">

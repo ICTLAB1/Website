@@ -40,7 +40,7 @@ export const PRICE_DISCLAIMER_SHORT_BODY = "List prices excluding GST; your fina
 export const PRICE_DISCLAIMER_SHORT_CTA = "Get a written quote.";
 
 export const UAE_PRICE_DISCLAIMER =
-  "Every product is quoted in AED on request. Quotations exclude 5% UAE VAT, and the final price depends on licences and term.";
+  "Every product is quoted on request. Quotations exclude 5% UAE VAT, and the final price depends on licences and term.";
 
 export function PriceDisclaimer({
   className,
@@ -64,7 +64,7 @@ export function PriceDisclaimer({
         <span>
           {UAE_PRICE_DISCLAIMER}{" "}
           <a href="#quote" className="font-medium text-accent-700 underline underline-offset-2 hover:text-accent-800">
-            Request a quote in AED.
+            Request a quote.
           </a>
         </span>
       </p>

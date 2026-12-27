@@ -390,7 +390,7 @@ export default async function BrandPage({ params }: PageProps) {
             <div className="mt-4 rounded-(--radius-lg) border border-line bg-white p-5 text-[15px] text-ink-600">
               <p className="font-semibold text-graphite-900">Buying with us</p>
               <ul className="mt-2 space-y-1.5">
-                <li>✓ {regionForRender() === "AE" ? "Quotations in AED" : "GST invoice with every order"}</li>
+                <li>✓ {regionForRender() === "AE" ? "Quotations on request" : "GST invoice with every order"}</li>
                 <li>✓ One quotation, one purchase order</li>
                 <li>✓ Help with setup and renewals</li>
               </ul>

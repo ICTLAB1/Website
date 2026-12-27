@@ -26,7 +26,7 @@ export async function GET() {
     const uae = [
       `# ${config.tradingName}`,
       "",
-      "> Enterprise software licensing, IT hardware, cloud and IT solutions for UAE and GCC businesses. Prices are quoted in AED on request, excluding 5% UAE VAT.",
+      "> Enterprise software licensing, IT hardware, cloud and IT solutions for UAE and GCC businesses. Prices are quoted on request, excluding 5% UAE VAT.",
       "",
       "## Pages",
       ...[

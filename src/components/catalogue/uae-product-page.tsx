@@ -92,14 +92,14 @@ export function UaeProductPage({
         <aside className="min-w-0 lg:sticky lg:top-32 lg:self-start">
           <div className="rounded-(--radius-lg) border border-line bg-white p-6 shadow-sm">
             <p className="text-[13px] font-semibold uppercase tracking-wide text-ink-600">Price</p>
-            <p className="mt-1 text-2xl font-semibold text-graphite-900">Request a quote in AED</p>
+            <p className="mt-1 text-2xl font-semibold text-graphite-900">Request a quote</p>
             <p className="mt-2 text-meta text-ink-600">
-              Prices are quoted in AED and exclude {UAE_CONTACT.vatPercent}% UAE VAT.
+              Prices exclude {UAE_CONTACT.vatPercent}% UAE VAT.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <ButtonLink href="#quote">Request a quote</ButtonLink>
               <ButtonLink
-                href={`https://wa.me/${UAE_CONTACT.whatsappDigits}?text=${encodeURIComponent(`Hi TechZoid, I'd like a quote in AED for ${product.name}`)}`}
+                href={`https://wa.me/${UAE_CONTACT.whatsappDigits}?text=${encodeURIComponent(`Hi TechZoid, I'd like a quote for ${product.name}`)}`}
                 variant="outline"
               >
                 WhatsApp
@@ -118,7 +118,7 @@ export function UaeProductPage({
           contained={false}
           subject={product.name}
           source="product_page"
-          heading={`Request a quote in AED for ${product.name}`}
+          heading={`Request a quote for ${product.name}`}
         />
       </div>
 

@@ -210,7 +210,7 @@ export async function BrandShelf({ slug }: { slug: string }) {
               {hub.title ?? `All ${hub.name} products and prices`}
             </h2>
             <p className="mt-1 text-[16.5px] text-ink-600">
-              {hub.only ? `The ${hub.name} products we supply in this range, with` : `Every ${hub.name} product we supply, with`} {uae ? "a quotation in AED on request, excluding 5% UAE VAT." : "their price from our catalogue. Where there is no price, ask for today's price on a written quotation with a GST invoice."}
+              {hub.only ? `The ${hub.name} products we supply in this range, with` : `Every ${hub.name} product we supply, with`} {uae ? "a quotation on request, excluding 5% UAE VAT." : "their price from our catalogue. Where there is no price, ask for today's price on a written quotation with a GST invoice."}
             </p>
             {hub.lines && !hub.only ? (
               <p className="mt-3 text-[16px] text-ink-600">

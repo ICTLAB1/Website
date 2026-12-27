@@ -113,7 +113,7 @@ export function BrandShelfClient({
       <div className="mt-6 min-w-0 lg:mt-0">
       <p className="text-[16px] text-ink-600" aria-live="polite">
         Showing {visible.length} of {products.length} products.{" "}
-        {uae ? "Every product is quoted in AED on request. Quotations exclude 5% UAE VAT." : null}
+        {uae ? "Every product is quoted on request. Quotations exclude 5% UAE VAT." : null}
         {uae ? null : <>Prices are per user unless stated, indicative{products.every((product) => product.taxSeparate !== false) ? " and exclude GST" : ", and converted from our rupee price list"}.</>}
       </p>
 
@@ -157,7 +157,7 @@ export function BrandShelfClient({
                           </p>
                         ) : (
                           <p>
-                            <span className="text-[1.15rem] font-bold text-graphite-900">{uae ? "Request a quote in AED" : "Get today's price"}</span>
+                            <span className="text-[1.15rem] font-bold text-graphite-900">{uae ? "Request a quote" : "Get today's price"}</span>
                             <span className="block text-[13.5px] text-ink-500">{uae ? "Excludes 5% UAE VAT" : "Quoted on a written quotation"}</span>
                           </p>
                         )}

@@ -4,7 +4,7 @@
  *
  * It only ever changes where a place is named, or removes what cannot be true on the UAE site (GST, rupee
  * amounts, Delhi addresses, GeM). It adds no claim: the one sentence it can introduce says the business
- * quotes in AED for UAE and GCC businesses, which is what the UAE site does.
+ * quotes for UAE and GCC businesses, which is what the UAE site does.
  *
  * Authored UAE pages (everything under `/ae`) are never passed through this: their copy was written for the
  * UAE and names the head office in New Delhi on purpose.
@@ -16,7 +16,7 @@ const GST_CLOSERS =
 /** A sentence that cannot stand on the UAE site once the place names are swapped. */
 const UNUSABLE = /GST|₹|\bINR\b|\bRs\.?\s?\d|\bDelhi\b|Gurugram|Gurgaon|\bNoida\b|\bNCR\b|\bGeM\b|\bPSUs?\b|input tax credit|\bGSTIN\b|\bUdyam\b|Startup India/i;
 
-const UAE_CLOSER = "Quoted in AED for UAE and GCC businesses.";
+const UAE_CLOSER = "Supplied to UAE and GCC businesses.";
 
 export function uaeText(input: string, options: { closer?: boolean } = {}): string {
   if (!input) return input;

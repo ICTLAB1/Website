@@ -39,7 +39,7 @@ export async function BrandProductIndex({ brandId, brandName }: { brandId: strin
       </h2>
       <p className="mt-2 max-w-3xl text-[16.5px] text-ink-600">
         Every {brandName} product we supply. {regionForRender() === "AE"
-          ? "Every product is quoted in AED on request, excluding 5% UAE VAT."
+          ? "Every product is quoted on request, excluding 5% UAE VAT."
           : "Models without a listed price are quoted to your configuration and quantity on a written quotation with a GST invoice."}
       </p>
       <div className="mt-6 space-y-8">

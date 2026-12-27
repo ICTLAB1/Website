@@ -105,6 +105,12 @@ export async function Footer() {
                   </dd>
                 </div>
               ) : null}
+              {siteHost ? (
+                <div className="flex gap-2">
+                  <dt className="shrink-0 text-white/70">Head office</dt>
+                  <dd className="text-white/80">New Delhi, India</dd>
+                </div>
+              ) : null}
               {config.secondaryEntity ? (
                 <div className="flex gap-2">
                   <dt className="shrink-0 text-white/70">UAE</dt>

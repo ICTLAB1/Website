@@ -111,7 +111,7 @@ export function ProductTile({
               {rest ? <span className="ml-1 text-label font-normal text-ink-600">{rest}</span> : null}
             </>
           ) : (
-            regionForRender() === "AE" ? "Request a quote in AED" : "Price on request"
+            regionForRender() === "AE" ? "Request a quote" : "Price on request"
           )}
         </p>
       </div>

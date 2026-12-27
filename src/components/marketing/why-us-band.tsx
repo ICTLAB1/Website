@@ -19,7 +19,7 @@ export async function WhyUsBand() {
   const uae = await isUae();
   const points = [
     "Microsoft, Adobe and Autodesk licensing on one quotation and one purchase order",
-    ...(uae ? ["Quotations in AED for UAE and GCC businesses"] : ["GST invoice with every order"]),
+    ...(uae ? ["Quotations for UAE and GCC businesses"] : ["GST invoice with every order"]),
     `Founded in ${FOUNDED_YEAR}`,
     "Partner pricing for teams, with help on setup and renewals",
     ...(certifications.length > 0 ? [`Certified: ${certifications.map((c) => c.standard).join(", ")}`] : []),

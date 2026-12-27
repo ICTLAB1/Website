@@ -377,7 +377,7 @@ export function ProductCard({
         <div className="mt-auto pt-5">
           {quoteOnly ? (
             <p className="text-body font-semibold text-graphite-900">
-              {regionForRender() === "AE" ? "Request a quote in AED" : hardware ? "Request a quote" : "Price on enquiry"}
+              {regionForRender() === "AE" ? "Request a quote" : hardware ? "Request a quote" : "Price on enquiry"}
               <span className="mt-0.5 block text-label font-normal text-ink-500">
                 {regionForRender() === "AE"
                   ? "Excludes 5% UAE VAT"

@@ -220,8 +220,8 @@ export async function generateMetadata(...args: Parameters<typeof generateMetada
   const product = await getProductBySlug(slug);
   if (!product) return await regionalMetadata(india);
   const uae = await regionalMetadata(india);
-  const title = `${product.name} – Request a Quote in AED | TechZoid`;
-  const description = `Request a written quotation in AED for ${product.name} from ${product.brand.name}. Prices exclude ${UAE_CONTACT.vatPercent}% UAE VAT.`;
+  const title = `${product.name} – Request a Quote | TechZoid`;
+  const description = `Request a written quotation for ${product.name} from ${product.brand.name}. Prices exclude ${UAE_CONTACT.vatPercent}% UAE VAT.`;
   return {
     ...uae,
     title: { absolute: title },

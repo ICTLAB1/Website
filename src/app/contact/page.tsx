@@ -84,7 +84,7 @@ export default async function ContactPage() {
                 {[
                   `We reply within ${REPLY_WITHIN_LABEL}`,
                   "Partner pricing for teams",
-                  regionForRender() === "AE" ? "Quotations in AED for UAE and GCC businesses" : "GST invoice with every order",
+                  regionForRender() === "AE" ? "Quotations for UAE and GCC businesses" : "GST invoice with every order",
                   "Help with setup and renewals",
                 ].map((point) => (
                   <li key={point} className="flex gap-2">
@@ -149,6 +149,11 @@ export default async function ContactPage() {
                 <address className="mt-2 text-[15px] not-italic leading-relaxed text-ink-600">
                   {config.formattedAddress}
                 </address>
+                {regionForRender() === "AE" ? (
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
+                    Our business is run from our head office in New Delhi, India.
+                  </p>
+                ) : null}
                 {/*
                 The Indian company's registrations, under the Indian address.
                 Both of them: a CIN is what identifies the registered company at

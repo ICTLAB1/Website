@@ -42,7 +42,7 @@ export default async function BulkQuotePage() {
           <h1 className="text-[1.75rem] font-bold leading-tight text-graphite-900">Bulk licence quote</h1>
           <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
             Buying 50 or more seats? Tell us the product, how many seats and for how long. We reply within{" "}
-            {REPLY_WITHIN_LABEL} with an itemised quotation{regionForRender() === "AE" ? " in AED." : ", and a GST invoice follows the order."}
+            {REPLY_WITHIN_LABEL} with an itemised quotation{regionForRender() === "AE" ? "." : ", and a GST invoice follows the order."}
           </p>
           <ul className="mt-5 space-y-2 text-[16.5px] text-ink-700">
             {["Partner pricing for large teams", "Free setup & migration help", "One point of contact for renewals"].map(

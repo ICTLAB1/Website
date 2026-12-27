@@ -42,7 +42,7 @@ export async function LandingEnquiry({ slug }: { slug: string }) {
             <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
               {page.intro ??
                 (regionForRender() === "AE"
-                  ? "Tell us who you are and what you need. We reply with an itemised quotation in AED. Nothing is ordered or charged by sending this."
+                  ? "Tell us who you are and what you need. We reply with an itemised quotation. Nothing is ordered or charged by sending this."
                   : "Tell us who you are and what you need. We reply with an itemised quotation, and a GST invoice follows the order. Nothing is ordered or charged by sending this.")}
             </p>
             {phone ? (
