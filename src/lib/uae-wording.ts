@@ -72,7 +72,12 @@ export function uaeBody(body: string): string {
       return trimmed
         .split("\n")
         .map((line) => {
-          if (/\]\(/.test(line)) return line;
+          if (/\]\(/.test(line)) {
+            // A line with a link keeps its link: only the other sentences on it are cleaned.
+            const parts = line.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) ?? [line];
+            const kept = parts.filter((part) => /\]\(/.test(part) || !UNUSABLE.test(part)).join("");
+            return kept.trim() ? kept : "";
+          }
           const marker = line.match(/^(-\s|\d+\.\s)/)?.[0] ?? "";
           const cleaned = uaeText(line.slice(marker.length), { closer: false });
           return cleaned ? `${marker}${cleaned}` : "";

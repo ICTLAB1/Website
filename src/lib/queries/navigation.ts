@@ -135,9 +135,54 @@ function forRegion(nav: SiteNavigation): SiteNavigation {
   };
 }
 
+/**
+ * The UAE site's main menu: the same pages and links, grouped as Software, Cloud & IT Solutions, Services,
+ * Industries, Resources, About and Contact. Nothing is added that the site does not already have; Hardware,
+ * Brands, Careers and CRM move inside the menus they belong with.
+ */
+function uaePrimary(primary: PrimaryNavItem[]): PrimaryNavItem[] {
+  const find = (label: string) => primary.find((item) => item.label === label);
+  const withMenu = (item: PrimaryNavItem | undefined, extra: Array<{ heading: string; href: string; links: NavLink[] }>): PrimaryNavItem | undefined => {
+    if (!item) return undefined;
+    const add = extra.filter((column) => column.href || column.links.length > 0);
+    if (add.length === 0) return item;
+    if (item.megaMenu) return { ...item, megaMenu: [...item.megaMenu, ...add] };
+    const links = add.flatMap((column) => [{ label: column.heading, href: column.href }, ...column.links]);
+    return { ...item, simpleMenu: [...(item.simpleMenu ?? []), ...links] };
+  };
+  const asColumn = (item: PrimaryNavItem | undefined, heading: string) =>
+    item
+      ? [
+          {
+            heading,
+            href: item.href,
+            links: [...(item.simpleMenu ?? []), ...(item.megaMenu ?? []).flatMap((column) => column.links)],
+          },
+        ]
+      : [];
+  const asLink = (item: PrimaryNavItem | undefined) => (item ? [{ heading: item.label, href: item.href, links: [] as NavLink[] }] : []);
+
+  const software = withMenu(find("Products"), asColumn(find("Brands"), "Brands"));
+  const cloud = withMenu(find("Solutions"), asColumn(find("Hardware"), "Hardware"));
+  const resources = withMenu(find("Resources"), asLink(find("CRM")));
+  const about = withMenu(find("About"), asLink(find("Careers")));
+
+  return [
+    software && { ...software, label: "Software" },
+    cloud && { ...cloud, label: "Cloud & IT Solutions" },
+    find("Services"),
+    find("Industries"),
+    resources,
+    about,
+    { label: "Contact", href: "/contact" },
+  ].filter((item): item is PrimaryNavItem => Boolean(item));
+}
+
 export const getNavigation = cache(async (): Promise<SiteNavigation> => {
   const nav = await loadNavigation();
-  return (await isUae()) ? forRegion(nav) : nav;
+  if (!(await isUae())) return nav;
+  const regional = forRegion(nav);
+  return { ...regional, primary: uaePrimary(regional.primary) };
 });
 
 /** Paths worth including in the sitemap, taken from the navigation itself. */

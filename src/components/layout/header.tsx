@@ -45,6 +45,79 @@ export async function Header() {
     ),
   };
 
+  if (uaeSite) {
+    return (
+      <header className="sticky top-0 z-50 border-b border-line bg-white">
+        {/* Utility bar: where we are and how to reach us on the left; the account and the quote on the right. */}
+        <div className="hidden bg-[#0a1a33] text-white lg:block">
+          <div className="container-page flex h-10 items-center gap-6 text-label">
+            <p className="flex items-center gap-2 text-white/90">
+              <span aria-hidden="true" className="text-[#fb923c]">●</span>
+              Ajman Free Zone, UAE
+            </p>
+            {telHref(config.phone.sales) ? (
+              <a href={telHref(config.phone.sales)!} className="font-semibold text-white hover:underline">
+                {config.phone.sales}
+              </a>
+            ) : null}
+            {config.email.sales ? (
+              <a href={`mailto:${config.email.sales}`} className="text-white/90 hover:text-white hover:underline">
+                {config.email.sales}
+              </a>
+            ) : null}
+            <div className="ml-auto flex h-full items-center gap-6">
+              <span className="font-semibold text-white">UAE (AED)</span>
+              <Link href="/search" className="inline-flex items-center text-white/90 hover:text-white">
+                <span className="sr-only">Search</span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 3.4 9.83l3.14 3.13a1 1 0 0 0 1.41-1.41l-3.13-3.14A5.5 5.5 0 0 0 9 3.5M5.5 9a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0" clipRule="evenodd" />
+                </svg>
+              </Link>
+              <Link href={user ? "/account" : "/login"} className="text-white/90 hover:text-white hover:underline">
+                {user ? `Account (${user.name.split(" ")[0]})` : "Customer Portal"}
+              </Link>
+              <Link
+                href="/enquiry?market=ae"
+                className="flex h-full items-center bg-[#c2410c] px-5 font-semibold text-white hover:bg-[#9a3412]"
+              >
+                Request a Quote &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Main bar: the logo, then the menu on one line. */}
+        <div className="container-page">
+          <div className="flex h-16 items-center gap-3 lg:h-[4.75rem] lg:gap-6">
+            <div className="flex min-w-0 shrink flex-col items-start">
+              <Logo name={config.tradingName} className="-ml-[11px] min-w-0 shrink" />
+              {config.tagline ? (
+                <p className="mt-0.5 hidden text-[13.5px] font-medium leading-none tracking-wide text-ink-600 sm:block">{config.tagline}</p>
+              ) : null}
+            </div>
+            <div className="ml-auto hidden lg:block">
+              <MegaMenu nav={navigation.primary} />
+            </div>
+            <div className="ml-auto flex shrink-0 items-center gap-2 lg:hidden">
+              <Link
+                href="/search"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-(--radius-md) border border-line-strong text-graphite-900"
+              >
+                <span className="sr-only">Search</span>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 3.4 9.83l3.14 3.13a1 1 0 0 0 1.41-1.41l-3.13-3.14A5.5 5.5 0 0 0 9 3.5M5.5 9a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0" clipRule="evenodd" />
+                </svg>
+              </Link>
+              <BasketButton />
+              <MobileNav signedIn={Boolean(user)} nav={navigation.primary} utility={navigation.utility} />
+            </div>
+          </div>
+        </div>
+        <HeaderContactStrip phone={config.phone.sales} display={config.phone.sales} host={siteHost} />
+      </header>
+    );
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white">
       {/* Utility bar: pages on the left, what we are in the middle, how to reach sales on the right. */}

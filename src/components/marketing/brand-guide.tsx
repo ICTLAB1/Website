@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 
 import { ButtonLink } from "@/components/ui/button";
@@ -48,7 +49,7 @@ export function BrandGuideSections({
           <h3 className="text-[1.05rem] font-semibold text-graphite-900">Get today&apos;s price</h3>
           <p className="mt-1 text-[16px] leading-relaxed text-ink-600">
             {guide.displayName} is quoted on request rather than listed with a price. Send us the product, quantity and
-            term and we return a written quotation with a GST invoice.
+            term and we return a written quotation{regionForRender() === "AE" ? "." : " with a GST invoice."}
           </p>
           <ButtonLink href={`/enquiry?brand=${brandSlug}`} rel="nofollow" className="mt-4">
             Get a quote for {guide.displayName}
@@ -59,13 +60,17 @@ export function BrandGuideSections({
       <h2 className={H2}>How to choose {guide.displayName} products</h2>
       <Markdown body={guide.choose} className="prose-content mt-4 text-[17.5px]" />
 
-      <h2 className={H2}>How {guide.displayName} is bought in India</h2>
-      <Markdown body={guide.buying} className="prose-content mt-4 text-[17.5px]" />
+      {regionForRender() === "AE" ? null : (
+        <>
+          <h2 className={H2}>How {guide.displayName} is bought in India</h2>
+          <Markdown body={guide.buying} className="prose-content mt-4 text-[17.5px]" />
+        </>
+      )}
 
       <h2 className={H2}>Why buy {guide.displayName} from TechZoid</h2>
       <ul className="prose-content mt-4 text-[17.5px]">
         <li>{guide.displayName} reseller: we quote and supply it alongside the rest of your software and hardware</li>
-        <li>A GST invoice on every order, with the input credit usually claimable by GST-registered buyers</li>
+        <li>{regionForRender() === "AE" ? "A UAE VAT invoice on every order" : "A GST invoice on every order, with the input credit usually claimable by GST-registered buyers"}</li>
         {certifications.length > 0 ? <li>{certifications.join(", ")} certified</li> : null}
         <li>Deployment and activation support through our managed IT services</li>
         {offices.length > 0 ? <li>Offices in {offices.join(" and ")}</li> : null}

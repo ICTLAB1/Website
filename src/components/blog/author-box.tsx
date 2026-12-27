@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
@@ -25,7 +26,7 @@ export async function AuthorBox() {
       <p className="mt-1 text-meta text-ink-600">{credentials.join(" · ")}</p>
       <p className="mt-3 text-[16.5px] leading-relaxed text-ink-700">
         The team that prepares TechZoid&apos;s licensing quotations, renewals and tenant set-ups for Microsoft, Adobe and Autodesk
-        customers in India, and invoices every order with GST from New Delhi.{" "}
+        customers {regionForRender() === "AE" ? "in the UAE and GCC, and invoices every order with UAE VAT from the Ajman Free Zone." : "in India, and invoices every order with GST from New Delhi."}{" "}
         <Link href="/about" className="font-medium text-accent-700 underline underline-offset-2">
           About TechZoid
         </Link>
