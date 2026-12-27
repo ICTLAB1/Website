@@ -21,6 +21,7 @@ standard licence each. Keep this table current when a picture is replaced.
 | financial-market-monitors.webp | 181121947 | Market monitors |
 | business-laptop-desk.webp | 487552894 | Laptop on a desk |
 | indian-parliament-building.webp | 347727763 | Government building, New Delhi |
+| home-hero-team.webp | supplied by the owner on 27 Dec 2026 | Colleagues in a glass-walled meeting room. Source and licence to be confirmed by the owner; keep the proof of licence here. |
 
 These are stock photographs of a sector or a technology. They are not TechZoid staff,
 offices or customers, and no page may say or imply that they are.

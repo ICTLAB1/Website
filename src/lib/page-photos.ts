@@ -34,6 +34,12 @@ const photo = (name: string, alt: string): SitePhoto => ({
 });
 
 export const PHOTOS = {
+  homeHero: {
+    src: "/images/site/home-hero-team.webp",
+    width: 1536,
+    height: 1024,
+    alt: "Colleagues in a glass-walled meeting room discussing work around a table with laptops",
+  } satisfies SitePhoto,
   team: photo(
     "indian-business-team-meeting",
     "A team of Indian business professionals gathered around a laptop in a meeting room",
@@ -98,7 +104,7 @@ export const PHOTOS = {
 
 /** Keyed by the page's path, with no trailing slash ("/" for the home page). */
 export const PAGE_PHOTOS: Record<string, SitePhoto> = {
-  "/": PHOTOS.team,
+  "/": PHOTOS.homeHero,
   "/enterprise": PHOTOS.boardroom,
   "/microsoft-365": PHOTOS.workplace,
   "/autodesk-licensing": PHOTOS.design,

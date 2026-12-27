@@ -267,7 +267,6 @@ export async function HomePage({
   const data = await getHomeData();
   const partners = await currentPartnerBadges();
   const liveBrands = new Set(await getLiveBrandSlugs());
-  const team = PHOTOS.team;
   const { hero } = copy;
   // The publishers named in the headline, in that order, for the logo row under the buttons.
   const heroBrands = ["microsoft", "adobe", "autodesk", "google-workspace"]
@@ -380,15 +379,15 @@ export async function HomePage({
               ) : null}
             </div>
 
-            <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-(--radius-lg) lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[55%] lg:rounded-none lg:[mask-image:linear-gradient(to_right,transparent,black_38%)]">
+            <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-(--radius-lg) lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[55%] lg:rounded-none lg:[mask-image:linear-gradient(to_right,transparent,black_26%)]">
               <Image
-                src={team.src}
-                alt={team.alt}
+                src={PHOTOS.homeHero.src}
+                alt={PHOTOS.homeHero.alt}
                 fill
                 priority
                 fetchPriority="high"
                 sizes="(min-width: 1024px) 56vw, 100vw"
-                className="object-cover object-[60%_30%]"
+                className="object-cover object-[65%_40%]"
               />
             </div>
           </div>
