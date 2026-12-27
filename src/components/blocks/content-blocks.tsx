@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { badgeSize } from "@/lib/badge-size";
 import { headlineVariant } from "@/lib/catalogue/headline-price";
 import Link from "next/link";
@@ -1068,7 +1069,7 @@ export async function PlansBlock({
         a grid that states none reads as a page whose prices failed to load.
       */}
       {products.some((product) => !isQuoteOnly(product)) ? (
-        <PriceDisclaimer display={display} />
+        <PriceDisclaimer display={display} uae={regionForRender() === "AE"} />
       ) : null}
     </BlockSection>
   );

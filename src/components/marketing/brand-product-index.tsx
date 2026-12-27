@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 
 import { prisma } from "@/lib/db";
@@ -37,8 +38,9 @@ export async function BrandProductIndex({ brandId, brandName }: { brandId: strin
         All {brandName} products ({rows.length})
       </h2>
       <p className="mt-2 max-w-3xl text-[16.5px] text-ink-600">
-        Every {brandName} product we supply. Models without a listed price are quoted to your configuration and
-        quantity on a written quotation with a GST invoice.
+        Every {brandName} product we supply. {regionForRender() === "AE"
+          ? "Every product is listed with its price, excluding 5% UAE VAT."
+          : "Models without a listed price are quoted to your configuration and quantity on a written quotation with a GST invoice."}
       </p>
       <div className="mt-6 space-y-8">
         {ordered.map(([category, group]) => (

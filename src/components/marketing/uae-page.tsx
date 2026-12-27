@@ -4,6 +4,9 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { FaqList } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
 import { Markdown } from "@/components/markdown";
+import { uaePricedCopy } from "@/lib/uae-wording";
+import { uaeShowsPrices } from "@/lib/queries/region-prices";
+import { isUae } from "@/lib/region-server";
 import { JsonLd, absoluteUrl } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/site-config";
 import { UAE_UPDATED, type UaePageCopy } from "@/lib/content/uae";
@@ -14,7 +17,9 @@ import { formatDate } from "@/lib/utils";
  * Ajman office details are read from the site settings, so they are the same ones
  * the footer prints and cannot drift from them.
  */
-export async function UaePage({ copy, showOffice = false }: { copy: UaePageCopy; showOffice?: boolean }) {
+export async function UaePage({ copy: authored, showOffice = false }: { copy: UaePageCopy; showOffice?: boolean }) {
+  // On techzoid.ae, which shows dirham prices, the sentences that say there are none are replaced.
+  const copy = (await isUae()) && (await uaeShowsPrices()) ? uaePricedCopy(authored) : authored;
   const config = await getSiteConfig();
   const office = config.secondaryEntity;
   const url = absoluteUrl(copy.path);
@@ -34,7 +39,7 @@ export async function UaePage({ copy, showOffice = false }: { copy: UaePageCopy;
           Last updated <time dateTime={UAE_UPDATED}>{formatDate(new Date(UAE_UPDATED))}</time>
         </p>
         {copy.intro.map((paragraph) => (
-          <Markdown key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-5 text-[18.5px]" />
+          <Markdown authoredForUae key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-5 text-[18.5px]" />
         ))}
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href="/enquiry?market=ae" rel="nofollow">Request a quotation</ButtonLink>
@@ -49,10 +54,10 @@ export async function UaePage({ copy, showOffice = false }: { copy: UaePageCopy;
           <section key={section.heading}>
             <h2 className="mt-12 text-[1.6rem] font-bold text-graphite-900">{section.heading}</h2>
             {section.paragraphs?.map((paragraph) => (
-              <Markdown key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-4 text-[17.5px]" />
+              <Markdown authoredForUae key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-4 text-[17.5px]" />
             ))}
             {section.bullets ? (
-              <Markdown body={section.bullets.map((item) => `- ${item}`).join("\n")} className="prose-content mt-4 text-[17.5px]" />
+              <Markdown authoredForUae body={section.bullets.map((item) => `- ${item}`).join("\n")} className="prose-content mt-4 text-[17.5px]" />
             ) : null}
           </section>
         ))}

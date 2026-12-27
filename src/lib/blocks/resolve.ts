@@ -1,3 +1,4 @@
+import { withRegionPrices } from "@/lib/queries/region-prices";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import "server-only";
 import { prisma } from "@/lib/db";
@@ -414,13 +415,13 @@ export async function resolveBlocks(
 }
 
 /** Cached with the catalogue and content tags, so a home page does not repeat the queries on every request. */
-const productsFor = cached(productsForUncached, ["block-productsFor"], [tags.catalogue, tags.brands, tags.categories]);
+const productsFor = withRegionPrices(cached(productsForUncached, ["block-productsFor"], [tags.catalogue, tags.brands, tags.categories]));
 
 /** Cached with the catalogue and content tags, so a home page does not repeat the queries on every request. */
 const collectionFor = cached(collectionForUncached, ["block-collectionFor"], [tags.catalogue, tags.brands, tags.categories, tags.services, tags.posts, tags.certifications]);
 
 /** Cached with the catalogue and content tags, so a home page does not repeat the queries on every request. */
-const comparisonFor = cached(comparisonForUncached, ["block-comparisonFor"], [tags.catalogue, tags.brands, tags.categories]);
+const comparisonFor = withRegionPrices(cached(comparisonForUncached, ["block-comparisonFor"], [tags.catalogue, tags.brands, tags.categories]));
 
 /** Cached with the catalogue and content tags, so a home page does not repeat the queries on every request. */
-const plansFor = cached(plansForUncached, ["block-plansFor"], [tags.catalogue, tags.brands, tags.categories]);
+const plansFor = withRegionPrices(cached(plansForUncached, ["block-plansFor"], [tags.catalogue, tags.brands, tags.categories]));

@@ -5,6 +5,7 @@ import { cache } from "react";
 import { prisma } from "@/lib/db";
 import { cached } from "@/lib/queries/cached";
 import { tags } from "@/lib/cache";
+import { isUae } from "@/lib/region-server";
 
 /**
  * The certifications this company currently holds.
@@ -18,7 +19,7 @@ import { tags } from "@/lib/cache";
  * about a period, and showing a lapsed one on every page of the site would be
  * the most thorough possible way to make a false statement.
  */
-export const currentCertifications = cache(
+const allCurrentCertifications = cache(
   cached(
     async () =>
       prisma.certification.findMany({
@@ -37,3 +38,12 @@ export const currentCertifications = cache(
     [tags.certifications],
   ),
 );
+
+/** Indian government registrations, which mean nothing to a buyer in the UAE. */
+const INDIA_REGISTRATION = /udyam|startup india|msme|dpiit|gem\b/i;
+
+/** The certifications for the site being served: the Indian site shows all of them, the UAE site the standards only. */
+export async function currentCertifications() {
+  const rows = await allCurrentCertifications();
+  return (await isUae()) ? rows.filter((row) => !INDIA_REGISTRATION.test(`${row.standard} ${row.title ?? ""}`)) : rows;
+}

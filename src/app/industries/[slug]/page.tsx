@@ -16,6 +16,7 @@ import { prisma } from "@/lib/db";
 import { industryBySlug, publishedIndustries } from "@/lib/queries/industries";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 /**
  * One sector.
@@ -50,7 +51,7 @@ import { buildMetadata } from "@/lib/seo";
  * only refreshes on redeploy.
  */
 
-export async function generateMetadata({
+async function generateMetadataIndia({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -82,6 +83,10 @@ export async function generateMetadata({
     description: industry.summary,
     path: `/industries/${slug}`,
   });
+}
+
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
 }
 
 export default async function IndustryPage({

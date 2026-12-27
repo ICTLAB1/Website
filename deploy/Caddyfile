@@ -19,6 +19,20 @@
 # name is still served — it has to be, because a name cannot redirect anywhere
 # without a certificate of its own.
 #
+# The UAE site (techzoid.ae) is the same application answering to a second name.
+# The app tells the two apart by the Host header, so this block only has to
+# terminate TLS for the UAE names and pass the request on, with the Host header
+# untouched (Caddy does that by default). It is a block of its own, and not part of
+# SITE_ADDRESS above, because the canonical-host redirect there must never apply to it:
+# `techzoid.ae` is not an alias of the Indian site.
+#
+#   UAE_SITE_ADDRESS  every UAE name to serve, a certificate for each.
+#   UAE_SITE_DOMAIN   the bare UAE name; `www.` of it redirects here.
+#
+# Both default to a name that never resolves and serves plain HTTP only, so a
+# deployment that does not set them (the CI container, a staging server) asks
+# for no certificate and cannot be mistaken for the UAE site.
+#
 # Deliberately thin. The application sets its own Content-Security-Policy with
 # a per-request nonce, X-Frame-Options and the rest, so adding them here would
 # either duplicate them or, worse, override the nonce-bearing CSP with a
@@ -101,6 +115,30 @@
 
 	log {
 		output file /data/access.log {
+			roll_size 20mb
+			roll_keep 10
+		}
+		format json
+	}
+}
+
+{$UAE_SITE_ADDRESS:http://uae.invalid:8099} {
+	encode zstd gzip
+
+	header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+
+	# www.techzoid.ae goes to techzoid.ae in one hop, here, before the app is asked.
+	@uae_www host www.{$UAE_SITE_DOMAIN:uae.invalid}
+	redir @uae_www https://{$UAE_SITE_DOMAIN:uae.invalid}{uri} permanent
+
+	reverse_proxy app:3000 {
+		# As for the main site: the app keys its rate limits on this header, which is
+		# set from the real connection and replaces anything the client sent.
+		header_up X-Real-IP {remote_host}
+	}
+
+	log {
+		output file /data/access-uae.log {
 			roll_size 20mb
 			roll_keep 10
 		}

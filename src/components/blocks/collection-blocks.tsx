@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import Image from "next/image";
 
 import { headlineVariant } from "@/lib/catalogue/headline-price";
@@ -209,7 +210,7 @@ export async function PriceComparisonBlock({
             of quoted products has no figure to qualify.
           */}
           {products.some((product) => !isQuoteOnly(product)) ? (
-            <PriceDisclaimer className="mt-4" display={display} />
+            <PriceDisclaimer className="mt-4" display={display} uae={regionForRender() === "AE"} />
           ) : null}
         </>
       )}

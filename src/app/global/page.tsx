@@ -9,6 +9,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { whatsappHref } from "@/lib/product-context";
 import { JsonLd, absoluteUrl, buildMetadata } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/site-config";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 /**
  * The page a Google Ads click from outside India lands on.
@@ -40,12 +41,16 @@ const base = buildMetadata({
  * The title is the one the brief gives, in full. `buildMetadata` fits titles to sixty characters,
  * which would cut "TechZoid Technologies" down to "TechZoid"; this one is deliberately longer.
  */
-export const metadata: Metadata = {
+const indiaMetadata: Metadata = {
   ...base,
   title: { absolute: TITLE },
   openGraph: { ...base.openGraph, title: TITLE },
   twitter: { ...base.twitter, title: TITLE },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 /**
  * The one line under each region. Wording to be confirmed by the business before this

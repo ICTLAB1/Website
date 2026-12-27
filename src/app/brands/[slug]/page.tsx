@@ -1,3 +1,6 @@
+import { uaeText } from "@/lib/uae-wording";
+import { pricesForRegion } from "@/lib/queries/region-prices";
+import { regionForRender } from "@/lib/region-server";
 import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import { BrandProductIndex } from "@/components/marketing/brand-product-index";
 import type { Metadata } from "next";
@@ -32,6 +35,7 @@ import { currentCertifications } from "@/lib/queries/certifications";
 import { BRAND_GUIDES } from "@/lib/content/guides";
 import { metaDescription } from "@/lib/seo-description";
 import { CustomerSay } from "@/components/reviews/customer-say";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -50,7 +54,7 @@ type PageProps = { params: Promise<{ slug: string }> };
  * a prerender that only refreshes on redeploy.
  */
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+async function generateMetadataIndia({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const brand = await getBrandBySlug(slug);
   if (!brand) {
@@ -176,6 +180,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
+}
+
 export default async function BrandPage({ params }: PageProps) {
   const { slug } = await params;
   const brand = await getBrandBySlug(slug);
@@ -185,12 +193,14 @@ export default async function BrandPage({ params }: PageProps) {
 
   const [categories, featured, allServices, hardware, config, shape] = await Promise.all([
     getBrandCategories(brand.id),
-    prisma.product.findMany({
-      where: { brandId: brand.id, status: "ACTIVE", deletedAt: null },
-      select: productListSelect,
-      orderBy: [{ featured: "desc" }, { popularity: "desc" }],
-      take: 6,
-    }),
+    pricesForRegion(
+      await prisma.product.findMany({
+        where: { brandId: brand.id, status: "ACTIVE", deletedAt: null },
+        select: productListSelect,
+        orderBy: [{ featured: "desc" }, { popularity: "desc" }],
+        take: 6,
+      }),
+    ),
     getServices(),
     getBrandHardware(brand.slug),
     getSiteConfig(),
@@ -380,7 +390,7 @@ export default async function BrandPage({ params }: PageProps) {
             <div className="mt-4 rounded-(--radius-lg) border border-line bg-white p-5 text-[15px] text-ink-600">
               <p className="font-semibold text-graphite-900">Buying with us</p>
               <ul className="mt-2 space-y-1.5">
-                <li>✓ GST invoice with every order</li>
+                <li>✓ {regionForRender() === "AE" ? "Quotations on request" : "GST invoice with every order"}</li>
                 <li>✓ One quotation, one purchase order</li>
                 <li>✓ Help with setup and renewals</li>
               </ul>
@@ -389,7 +399,7 @@ export default async function BrandPage({ params }: PageProps) {
         ) : null}
         <div className="min-w-0">
         {guide ? <AnswerBlock path={`/brands/${brand.slug}`} inline /> : null}
-        {RESELLER_PAGE_FOR[brand.slug] ? (
+        {RESELLER_PAGE_FOR[brand.slug] && regionForRender() !== "AE" ? (
           <p className="mt-4 text-[16.5px] text-ink-600">
             Buying from anywhere in India?{" "}
             <Link href={RESELLER_PAGE_FOR[brand.slug]!.href} className="font-medium text-accent-700 underline underline-offset-2">
@@ -410,7 +420,7 @@ export default async function BrandPage({ params }: PageProps) {
           <section className="py-14">
             <div className="prose-content max-w-3xl text-[16.5px]">
               {brand.description.split("\n\n").map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
+                <p key={index}>{regionForRender() === "AE" ? uaeText(paragraph, { closer: false }) : paragraph}</p>
               ))}
             </div>
           </section>

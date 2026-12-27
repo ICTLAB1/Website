@@ -9,13 +9,18 @@ import { confirmationOutcome, recordCapture } from "@/lib/payments/service";
 import { getPaymentConfig } from "@/lib/payments/config";
 import { retrieveSession } from "@/lib/payments/stripe";
 import { prisma } from "@/lib/db";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Order received",
   description: "Your order has been received.",
   path: "/buy/confirmed",
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 type PageProps = { searchParams: Promise<{ ref?: string | string[]; session_id?: string | string[] }> };
 

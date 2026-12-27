@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { appUrl } from "@/lib/env";
-import { jsonLdHtml } from "@/lib/seo";
+import { absoluteUrl, jsonLdHtml } from "@/lib/seo";
 
 export type Crumb = { label: string; href?: string };
 
@@ -9,7 +8,7 @@ export type Crumb = { label: string; href?: string };
  * from one source, so the two can never drift apart.
  */
 export function Breadcrumb({ items }: { items: Crumb[] }) {
-  const base = appUrl();
+  const base = absoluteUrl("/");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

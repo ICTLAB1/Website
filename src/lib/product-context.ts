@@ -97,11 +97,13 @@ export function whatsappHref(
   phone: string | null | undefined,
   product: string,
   pagePath?: string | null,
+  /** The site the visitor is on; the Indian site's host when not given. */
+  host: string = WHATSAPP_SITE_HOST,
 ): string | null {
   const number = whatsappNumber(phone);
   if (!number) return null;
   const path = (pagePath ?? "").split(/[?#]/)[0] ?? "";
-  const from = path.startsWith("/") ? ` (from ${WHATSAPP_SITE_HOST}${path === "/" ? "" : path})` : "";
+  const from = path.startsWith("/") ? ` (from ${host}${path === "/" ? "" : path})` : "";
   const message = `Hi TechZoid, I'd like a quote for ${product}${from}`;
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }

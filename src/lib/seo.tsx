@@ -3,6 +3,9 @@ import { GOOGLE_BUSINESS_PROFILE_URL } from "@/lib/office-map";
 import { fitDescription, fitTitle } from "@/lib/seo-copy";
 import type { Metadata } from "next";
 import { appUrl } from "@/lib/env";
+import { hreflangFor } from "@/lib/hreflang";
+import { UAE_CONTACT, UAE_ORIGIN } from "@/lib/region";
+import { regionForRender } from "@/lib/region-server";
 import { getSiteConfig, getSiteIdentity } from "@/lib/site-config";
 import { currentCertifications } from "@/lib/queries/certifications";
 
@@ -13,8 +16,19 @@ import { currentCertifications } from "@/lib/queries/certifications";
  * and matching Open Graph / Twitter data built from one source.
  */
 
-export function absoluteUrl(path: string): string {
+/** An address on the Indian site: what a page's metadata is first built with (see `regionalMetadata`). */
+function indiaUrl(path: string): string {
   const base = appUrl();
+  if (!path || path === "/") return base;
+  return `${base}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+/**
+ * An absolute address on the site being served. While a page renders, the root layout has recorded which
+ * site that is (see `lib/region-server`), so structured data written during render points at the right one.
+ */
+export function absoluteUrl(path: string): string {
+  const base = regionForRender() === "AE" ? UAE_ORIGIN : appUrl();
   if (!path || path === "/") return base;
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
@@ -73,10 +87,13 @@ export function buildMetadata(input: {
    */
   absoluteTitle?: boolean;
   /**
-   * hreflang alternates, language tag to path, for a page that has a counterpart
-   * in another market (India and the UAE). Each page must list itself too.
+   * hreflang alternates, language tag to absolute URL, for a page that has a counterpart
+   * in the other site (India and the UAE). Each page must list itself too.
+   *
+   * Left out, every indexable page that exists on both sites gets its pair (see `hreflangFor`).
+   * `null` says this page has no counterpart on the other site and declares none.
    */
-  languages?: Record<string, string>;
+  languages?: Record<string, string> | null;
   description: string;
   /**
    * The description is written for the search result and is used exactly as given,
@@ -113,7 +130,7 @@ export function buildMetadata(input: {
   // It needs only the site name, which is why the name stayed in the
   // environment when the contact details moved into the database.
   const config = getSiteIdentity();
-  const url = absoluteUrl(input.path);
+  const url = indiaUrl(input.path);
   const siteName = config.tradingName;
   // An indexable page's description is brought to 140–160 characters, saying India
   // (and, on a commercial page, GST invoice and a call to action). A private page
@@ -125,14 +142,15 @@ export function buildMetadata(input: {
   // Always absolute: the fitting decides whether the name is there, so the layout
   // must not append it a second time.
   const shownTitle = fitTitle(SHORT_TITLES[input.path] ?? input.title);
+  const languages = input.languages === null ? undefined : (input.languages ?? (input.noIndex ? undefined : hreflangFor(input.path)));
   return {
     title: { absolute: shownTitle },
     description,
     ...(input.keywords?.length ? { keywords: input.keywords } : {}),
     alternates: {
       canonical: url,
-      ...(input.languages
-        ? { languages: Object.fromEntries(Object.entries(input.languages).map(([tag, path]) => [tag, absoluteUrl(path)])) }
+      ...(languages
+        ? { languages: Object.fromEntries(Object.entries(languages).map(([tag, target]) => [tag, /^https?:\/\//.test(target) ? target : indiaUrl(target)])) }
         : {}),
     },
     // See `noIndex` above: `true` is a private page and takes nofollow with it;
@@ -158,7 +176,7 @@ export function buildMetadata(input: {
       // scraper is not a browser and several fetch the raw attribute.
       images: [
         {
-          url: absoluteUrl(SOCIAL_CARD.path),
+          url: indiaUrl(SOCIAL_CARD.path),
           width: SOCIAL_CARD.width,
           height: SOCIAL_CARD.height,
           type: SOCIAL_CARD.type,
@@ -170,7 +188,7 @@ export function buildMetadata(input: {
       card: "summary_large_image",
       title: shownTitle,
       description,
-      images: [{ url: absoluteUrl(SOCIAL_CARD.path), alt: SOCIAL_CARD.alt }],
+      images: [{ url: indiaUrl(SOCIAL_CARD.path), alt: SOCIAL_CARD.alt }],
     },
   };
 }
@@ -376,8 +394,21 @@ export async function localBusinessSchema() {
     },
     ...(config.phone.sales ? { telephone: config.phone.sales } : {}),
     ...(config.email.sales ? { email: config.email.sales } : {}),
-    // The business's own Google Business Profile listing.
-    hasMap: GOOGLE_BUSINESS_PROFILE_URL,
+    // The business's own Google Business Profile listing. The one on file is the New Delhi office's, so the
+    // UAE site names none until the Ajman listing's address is recorded.
+    ...(regionForRender() === "AE" ? {} : { hasMap: GOOGLE_BUSINESS_PROFILE_URL }),
+    ...(regionForRender() === "AE"
+      ? {
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: UAE_CONTACT.openingHours.days,
+              opens: UAE_CONTACT.openingHours.opens,
+              closes: UAE_CONTACT.openingHours.closes,
+            },
+          ],
+        }
+      : {}),
     // Same reasoning as `organizationSchema`'s `sameAs`: only ever the
     // profiles an administrator has actually entered, never inferred.
     ...(config.profileUrls.length > 0 ? { sameAs: config.profileUrls } : {}),

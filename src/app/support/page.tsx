@@ -13,13 +13,18 @@ import { getSessionUser } from "@/lib/auth/session";
 import { buildMetadata } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/site-config";
 import { TICKET_CATEGORIES, TICKET_STATUSES } from "@/lib/support";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Support Centre",
   description:
     "Raise a support ticket, reach the service desk, or find answers to common licensing, billing and renewal questions.",
   path: "/support",
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 export default async function SupportPage() {
   const [faqs, user] = await Promise.all([

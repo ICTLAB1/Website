@@ -5,13 +5,18 @@ import { ResetPasswordForm } from "@/components/auth/password-reset-forms";
 import { ButtonLink } from "@/components/ui/button";
 import { PASSWORD_MIN_LENGTH } from "@/lib/password-policy";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Set a new password",
   description: "Choose a new password for your account.",
   path: "/reset-password",
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 type PageProps = { searchParams: Promise<{ token?: string | string[] }> };
 

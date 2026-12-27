@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import Image from "next/image";
 
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
@@ -46,7 +47,7 @@ export async function PriceTrustStrip({ productName, path }: { productName: stri
       <ul className="space-y-1.5" aria-label="Why buy from us">
         <li className="flex gap-2">
           <span aria-hidden="true" className="text-accent-700">✓</span>
-          GST invoice with every order
+          {regionForRender() === "AE" ? "Prices excluding 5% UAE VAT" : "GST invoice with every order"}
         </li>
         <li className="flex gap-2">
           <span aria-hidden="true" className="text-accent-700">★</span>

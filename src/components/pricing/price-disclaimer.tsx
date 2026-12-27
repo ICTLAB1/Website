@@ -39,7 +39,37 @@ export const PRICE_DISCLAIMER_TEXT = `${PRICE_DISCLAIMER_LEAD} ${PRICE_DISCLAIME
 export const PRICE_DISCLAIMER_SHORT_BODY = "List prices excluding GST; your final price depends on licences and term.";
 export const PRICE_DISCLAIMER_SHORT_CTA = "Get a written quote.";
 
-export function PriceDisclaimer({ className, short = false, display }: { className?: string; short?: boolean; display?: PriceDisplay }) {
+export const UAE_PRICE_DISCLAIMER =
+  "Prices exclude 5% UAE VAT. The final price depends on licences and term, and a written quotation confirms it.";
+
+export function PriceDisclaimer({
+  className,
+  short = false,
+  display,
+  uae = false,
+}: {
+  className?: string;
+  short?: boolean;
+  display?: PriceDisplay;
+  /** The UAE site: no rupee or GST wording, a request for a quote in AED. */
+  uae?: boolean;
+}) {
+  if (uae) {
+    return (
+      <p
+        data-price-disclaimer
+        className={cn("mt-6 flex max-w-3xl items-start gap-2.5 text-[16px] leading-relaxed text-ink-700", className)}
+      >
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-700" />
+        <span>
+          {UAE_PRICE_DISCLAIMER}{" "}
+          <a href="#quote" className="font-medium text-accent-700 underline underline-offset-2 hover:text-accent-800">
+            Request a quote.
+          </a>
+        </span>
+      </p>
+    );
+  }
   // A converted figure is an all-in amount, so "excluding GST" would be false of it (see lib/currency.ts).
   const converted = !statesTaxSeparately(display);
   const body = short ? PRICE_DISCLAIMER_SHORT_BODY : PRICE_DISCLAIMER_BODY;

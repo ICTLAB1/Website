@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { appUrl } from "@/lib/env";
+import { UAE_ORIGIN } from "@/lib/region";
+import { getRegion } from "@/lib/region-server";
 import {
   CRAWL_ALLOW,
   CRAWL_WASTE_DISALLOW,
@@ -28,8 +30,10 @@ import {
  */
 export const dynamic = "force-dynamic";
 
-export default function robots(): MetadataRoute.Robots {
-  const base = appUrl();
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  // One robots.txt per host, naming that host's own sitemap; the crawl rules are the same on both.
+  const uae = (await getRegion()) === "AE";
+  const base = uae ? UAE_ORIGIN : appUrl();
 
   return {
     rules: [
@@ -39,7 +43,8 @@ export default function robots(): MetadataRoute.Robots {
          * The merchant feed sits under the blocked `/api/`; the longer, more
          * specific `Allow` wins under Google's rules, so it stays fetchable.
          */
-        allow: ["/", ...CRAWL_ALLOW],
+        // The UAE site has no merchant feed (it is quote-only), so there is nothing under /api/ to allow.
+        allow: uae ? ["/", ...CRAWL_ALLOW.filter((rule) => !rule.includes("merchant-feed"))] : ["/", ...CRAWL_ALLOW],
         disallow: [
           "/admin",
           "/admin/",

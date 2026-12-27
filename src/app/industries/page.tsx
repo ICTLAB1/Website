@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { IndustryGridBlock } from "@/components/blocks/industry-grid";
 import { publishedIndustries } from "@/lib/queries/industries";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 /**
  * The sector index.
@@ -17,12 +18,16 @@ import { buildMetadata } from "@/lib/seo";
  * deliberately takes no search parameters, so a page that needs one gets its
  * own file — the same arrangement `/brands` and `/products` already use.
  */
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Industries We Serve",
   description:
     "Technology procurement and solutions for enterprises, institutions, government organisations and mission-critical environments across sixteen sectors.",
   path: "/industries",
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 export default async function IndustriesPage({
   searchParams,

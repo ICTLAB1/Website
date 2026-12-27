@@ -5,6 +5,7 @@ import { leadSourceRecord } from "@/lib/lead-source-record";
 import { queueEnquiryForCrm } from "@/lib/crm/lead-events";
 import { prisma } from "@/lib/db";
 import { publicReference } from "@/lib/auth/tokens";
+import { crmSite } from "@/lib/region-server";
 import { resolveVariantsBySku } from "@/lib/queries/catalogue";
 import { notifyInternal } from "@/lib/mail";
 import { sendAcknowledgement } from "@/lib/emails/acknowledgement";
@@ -81,6 +82,7 @@ export async function createEnquiry(
   }
 
   const reference = publicReference("ENQ");
+  const site = await crmSite();
 
   const enquiry = await prisma.enquiry.create({
     data: {
@@ -97,7 +99,7 @@ export async function createEnquiry(
       timeline: input.timeline,
       userId: context.userId ?? null,
       companyId: context.companyId ?? null,
-      ...leadSourceRecord(input.attribution).columns,
+      ...leadSourceRecord(input.attribution, site).columns,
       items: { create: items },
     },
     select: { id: true, reference: true },
@@ -114,7 +116,7 @@ export async function createEnquiry(
 
   // Notifications are best-effort: a mail failure must not fail the submission,
   // because the enquiry is already safely stored.
-  void notify(enquiry.reference, input, items).catch((error) => {
+  void notify(enquiry.reference, input, items, site).catch((error) => {
     logger.error("enquiry_notification_failed", {
       reference: enquiry.reference,
       message: error instanceof Error ? error.message : String(error),
@@ -128,6 +130,7 @@ async function notify(
   reference: string,
   input: EnquiryInput,
   items: Array<{ productName: string; sku: string; quantity: number }>,
+  site?: string,
 ) {
   const lines = items
     .map((item) => `  • ${item.productName} (${item.sku}) — quantity ${item.quantity}`)
@@ -138,7 +141,7 @@ async function notify(
     subject: `New enterprise enquiry ${reference} — ${input.companyName}`,
     text: [
       `Enquiry reference: ${reference}`,
-      ...leadSourceRecord(input.attribution).lines,
+      ...leadSourceRecord(input.attribution, site).lines,
       "",
       `Company:   ${input.companyName}`,
       `Contact:   ${input.contactName}`,

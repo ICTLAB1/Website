@@ -6,13 +6,18 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/site-config";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Enquiry received",
   description: "Your enterprise enquiry has been received.",
   path: "/enquiry/submitted",
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 type PageProps = { searchParams: Promise<{ ref?: string | string[] }> };
 

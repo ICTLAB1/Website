@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers";
 import { lookup } from "geoip-country";
 
 import { clientIp } from "@/lib/auth/request";
+import { isUae } from "@/lib/region-server";
 import { getSiteConfig } from "@/lib/site-config";
 import { currencyForVisitor } from "@/lib/visitor-currency";
 import {
@@ -36,7 +37,8 @@ export const getDisplayCurrency = cache(
   }> => {
     const config = await getSiteConfig();
     const rates = config.rates;
-    const requested = (await cookies()).get(CURRENCY_COOKIE)?.value;
+    // techzoid.ae reads every price in dirhams, whatever a cookie or the visitor's country says.
+    const requested = (await isUae()) ? "AED" : (await cookies()).get(CURRENCY_COOKIE)?.value;
     const ip = await clientIp();
     const country = ip === "unknown" ? null : (lookup(ip)?.country ?? null);
     const userAgent = (await headers()).get("user-agent");

@@ -1,20 +1,55 @@
-/**
- * India/UAE alternates.
- *
- * Only pages that have an indexed counterpart in the other market declare one, and each
- * declares itself too, as hreflang requires. The India page is en-IN and the UAE
- * page is en-AE; x-default is the India page.
- */
-const PAIRS: Record<string, string> = {
-  "/": "/ae",
-  "/microsoft-365": "/ae/microsoft-365",
-};
+import { appUrl } from "@/lib/env";
+import { isIndiaOnlyPath, UAE_ORIGIN } from "@/lib/region";
 
-/** The `languages` map for a page on either side of a pair, or undefined for a page with no counterpart. */
+/**
+ * hreflang for the two sites: en-IN is techzoidtechnologies.com, en-AE is techzoid.ae, and x-default
+ * is the Indian site.
+ *
+ * A page is paired only if it exists on both sites. The Indian-only pages (GST, GeM, the Delhi-area
+ * pages, the rupee price lists, India-titled posts) have no UAE twin and declare nothing.
+ *
+ * Values are absolute URLs: the two sites are on different origins.
+ */
+/**
+ * The UAE pages that ask search engines not to index them (see `lib/content/uae`): nothing may name them
+ * as an alternate, so the matching Indian pages declare no UAE twin either.
+ */
+const UAE_NOINDEX_TWINS = new Set(["/autodesk", "/adobe", "/autocad", "/adobe-creative-cloud-teams"]);
+
+function normalise(path: string): string {
+  const bare = (path.split("?")[0] ?? "") || "/";
+  return bare.length > 1 ? bare.replace(/\/+$/, "") : bare;
+}
+
+/**
+ * The page's own address on the UAE site. The UAE copy lives under `/ae` in the code, and is served at
+ * the matching address without the prefix on techzoid.ae.
+ */
+export function uaePathFor(path: string): string {
+  const normal = normalise(path);
+  if (normal === "/ae") return "/";
+  if (normal.startsWith("/ae/")) return normal.slice(3);
+  return normal;
+}
+
+/** The `languages` map for a page that exists on both sites, or undefined for a page that does not. */
 export function hreflangFor(path: string): Record<string, string> | undefined {
-  const normal = path.length > 1 ? path.replace(/\/$/, "") : path;
-  for (const [india, uae] of Object.entries(PAIRS)) {
-    if (normal === india || normal === uae) return { "en-IN": india, "en-AE": uae, "x-default": india };
+  const normal = normalise(path);
+  const india = appUrl();
+  const join = (origin: string, p: string) => (p === "/" ? origin : `${origin}${p}`);
+
+  /*
+   * The old home of the UAE copy, /ae on the Indian site, keeps its own address and says nothing about
+   * languages: its content is now served at techzoid.ae, which is what the Indian page declares as its
+   * en-AE alternate.
+   */
+  if (normal === "/ae" || normal.startsWith("/ae/") || isIndiaOnlyPath(normal) || UAE_NOINDEX_TWINS.has(normal)) {
+    return undefined;
   }
-  return undefined;
+
+  return {
+    "en-IN": join(india, normal),
+    "en-AE": join(UAE_ORIGIN, normal),
+    "x-default": join(india, normal),
+  };
 }

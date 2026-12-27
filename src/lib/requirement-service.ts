@@ -3,6 +3,7 @@ import "server-only";
 import { prisma } from "@/lib/db";
 import { publicReference } from "@/lib/auth/tokens";
 import { attributionLines } from "@/lib/attribution";
+import { crmSite } from "@/lib/region-server";
 import { leadSourceRecord } from "@/lib/lead-source-record";
 import { queueEnquiryForCrm } from "@/lib/crm/lead-events";
 import { notifyInternal } from "@/lib/mail";
@@ -48,6 +49,7 @@ export async function createRequirement(
   }
 
   const reference = publicReference("ENQ");
+  const site = await crmSite();
 
   /*
    * The summary that goes in `requirements`.
@@ -79,7 +81,7 @@ export async function createRequirement(
       // count exists for the basket and is left alone rather than guessed at.
       userId: context.userId ?? null,
       companyId: context.companyId ?? null,
-      ...leadSourceRecord(requirement.attribution).columns,
+      ...leadSourceRecord(requirement.attribution, site).columns,
     },
     select: { reference: true },
   });
@@ -95,7 +97,7 @@ export async function createRequirement(
 
   // Best-effort, after the record exists: a mail failure must not lose a
   // requirement somebody spent ten minutes writing.
-  void notify(enquiry.reference, requirement, contact).catch((error) => {
+  void notify(enquiry.reference, requirement, contact, site).catch((error) => {
     logger.error("requirement_notification_failed", {
       reference: enquiry.reference,
       message: error instanceof Error ? error.message : String(error),
@@ -161,6 +163,7 @@ async function notify(
   reference: string,
   requirement: Requirement,
   contact: RequirementContact,
+  site?: string,
 ): Promise<void> {
   const lines = requirement.lines.map((line) => `  • ${describeLine(line)}`).join("\n");
   const review = requirement.lines.filter((line) => line.needsReview).length;
@@ -170,7 +173,7 @@ async function notify(
     subject: `New requirement ${reference} — ${contact.companyName}`,
     text: [
       `Requirement reference: ${reference}`,
-      ...leadSourceRecord(requirement.attribution).lines,
+      ...leadSourceRecord(requirement.attribution, site).lines,
       ...internationalLines(requirement),
       "",
       `Company:   ${contact.companyName}`,

@@ -1,4 +1,6 @@
 import { attributionLines } from "@/lib/attribution";
+import { crmSite } from "@/lib/region-server";
+import { UAE_ENQUIRY_COUNTRIES } from "@/lib/region";
 import { leadSourceRecord } from "@/lib/lead-source-record";
 import { queueLeadForCrm } from "@/lib/crm/lead-events";
 import { jsonError, jsonOk, withErrorHandling } from "@/lib/api";
@@ -60,7 +62,14 @@ export const POST = withErrorHandling("contact.create", async (request: Request)
   const reference = publicReference("TKT");
   const campaign = attributionLines(input.attribution);
   if (campaign.length > 0) campaign.unshift("");
-  const leadSource = leadSourceRecord(input.attribution).lines;
+  const site = await crmSite();
+  const leadSource = leadSourceRecord(input.attribution, site).lines;
+  // On the UAE site the company and the country are asked for, and the country is kept with the message.
+  const uaeCountry = String((body as { uaeCountry?: unknown } | null)?.uaeCountry ?? "").trim();
+  if (site) {
+    if (!input.companyName?.trim()) return jsonError("validation_failed", "Enter your company name.", { fieldErrors: { companyName: ["Enter your company name."] } });
+    if (!(UAE_ENQUIRY_COUNTRIES as readonly string[]).includes(uaeCountry)) return jsonError("validation_failed", "Choose your country.", { fieldErrors: { uaeCountry: ["Choose your country."] } });
+  }
 
   await prisma.supportTicket.create({
     data: {
@@ -74,6 +83,7 @@ export const POST = withErrorHandling("contact.create", async (request: Request)
         `Email: ${input.email}`,
         input.phone ? `Phone: ${input.phone}` : null,
         input.companyName ? `Company: ${input.companyName}` : null,
+        site ? `Country: ${uaeCountry}` : null,
         "",
         input.message,
         ...campaign,
@@ -86,7 +96,7 @@ export const POST = withErrorHandling("contact.create", async (request: Request)
 
   // Sales-minded messages are leads; a support request is not.
   if (input.topic !== "SUPPORT") {
-    const source = leadSourceRecord(input.attribution).columns;
+    const source = leadSourceRecord(input.attribution, site).columns;
     void queueLeadForCrm({
       reference,
       kind: "contact",

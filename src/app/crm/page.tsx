@@ -17,13 +17,14 @@ import {
   ZOIDFLOW_WHY,
 } from "@/lib/content/zoidflow";
 import { absoluteUrl, buildMetadata, JsonLd, organizationSchema } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], display: "swap", variable: "--font-poppins" });
 
 const PATH = "/crm";
 const OG_IMAGE = "/images/crm/zoidflow-og.jpg";
 
-export function generateMetadata(): Metadata {
+function generateMetadataIndia(): Metadata {
   const base = buildMetadata({ title: ZOIDFLOW_TITLE, absoluteTitle: true, description: ZOIDFLOW_DESCRIPTION, finalDescription: true, path: PATH });
   const image = [{ url: absoluteUrl(OG_IMAGE), width: 1200, height: 630, alt: "ZoidFlow CRM dashboard shown on a manager's desktop" }];
   return {
@@ -31,6 +32,10 @@ export function generateMetadata(): Metadata {
     openGraph: { ...base.openGraph, images: image },
     twitter: { ...base.twitter, card: "summary_large_image", images: [absoluteUrl(OG_IMAGE)] },
   };
+}
+
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
 }
 
 const NAVY = "bg-[#072B4E]";

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { UaeCountryField } from "@/components/enquiry/uae-site";
 import { useFormStatus } from "react-dom";
 
 import { submitRequirement } from "@/app/requirement/actions";
@@ -81,6 +82,7 @@ export function GetInTouchCard({
           <Field label="Company name" name="companyName" required>
             <Input required maxLength={160} autoComplete="organization" />
           </Field>
+          <UaeCountryField />
           <Field label={quantityLabel} name="lines.0.quantity" required>
             <Input type="number" required min={1} max={100000} inputMode="numeric" autoComplete="off" />
           </Field>

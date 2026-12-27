@@ -4,10 +4,11 @@ import { UaePage } from "@/components/marketing/uae-page";
 import { UAE_PAGES } from "@/lib/content/uae";
 import { hreflangFor } from "@/lib/hreflang";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 const copy = UAE_PAGES["microsoft-365"];
 
-export function generateMetadata(): Metadata {
+function generateMetadataIndia(): Metadata {
   return buildMetadata({
     title: copy.title,
     absoluteTitle: true,
@@ -15,6 +16,10 @@ export function generateMetadata(): Metadata {
     path: copy.path,
     languages: hreflangFor(copy.path),
   });
+}
+
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
 }
 
 export default function Page() {

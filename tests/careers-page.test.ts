@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import nextConfig from "../next.config";
-import CareersPage, { metadata } from "@/app/careers/page";
+import CareersPage, { generateMetadata } from "@/app/careers/page";
 
 const PORTAL = "https://hr.techzoidtechnologies.com/careers";
 const html = renderToStaticMarkup(CareersPage());
@@ -92,7 +92,8 @@ describe("the careers page", () => {
 });
 
 describe("the careers page's search metadata", () => {
-  it("uses the title and description it was given, with the title not suffixed again", () => {
+  it("uses the title and description it was given, with the title not suffixed again", async () => {
+    const metadata = await generateMetadata();
     expect(metadata.title).toEqual({
       absolute: "Careers at TechZoid Technologies | Jobs in New Delhi",
     });
@@ -105,7 +106,8 @@ describe("the careers page's search metadata", () => {
     expect(String(metadata.description).length).toBeLessThanOrEqual(160);
   });
 
-  it("carries Open Graph title, description and the site's default share image", () => {
+  it("carries Open Graph title, description and the site's default share image", async () => {
+    const metadata = await generateMetadata();
     const og = metadata.openGraph as { title?: string; description?: string; images?: Array<{ url: string }> };
     expect(og.title).toBe("Careers at TechZoid Technologies | Jobs in New Delhi");
     expect(og.description).toContain("Join TechZoid Technologies");

@@ -5,6 +5,8 @@ import { prisma } from "@/lib/db";
 import { formatIndianPhone } from "@/lib/phone-format";
 import { cached } from "@/lib/queries/cached";
 import { tags } from "@/lib/cache";
+import { UAE_CONTACT, UAE_ORIGIN } from "@/lib/region";
+import { isUae } from "@/lib/region-server";
 
 /**
  * Business identity.
@@ -162,7 +164,7 @@ function parseProfileUrls(value: string | null): string[] {
  * switches over individually the moment it is filled in. Clearing a field in
  * the admin panel hands it back to the environment rather than blanking it.
  */
-export const getSiteConfig = cache(async () => {
+const getIndiaSiteConfig = cache(async () => {
   const identity = getSiteIdentity();
   const row = await loadSettings();
 
@@ -371,6 +373,48 @@ export const getSiteConfig = cache(async () => {
       AED: row?.aedRatePaise ?? null,
     },
   };
+});
+
+
+/** The Ajman Free Zone address as registered, used only if the settings row holds none. */
+const AJMAN_ADDRESS_FALLBACK = "Office C1-1F-SF2571, Ajman Free Zone C1 Building, Ajman Free Zone, Ajman";
+
+type IndiaConfig = Awaited<ReturnType<typeof getIndiaSiteConfig>>;
+
+/**
+ * The same business, as the UAE site shows it: the UAE number, the UAE mailbox, the Ajman address and its
+ * own registrations, and the UAE opening hours. Everything that exists only because of the Indian entity
+ * (GSTIN, CIN, the grievance officer, the New Delhi address) is left out rather than relabelled.
+ */
+function uaeOverlay(config: IndiaConfig): IndiaConfig {
+  const address = config.secondaryEntity?.address ?? AJMAN_ADDRESS_FALLBACK;
+  return {
+    ...config,
+    email: { sales: UAE_CONTACT.email, support: UAE_CONTACT.email, enterprise: UAE_CONTACT.email },
+    phone: { sales: UAE_CONTACT.phoneDisplay, support: UAE_CONTACT.phoneDisplay },
+    grievance: { name: null, email: null, phone: null },
+    address: { line1: address, line2: null, city: "Ajman", state: null, postcode: null, country: UAE_CONTACT.country },
+    hasAddress: true,
+    formattedAddress: `${address}, ${UAE_CONTACT.country}`,
+    gstin: null,
+    cin: null,
+    primaryRegistrations: config.secondaryEntity?.registrations ?? [],
+    supportHours: UAE_CONTACT.hours,
+    secondaryEntity: null,
+    url: UAE_ORIGIN,
+    // The Google Business Profile on file is the New Delhi office's, so it is not claimed for the UAE site.
+    profileUrls: config.profileUrls.filter((url) => !/google\.[a-z.]+\/maps|g\.page|maps\.app\.goo\.gl/i.test(url)),
+    quoteTerms: config.quoteTermsForeign ?? config.quoteTerms,
+  };
+}
+
+/**
+ * Everything, for the site being served. The Indian site gets exactly what it always did; the UAE site
+ * gets the same record with its own contact details.
+ */
+export const getSiteConfig = cache(async () => {
+  const config = await getIndiaSiteConfig();
+  return (await isUae()) ? uaeOverlay(config) : config;
 });
 
 /**

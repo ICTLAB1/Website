@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
-import { appUrl } from "@/lib/env";
-import { jsonLdHtml } from "@/lib/seo";
+import { absoluteUrl, jsonLdHtml } from "@/lib/seo";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 
 export type FaqEntry = {
@@ -37,7 +36,7 @@ export function FaqList({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    url: url ?? appUrl(),
+    url: url ?? absoluteUrl("/"),
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,

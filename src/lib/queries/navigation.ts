@@ -1,5 +1,7 @@
 import "server-only";
 import { cache } from "react";
+import { isIndiaOnlyPath } from "@/lib/region";
+import { isUae } from "@/lib/region-server";
 import { prisma } from "@/lib/db";
 import { cached } from "@/lib/queries/cached";
 import { tags } from "@/lib/cache";
@@ -107,7 +109,36 @@ const loadNavigation = cached(
   [tags.navigation],
 );
 
-export const getNavigation = cache(loadNavigation);
+/**
+ * The navigation as the site being served shows it. The Indian site gets it untouched. On the UAE site a
+ * link to a page that exists only for India is left out (and a column or menu left empty goes with it),
+ * and a link to the UAE copy under `/ae` points at the same page without the prefix.
+ */
+function forRegion(nav: SiteNavigation): SiteNavigation {
+  const keep = (link: { href: string }) => !isIndiaOnlyPath(link.href.split(/[?#]/)[0] ?? "");
+  const point = <T extends { href: string }>(link: T): T =>
+    link.href === "/ae" ? { ...link, href: "/" } : link.href.startsWith("/ae/") ? { ...link, href: link.href.slice(3) } : link;
+  const links = (list: NavLink[]) => list.filter(keep).map(point);
+  return {
+    utility: links(nav.utility),
+    footer: nav.footer.map((column) => ({ ...column, links: links(column.links) })).filter((column) => column.links.length > 0),
+    primary: nav.primary
+      .filter(keep)
+      .map((item) => {
+        const megaMenu = item.megaMenu
+          ?.filter(keep)
+          .map((column) => ({ ...point(column), links: links(column.links) }))
+          .filter((column) => column.links.length > 0);
+        const simpleMenu = item.simpleMenu ? links(item.simpleMenu) : undefined;
+        return { ...point(item), ...(megaMenu ? { megaMenu } : {}), ...(simpleMenu ? { simpleMenu } : {}) };
+      }),
+  };
+}
+
+export const getNavigation = cache(async (): Promise<SiteNavigation> => {
+  const nav = await loadNavigation();
+  return (await isUae()) ? forRegion(nav) : nav;
+});
 
 /** Paths worth including in the sitemap, taken from the navigation itself. */
 export const getNavigationPaths = cache(async (): Promise<string[]> => {

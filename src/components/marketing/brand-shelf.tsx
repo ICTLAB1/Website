@@ -1,3 +1,6 @@
+import { uaeText } from "@/lib/uae-wording";
+import { isUae } from "@/lib/region-server";
+import { pricesForRegion } from "@/lib/queries/region-prices";
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
@@ -167,7 +170,9 @@ export async function BrandShelf({ slug }: { slug: string }) {
   const hub = BRANDS[slug];
   if (!hub) return null;
   const display = await getDisplayCurrency();
-  const rows = await load(hub.brand);
+  const uae = await isUae();
+  // The UAE site is quote-only: the catalogue rows are read with their prices taken out.
+  const rows = await pricesForRegion(await load(hub.brand));
   if (rows.length === 0) return null;
 
   let groups: ShelfGroup[];
@@ -185,6 +190,8 @@ export async function BrandShelf({ slug }: { slug: string }) {
     groups = [...seen.values()].sort((a, b) => b.weight - a.weight || a.name.localeCompare(b.name));
     items = rows.map((row) => toShelfProduct(row, row.category.slug, display));
   }
+  // The product descriptions were written for India; on the UAE site they are cleaned like every other page.
+  if (uae) items = items.map((item) => ({ ...item, description: uaeText(item.description, { closer: false }) }));
   if (hub.only) {
     const keep = new Set(hub.only);
     groups = groups.filter((group) => keep.has(group.key));
@@ -203,8 +210,7 @@ export async function BrandShelf({ slug }: { slug: string }) {
               {hub.title ?? `All ${hub.name} products and prices`}
             </h2>
             <p className="mt-1 text-[16.5px] text-ink-600">
-              {hub.only ? `The ${hub.name} products we supply in this range, with` : `Every ${hub.name} product we supply, with`} their price from our catalogue. Where there is no price, ask for today&apos;s
-              price on a written quotation with a GST invoice.
+              {hub.only ? `The ${hub.name} products we supply in this range, with` : `Every ${hub.name} product we supply, with`} {uae ? "their price, excluding 5% UAE VAT. Ask for a written quotation to confirm it." : "their price from our catalogue. Where there is no price, ask for today's price on a written quotation with a GST invoice."}
             </p>
             {hub.lines && !hub.only ? (
               <p className="mt-3 text-[16px] text-ink-600">
@@ -239,6 +245,7 @@ export async function BrandShelf({ slug }: { slug: string }) {
             groups={groups}
             products={items}
             catalogueHref="/products"
+            uae={uae}
           />
         </div>
       </div>

@@ -1,0 +1,135 @@
+/**
+ * India wording to UAE wording, for the text a search engine shows (titles, descriptions, keywords) and
+ * for the headings of pages that are the same on both sites.
+ *
+ * It only ever changes where a place is named, or removes what cannot be true on the UAE site (GST, rupee
+ * amounts, Delhi addresses, GeM). It adds no claim: the one sentence it can introduce says the business
+ * quotes for UAE and GCC businesses, which is what the UAE site does.
+ *
+ * Authored UAE pages (everything under `/ae`) are never passed through this: their copy was written for the
+ * UAE and names the head office in New Delhi on purpose.
+ */
+
+const GST_CLOSERS =
+  /(?:Supplied (?:across |in )India with a GST invoice|GST invoice on every order in India|Licensed for India, with a GST invoice|Supplied with a GST invoice)\.?/gi;
+
+/** A sentence that cannot stand on the UAE site once the place names are swapped. */
+const UNUSABLE = /GST|₹|\bINR\b|\bRs\.?\s?\d|\bDelhi\b|Gurugram|Gurgaon|\bNoida\b|\bNCR\b|\bGeM\b|\bPSUs?\b|input tax credit|\bGSTIN\b|\bUdyam\b|Startup India/i;
+
+const UAE_CLOSER = "Supplied to UAE and GCC businesses.";
+
+export function uaeText(input: string, options: { closer?: boolean } = {}): string {
+  if (!input) return input;
+  let text = input;
+
+  text = text.replace(/TechZoid Technologies, New Delhi, India\.?/gi, "TechZoid Technologies, Ajman Free Zone, UAE.");
+  text = text.replace(GST_CLOSERS, UAE_CLOSER);
+  text = text.replace(/,?\s+(?:with|on) an? (?:GST )?invoice/gi, (m) => (/GST/i.test(m) ? "" : m));
+  text = text.replace(/,?\s+(?:with|on) a GST invoice/gi, "");
+
+  // Titles: "X Price in India 2026 – Buy Licence" has no price to speak of on the UAE site.
+  text = text.replace(/\s+Price in India(?:\s+20\d\d)?/gi, " in the UAE");
+  text = text.replace(/–\s*Buy Licen[cs]e/gi, "– Get Quote");
+  text = text.replace(/\bprice in India\b/gi, "quote in the UAE");
+
+  text = text.replace(/\bacross India\b/gi, "across the UAE and GCC");
+  text = text.replace(/\b(in|for|to|throughout) India\b/gi, "$1 the UAE");
+  text = text.replace(/\bIndian\b/g, "UAE");
+  text = text.replace(/\bIndia\b/g, "UAE");
+
+  // Drop whatever sentence still names something that only exists in India.
+  const sentences = text.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) ?? [text];
+  const kept = sentences.filter((s) => !UNUSABLE.test(s)).join("").replace(/\s{2,}/g, " ").trim();
+  const dropped = kept.length < text.trim().length;
+  const result = kept || text.replace(UNUSABLE, "").trim();
+  // A description that lost its closing sentence says where it quotes from.
+  if (options.closer !== false && dropped && result.length > 0 && !/\bUAE\b/.test(result)) return `${result} ${UAE_CLOSER}`.trim();
+  return result;
+}
+
+/** A keyword list for the UAE site: wording swapped, and any keyword that is about India or GST removed. */
+export function uaeKeywords(keywords: readonly string[]): string[] {
+  const out: string[] = [];
+  for (const keyword of keywords) {
+    if (UNUSABLE.test(keyword) || /\bindia\b/i.test(keyword) && /gst|price list/i.test(keyword)) continue;
+    const swapped = keyword.replace(/\bindian?\b/gi, "UAE");
+    if (!out.includes(swapped)) out.push(swapped);
+  }
+  return out;
+}
+
+/**
+ * A page body (markdown) for the UAE site: paragraphs and list items have their India-only sentences
+ * dropped and place names swapped (see `uaeText`); headings, tables and anything with a link are left
+ * alone so no markup can be cut in half.
+ */
+export function uaeBody(body: string): string {
+  return body
+    .split("\n\n")
+    .map((block) => {
+      const trimmed = block.trim();
+      if (!trimmed || /^#{2,3}\s|^>\s|^\|/.test(trimmed)) return block;
+      return trimmed
+        .split("\n")
+        .map((line) => {
+          if (/\]\(/.test(line)) return line;
+          const marker = line.match(/^(-\s|\d+\.\s)/)?.[0] ?? "";
+          const cleaned = uaeText(line.slice(marker.length), { closer: false });
+          return cleaned ? `${marker}${cleaned}` : "";
+        })
+        .filter((line) => line.length > 0)
+        .join("\n");
+    })
+    .filter((block) => block.trim().length > 0)
+    .join("\n\n");
+}
+
+const PRICES_SHOWN_SENTENCE =
+  "Prices are shown in dirhams and exclude 5% UAE VAT, and a written quotation confirms the final price.";
+const STALE_PRICING = /quote-only|rather than publish|than show a figure|do not publish prices|rupee prices on our main site/i;
+
+/**
+ * The authored UAE pages were written while the UAE site published no prices. Now that it shows them, this
+ * replaces every sentence that says otherwise with one that is true, and swaps the two questions about the
+ * missing prices for a plain answer. Used on the UAE host only, and only while prices are shown.
+ */
+export function uaePricedText(text: string): string {
+  const sentences = text.match(/[^.]+\.(?:\s+|$)/g);
+  if (!sentences || !STALE_PRICING.test(text)) return text;
+  let said = false;
+  return sentences
+    .map((raw) => {
+      const sentence = raw.trim();
+      if (!STALE_PRICING.test(sentence) && !/^The programme, currency and tax treatment depend/i.test(sentence)) return sentence;
+      if (said) return "";
+      said = true;
+      return PRICES_SHOWN_SENTENCE;
+    })
+    .filter(Boolean)
+    .join(" ")
+    .replace(/^No\.\s+(?=Prices are shown)/, "Yes. ");
+}
+
+type PricedCopy = {
+  intro: string[];
+  sections: Array<{ heading: string; paragraphs?: string[]; bullets?: string[] }>;
+  faqs: Array<{ question: string; answer: string }>;
+  [key: string]: unknown;
+};
+
+export function uaePricedCopy<T extends PricedCopy>(copy: T): T {
+  return {
+    ...copy,
+    intro: copy.intro.map(uaePricedText),
+    sections: copy.sections.map((section) => ({
+      ...section,
+      paragraphs: section.paragraphs?.map(uaePricedText),
+      bullets: section.bullets?.map(uaePricedText),
+    })),
+    faqs: copy.faqs.map((faq) =>
+      /are prices shown|no price|why is there no/i.test(faq.question)
+        ? { question: "Are prices shown for the UAE?", answer: `Yes. ${PRICES_SHOWN_SENTENCE}` }
+        : { ...faq, answer: uaePricedText(faq.answer) },
+    ),
+  };
+}

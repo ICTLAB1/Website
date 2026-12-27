@@ -10,6 +10,7 @@ import {
 import { getPage } from "@/lib/queries/pages";
 import { resolveBlocks } from "@/lib/blocks/resolve";
 import { notFound } from "next/navigation";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 /**
  * The home page.
@@ -22,8 +23,12 @@ import { notFound } from "next/navigation";
  * so the wording stays editable in the admin panel and none of it is hidden.
  * The same record supplies the title, description and keywords.
  */
-export async function generateMetadata(): Promise<Metadata> {
+async function generateMetadataIndia(): Promise<Metadata> {
   return cmsMetadata("", "/");
+}
+
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
 }
 
 export default async function HomePageRoute() {

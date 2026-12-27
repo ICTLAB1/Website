@@ -13,6 +13,7 @@ import { CAREERS_PHOTOS } from "@/lib/careers-media";
 import { JobsSkeleton, LiveJobs, HR_EMAIL } from "@/components/careers/live-jobs";
 import { PORTAL_URL } from "@/lib/hr-feed";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 /**
  * Careers: the open jobs, live from the HR system.
@@ -32,7 +33,7 @@ import { buildMetadata } from "@/lib/seo";
  * Every link to the portal opens in the current tab, with no `target="_blank"`.
  */
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Careers at TechZoid Technologies | Jobs in New Delhi",
   // The whole title was written for the search result, so the root layout's
   // "| TechZoid" suffix would repeat what it already says.
@@ -41,6 +42,10 @@ export const metadata: Metadata = buildMetadata({
     "Join TechZoid Technologies, a Microsoft, Adobe, Autodesk and Google Workspace licensing partner in New Delhi, India. See open jobs and apply online.",
   path: "/careers",
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 /** One stroke style for every icon on the page. */
 function Icon({ children }: { children: React.ReactNode }) {

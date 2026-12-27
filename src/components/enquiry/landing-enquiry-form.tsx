@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { UaeCountryField } from "@/components/enquiry/uae-site";
 import { useFormStatus } from "react-dom";
 
 import { Button } from "@/components/ui/button";
@@ -125,6 +126,7 @@ export function LandingEnquiryForm({
           <Field label="Company name" name="companyName" required>
             <Input {...bind("companyName")} required maxLength={160} autoComplete="organization" />
           </Field>
+          <UaeCountryField />
           <Field label="Contact person's name" name="contactName" required>
             <Input {...bind("contactName")} required maxLength={120} autoComplete="name" />
           </Field>

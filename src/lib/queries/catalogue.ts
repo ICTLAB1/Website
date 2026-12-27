@@ -1,3 +1,4 @@
+import { withRegionPrices } from "@/lib/queries/region-prices";
 import "server-only";
 import { headlinePriceMinor } from "@/lib/catalogue/headline-price";
 import { cache } from "react";
@@ -281,7 +282,7 @@ export function lowestPriceMinor(product: ProductListItem): number | null {
   return headlinePriceMinor(product.variants);
 }
 
-export async function listProducts(filters: CatalogueFilters): Promise<{
+async function listProductsRaw(filters: CatalogueFilters): Promise<{
   items: ProductListItem[];
   total: number;
   page: number;
@@ -484,7 +485,7 @@ const getProductBySlugUncached = async (slug: string) => {
  * product refreshes its own page precisely without discarding every other
  * cached product.
  */
-export const getProductBySlug = cache(
+const getProductBySlugRaw = cache(
   cached(getProductBySlugUncached, ["product-by-slug"], [tags.catalogue]),
 );
 
@@ -555,7 +556,7 @@ async function neighbourRing(
   return picked.map((id) => byId.get(id)).filter((row) => row !== undefined);
 }
 
-export async function getRelatedProducts(
+async function getRelatedProductsRaw(
   productId: string,
   categoryId: string,
   brandId: string,
@@ -595,8 +596,8 @@ async function getPopularProductsUncached(limit = 8): Promise<ProductListItem[]>
  * The home page shelves read these on every request, each with three relation queries behind it, so they
  * are cached like the rest of the catalogue and dropped by the same tags when a product or price is saved.
  */
-export const getFeaturedProducts = cached(getFeaturedProductsUncached, ["featured-products"], [tags.catalogue, tags.brands, tags.categories]);
-export const getPopularProducts = cached(getPopularProductsUncached, ["popular-products"], [tags.catalogue, tags.brands, tags.categories]);
+const getFeaturedProductsRaw = cached(getFeaturedProductsUncached, ["featured-products"], [tags.catalogue, tags.brands, tags.categories]);
+const getPopularProductsRaw = cached(getPopularProductsUncached, ["popular-products"], [tags.catalogue, tags.brands, tags.categories]);
 
 /** Resolves basket SKUs to live catalogue rows. Unknown SKUs are simply absent. */
 export async function resolveVariantsBySku(skus: string[]) {
@@ -653,4 +654,12 @@ async function getProductsBySlugsUncached(slugs: string[]): Promise<ProductListI
 }
 
 /** Cached on the catalogue tags: category guides and CMS grids list the same products on every request. */
-export const getProductsBySlugs = cached(getProductsBySlugsUncached, ["products-by-slugs"], [tags.catalogue, tags.brands, tags.categories]);
+const getProductsBySlugsRaw = cached(getProductsBySlugsUncached, ["products-by-slugs"], [tags.catalogue, tags.brands, tags.categories]);
+
+/* On the UAE site no price leaves these queries; see `region-prices`. */
+export const listProducts = withRegionPrices(listProductsRaw);
+export const getProductBySlug = withRegionPrices(getProductBySlugRaw);
+export const getRelatedProducts = withRegionPrices(getRelatedProductsRaw);
+export const getFeaturedProducts = withRegionPrices(getFeaturedProductsRaw);
+export const getPopularProducts = withRegionPrices(getPopularProductsRaw);
+export const getProductsBySlugs = withRegionPrices(getProductsBySlugsRaw);

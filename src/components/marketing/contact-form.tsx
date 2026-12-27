@@ -1,6 +1,7 @@
 "use client";
 
 import { REPLY_WITHIN_LABEL } from "@/lib/reply-time";
+import { UaeCountryField, useIsUaeSite } from "@/components/enquiry/uae-site";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -34,6 +35,7 @@ const TOPICS = [
 
 export function ContactForm({ defaultTopic = "GENERAL" }: { defaultTopic?: string }) {
   const router = useRouter();
+  const uae = useIsUaeSite();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [correlationId, setCorrelationId] = useState<string | null>(null);
@@ -53,6 +55,7 @@ export function ContactForm({ defaultTopic = "GENERAL" }: { defaultTopic?: strin
       email: String(form.get("email") ?? ""),
       phone: String(form.get("phone") ?? ""),
       companyName: String(form.get("companyName") ?? ""),
+      uaeCountry: String(form.get("uaeCountry") ?? ""),
       topic: String(form.get("topic") ?? "GENERAL"),
       message: String(form.get("message") ?? ""),
       website: String(form.get("website") ?? ""),
@@ -132,9 +135,10 @@ export function ContactForm({ defaultTopic = "GENERAL" }: { defaultTopic?: strin
         <Field name="phone" label="Phone">
 <Input name="phone" type="tel" autoComplete="tel" />
 </Field>
-        <Field name="companyName" label="Company">
-<Input name="companyName" autoComplete="organization" />
+        <Field name="companyName" label={uae ? "Company name" : "Company"} required={uae}>
+<Input name="companyName" autoComplete="organization" required={uae} />
 </Field>
+        <UaeCountryField />
       </div>
 
       <Field name="topic" label="What is this about?" required>

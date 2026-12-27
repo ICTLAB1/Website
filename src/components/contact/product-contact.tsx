@@ -52,14 +52,14 @@ function WhatsAppIcon() {
   );
 }
 
-type Props = { phone: string | null; display: string | null };
+type Props = { phone: string | null; display: string | null; /** The host the visitor is on, for the WhatsApp message. */ host?: string };
 
 /** In the dark utility bar, large screens. */
-export function HeaderContactLinks({ phone, display }: Props) {
+export function HeaderContactLinks({ phone, display, host }: Props) {
   const pathname = usePathname();
   const product = useProductName();
   const tel = telHref(phone);
-  const wa = whatsappHref(phone, product, pathname);
+  const wa = whatsappHref(phone, product, pathname, host);
   if (!isProductPath(pathname) || (!tel && !wa)) return null;
   return (
     <ul className="mr-auto flex items-center gap-5" aria-label="Contact sales">
@@ -84,11 +84,11 @@ export function HeaderContactLinks({ phone, display }: Props) {
 }
 
 /** A slim row under the header on a phone or tablet. */
-export function HeaderContactStrip({ phone, display }: Props) {
+export function HeaderContactStrip({ phone, display, host }: Props) {
   const pathname = usePathname();
   const product = useProductName();
   const tel = telHref(phone);
-  const wa = whatsappHref(phone, product, pathname);
+  const wa = whatsappHref(phone, product, pathname, host);
   if (!isProductPath(pathname) || (!tel && !wa)) return null;
   return (
     <div className="border-t border-line bg-surface-muted lg:hidden">
@@ -123,7 +123,7 @@ export function HeaderContactStrip({ phone, display }: Props) {
  * bottom edge). A spacer the same height sits at the end of the page so the last
  * of the content can still be scrolled clear of it.
  */
-export function MobileContactBar({ phone }: { phone: string | null }) {
+export function MobileContactBar({ phone, host }: { phone: string | null; host?: string }) {
   const pathname = usePathname();
   const product = useProductName();
   const [formVisible, setFormVisible] = useState(false);
@@ -150,7 +150,7 @@ export function MobileContactBar({ phone }: { phone: string | null }) {
   }, [pathname]);
 
   const tel = telHref(phone);
-  const wa = whatsappHref(phone, product, pathname);
+  const wa = whatsappHref(phone, product, pathname, host);
   if (!isProductPath(pathname) || (!tel && !wa)) return null;
 
   const hidden = formVisible || bannerShown;

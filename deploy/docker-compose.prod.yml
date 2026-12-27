@@ -194,6 +194,12 @@ services:
       # when there is only one name, as while testing on a subdomain: the
       # redirect then never fires, and an empty value would fail to parse.
       SITE_REDIRECT_FROM: ${SITE_REDIRECT_FROM:?set SITE_REDIRECT_FROM, or SITE_DOMAIN again if there is only one name}
+      # The UAE site, techzoid.ae: the same application under a second name. A
+      # certificate is obtained for each name listed, so each needs a DNS record
+      # pointing at this server. Set both to the same inert value as the Caddyfile's
+      # own default to switch the UAE site off.
+      UAE_SITE_ADDRESS: ${UAE_SITE_ADDRESS:-techzoid.ae, www.techzoid.ae}
+      UAE_SITE_DOMAIN: ${UAE_SITE_DOMAIN:-techzoid.ae}
       TLS_EMAIL: ${TLS_EMAIL:?set TLS_EMAIL for certificate expiry notices}
     # Caddy binds 80 and 443, so it keeps exactly the one capability that
     # allows a low port and gives up the rest.
