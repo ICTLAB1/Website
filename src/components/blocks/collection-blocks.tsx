@@ -1,3 +1,4 @@
+import { uaeText } from "@/lib/uae-wording";
 import { isIndiaPost } from "@/lib/region";
 import { regionForRender } from "@/lib/region-server";
 import Image from "next/image";
@@ -607,7 +608,7 @@ export async function CollectionGridBlock({
                   <h3 className="mt-2 text-body font-semibold leading-snug text-graphite-900 transition-colors group-hover:text-accent-700">
                     {post.title}
                   </h3>
-                  <p className="clamp-3 mt-2 text-meta leading-relaxed text-ink-600">{post.excerpt}</p>
+                  <p className="clamp-3 mt-2 text-meta leading-relaxed text-ink-600">{regionForRender() === "AE" ? uaeText(post.excerpt, { closer: false }) : post.excerpt}</p>
                   <span className="mt-auto pt-4 text-meta font-semibold text-accent-700">
                     Read more <span aria-hidden="true" className="arrow-shift">&rarr;</span>
                   </span>

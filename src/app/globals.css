@@ -283,6 +283,14 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* The UAE site reads a size smaller: type sized in rem scales with the root, and running text written in px is set to 16px. */
+  html[data-region="ae"] {
+    font-size: 93.75%;
+  }
+  html[data-region="ae"] .prose-content {
+    font-size: 16px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

@@ -487,7 +487,6 @@ export default async function CrmPage() {
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/enquiry" className={BTN_PRIMARY}>Request a demo</Link>
-            <Link href="/enquiry" className={BTN_GHOST}>Book a Demo</Link>
             <Link href="/enquiry" className={BTN_GHOST}>Talk to sales</Link>
           </div>
         </div>

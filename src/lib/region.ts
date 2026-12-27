@@ -101,6 +101,7 @@ const INDIA_WORD = /(^|-)(india|indian|gst|gem|delhi|gurugram|gurgaon|noida|ncr|
 const INDIA_ONLY_POST_SLUGS = new Set<string>([
   "how-government-departments-procure-genuine-software",
   "microsoft-365-business-basic-vs-standard-vs-premium",
+  "what-a-microsoft-csp-reseller-does-and-how-to-choose-one",
 ]);
 
 /**

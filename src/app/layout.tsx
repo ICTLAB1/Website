@@ -184,7 +184,7 @@ export default async function RootLayout({
   const ownTrustStrip = isInternationalPath(path);
 
   return (
-    <html lang={region === "AE" ? "en-AE" : "en-IN"} className={`${inter.variable} ${interRupee.variable}`}>
+    <html lang={region === "AE" ? "en-AE" : "en-IN"} data-region={region === "AE" ? "ae" : undefined} className={`${inter.variable} ${interRupee.variable}`}>
       <body className="flex min-h-dvh flex-col bg-white antialiased">
         {/*
           Immediately after <body>, where Google asks for it, and before the

@@ -261,3 +261,20 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-prices.mjs https://techzoidtechnologies.com
+
+  # After the deploy, every internal link on the live UAE site (techzoid.ae) must go to a page that exists there. The
+  # content is whole on the live site, so a page the UAE site hides (a post whose title says India, say) is found here
+  # even though CI's partial database cannot show it. See scripts/verify/uae-links.mjs.
+  uae-links:
+    name: Check the UAE site's links
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Like the price check: seen as a red job, but it cannot undo the release that has already gone out.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: BASE=https://techzoid.ae STRICT_MISSING=1 STRICT_PAGES=1 CONCURRENCY=4 node scripts/verify/uae-links.mjs

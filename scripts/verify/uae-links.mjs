@@ -1,4 +1,5 @@
 import http from "node:http";
+import https from "node:https";
 
 /**
  * The UAE site (techzoid.ae) may only link to pages that exist on it.
@@ -11,6 +12,11 @@ import http from "node:http";
  * Fails, listing each bad link and the pages that carry it, if any link goes anywhere else.
  *
  *   BASE=http://localhost:3000 node scripts/verify/uae-links.mjs
+ *   BASE=https://techzoid.ae STRICT_MISSING=1 STRICT_PAGES=1 node scripts/verify/uae-links.mjs   (the live site)
+ *
+ * Against a database that holds only part of the content (CI), a link to a page that is absent from it answers
+ * 404 on both hosts and is not counted. STRICT_MISSING=1 counts it: that is the mode for the live site, where
+ * the content is whole, and where a post the UAE site hides by its title is found.
  *
  * Runs against a production build (`npm run build && npm run start`) or the container in CI.
  */
@@ -21,8 +27,16 @@ const UTILITY = new Set(["/enquiry", "/search", "/login", "/track-order", "/requ
 
 function get(path, host = HOST) {
   return new Promise((resolve, reject) => {
-    const req = http.request(
-      { host: BASE.hostname, port: BASE.port || 80, path, method: "GET", headers: { host, "user-agent": "uae-links-check" } },
+    const secure = BASE.protocol === "https:";
+    const req = (secure ? https : http).request(
+      {
+        host: BASE.hostname,
+        port: BASE.port || (secure ? 443 : 80),
+        path,
+        method: "GET",
+        headers: { host, "user-agent": "uae-links-check" },
+        ...(secure ? { servername: host } : {}),
+      },
       (res) => {
         let body = "";
         res.setEncoding("utf8");
@@ -98,7 +112,7 @@ async function verifyTargets() {
         bad.get(path).status = res.status;
         // A page the Indian site does not have either is missing from this database, not hidden from the UAE site:
         // it is reported but is not a UAE-only gap, so it does not fail the run.
-        if (res.status === 404 && (await get(path, "localhost")).status === 404) {
+        if (!process.env.STRICT_MISSING && res.status === 404 && (await get(path, "localhost")).status === 404) {
           missingEverywhere.add(path);
           bad.delete(path);
         }
