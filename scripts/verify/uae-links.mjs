@@ -19,10 +19,10 @@ const BASE = new URL(process.env.BASE ?? "http://localhost:3000");
 const HOST = process.env.UAE_HOST ?? "techzoid.ae";
 const UTILITY = new Set(["/enquiry", "/search", "/login", "/track-order", "/requirement"]);
 
-function get(path) {
+function get(path, host = HOST) {
   return new Promise((resolve, reject) => {
     const req = http.request(
-      { host: BASE.hostname, port: BASE.port || 80, path, method: "GET", headers: { host: HOST, "user-agent": "uae-links-check" } },
+      { host: BASE.hostname, port: BASE.port || 80, path, method: "GET", headers: { host, "user-agent": "uae-links-check" } },
       (res) => {
         let body = "";
         res.setEncoding("utf8");
@@ -86,6 +86,7 @@ console.log(`checked ${fetched} pages`);
 
 // A target outside the sitemap is acceptable only if it is a live page that is deliberately noindex.
 const queue = [...bad.keys()];
+const missingEverywhere = new Set();
 async function verifyTargets() {
   while (queue.length > 0) {
     const path = queue.pop();
@@ -93,7 +94,15 @@ async function verifyTargets() {
       const res = await get(path);
       const noindex = /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(res.body);
       if (res.status === 200 && noindex) bad.delete(path);
-      else bad.get(path).status = res.status;
+      else {
+        bad.get(path).status = res.status;
+        // A page the Indian site does not have either is missing from this database, not hidden from the UAE site:
+        // it is reported but is not a UAE-only gap, so it does not fail the run.
+        if (res.status === 404 && (await get(path, "localhost")).status === 404) {
+          missingEverywhere.add(path);
+          bad.delete(path);
+        }
+      }
     } catch {
       /* stays in the list */
     }
@@ -101,6 +110,7 @@ async function verifyTargets() {
 }
 await Promise.all(Array.from({ length: Number(process.env.CONCURRENCY ?? 6) }, verifyTargets));
 
+if (missingEverywhere.size > 0) console.log(`${missingEverywhere.size} link target(s) are missing on the Indian site too (content absent from this database), not counted`);
 if (bad.size > 0) {
   console.error(`\n${bad.size} link target(s) are neither in the UAE sitemap nor a live noindex page:`);
   for (const [path, from] of [...bad].sort()) {
