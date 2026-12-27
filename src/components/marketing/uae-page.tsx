@@ -6,7 +6,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { FaqList } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
 import { Markdown } from "@/components/markdown";
-import { uaePricedCopy } from "@/lib/uae-wording";
+import { uaeHostCopy, uaePricedCopy } from "@/lib/uae-wording";
 import { uaeShowsPrices } from "@/lib/queries/region-prices";
 import { isUae } from "@/lib/region-server";
 import { JsonLd, absoluteUrl } from "@/lib/seo";
@@ -21,7 +21,10 @@ import { formatDate } from "@/lib/utils";
  */
 export async function UaePage({ copy: authored, showOffice = false, embedded = false }: { copy: UaePageCopy; showOffice?: boolean; embedded?: boolean }) {
   // On techzoid.ae, which shows dirham prices, the sentences that say there are none are replaced.
-  const copy = (await isUae()) && (await uaeShowsPrices()) ? uaePricedCopy(authored) : authored;
+  const onUaeHost = await isUae();
+  const priced = onUaeHost && (await uaeShowsPrices()) ? uaePricedCopy(authored) : authored;
+  // techzoid.ae speaks to UAE buyers only: no sentence sending Indian buyers elsewhere, and no "India site" button.
+  const copy = onUaeHost ? uaeHostCopy(priced) : priced;
   const config = await getSiteConfig();
   const office = config.secondaryEntity;
   const url = absoluteUrl(copy.path);
@@ -55,9 +58,11 @@ export async function UaePage({ copy: authored, showOffice = false, embedded = f
         ))}
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href="/enquiry?market=ae" rel="nofollow">Request a quotation</ButtonLink>
-          <ButtonLink href={copy.indiaPath} variant="outline">
-            India site
-          </ButtonLink>
+          {onUaeHost ? null : (
+            <ButtonLink href={copy.indiaPath} variant="outline">
+              India site
+            </ButtonLink>
+          )}
         </div>
       </header>
 

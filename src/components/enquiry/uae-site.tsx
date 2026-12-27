@@ -44,3 +44,8 @@ export function UaeCountryField() {
 export function IndiaOnly({ children }: { children: ReactNode }) {
   return useIsUaeSite() ? null : <>{children}</>;
 }
+
+/** The phone box's hint: an Indian example on the Indian site, a UAE one on techzoid.ae. */
+export function usePhoneHint(): string {
+  return useIsUaeSite() ? "With or without +971, e.g. 50 123 4567." : "With or without +91, e.g. 97114 92098.";
+}

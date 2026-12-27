@@ -271,6 +271,9 @@ function pick(options: string[], path: string): string {
  */
 export function fitDescription(description: string, path: string): string {
   let base = clean(description);
+  // The authored UAE pages (/ae, served on techzoid.ae) are not supplied "in India with a GST invoice":
+  // they get only the call to action, never an India or GST closing line.
+  const uaeAuthored = path === "/ae" || path.startsWith("/ae/");
   const commercial = isCommercialPath(path);
 
   // A page that already names New Delhi gets "India" where it stands, which costs
@@ -281,9 +284,9 @@ export function fitDescription(description: string, path: string): string {
   // can remove the very sentence that said "India" or "GST invoice", so the tail
   // is rebuilt from the trimmed lead until it stops changing.
   const tailFor = (text: string): string => {
-    const needsIndia = !/\bindia\b/i.test(text);
-    const needsGst = commercial && !/gst invoic/i.test(text);
-    const needsCta = commercial && !/(get a quote|quote today)/i.test(text);
+    const needsIndia = !uaeAuthored && !/\bindia\b/i.test(text);
+    const needsGst = !uaeAuthored && commercial && !/gst invoic/i.test(text);
+    const needsCta = commercial && !/(get a quote|quote today|request a quotation)/i.test(text);
     const parts: string[] = [];
     if (commercial && (needsGst || needsIndia)) {
       parts.push(needsIndia ? pick(INDIA_GST_CLOSERS, path) : "Supplied with a GST invoice.");
@@ -317,6 +320,7 @@ export function fitDescription(description: string, path: string): string {
     const fillers = commercial ? (isHardwareCopy ? HARDWARE_FILLERS : COMMERCIAL_FILLERS) : GENERAL_FILLERS;
     for (const filler of fillers) {
       if (result.includes(filler)) continue;
+      if (uaeAuthored && /\bINR\b|India|Delhi/.test(filler)) continue;
       const withFiller = clean(`${lead} ${filler} ${tail}`);
       if (withFiller.length <= DESCRIPTION_MAX) {
         lead = clean(`${lead} ${filler}`);

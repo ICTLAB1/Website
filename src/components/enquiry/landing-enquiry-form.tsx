@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { UaeCountryField } from "@/components/enquiry/uae-site";
+import { UaeCountryField, usePhoneHint } from "@/components/enquiry/uae-site";
 import { useFormStatus } from "react-dom";
 
 import { Button } from "@/components/ui/button";
@@ -77,6 +77,7 @@ export function LandingEnquiryForm({
    * other six fields emptied, and a form that does that loses the lead.
    */
   const [values, setValues] = useState<Record<string, string>>({});
+  const phoneHint = usePhoneHint();
   /*
    * The product, chosen for the visitor when they have said which one they mean:
    * from the address (`?product=`), or from a "Get my company quote" button on
@@ -136,7 +137,7 @@ export function LandingEnquiryForm({
           <Field label="Corporate email" name="contactEmail" required>
             <Input {...bind("contactEmail")} type="email" required autoComplete="email" inputMode="email" />
           </Field>
-          <Field label="Phone number" name="contactPhone" required hint="With or without +91, e.g. 97114 92098.">
+          <Field label="Phone number" name="contactPhone" required hint={phoneHint}>
             <Input {...bind("contactPhone")} type="tel" required autoComplete="tel" inputMode="tel" />
           </Field>
           <Field label="Product interested in" name="lines.0.description" required>

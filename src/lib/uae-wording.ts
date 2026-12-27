@@ -123,6 +123,32 @@ type PricedCopy = {
   [key: string]: unknown;
 };
 
+/** Sentences in the authored UAE copy that only speak to Indian buyers (rupee prices, GST, "buyers in India"). */
+const INDIA_BUYER_SENTENCE = /buyers in India|\brupees?\b|\bGST\b/i;
+
+/** Authored UAE text as techzoid.ae shows it: the sentences addressed to Indian buyers are left out. */
+export function uaeHostText(text: string): string {
+  const sentences = text.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g);
+  if (!sentences || !INDIA_BUYER_SENTENCE.test(text)) return text;
+  return sentences
+    .map((sentence) => sentence.trim())
+    .filter((sentence) => !INDIA_BUYER_SENTENCE.test(sentence))
+    .join(" ");
+}
+
+/** The authored UAE page copy as techzoid.ae shows it (see `uaeHostText`); the /ae pages on the Indian site keep every word. */
+export function uaeHostCopy<T extends PricedCopy>(copy: T): T {
+  return {
+    ...copy,
+    intro: copy.intro.map(uaeHostText).filter((p) => p.trim().length > 0),
+    sections: copy.sections.map((section) => ({
+      ...section,
+      paragraphs: section.paragraphs?.map(uaeHostText).filter((p) => p.trim().length > 0),
+    })),
+    faqs: copy.faqs.map((faq) => ({ ...faq, answer: uaeHostText(faq.answer) })),
+  };
+}
+
 export function uaePricedCopy<T extends PricedCopy>(copy: T): T {
   return {
     ...copy,
