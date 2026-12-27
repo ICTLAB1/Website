@@ -11,4 +11,10 @@ describe("the CRM page", () => {
     const page = readFileSync(join(process.cwd(), "src/app/crm/page.tsx"), "utf8");
     expect(page).toContain('href="/enquiry"');
   });
+
+  it("makes no claim about a free trial", () => {
+    for (const file of ["src/app/crm/page.tsx", "src/components/marketing/zoidflow-pricing.tsx", "src/lib/content/zoidflow.ts"]) {
+      expect(readFileSync(join(process.cwd(), file), "utf8"), file).not.toMatch(/free trial|14-day|14 days/i);
+    }
+  });
 });

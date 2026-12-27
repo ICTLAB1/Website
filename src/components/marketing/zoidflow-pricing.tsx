@@ -75,13 +75,13 @@ export function ZoidflowPricing() {
                 plan.popular ? "bg-[#F58220] text-white hover:bg-[#e07412]" : "border border-[#072B4E]/25 text-[#072B4E] hover:bg-[#072B4E] hover:text-white"
               }`}
             >
-              Start free trial
+              Request a demo
             </Link>
           </div>
         ))}
       </div>
       <p className="mt-6 text-center text-sm text-[#072B4E]/75">
-        Every plan starts with a 14-day free trial: all features enabled, up to 3 users, no credit card. Prices exclude 18% GST.
+        Prices exclude 18% GST.
       </p>
     </div>
   );
