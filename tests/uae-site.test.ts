@@ -188,3 +188,12 @@ describe("UAE pages written before prices were shown", () => {
     expect(uaePricedText("We serve GCC customers from the UAE.")).toBe("We serve GCC customers from the UAE.");
   });
 });
+
+describe("hreflang on the two home pages", () => {
+  it("pairs the home page both ways, pointing en-AE at techzoid.ae and not at /ae", () => {
+    const pair = hreflangFor("/");
+    expect(pair?.["en-AE"]).toBe("https://techzoid.ae");
+    expect(pair?.["en-AE"]).not.toContain("/ae");
+    expect(pair?.["en-IN"]).toBe(pair?.["x-default"]);
+  });
+});

@@ -57,7 +57,8 @@ export async function regionalMetadata(meta: Metadata): Promise<Metadata> {
     out.alternates = {
       ...out.alternates,
       canonical: path === "/" ? UAE_ORIGIN : `${UAE_ORIGIN}${path}`,
-      ...(meta.alternates?.languages && pair ? { languages: pair } : {}),
+      // The UAE copy under /ae declares no languages on the Indian site (it is not served there as a pair), so it is given its pair here.
+      ...((meta.alternates?.languages || authoredForUae) && pair ? { languages: pair } : {}),
     };
     if (!pair) delete (out.alternates as { languages?: unknown }).languages;
   }
