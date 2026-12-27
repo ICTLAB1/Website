@@ -179,7 +179,7 @@ async function searchAllRaw(term: string): Promise<{
     href: faq.product
       ? `/products/${faq.product.slug}#faq`
       : faq.brand && live.has(faq.brand.slug)
-        ? `/brands/${faq.brand.slug}#faq`
+        ? `${brandPagePath(faq.brand.slug)}#faq`
         : faq.service
           ? `/services/${faq.service.slug}#faq`
           : "/support",

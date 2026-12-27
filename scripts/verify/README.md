@@ -19,6 +19,7 @@ because they need a server and a browser.
 | `prices-panel.mjs`  | The admin price panel: a saved price reaches the public page at once and is written to the price history and audit log, a malformed price or a sale price above list is refused, a brand-wide percentage change does nothing without the confirmation tick and rounds to whole rupees with it, and an anonymous visitor is sent to sign in. Restores every price it touches. |
 | `img-alt.mjs`       | Every `<img>` in the rendered HTML of every sitemap URL has an alt attribute (`alt=""` for decorative images). Run against a local build or the live site with `BASE=…`. |
 | `crawl.mjs`         | Every public page loads without a console error, every internal link resolves, and no page leaks a configuration warning, an environment variable name, draft text, or the reversed supplier terminology. |
+| `uae-links.mjs`     | Every internal link on every page of the UAE site (`techzoid.ae`) goes to a page in that site's own sitemap, to a utility page (enquiry, search, sign-in, order tracking) or to a live noindex page. Also run in CI against the container. |
 | `seo.mjs`           | Title, meta description, canonical, `og:title` and exactly one `h1` on every page in the sitemap, with no duplicate titles or descriptions and no sitemap entry marked `noindex`. |
 
 `crawl.mjs` and `seo.mjs` read the rendered site, which is the only place the

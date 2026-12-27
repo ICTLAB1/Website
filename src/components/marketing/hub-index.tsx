@@ -1,3 +1,5 @@
+import { isIndiaPost } from "@/lib/region";
+import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 
 import { prisma } from "@/lib/db";
@@ -84,7 +86,8 @@ export async function HubIndex({ slug }: { slug: string }) {
 
   const [products, articles] = await Promise.all([loadProducts(hub.brands), loadArticles()]);
   const shown = hub.product ? products.filter((product) => hub.product!(product)) : products;
-  const related = articles.filter((post) => hub.article.test(post.slug)).slice(0, 12);
+  const uae = regionForRender() === "AE";
+  const related = articles.filter((post) => hub.article.test(post.slug) && !(uae && isIndiaPost(post))).slice(0, 12);
   if (shown.length === 0 && related.length === 0) return null;
 
   return (

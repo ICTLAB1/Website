@@ -1,3 +1,5 @@
+import { uaeLinkable } from "@/lib/region";
+import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 
 import { FaqAccordion } from "@/components/ui/faq-accordion";
@@ -63,7 +65,7 @@ export async function AnswerBlock({ path, inline = false }: { path: string; inli
       <div className={inline ? "" : "container-page max-w-4xl"}>
         <p className="text-label font-semibold uppercase tracking-[0.12em] text-accent-700">Quick answer</p>
         <p className="mt-2 text-[18.5px] leading-relaxed text-graphite-900">{resolved[0]}</p>
-        {entry.guide && guide ? (
+        {entry.guide && guide && (regionForRender() !== "AE" || uaeLinkable(`/blog/${guide.slug}`)) ? (
           <p className="mt-2 text-[16.5px]">
             <Link href={`/blog/${guide.slug}`} className="font-medium text-accent-700 underline underline-offset-2">
               {entry.guide.label}

@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 import { PriceSourceNote } from "@/components/marketing/page-upgrades";
 
@@ -311,10 +312,12 @@ export function ProductGuideSections({
       <h2 className={H2}>Why buy {productName} from TechZoid</h2>
       <ul className="prose-content mt-4 text-[17.5px]">
         <li>{resellerLine}</li>
-        <li>
-          GeM-registered seller (see our <Link href="/gem-software-supplier">GeM supplier page</Link>)
-        </li>
-        <li>A GST invoice on every order, with the input credit claimable</li>
+        {regionForRender() === "AE" ? null : (
+          <li>
+            GeM-registered seller (see our <Link href="/gem-software-supplier">GeM supplier page</Link>)
+          </li>
+        )}
+        <li>{regionForRender() === "AE" ? "A UAE VAT invoice on every order" : "A GST invoice on every order, with the input credit claimable"}</li>
         {certifications.length > 0 ? <li>{certifications.join(", ")} certified</li> : null}
         <li>India-based support, including help with activation and with assigning and reassigning seats</li>
         {offices.length > 0 ? <li>Offices in {offices.join(" and ")}</li> : null}
@@ -328,9 +331,11 @@ export function ProductGuideSections({
             <Link href={brandLink.href}>{brandLink.label}</Link>
           </li>
         ) : null}
-        <li>
-          <Link href="/price-list">Price list</Link>
-        </li>
+        {regionForRender() === "AE" ? null : (
+          <li>
+            <Link href="/price-list">Price list</Link>
+          </li>
+        )}
         {categoryLink ? (
           <li>
             <Link href={categoryLink.href}>{categoryLink.label}: compare every product</Link>

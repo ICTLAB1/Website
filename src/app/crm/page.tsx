@@ -6,14 +6,12 @@ import Link from "next/link";
 import { ZoidflowPricing } from "@/components/marketing/zoidflow-pricing";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import {
-  ZOIDFLOW_APP_URL,
   ZOIDFLOW_COLUMNS,
   ZOIDFLOW_DESCRIPTION,
   ZOIDFLOW_FAQS,
   ZOIDFLOW_FEATURES,
   ZOIDFLOW_PLANS,
   ZOIDFLOW_TITLE,
-  ZOIDFLOW_TRIAL_URL,
   ZOIDFLOW_WHY,
 } from "@/lib/content/zoidflow";
 import { absoluteUrl, buildMetadata, JsonLd, organizationSchema } from "@/lib/seo";
@@ -281,20 +279,12 @@ export default async function CrmPage() {
     image: absoluteUrl(OG_IMAGE),
     publisher: { "@type": "Organization", name: "TechZoid Technologies Private Limited", url: absoluteUrl("/") },
     offers: [
-      {
-        "@type": "Offer",
-        name: "14-day free trial",
-        price: "0",
-        priceCurrency: "INR",
-        url: ZOIDFLOW_TRIAL_URL,
-        description: "All features enabled, up to 3 users, no credit card.",
-      },
       ...ZOIDFLOW_PLANS.map((plan) => ({
         "@type": "Offer",
         name: `ZoidFlow ${plan.name}`,
         priceCurrency: "INR",
         price: String(plan.yearly),
-        url: ZOIDFLOW_TRIAL_URL,
+        url: absoluteUrl("/crm"),
         priceSpecification: {
           "@type": "UnitPriceSpecification",
           price: String(plan.yearly),
@@ -344,7 +334,7 @@ export default async function CrmPage() {
                 CRM software for India with sales automation, GST quotations and invoices, WhatsApp, orders, renewals, payments and reports, so your team runs on one platform.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href={ZOIDFLOW_TRIAL_URL} className={BTN_PRIMARY}>Start 14-Day Free Trial</a>
+                <Link href="/enquiry" className={BTN_PRIMARY}>Talk to sales</Link>
                 <Link href="/enquiry" className={BTN_GHOST}>Book a Demo</Link>
               </div>
               <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
@@ -386,7 +376,7 @@ export default async function CrmPage() {
       <section aria-labelledby="gallery" className="bg-white py-16">
         <div className="container-page">
           <h2 id="gallery" className="text-center text-3xl font-extrabold sm:text-4xl">A closer look inside ZoidFlow</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-[#072B4E]/75">Illustrative screens in ZoidFlow&rsquo;s colours, with sample data. Start the free trial to see the live product.</p>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-[#072B4E]/75">Illustrative screens in ZoidFlow&rsquo;s colours, with sample data. Request a demo to see the live product.</p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {GALLERY.map((g) => (
               <figure key={g.caption} role="img" aria-label={g.alt} className="group flex flex-col gap-3">
@@ -454,7 +444,7 @@ export default async function CrmPage() {
         <div className="container-page">
           <h2 id="pricing-heading" className="text-center text-3xl font-extrabold sm:text-4xl">ZoidFlow plans and pricing</h2>
           <p className="mx-auto mb-8 mt-3 max-w-2xl text-center text-[#072B4E]/75">
-            Prices are per user per month, excluding GST. The 3-year term carries the discount shown. The best CRM for an Indian business is the one your team uses, so start with the free trial.
+            Prices are per user per month, excluding GST. The 3-year term carries the discount shown. The best CRM for an Indian business is the one your team uses, so ask for a demo and see it with your team.
           </p>
           <ZoidflowPricing />
         </div>
@@ -492,13 +482,13 @@ export default async function CrmPage() {
       <section className={`${NAVY} text-white`}>
         <div className="container-page flex flex-col items-center gap-6 py-14 text-center lg:flex-row lg:justify-between lg:text-left">
           <div>
-            <h2 className="!text-white text-3xl font-extrabold">Try ZoidFlow Free for <span className="text-[#F58220]">14 Days</span></h2>
-            <p className="mt-2 text-white/80">Everything unlocked, up to 3 users, no credit card.</p>
+            <h2 className="!text-white text-3xl font-extrabold">See ZoidFlow <span className="text-[#F58220]">in action</span></h2>
+            <p className="mt-2 text-white/80">Tell us what your team needs and we will show you how ZoidFlow fits.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href={ZOIDFLOW_TRIAL_URL} className={BTN_PRIMARY}>Start Free Trial</a>
+            <Link href="/enquiry" className={BTN_PRIMARY}>Request a demo</Link>
             <Link href="/enquiry" className={BTN_GHOST}>Book a Demo</Link>
-            <a href={ZOIDFLOW_APP_URL} className={BTN_GHOST}>Sign in</a>
+            <Link href="/enquiry" className={BTN_GHOST}>Talk to sales</Link>
           </div>
         </div>
       </section>

@@ -1,3 +1,5 @@
+import { uaeLinkable } from "@/lib/region";
+import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -23,6 +25,9 @@ export async function UaePage({ copy: authored, showOffice = false, embedded = f
   const config = await getSiteConfig();
   const office = config.secondaryEntity;
   const url = absoluteUrl(copy.path);
+  // On the UAE site the list leaves out a link to a page that is not there and one about India prices.
+  const keepReading =
+    regionForRender() === "AE" ? copy.links.filter((link) => uaeLinkable(link.href) && !/india/i.test(link.label)) : copy.links;
 
   return (
     <div className={embedded ? "container-page pb-16 pt-6" : "container-page pb-16"}>
@@ -30,7 +35,7 @@ export async function UaePage({ copy: authored, showOffice = false, embedded = f
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
-            ...(copy.path === "/ae" ? [] : [{ label: "UAE", href: "/ae" }]),
+            ...(copy.path === "/ae" ? [] : [{ label: "UAE", href: regionForRender() === "AE" ? "/" : "/ae" }]),
             { label: copy.breadcrumb },
           ]}
         />
@@ -100,11 +105,11 @@ export async function UaePage({ copy: authored, showOffice = false, embedded = f
         <FaqList url={url} items={copy.faqs} />
       </section>
 
-      {copy.links.length > 0 ? (
+      {keepReading.length > 0 ? (
         <section className="mt-14 max-w-3xl">
           <h2 className="text-[1.3rem] font-bold text-graphite-900">Keep reading</h2>
           <ul className="prose-content mt-3 text-[17.5px]">
-            {copy.links.map((link) => (
+            {keepReading.map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>{link.label}</Link>
               </li>

@@ -1,3 +1,5 @@
+import { uaeLinkable } from "@/lib/region";
+import { regionForRender } from "@/lib/region-server";
 import { uaeText } from "@/lib/uae-wording";
 import { isUae } from "@/lib/region-server";
 import { pricesForRegion } from "@/lib/queries/region-prices";
@@ -227,7 +229,7 @@ export async function BrandShelf({ slug }: { slug: string }) {
             ) : null}
           </div>
           <div className="flex flex-wrap gap-2">
-            {hub.plans.map((plan) => (
+            {hub.plans.filter((plan) => regionForRender() !== "AE" || uaeLinkable(plan.href)).map((plan) => (
               <Link
                 key={plan.href}
                 href={plan.href}

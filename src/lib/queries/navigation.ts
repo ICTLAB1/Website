@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { isIndiaOnlyPath } from "@/lib/region";
+import { uaeLinkable } from "@/lib/region";
 import { isUae } from "@/lib/region-server";
 import { prisma } from "@/lib/db";
 import { cached } from "@/lib/queries/cached";
@@ -115,7 +115,7 @@ const loadNavigation = cached(
  * and a link to the UAE copy under `/ae` points at the same page without the prefix.
  */
 function forRegion(nav: SiteNavigation): SiteNavigation {
-  const keep = (link: { href: string }) => !isIndiaOnlyPath(link.href.split(/[?#]/)[0] ?? "");
+  const keep = (link: { href: string }) => uaeLinkable(link.href);
   const point = <T extends { href: string }>(link: T): T =>
     link.href === "/ae" ? { ...link, href: "/" } : link.href.startsWith("/ae/") ? { ...link, href: link.href.slice(3) } : link;
   const links = (list: NavLink[]) => list.filter(keep).map(point);
@@ -164,7 +164,7 @@ function uaePrimary(primary: PrimaryNavItem[]): PrimaryNavItem[] {
 
   const software = withMenu(find("Products"), asColumn(find("Brands"), "Brands"));
   const cloud = withMenu(find("Solutions"), asColumn(find("Hardware"), "Hardware"));
-  const resources = withMenu(find("Resources"), asLink(find("CRM")));
+  const resources = find("Resources");
   const about = withMenu(find("About"), asLink(find("Careers")));
 
   return [

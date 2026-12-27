@@ -1,3 +1,5 @@
+import { brandPagePath } from "@/lib/brand-hubs";
+
 /**
  * Where an internal link to a filtered catalogue view should point instead.
  *
@@ -39,7 +41,7 @@ export function cleanCatalogueHref(query: string, brandHasPage: (slug: string) =
   const params = new URLSearchParams(query.replace(/&amp;/g, "&"));
   const brands = params.getAll("brand");
   const categories = params.getAll("category");
-  if (brands.length === 1 && brandHasPage(brands[0]!)) return `/brands/${brands[0]}`;
+  if (brands.length === 1 && brandHasPage(brands[0]!)) return brandPagePath(brands[0]!);
   if (brands.length === 0 && categories.length === 1) return CATEGORY_LANDING[categories[0]!] ?? "/products";
   return "/products";
 }

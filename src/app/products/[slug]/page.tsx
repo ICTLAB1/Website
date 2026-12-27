@@ -1,3 +1,4 @@
+import { brandPagePath } from "@/lib/brand-hubs";
 import { badgeSize } from "@/lib/badge-size";
 import { headlinePriceMinor } from "@/lib/catalogue/headline-price";
 import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
@@ -680,14 +681,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <Link
-              href={`/brands/${product.brand.slug}`}
+              href={brandPagePath(product.brand.slug)}
               className="text-[15px] font-semibold uppercase tracking-wide text-accent-700 hover:underline"
             >
               {product.brand.name}
             </Link>
             {partnerBadge ? (
               <Link
-                href={`/brands/${partnerBadge.slug}`}
+                href={brandPagePath(partnerBadge.slug)}
                 className="inline-flex"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}

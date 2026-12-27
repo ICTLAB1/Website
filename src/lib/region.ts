@@ -95,6 +95,15 @@ const INDIA_ONLY_PREFIXES = [
 const INDIA_WORD = /(^|-)(india|indian|gst|gem|delhi|gurugram|gurgaon|noida|ncr|mumbai|bengaluru|bangalore|hyderabad|chennai|pune|kolkata|ahmedabad|inr)(-|$)/i;
 
 /**
+ * Posts whose address does not say India but whose title does (see `isIndiaPost`). A link has only the address
+ * to go on, so these are listed here; the blog route and the sitemap still decide by title.
+ */
+const INDIA_ONLY_POST_SLUGS = new Set<string>([
+  "how-government-departments-procure-genuine-software",
+  "microsoft-365-business-basic-vs-standard-vs-premium",
+]);
+
+/**
  * A post that exists only for India: its title or its address says India (or Indian), GST, GeM, or
  * how government departments buy.
  */
@@ -118,7 +127,10 @@ export function isIndiaOnlyPath(path: string): boolean {
   if (p === "/ae" || p.startsWith("/ae/")) return false;
   if (INDIA_ONLY_EXACT.has(p)) return true;
   if (INDIA_ONLY_PREFIXES.some((prefix) => p === prefix.replace(/\/$/, "") || p.startsWith(prefix))) return true;
-  if (p.startsWith("/blog/")) return INDIA_WORD.test(p.slice("/blog/".length));
+  if (p.startsWith("/blog/")) {
+    const slug = p.slice("/blog/".length);
+    return INDIA_WORD.test(slug) || INDIA_ONLY_POST_SLUGS.has(slug);
+  }
   // A top-level page whose address says India or GST.
   const top = p.slice(1);
   if (top && !top.includes("/") && INDIA_WORD.test(top)) return true;
@@ -147,4 +159,27 @@ const INDIA_TOOL_PREFIXES = [
 
 export function isIndiaToolPath(path: string): boolean {
   return INDIA_TOOL_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
+}
+
+/**
+ * Pages every UAE page may link to although they are not in the sitemap: the enquiry and requirement forms,
+ * search, the sign-in page and order tracking. The forms and search are left out of every sitemap on purpose; the last two are
+ * answered by the Indian site, where accounts and orders live.
+ */
+export const UAE_UTILITY_LINKS = ["/enquiry", "/search", "/login", "/track-order", "/requirement"] as const;
+
+/**
+ * Whether the UAE site may link to this address. An external link, a mail or phone link and an in-page anchor
+ * always may. An internal link may only if the page exists on the UAE site: nothing under /ae (the old UAE
+ * copy, which redirects), nothing that exists only for India, and none of the Indian site's tools except the
+ * few above. The sitemap is built from the same rules (see `isIndiaOnlyPath`), so a link that passes here
+ * is to a page the sitemap lists or to one of the utility pages.
+ */
+export function uaeLinkable(href: string): boolean {
+  if (!href.startsWith("/") || href.startsWith("//")) return true;
+  const path = ((href.split(/[?#]/)[0] ?? "").replace(/\/+$/, "")) || "/";
+  if (path === "/ae" || path.startsWith("/ae/")) return false;
+  if (isIndiaOnlyPath(path)) return false;
+  if (isIndiaToolPath(path)) return (UAE_UTILITY_LINKS as readonly string[]).includes(path);
+  return true;
 }

@@ -18,8 +18,10 @@ import {
   originForRegion,
   regionForHost,
 } from "@/lib/region";
+import { uaeLinkable } from "@/lib/region";
+import { brandHubPath, brandPagePath } from "@/lib/brand-hubs";
 import { leadSourceRecord } from "@/lib/lead-source-record";
-import { uaeBody, uaeKeywords, uaePricedText, uaeText } from "@/lib/uae-wording";
+import { uaeDeep, uaeBody, uaeKeywords, uaePricedText, uaeText } from "@/lib/uae-wording";
 
 describe("the site is chosen by the host", () => {
   it("serves the UAE site on techzoid.ae and the Indian site on everything else", () => {
@@ -195,5 +197,75 @@ describe("hreflang on the two home pages", () => {
     expect(pair?.["en-AE"]).toBe("https://techzoid.ae");
     expect(pair?.["en-AE"]).not.toContain("/ae");
     expect(pair?.["en-IN"]).toBe(pair?.["x-default"]);
+  });
+});
+
+describe("the UAE site only links to pages it has", () => {
+  it("drops links to India-only pages", () => {
+    for (const href of [
+      "/global",
+      "/price-list",
+      "/microsoft-365-business-plans-and-pricing",
+      "/microsoft-365-enterprise-plans-and-pricing",
+      "/adobe-plans-and-pricing",
+      "/autodesk-plans-and-pricing",
+      "/gem-software-supplier",
+      "/google-workspace-reseller-india",
+      "/microsoft-365-partner-india",
+      "/blog/best-cad-software-india",
+      "/blog/gst-input-credit-on-software-purchases",
+      "/blog/how-government-departments-procure-genuine-software",
+      "/blog/microsoft-365-business-basic-vs-standard-vs-premium",
+      "/ae",
+      "/ae/adobe",
+      "/crm",
+      "/account",
+      "/price-list?x=1",
+    ]) {
+      expect(uaeLinkable(href), href).toBe(false);
+    }
+  });
+
+  it("keeps links to pages that exist there", () => {
+    for (const href of [
+      "/",
+      "/about",
+      "/products/microsoft-365-business-premium",
+      "/blog/windows-server-2025-licensing-explained",
+      "/enquiry?market=ae",
+      "/login",
+      "/track-order",
+      "https://techzoidtechnologies.com",
+      "mailto:info@techzoid.ae",
+      "tel:+971589397239",
+      "#faq",
+    ]) {
+      expect(uaeLinkable(href), href).toBe(true);
+    }
+  });
+});
+
+describe("single-product brands link straight to the product", () => {
+  it("never links to the brand page that redirects", () => {
+    expect(brandPagePath("minitab")).toBe("/products/minitab");
+    expect(brandPagePath("wondershare")).toBe("/products/wondershare-filmora");
+    expect(brandPagePath("nitro")).toBe("/products/nitro-pdf-pro");
+    expect(brandHubPath("minitab")).toBe("/products/minitab");
+    expect(brandHubPath("wondershare")).toBe("/products/wondershare-filmora");
+    expect(brandHubPath("nitro")).toBe("/products/nitro-pdf-pro");
+    expect(brandHubPath("microsoft")).toBe("/microsoft");
+    expect(brandHubPath("sophos")).toBe("/brands/sophos");
+  });
+});
+
+describe("links inside page content on the UAE site", () => {
+  it("drops a card or list entry that links to a page the UAE site does not have", () => {
+    const cards = [
+      { label: "Zoho CRM", href: "/zoho-crm" },
+      { label: "GST input credit", href: "/blog/gst-input-credit-on-software-purchases" },
+      { label: "Price list", href: "/price-list" },
+      { label: "Contact us", href: "/contact" },
+    ];
+    expect(uaeDeep(cards).map((card) => card.href)).toEqual(["/zoho-crm", "/contact"]);
   });
 });

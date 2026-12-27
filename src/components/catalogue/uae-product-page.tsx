@@ -1,3 +1,4 @@
+import { brandPagePath } from "@/lib/brand-hubs";
 import Link from "next/link";
 
 import { ProductPhoto } from "@/components/catalogue/product-photo";
@@ -90,7 +91,7 @@ export function UaeProductPage({
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
         <div className="min-w-0">
           <Link
-            href={`/brands/${product.brand.slug}`}
+            href={brandPagePath(product.brand.slug)}
             className="text-[15px] font-semibold uppercase tracking-wide text-accent-700 hover:underline"
           >
             {product.brand.name}

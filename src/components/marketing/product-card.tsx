@@ -555,7 +555,7 @@ export async function ProductGrid({
           rating={ratings.get(product.id) ?? null}
           layout={layout}
           /* Only for a visitor reading in dollars or dirhams: rupee readers buy by quotation. */
-          overseasCheckout={overseasAvailable && !statesTaxSeparately(display)}
+          overseasCheckout={overseasAvailable && !statesTaxSeparately(display) && regionForRender() !== "AE"}
         />
       ))}
     </RevealGroup>

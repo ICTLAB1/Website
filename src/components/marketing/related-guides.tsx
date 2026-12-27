@@ -1,3 +1,5 @@
+import { uaeLinkable } from "@/lib/region";
+import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 
 import { prisma } from "@/lib/db";
@@ -220,7 +222,8 @@ export function hasRelatedGuides(path: string): boolean {
 export async function RelatedGuides({ path, slugs: given, heading = "Related guides", inline = false }: { path?: string; slugs?: string[]; heading?: string; inline?: boolean }) {
   const slugs = given ?? (path ? GUIDES[path] : undefined);
   if (!slugs) return null;
-  const posts = await load(slugs);
+  const uae = regionForRender() === "AE";
+  const posts = (await load(slugs)).filter((post) => !uae || uaeLinkable(`/blog/${post.slug}`));
   if (posts.length === 0) return null;
   const list = (
     <>

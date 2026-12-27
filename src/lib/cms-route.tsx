@@ -1,3 +1,5 @@
+import { regionForRender } from "@/lib/region-server";
+import { brandPagePath } from "@/lib/brand-hubs";
 import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
 import { CustomerSay } from "@/components/reviews/customer-say";
 import Link from "next/link";
@@ -144,7 +146,7 @@ export async function CmsPage({ slug }: { slug: string }) {
             ? {
                 src: partnerBadge.badge,
                 alt: `${partnerBadge.name} ${partnerBadge.label}`,
-                href: `/brands/${partnerBadge.slug}`,
+                href: brandPagePath(partnerBadge.slug),
               }
             : undefined
         }
@@ -178,7 +180,7 @@ export async function CmsPage({ slug }: { slug: string }) {
           <M365PlansLink />
         </section>
       ) : null}
-      {RESELLER_PAGE_FOR[slug] ? (
+      {RESELLER_PAGE_FOR[slug] && regionForRender() !== "AE" ? (
         <section className="container-page border-t border-line py-8">
           <p className="text-[16.5px] text-ink-600">
             Buying for an office anywhere in India?{" "}
@@ -190,7 +192,7 @@ export async function CmsPage({ slug }: { slug: string }) {
         </section>
       ) : null}
       <RelatedGuides path={`/${slug}`} />
-      {UAE_COUNTERPART[slug] ? (
+      {UAE_COUNTERPART[slug] && regionForRender() !== "AE" ? (
         <section className="container-page border-t border-line py-8">
           <p className="text-[16.5px] text-ink-600">
             Buying for a UAE office?{" "}

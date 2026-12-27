@@ -203,6 +203,14 @@ jobs:
               ;;
           esac
 
+      - name: The UAE site only links to pages it has
+        # Every internal link on every page of the UAE site (techzoid.ae, the
+        # same container reached with that Host header) must go to a page in its
+        # own sitemap, to the enquiry, search, sign-in or order-tracking page,
+        # or to a live page that is deliberately noindex. A link to an India-only
+        # page, which answers 404 there, fails the pull request.
+        run: BASE=http://localhost:3000 CONCURRENCY=4 node scripts/verify/uae-links.mjs
+
       # Caddy is hardened the same way in deploy/docker-compose.prod.yml, and
       # it is the container where that is least obviously safe: it runs as root
       # and binds 80 and 443, so it needs CAP_NET_BIND_SERVICE and nothing

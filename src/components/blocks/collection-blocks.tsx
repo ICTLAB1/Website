@@ -1,3 +1,4 @@
+import { isIndiaPost } from "@/lib/region";
 import { regionForRender } from "@/lib/region-server";
 import Image from "next/image";
 
@@ -576,7 +577,7 @@ export async function CollectionGridBlock({
         </Reveal>
       ) : (
         (() => {
-          const cards = (rows as PostRow[]).map((post) => {
+          const cards = (rows as PostRow[]).filter((post) => regionForRender() !== "AE" || !isIndiaPost(post)).map((post) => {
             const photo = postPhoto(post.category, post.slug);
             return (
               <Link

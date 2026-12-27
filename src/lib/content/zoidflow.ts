@@ -1,11 +1,9 @@
 /** Copy for the ZoidFlow CRM page (/crm). Prices and plan contents were supplied by the product owner. */
 
-export const ZOIDFLOW_TRIAL_URL = "https://app.zoidflow.com/?start=trial";
-export const ZOIDFLOW_APP_URL = "https://app.zoidflow.com";
 
 export const ZOIDFLOW_TITLE = "ZoidFlow CRM: GST-Ready Sales CRM & Billing | TechZoid";
 export const ZOIDFLOW_DESCRIPTION =
-  "ZoidFlow CRM for Indian businesses: sales automation, GST invoice and quotation software, WhatsApp, orders, renewals and reports. 14-day free trial.";
+  "ZoidFlow CRM for Indian businesses: sales automation, GST invoice and quotation software, WhatsApp, orders, renewals and reports.";
 
 export const ZOIDFLOW_FEATURES = [
   { title: "CRM and customers", body: "One record per company with contacts, GSTIN, addresses, notes and full history." },
@@ -75,14 +73,6 @@ export const ZOIDFLOW_FAQS = [
     question: "What is ZoidFlow?",
     answer:
       "ZoidFlow is an all-in-one business CRM from TechZoid Technologies, made in India. It brings customers, the sales pipeline, GST quotations and invoices, orders, renewals, payments and reports into one place, for any industry.",
-  },
-  {
-    question: "Is there a free trial of ZoidFlow?",
-    answer: "Yes. The 14-day free trial has all features enabled for up to 3 users. Start it at app.zoidflow.com.",
-  },
-  {
-    question: "Do I need a credit card to start the trial?",
-    answer: "No. The free trial needs no credit card.",
   },
   {
     question: "Can I use my own email and WhatsApp?",

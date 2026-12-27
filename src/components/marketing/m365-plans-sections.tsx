@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 
 import { ButtonLink } from "@/components/ui/button";
@@ -60,11 +61,16 @@ export function M365ComparisonTable({ rows, display }: { rows: Map<string, PlanR
         </table>
       </div>
       <p className="mt-3 max-w-3xl text-[15px] text-ink-600">
-        Prices are indicative and confirmed on a written quotation. Where we do not list a price the row says Get a quote.{" "}
-        <Link href="/microsoft-365-price-list" className="text-accent-700 underline underline-offset-2">
-          See the Microsoft 365 price list
-        </Link>{" "}
-        for every plan in one table.
+        Prices are indicative and confirmed on a written quotation. Where we do not list a price the row says Get a quote.
+        {regionForRender() === "AE" ? null : (
+          <>
+            {" "}
+            <Link href="/microsoft-365-price-list" className="text-accent-700 underline underline-offset-2">
+              See the Microsoft 365 price list
+            </Link>{" "}
+            for every plan in one table.
+          </>
+        )}
       </p>
     </section>
   );

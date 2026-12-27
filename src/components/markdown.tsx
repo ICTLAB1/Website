@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { regionForRender } from "@/lib/region-server";
+import { uaeLinkable } from "@/lib/region";
 import { uaeBody } from "@/lib/uae-wording";
 import { safeHref } from "@/lib/blocks/schemas";
 import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
@@ -48,6 +49,8 @@ export function renderInline(text: string): ReactNode[] {
       const label = link[1]!;
       const href = link[2]!;
       if (!safeHref.safeParse(href).success) return label;
+      // On the UAE site a link to a page that does not exist there is plain text.
+      if (regionForRender() === "AE" && !uaeLinkable(href)) return label;
 
       const external = /^https:\/\//.test(href);
       return external ? (
