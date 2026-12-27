@@ -11,6 +11,7 @@ import { ACCEPTED_DOCUMENTS, DOCUMENT_ACCEPT_ATTRIBUTE } from "@/lib/document-by
 import type { RequirementState } from "@/lib/rfq";
 import { AttributionFields } from "@/components/analytics/attribution-fields";
 import { useRequirementConversion } from "@/components/enquiry/use-requirement-conversion";
+import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -163,6 +164,7 @@ export function BoqUploadForm({
         <p className="mt-3 text-label text-ink-500">
           Your file is stored privately and is visible only to your organisation and to us.
         </p>
+        <FormPrivacyNotice purpose="review your bill of quantities and prepare your quotation" />
       </div>
     </form>
   );

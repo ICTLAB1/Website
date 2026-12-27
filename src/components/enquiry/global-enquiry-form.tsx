@@ -19,6 +19,7 @@ import {
   RESELLER_TYPE,
 } from "@/lib/global-lead";
 import type { RequirementState } from "@/lib/rfq";
+import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 
 /**
  * The quote form on the international landing page.
@@ -248,6 +249,7 @@ export function GlobalEnquiryForm() {
       <div className="border-t border-line pt-5">
         <SubmitButton />
         <p className="mt-3 text-label text-ink-500">Sending this places no order and commits you to nothing.</p>
+        <FormPrivacyNotice />
       </div>
     </form>
   );
