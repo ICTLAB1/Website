@@ -8,6 +8,7 @@ import { AttributionFields } from "@/components/analytics/attribution-fields";
 import { useRequirementConversion } from "@/components/enquiry/use-requirement-conversion";
 import { Field, FormError, FormStateProvider, Honeypot, Input } from "@/components/ui/form";
 import type { RequirementState } from "@/lib/rfq";
+import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 
 /**
  * A short "Get in touch" card for the right of a page opening: five fields and
@@ -88,6 +89,7 @@ export function GetInTouchCard({
       <div className="mt-4">
         <Submit />
       </div>
+      <FormPrivacyNotice purpose="get back to you about this request" className="mt-3 text-center" />
       {phone || email ? (
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[15px] text-shop-blue-700">
           {phone ? <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="font-medium hover:underline">{phone}</a> : null}

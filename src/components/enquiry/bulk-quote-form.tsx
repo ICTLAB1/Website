@@ -10,6 +10,7 @@ import { useRequirementConversion } from "@/components/enquiry/use-requirement-c
 import { Button } from "@/components/ui/button";
 import { Field, FormError, FormStateProvider, Honeypot, Input, Select, Textarea } from "@/components/ui/form";
 import type { RequirementState } from "@/lib/rfq";
+import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 
 /**
  * The bulk quote form: a product, how many seats, for how long, and who to reply to.
@@ -159,6 +160,7 @@ export function BulkQuoteForm({
         <p className="mt-3 text-label text-ink-500">
           Our licensing team replies within one working day. Sending this places no order and commits you to nothing.
         </p>
+        <FormPrivacyNotice />
       </div>
     </form>
   );

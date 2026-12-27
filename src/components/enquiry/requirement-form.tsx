@@ -11,6 +11,7 @@ import type { RequirementState } from "@/lib/rfq";
 import { AttributionFields } from "@/components/analytics/attribution-fields";
 import { useRequirementConversion } from "@/components/enquiry/use-requirement-conversion";
 import { QuoteThanks } from "@/components/enquiry/quote-thanks";
+import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 
 /**
  * "Tell us what you need."
@@ -302,6 +303,7 @@ export function RequirementForm({
         <p className="mt-3 text-label text-ink-500">
           Sending this places no order and commits you to nothing.
         </p>
+        <FormPrivacyNotice />
       </div>
     </form>
   );

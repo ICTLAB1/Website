@@ -11,6 +11,7 @@ import { AttributionFields } from "@/components/analytics/attribution-fields";
 import { useRequirementConversion } from "@/components/enquiry/use-requirement-conversion";
 import { matchProductOption, QUOTE_PRODUCT_EVENT } from "@/lib/quote-preselect";
 import { QuoteThanks } from "@/components/enquiry/quote-thanks";
+import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 
 /**
  * The seven-field enquiry form that opens a landing page.
@@ -172,6 +173,7 @@ export function LandingEnquiryForm({
         <p className="mt-3 text-label text-ink-500">
           Sending this places no order and commits you to nothing.
         </p>
+        <FormPrivacyNotice />
       </div>
     </form>
   );

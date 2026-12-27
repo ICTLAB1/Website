@@ -25,6 +25,7 @@ import { formatMoney, gstAmountMinor } from "@/lib/money";
 import { showInclusive, showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import { postJson } from "@/lib/csrf-client";
 import { cn } from "@/lib/utils";
+import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 
 /**
  * The B2B enquiry basket and quote request.
@@ -447,13 +448,7 @@ export function EnquiryBasket({
               <Button type="submit" size="lg" disabled={submitting}>
                 {submitting ? "Submitting…" : "Request Enterprise Quote"}
               </Button>
-              <p className="text-[13.5px] leading-relaxed text-ink-500">
-                We use these details only to prepare and send your quotation. See our{" "}
-                <Link href="/privacy" className="text-accent-700 underline">
-                  privacy policy
-                </Link>
-                .
-              </p>
+              <FormPrivacyNotice purpose="prepare and send your quotation" className="" />
             </div>
             </form>
           </FormStateProvider>

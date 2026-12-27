@@ -1,7 +1,6 @@
 "use client";
 
 import { REPLY_WITHIN_LABEL } from "@/lib/reply-time";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -24,6 +23,7 @@ import {
   Textarea,
 } from "@/components/ui/form";
 import { postJson } from "@/lib/csrf-client";
+import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 
 const TOPICS = [
   { value: "SALES", label: "Sales enquiry" },
@@ -162,13 +162,7 @@ export function ContactForm({ defaultTopic = "GENERAL" }: { defaultTopic?: strin
         <Button type="submit" size="lg" disabled={pending}>
           {pending ? "Sending…" : "Send message"}
         </Button>
-        <p className="text-label leading-relaxed text-ink-500">
-          We use these details only to respond to your message. See our{" "}
-          <Link href="/privacy" className="text-accent-700 underline">
-            privacy policy
-          </Link>
-          .
-        </p>
+        <FormPrivacyNotice purpose="respond to your message" className="" />
       </div>
       </form>
     </FormStateProvider>
