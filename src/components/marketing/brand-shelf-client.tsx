@@ -113,7 +113,7 @@ export function BrandShelfClient({
       <div className="mt-6 min-w-0 lg:mt-0">
       <p className="text-[16px] text-ink-600" aria-live="polite">
         Showing {visible.length} of {products.length} products.{" "}
-        {uae ? "Every product is quoted on request. Quotations exclude 5% UAE VAT." : null}
+        {uae ? "Prices exclude 5% UAE VAT." : null}
         {uae ? null : <>Prices are per user unless stated, indicative{products.every((product) => product.taxSeparate !== false) ? " and exclude GST" : ", and converted from our rupee price list"}.</>}
       </p>
 
@@ -152,7 +152,7 @@ export function BrandShelfClient({
                             <span className="text-[1.5rem] font-bold text-graphite-900">{product.price}</span>
                             <span className="ml-1.5 text-[15px] text-ink-600">{product.term}</span>
                             <span className="block text-[13.5px] text-ink-500">
-                              {product.taxSeparate ? `excl. GST${product.gstIncl ? ` · ${product.gstIncl} incl.` : ""}` : "converted from rupees"}
+                              {product.taxSeparate ? `excl. GST${product.gstIncl ? ` · ${product.gstIncl} incl.` : ""}` : uae ? "excl. 5% UAE VAT" : "converted from rupees"}
                             </span>
                           </p>
                         ) : (

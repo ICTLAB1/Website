@@ -10,6 +10,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
 import { productImageAlt } from "@/lib/catalogue/image-alt";
 import { brandHubPath } from "@/lib/brand-hubs";
+import { effectivePriceMinor } from "@/lib/money";
+import { showPrice, type PriceDisplay } from "@/lib/price-display";
 import { UAE_CONTACT } from "@/lib/region";
 import { uaeText } from "@/lib/uae-wording";
 
@@ -22,22 +24,43 @@ type UaeProduct = {
   brand: { name: string; slug: string; logoUrl: string | null };
   category: { name: string };
   specs: Array<{ id: string; label: string; value: string }>;
+  variants: Array<{
+    id: string;
+    name: string;
+    termMonths: number | null;
+    seats: number;
+    listPriceMinor: number;
+    salePriceMinor: number | null;
+    gstRatePercent: number;
+  }>;
 };
 
+const UAE_QUOTE_CONFIRM = "A written quotation confirms the final price.";
+
 /**
- * A product on the UAE site: what it is, a clear way to ask for a price, and nothing that only applies in
- * India. There is no price anywhere on it, in the markup or in the structured data; every product is
- * quoted in AED on request, and the quotation excludes the 5% UAE VAT.
+ * A product on the UAE site: what it is, its price in dirhams (the same figure the Indian site shows when it is
+ * read in AED), a clear way to ask for a quotation, and nothing that only applies in India. There is no
+ * structured-data price: the page carries no Offer. With no AED rate set it falls back to quote-only.
  */
 export function UaeProductPage({
   product,
   related,
   hardware,
+  display,
 }: {
   product: UaeProduct;
   related: Parameters<typeof ProductGrid>[0]["products"];
   hardware: boolean;
+  /** Present when the AED rate is set: the prices are shown in dirhams, as on the Indian site's AED view. */
+  display?: PriceDisplay;
 }) {
+  const priced = display
+    ? product.variants
+        .map((variant) => ({ variant, minor: effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) }))
+        .filter((row) => row.minor > 0)
+    : [];
+  const from = priced.length > 0 ? Math.min(...priced.map((row) => row.minor)) : null;
+  const fromGst = priced.find((row) => row.minor === from)?.variant.gstRatePercent ?? 0;
   const description = uaeText(product.shortDescription);
   return (
     <div className="container-page pb-16">
@@ -92,10 +115,32 @@ export function UaeProductPage({
         <aside className="min-w-0 lg:sticky lg:top-32 lg:self-start">
           <div className="rounded-(--radius-lg) border border-line bg-white p-6 shadow-sm">
             <p className="text-[13px] font-semibold uppercase tracking-wide text-ink-600">Price</p>
-            <p className="mt-1 text-2xl font-semibold text-graphite-900">Request a quote</p>
-            <p className="mt-2 text-meta text-ink-600">
-              Prices exclude {UAE_CONTACT.vatPercent}% UAE VAT.
-            </p>
+            {from != null && display ? (
+              <>
+                <p className="mt-1 text-2xl font-semibold text-graphite-900">
+                  {priced.length > 1 ? "From " : ""}
+                  {showPrice(from, fromGst, display)}
+                </p>
+                <p className="mt-2 text-meta text-ink-600">
+                  Prices exclude {UAE_CONTACT.vatPercent}% UAE VAT. {UAE_QUOTE_CONFIRM}
+                </p>
+                {priced.length > 1 ? (
+                  <ul className="mt-4 divide-y divide-line border-y border-line text-[15px]">
+                    {priced.map(({ variant, minor }) => (
+                      <li key={variant.id} className="flex items-baseline justify-between gap-4 py-2">
+                        <span className="min-w-0 text-ink-700">{variant.name}</span>
+                        <span className="shrink-0 font-semibold text-graphite-900">{showPrice(minor, variant.gstRatePercent, display)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            ) : (
+              <>
+                <p className="mt-1 text-2xl font-semibold text-graphite-900">Request a quote</p>
+                <p className="mt-2 text-meta text-ink-600">Prices exclude {UAE_CONTACT.vatPercent}% UAE VAT.</p>
+              </>
+            )}
             <div className="mt-5 flex flex-wrap gap-3">
               <ButtonLink href="#quote">Request a quote</ButtonLink>
               <ButtonLink

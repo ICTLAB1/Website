@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getRegion } from "@/lib/region-server";
+import { getSiteConfig } from "@/lib/site-config";
 
 /**
  * The UAE site shows no price. Every product there is quoted in AED on request.
@@ -33,9 +34,19 @@ export function stripPrices<T>(value: T): T {
   return value;
 }
 
+/**
+ * Whether the UAE site shows prices: it does, in dirhams at the exchange rate set for the Indian site's own
+ * AED view, as soon as that rate is set. With no rate there is no honest dirham figure, and the UAE site falls
+ * back to quote-only rather than show rupees.
+ */
+export async function uaeShowsPrices(): Promise<boolean> {
+  return Boolean((await getSiteConfig()).rates.AED);
+}
+
 /** The result of a catalogue query, for this request's site. */
 export async function pricesForRegion<T>(data: T): Promise<T> {
-  return (await getRegion()) === "AE" ? stripPrices(data) : data;
+  if ((await getRegion()) !== "AE") return data;
+  return (await uaeShowsPrices()) ? data : stripPrices(data);
 }
 
 /** A query function, wrapped so that its result is price-free on the UAE site. */

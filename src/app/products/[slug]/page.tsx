@@ -85,6 +85,7 @@ import { getDisplayCurrency } from "@/lib/display-currency";
 import { regionalMetadata } from "@/lib/regional-metadata";
 import { UaeProductPage } from "@/components/catalogue/uae-product-page";
 import { isUae } from "@/lib/region-server";
+import { uaeShowsPrices } from "@/lib/queries/region-prices";
 import { UAE_CONTACT } from "@/lib/region";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -220,8 +221,11 @@ export async function generateMetadata(...args: Parameters<typeof generateMetada
   const product = await getProductBySlug(slug);
   if (!product) return await regionalMetadata(india);
   const uae = await regionalMetadata(india);
-  const title = `${product.name} – Request a Quote | TechZoid`;
-  const description = `Request a written quotation for ${product.name} from ${product.brand.name}. Prices exclude ${UAE_CONTACT.vatPercent}% UAE VAT.`;
+  const priced = await uaeShowsPrices();
+  const title = priced ? `${product.name} – Price and Quote | TechZoid` : `${product.name} – Request a Quote | TechZoid`;
+  const description = priced
+    ? `See the price of ${product.name} from ${product.brand.name} and request a written quotation. Prices exclude ${UAE_CONTACT.vatPercent}% UAE VAT.`
+    : `Request a written quotation for ${product.name} from ${product.brand.name}. Prices exclude ${UAE_CONTACT.vatPercent}% UAE VAT.`;
   return {
     ...uae,
     title: { absolute: title },
@@ -269,7 +273,15 @@ export default async function ProductDetailPage({ params }: PageProps) {
   );
   // The UAE site shows no price anywhere: a quote-only page of its own, with no India copy on it.
   if (await isUae()) {
-    return <UaeProductPage product={product} related={related} hardware={isHardware(product)} />;
+    const { currency, rates } = await getDisplayCurrency();
+    return (
+      <UaeProductPage
+        product={product}
+        related={related}
+        hardware={isHardware(product)}
+        display={currency === "AED" ? { currency, rates } : undefined}
+      />
+    );
   }
   const config = await getSiteConfig();
   // The publisher's programme badge, only while the brand record may state it.

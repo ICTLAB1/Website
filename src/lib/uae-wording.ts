@@ -83,3 +83,53 @@ export function uaeBody(body: string): string {
     .filter((block) => block.trim().length > 0)
     .join("\n\n");
 }
+
+const PRICES_SHOWN_SENTENCE =
+  "Prices are shown in dirhams and exclude 5% UAE VAT, and a written quotation confirms the final price.";
+const STALE_PRICING = /quote-only|rather than publish|than show a figure|do not publish prices|rupee prices on our main site/i;
+
+/**
+ * The authored UAE pages were written while the UAE site published no prices. Now that it shows them, this
+ * replaces every sentence that says otherwise with one that is true, and swaps the two questions about the
+ * missing prices for a plain answer. Used on the UAE host only, and only while prices are shown.
+ */
+export function uaePricedText(text: string): string {
+  const sentences = text.match(/[^.]+\.(?:\s+|$)/g);
+  if (!sentences || !STALE_PRICING.test(text)) return text;
+  let said = false;
+  return sentences
+    .map((raw) => {
+      const sentence = raw.trim();
+      if (!STALE_PRICING.test(sentence) && !/^The programme, currency and tax treatment depend/i.test(sentence)) return sentence;
+      if (said) return "";
+      said = true;
+      return PRICES_SHOWN_SENTENCE;
+    })
+    .filter(Boolean)
+    .join(" ")
+    .replace(/^No\.\s+(?=Prices are shown)/, "Yes. ");
+}
+
+type PricedCopy = {
+  intro: string[];
+  sections: Array<{ heading: string; paragraphs?: string[]; bullets?: string[] }>;
+  faqs: Array<{ question: string; answer: string }>;
+  [key: string]: unknown;
+};
+
+export function uaePricedCopy<T extends PricedCopy>(copy: T): T {
+  return {
+    ...copy,
+    intro: copy.intro.map(uaePricedText),
+    sections: copy.sections.map((section) => ({
+      ...section,
+      paragraphs: section.paragraphs?.map(uaePricedText),
+      bullets: section.bullets?.map(uaePricedText),
+    })),
+    faqs: copy.faqs.map((faq) =>
+      /are prices shown|no price|why is there no/i.test(faq.question)
+        ? { question: "Are prices shown for the UAE?", answer: `Yes. ${PRICES_SHOWN_SENTENCE}` }
+        : { ...faq, answer: uaePricedText(faq.answer) },
+    ),
+  };
+}

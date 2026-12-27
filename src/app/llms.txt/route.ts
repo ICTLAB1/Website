@@ -26,7 +26,7 @@ export async function GET() {
     const uae = [
       `# ${config.tradingName}`,
       "",
-      "> Enterprise software licensing, IT hardware, cloud and IT solutions for UAE and GCC businesses. Prices are quoted on request, excluding 5% UAE VAT.",
+      "> Enterprise software licensing, IT hardware, cloud and IT solutions for UAE and GCC businesses. Prices are in dirhams, excluding 5% UAE VAT.",
       "",
       "## Pages",
       ...[
@@ -94,7 +94,7 @@ export async function GET() {
         { title: "Microsoft 365 Business Basic price", path: "/products/microsoft-365-business-basic" },
         { title: "Microsoft 365 Business Standard price", path: "/products/microsoft-365-business-standard" },
         { title: "Microsoft 365 Business Premium price", path: "/products/microsoft-365-business-premium" },
-        { title: "Microsoft 365 Personal and Family", path: "/products/microsoft-365-personal", note: "Home plans, quoted on request." },
+        { title: "Microsoft 365 Personal and Family", path: "/products/microsoft-365-personal", note: "Home plans." },
         { title: "Office LTSC Professional Plus 2024 price", path: "/products/microsoft-office-ltsc-professional-plus-2024", note: "One-time Office for volume customers." },
         { title: "Adobe Creative Cloud for Teams price", path: "/products/adobe-creative-cloud-all-apps-teams" },
         { title: "Adobe Acrobat Pro for Teams price", path: "/products/adobe-acrobat-pro-teams" },

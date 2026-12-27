@@ -40,7 +40,7 @@ export const PRICE_DISCLAIMER_SHORT_BODY = "List prices excluding GST; your fina
 export const PRICE_DISCLAIMER_SHORT_CTA = "Get a written quote.";
 
 export const UAE_PRICE_DISCLAIMER =
-  "Every product is quoted on request. Quotations exclude 5% UAE VAT, and the final price depends on licences and term.";
+  "Prices exclude 5% UAE VAT. The final price depends on licences and term, and a written quotation confirms it.";
 
 export function PriceDisclaimer({
   className,

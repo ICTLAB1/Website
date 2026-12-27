@@ -19,7 +19,7 @@ import {
   regionForHost,
 } from "@/lib/region";
 import { leadSourceRecord } from "@/lib/lead-source-record";
-import { uaeBody, uaeKeywords, uaeText } from "@/lib/uae-wording";
+import { uaeBody, uaeKeywords, uaePricedText, uaeText } from "@/lib/uae-wording";
 
 describe("the site is chosen by the host", () => {
   it("serves the UAE site on techzoid.ae and the Indian site on everything else", () => {
@@ -171,5 +171,20 @@ describe("the UAE copies that are not indexed", () => {
     for (const path of ["/autodesk", "/adobe", "/autocad", "/adobe-creative-cloud-teams"]) {
       expect(hreflangFor(path), path).toBeUndefined();
     }
+  });
+});
+
+describe("UAE pages written before prices were shown", () => {
+  it("replaces every sentence that says there is no price", () => {
+    const out = uaePricedText(
+      "This section is for buyers in the UAE. UAE pricing is quote-only: we do not publish prices here, because it depends on who is buying and where.",
+    );
+    expect(out).not.toMatch(/quote-only|do not publish/);
+    expect(out).toContain("Prices are shown in dirhams");
+    expect(out).toContain("This section is for buyers in the UAE.");
+  });
+
+  it("leaves text that says nothing about missing prices alone", () => {
+    expect(uaePricedText("We serve GCC customers from the UAE.")).toBe("We serve GCC customers from the UAE.");
   });
 });
