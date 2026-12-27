@@ -1,0 +1,66 @@
+name: Caddy UAE certificate
+
+# One-off. Reads Caddy's log and live config for techzoid.ae, restarts ONLY the
+# caddy container so it retries the certificate, and checks the result. It
+# touches neither the app nor the database. Uses the same deploy credentials as
+# deploy.yml, and the same `production` environment gate.
+on:
+  workflow_dispatch:
+    inputs:
+      restart:
+        description: Restart the caddy container (otherwise read-only)
+        type: boolean
+        default: true
+
+jobs:
+  caddy:
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      DEPLOY_HOST_KEY: ${{ secrets.DEPLOY_HOST_KEY }}
+      RESTART: ${{ inputs.restart && '1' || '0' }}
+    steps:
+      - name: Configure SSH
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -z "$DEPLOY_HOST_KEY" ]; then echo "::error::DEPLOY_HOST_KEY is not set" >&2; exit 1; fi
+          printf '%s\n' "$DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Inspect, restart caddy, verify
+        run: |
+          set -uo pipefail
+          ssh -T -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" "restart=$RESTART; "'
+            C="sudo docker compose --project-directory /home/azureuser/app/deploy -f /home/azureuser/app/deploy/docker-compose.prod.yml"
+            echo "=== 1. Caddy log lines about techzoid.ae (last 48h, errors first) ==="
+            $C logs --no-log-prefix --since 48h caddy </dev/null 2>&1 | grep -i "techzoid\.ae" | grep -iE "error|fail|obtain|challenge|acme|rate|retry" | tail -30 || true
+            echo "=== 2. techzoid.ae in the running Caddy config (match count) ==="
+            $C exec -T caddy wget -qO- http://localhost:2019/config/ </dev/null 2>&1 | grep -o "techzoid\.ae" | sort | uniq -c || echo "no match"
+            echo "=== Caddyfile on disk matches the one Caddy runs? ==="
+            echo "disk: $(sudo sha256sum /home/azureuser/app/deploy/Caddyfile | cut -d" " -f1)"
+            echo "live: $($C exec -T caddy sha256sum /etc/caddy/Caddyfile </dev/null 2>/dev/null | cut -d" " -f1)"
+            if [ "$restart" = "1" ]; then
+              echo "=== 3. Restarting the caddy container only ==="
+              $C restart caddy </dev/null
+              sleep 30
+            fi
+            echo "=== Caddy log since restart, techzoid.ae ==="
+            $C logs --no-log-prefix --since 3m caddy </dev/null 2>&1 | grep -i "techzoid\.ae" | tail -20 || true
+          '
+          echo "=== 4. Verify from the runner ==="
+          for u in https://techzoid.ae/ https://www.techzoid.ae/ https://techzoidtechnologies.com/; do
+            echo "--- $u"
+            curl -sS -o /dev/null -D - --max-time 20 "$u" 2>&1 | tr -d '\r' | grep -iE "^HTTP|^location|curl:" | head -4
+          done
+          echo "--- certificate"
+          echo | openssl s_client -connect techzoid.ae:443 -servername techzoid.ae 2>/dev/null | openssl x509 -noout -subject -issuer -dates 2>&1 | head -4
