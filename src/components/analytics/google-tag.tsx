@@ -7,6 +7,7 @@ import {
   analyticsEnabled,
   CONSENT_DEFAULTS,
   CONSENT_DEFAULTS_BY_REGION,
+  CONSENT_DENIED_ALL,
   CONSENT_KEY,
   DENIED,
   GA_MEASUREMENT_IDS,
@@ -103,7 +104,10 @@ export async function GoogleTag() {
      * which is the order a person checking this would expect.
      */
     `gtag('consent', 'default', ${JSON.stringify(CONSENT_DEFAULTS_BY_REGION)});`,
-    `gtag('consent', 'default', ${JSON.stringify(CONSENT_DEFAULTS)});`,
+    // techzoid.ae asks first for every visitor, wherever they are: the default is denial with no region named.
+    ...(regionForHost(list.get("host")) === "AE"
+      ? [`gtag('consent', 'default', ${JSON.stringify({ ...CONSENT_DEFAULTS, ...CONSENT_DENIED_ALL })});`]
+      : [`gtag('consent', 'default', ${JSON.stringify(CONSENT_DEFAULTS)});`]),
     "gtag('set', 'ads_data_redaction', true);",
     "gtag('set', 'url_passthrough', true);",
     /*
