@@ -133,3 +133,39 @@ export function uaePricedCopy<T extends PricedCopy>(copy: T): T {
     ),
   };
 }
+
+const STRUCTURAL_KEY = /^(href|url|src|slug|id|type|kind|variant|icon|anchor|image|imageUrl|alt|target|rel|className|tone|align|layout|brand|brandSlug|category|categorySlug|sku|name_key|key)$/i;
+const IDENTIFIER_LIKE = /^[a-z0-9_:./#?&=%{}-]+$/i;
+
+/**
+ * Every piece of text inside a block of authored page content, cleaned for the UAE site: India-only
+ * sentences dropped, place names swapped (see `uaeText`). Structural values (links, ids, types, image
+ * paths) are never touched. A list entry whose question or text is gone altogether is removed, so no
+ * empty question or bullet is left behind.
+ */
+export function uaeDeep<T>(value: T, key = ""): T {
+  if (typeof value === "string") {
+    if (STRUCTURAL_KEY.test(key) || IDENTIFIER_LIKE.test(value) || value.length < 4) return value;
+    return uaeText(value, { closer: false }) as unknown as T;
+  }
+  if (Array.isArray(value)) {
+    const kept = value
+      .map((entry) => ({ entry, out: uaeDeep(entry, key) }))
+      .filter(({ entry, out }) => {
+        if (typeof entry === "string") return typeof out !== "string" || out.trim().length > 0;
+        if (entry && typeof entry === "object") {
+          const before = entry as Record<string, unknown>;
+          const after = out as Record<string, unknown>;
+          return !["question", "answer", "text", "title", "heading", "label"].some(
+            (field) => typeof before[field] === "string" && (before[field] as string).length > 3 && typeof after[field] === "string" && (after[field] as string).trim() === "",
+          );
+        }
+        return true;
+      });
+    return kept.map(({ out }) => out) as unknown as T;
+  }
+  if (value && typeof value === "object" && !(value instanceof Date) && Object.getPrototypeOf(value) === Object.prototype) {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, uaeDeep(v, k)])) as T;
+  }
+  return value;
+}

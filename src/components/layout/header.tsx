@@ -48,7 +48,7 @@ export async function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white">
       {/* Utility bar: pages on the left, what we are in the middle, how to reach sales on the right. */}
-      <div className="hidden bg-shop-blue-700 text-white lg:block">
+      <div className={`hidden text-white lg:block ${uaeSite ? "bg-[#0a1a33]" : "bg-shop-blue-700"}`}>
         <div className="container-page flex h-9 items-center gap-6 text-label">
           <nav aria-label="Utility">
             <ul className="flex items-center gap-5">
@@ -62,8 +62,8 @@ export async function Header() {
             </ul>
           </nav>
           <p className="mx-auto hidden items-center gap-2 font-medium text-white xl:flex">
-            <span aria-hidden="true" className="text-shop-amber-500">★</span>
-            Microsoft, Adobe, Autodesk &amp; Google Workspace licensing partner
+            <span aria-hidden="true" className="text-shop-amber-500">{uaeSite ? "●" : "★"}</span>
+            {uaeSite ? "Ajman Free Zone, UAE" : "Microsoft, Adobe, Autodesk & Google Workspace licensing partner"}
           </p>
           <HeaderContactLinks phone={config.phone.sales} display={config.phone.sales} host={siteHost} />
           {!isProductPath(pathname) && (config.phone.sales || config.email.sales) ? (
@@ -157,7 +157,7 @@ export async function Header() {
                 Tailwind orders utilities by stylesheet position. */}
             <div className="hidden md:block">
               <ButtonLink href="/enquiry" size="sm">
-                Get Enterprise Quote
+                {uaeSite ? "Request a Quote" : "Get Enterprise Quote"}
               </ButtonLink>
             </div>
 

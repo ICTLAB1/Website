@@ -17,7 +17,7 @@ import { formatDate } from "@/lib/utils";
  * Ajman office details are read from the site settings, so they are the same ones
  * the footer prints and cannot drift from them.
  */
-export async function UaePage({ copy: authored, showOffice = false }: { copy: UaePageCopy; showOffice?: boolean }) {
+export async function UaePage({ copy: authored, showOffice = false, embedded = false }: { copy: UaePageCopy; showOffice?: boolean; embedded?: boolean }) {
   // On techzoid.ae, which shows dirham prices, the sentences that say there are none are replaced.
   const copy = (await isUae()) && (await uaeShowsPrices()) ? uaePricedCopy(authored) : authored;
   const config = await getSiteConfig();
@@ -25,16 +25,23 @@ export async function UaePage({ copy: authored, showOffice = false }: { copy: Ua
   const url = absoluteUrl(copy.path);
 
   return (
-    <div className="container-page pb-16">
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          ...(copy.path === "/ae" ? [] : [{ label: "UAE", href: "/ae" }]),
-          { label: copy.breadcrumb },
-        ]}
-      />
+    <div className={embedded ? "container-page pb-16 pt-6" : "container-page pb-16"}>
+      {embedded ? null : (
+        <Breadcrumb
+          items={[
+            { label: "Home", href: "/" },
+            ...(copy.path === "/ae" ? [] : [{ label: "UAE", href: "/ae" }]),
+            { label: copy.breadcrumb },
+          ]}
+        />
+      )}
       <header className="max-w-3xl">
-        <h1 className="text-3xl leading-tight sm:text-[2.4rem]">{copy.h1}</h1>
+        {/* Embedded under the new home page's own heading, so this one steps down to H2. */}
+        {embedded ? (
+          <h2 className="text-3xl leading-tight sm:text-[2.4rem]">{copy.h1}</h2>
+        ) : (
+          <h1 className="text-3xl leading-tight sm:text-[2.4rem]">{copy.h1}</h1>
+        )}
         <p className="mt-3 text-meta text-ink-500">
           Last updated <time dateTime={UAE_UPDATED}>{formatDate(new Date(UAE_UPDATED))}</time>
         </p>

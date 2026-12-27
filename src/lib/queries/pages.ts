@@ -1,6 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { z } from "zod";
+import { isUae } from "@/lib/region-server";
+import { uaeDeep } from "@/lib/uae-wording";
 import { prisma } from "@/lib/db";
 import { cached } from "@/lib/queries/cached";
 import { tags } from "@/lib/cache";
@@ -74,7 +76,12 @@ const loadPage = cached(
 export const getPage = cache(async (slug: string): Promise<CmsPage | null> => {
   const row = await loadPage(slug);
   if (!row) return null;
+  const page = buildPage(row);
+  // The pages were written for the Indian site. On the UAE site the India-only sentences are dropped.
+  return (await isUae()) ? { ...page, blocks: uaeDeep(page.blocks) } : page;
+});
 
+function buildPage(row: NonNullable<Awaited<ReturnType<typeof loadPage>>>): CmsPage {
   return {
     slug: row.slug,
     title: row.title,
@@ -89,7 +96,7 @@ export const getPage = cache(async (slug: string): Promise<CmsPage | null> => {
       .map((section) => parseBlock({ id: section.id, type: section.type, data: section.data }))
       .filter((block): block is ParsedBlock => block !== null),
   };
-});
+}
 
 /** Slugs of every published page, for `generateStaticParams` and the sitemap. */
 export const getPublishedPageSlugs = cache(
