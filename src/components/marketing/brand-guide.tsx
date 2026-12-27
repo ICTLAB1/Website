@@ -1,4 +1,5 @@
 import { regionForRender } from "@/lib/region-server";
+import { uaeLinkable } from "@/lib/region";
 import Link from "next/link";
 
 import { ButtonLink } from "@/components/ui/button";
@@ -29,6 +30,7 @@ export function BrandGuideSections({
   hasCatalogue: boolean;
   brandSlug: string;
 }) {
+  const keepReading = regionForRender() === "AE" ? guide.related.filter((link) => uaeLinkable(link.href)) : guide.related;
   return (
     <div className="max-w-3xl pb-4">
       <h2 className="mt-12 text-[1.6rem] font-bold text-graphite-900">About {guide.displayName} for Indian businesses</h2>
@@ -77,11 +79,11 @@ export function BrandGuideSections({
         <li>One written quotation and one purchase order across brands</li>
       </ul>
 
-      {guide.related.length > 0 ? (
+      {keepReading.length > 0 ? (
         <>
           <h2 className={H2}>Keep reading</h2>
           <ul className="prose-content mt-4 text-[17.5px]">
-            {guide.related.map((link) => (
+            {keepReading.map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>{link.label}</Link>
               </li>

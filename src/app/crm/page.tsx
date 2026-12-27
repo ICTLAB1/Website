@@ -6,14 +6,12 @@ import Link from "next/link";
 import { ZoidflowPricing } from "@/components/marketing/zoidflow-pricing";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import {
-  ZOIDFLOW_APP_URL,
   ZOIDFLOW_COLUMNS,
   ZOIDFLOW_DESCRIPTION,
   ZOIDFLOW_FAQS,
   ZOIDFLOW_FEATURES,
   ZOIDFLOW_PLANS,
   ZOIDFLOW_TITLE,
-  ZOIDFLOW_TRIAL_URL,
   ZOIDFLOW_WHY,
 } from "@/lib/content/zoidflow";
 import { absoluteUrl, buildMetadata, JsonLd, organizationSchema } from "@/lib/seo";
@@ -286,7 +284,7 @@ export default async function CrmPage() {
         name: "14-day free trial",
         price: "0",
         priceCurrency: "INR",
-        url: ZOIDFLOW_TRIAL_URL,
+        url: absoluteUrl("/crm"),
         description: "All features enabled, up to 3 users, no credit card.",
       },
       ...ZOIDFLOW_PLANS.map((plan) => ({
@@ -294,7 +292,7 @@ export default async function CrmPage() {
         name: `ZoidFlow ${plan.name}`,
         priceCurrency: "INR",
         price: String(plan.yearly),
-        url: ZOIDFLOW_TRIAL_URL,
+        url: absoluteUrl("/crm"),
         priceSpecification: {
           "@type": "UnitPriceSpecification",
           price: String(plan.yearly),
@@ -344,7 +342,7 @@ export default async function CrmPage() {
                 CRM software for India with sales automation, GST quotations and invoices, WhatsApp, orders, renewals, payments and reports, so your team runs on one platform.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href={ZOIDFLOW_TRIAL_URL} className={BTN_PRIMARY}>Start 14-Day Free Trial</a>
+                <Link href="/enquiry" className={BTN_PRIMARY}>Start 14-Day Free Trial</Link>
                 <Link href="/enquiry" className={BTN_GHOST}>Book a Demo</Link>
               </div>
               <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
@@ -496,9 +494,9 @@ export default async function CrmPage() {
             <p className="mt-2 text-white/80">Everything unlocked, up to 3 users, no credit card.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href={ZOIDFLOW_TRIAL_URL} className={BTN_PRIMARY}>Start Free Trial</a>
+            <Link href="/enquiry" className={BTN_PRIMARY}>Start Free Trial</Link>
             <Link href="/enquiry" className={BTN_GHOST}>Book a Demo</Link>
-            <a href={ZOIDFLOW_APP_URL} className={BTN_GHOST}>Sign in</a>
+            <Link href="/enquiry" className={BTN_GHOST}>Sign in</Link>
           </div>
         </div>
       </section>

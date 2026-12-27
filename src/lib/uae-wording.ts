@@ -1,3 +1,4 @@
+import { uaeLinkable } from "@/lib/region";
 /**
  * India wording to UAE wording, for the text a search engine shows (titles, descriptions, keywords) and
  * for the headings of pages that are the same on both sites.
@@ -161,6 +162,8 @@ export function uaeDeep<T>(value: T, key = ""): T {
         if (entry && typeof entry === "object") {
           const before = entry as Record<string, unknown>;
           const after = out as Record<string, unknown>;
+          // A card, button or list entry that links to a page the UAE site does not have is dropped.
+          if (typeof before.href === "string" && !uaeLinkable(before.href)) return false;
           return !["question", "answer", "text", "title", "heading", "label"].some(
             (field) => typeof before[field] === "string" && (before[field] as string).length > 3 && typeof after[field] === "string" && (after[field] as string).trim() === "",
           );

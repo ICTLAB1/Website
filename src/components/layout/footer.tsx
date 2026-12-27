@@ -1,4 +1,4 @@
-import { UAE_APEX } from "@/lib/region";
+import { INDIA_ORIGIN, UAE_APEX } from "@/lib/region";
 import { isUae } from "@/lib/region-server";
 import { MobileContactBar } from "@/components/contact/product-contact";
 import { headers } from "next/headers";
@@ -16,7 +16,8 @@ import { isInternationalPath } from "@/lib/international-path";
 
 export async function Footer() {
   const config = await getSiteConfig();
-  const siteHost = (await isUae()) ? UAE_APEX : undefined;
+  const uaeSite = await isUae();
+  const siteHost = uaeSite ? UAE_APEX : undefined;
   const social = socialLinks(config.profileUrls);
   const navigation = await getNavigation();
   // /clients exists only while a customer logo is published; until then its link is left out.
@@ -236,17 +237,31 @@ export async function Footer() {
             </p>
             <p className="mt-2 flex items-center gap-1 text-white/80">
               <span>Region:</span>
-              <Link href="/" hrefLang="en-IN" lang="en-IN" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
-                India
-              </Link>
-              <span aria-hidden="true">|</span>
-              <Link href="/ae" hrefLang="en-AE" lang="en-AE" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
-                UAE
-              </Link>
-              <span aria-hidden="true">|</span>
-              <Link href="/global" hrefLang="en" lang="en" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
-                Global
-              </Link>
+              {uaeSite ? (
+                <>
+                  <a href={INDIA_ORIGIN} hrefLang="en-IN" lang="en-IN" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
+                    India
+                  </a>
+                  <span aria-hidden="true">|</span>
+                  <Link href="/" hrefLang="en-AE" lang="en-AE" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
+                    UAE
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link href="/" hrefLang="en-IN" lang="en-IN" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
+                    India
+                  </Link>
+                  <span aria-hidden="true">|</span>
+                  <Link href="/ae" hrefLang="en-AE" lang="en-AE" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
+                    UAE
+                  </Link>
+                  <span aria-hidden="true">|</span>
+                  <Link href="/global" hrefLang="en" lang="en" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
+                    Global
+                  </Link>
+                </>
+              )}
             </p>
           </div>
           {/*

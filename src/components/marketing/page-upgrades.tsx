@@ -1,3 +1,4 @@
+import { uaeLinkable } from "@/lib/region";
 import { regionForRender } from "@/lib/region-server";
 import { statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import Link from "next/link";
@@ -35,29 +36,46 @@ export function PriceSourceNote({ className, display }: { className?: string; di
 
 /** "Compare with": the matching guides, then two or three sibling products. Renders nothing for a page with no entry. */
 export function CompareWith({ path, className }: { path: string; className?: string }) {
-  const entry = COMPARE_WITH[path];
-  if (!entry) return null;
+  const found = COMPARE_WITH[path];
+  if (!found) return null;
+  const uae = regionForRender() === "AE";
+  const entry = uae
+    ? {
+        ...found,
+        guides: found.guides.filter((link) => uaeLinkable(link.href)),
+        products: found.products.filter((link) => uaeLinkable(link.href)),
+      }
+    : found;
+  if (entry.guides.length === 0 && entry.products.length === 0) return null;
   return (
     <section aria-labelledby="compare-with" className={className ?? "mt-12 max-w-3xl"}>
       <h2 id="compare-with" className="text-[1.6rem] font-bold text-graphite-900">
         Compare with
       </h2>
-      <h3 className="mt-4 text-[1.05rem] font-semibold text-graphite-900">Guides</h3>
-      <ul className="prose-content mt-2 text-[17.5px]">
-        {entry.guides.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href}>{link.label}</Link>: {link.note}
-          </li>
-        ))}
-      </ul>
-      <h3 className="mt-4 text-[1.05rem] font-semibold text-graphite-900">Similar products</h3>
-      <ul className="prose-content mt-2 text-[17.5px]">
-        {entry.products.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href}>{link.label}</Link>: {link.note}
-          </li>
-        ))}
-      </ul>
+      {entry.guides.length > 0 ? (
+        <>
+          <h3 className="mt-4 text-[1.05rem] font-semibold text-graphite-900">Guides</h3>
+          <ul className="prose-content mt-2 text-[17.5px]">
+            {entry.guides.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>: {link.note}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      {entry.products.length > 0 ? (
+        <>
+          <h3 className="mt-4 text-[1.05rem] font-semibold text-graphite-900">Similar products</h3>
+          <ul className="prose-content mt-2 text-[17.5px]">
+            {entry.products.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>: {link.note}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </section>
   );
 }

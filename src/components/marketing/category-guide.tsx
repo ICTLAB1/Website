@@ -1,3 +1,5 @@
+import { regionForRender } from "@/lib/region-server";
+import { uaeLinkable } from "@/lib/region";
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { headlinePriceMinor } from "@/lib/catalogue/headline-price";
 import { showPrice, statesTaxSeparately } from "@/lib/price-display";
@@ -256,14 +258,16 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
         <section className="mt-14 max-w-3xl">
           <h2 className="text-[1.3rem] font-bold text-graphite-900">Keep reading</h2>
           <ul className="prose-content mt-3 text-[17.5px]">
-            {guide.related.map((link) => (
+            {guide.related.filter((link) => regionForRender() !== "AE" || uaeLinkable(link.href)).map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>{link.label}</Link>
               </li>
             ))}
-            <li>
-              <Link href="/price-list">Full price list</Link>
-            </li>
+            {regionForRender() === "AE" ? null : (
+              <li>
+                <Link href="/price-list">Full price list</Link>
+              </li>
+            )}
           </ul>
         </section>
       ) : null}

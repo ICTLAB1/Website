@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -23,6 +24,8 @@ export function isM365Guide(slug: string): boolean {
 }
 
 export function M365PlansLink({ className }: { className?: string }) {
+  // The plans page is the Indian site's rupee comparison; the UAE site does not have it.
+  if (regionForRender() === "AE") return null;
   return (
     <p className={cn("text-[16.5px] leading-relaxed text-ink-700", className)}>
       Choosing between plans?{" "}

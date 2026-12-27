@@ -1,7 +1,5 @@
 /** Copy for the ZoidFlow CRM page (/crm). Prices and plan contents were supplied by the product owner. */
 
-export const ZOIDFLOW_TRIAL_URL = "https://app.zoidflow.com/?start=trial";
-export const ZOIDFLOW_APP_URL = "https://app.zoidflow.com";
 
 export const ZOIDFLOW_TITLE = "ZoidFlow CRM: GST-Ready Sales CRM & Billing | TechZoid";
 export const ZOIDFLOW_DESCRIPTION =
@@ -78,7 +76,7 @@ export const ZOIDFLOW_FAQS = [
   },
   {
     question: "Is there a free trial of ZoidFlow?",
-    answer: "Yes. The 14-day free trial has all features enabled for up to 3 users. Start it at app.zoidflow.com.",
+    answer: "Yes. The 14-day free trial has all features enabled for up to 3 users. Ask for it on our enquiry form.",
   },
   {
     question: "Do I need a credit card to start the trial?",

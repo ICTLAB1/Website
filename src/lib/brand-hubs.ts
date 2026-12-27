@@ -10,7 +10,7 @@ const HUBS: Record<string, string> = {
 };
 
 export function brandHubPath(brandSlug: string): string {
-  return HUBS[brandSlug] ?? `/brands/${brandSlug}`;
+  return HUBS[brandSlug] ?? SINGLE_PRODUCT_BRAND_PAGES[brandSlug] ?? `/brands/${brandSlug}`;
 }
 
 /**

@@ -74,15 +74,22 @@ export default async function ClientsPage() {
       <section className="mt-14 max-w-3xl">
         <h2 className="text-[1.5rem] font-bold text-graphite-900">Buying for your organisation</h2>
         <p className="mt-3 text-[17.5px] leading-relaxed text-ink-600">
-          We quote Microsoft, Adobe, Autodesk and Zoho licences and business hardware on one purchase order. See the{" "}
-          <Link className="text-accent-700 underline underline-offset-2" href="/price-list">
-            price list
-          </Link>
-          , how we{" "}
-          <Link className="text-accent-700 underline underline-offset-2" href="/blog/how-government-departments-procure-genuine-software">
-            support government procurement
-          </Link>
-          , or ask for a written quotation.
+          We quote Microsoft, Adobe, Autodesk and Zoho licences and business hardware on one purchase order.
+          {regionForRender() === "AE" ? (
+            " Ask for a written quotation."
+          ) : (
+            <>
+              {" "}See the{" "}
+              <Link className="text-accent-700 underline underline-offset-2" href="/price-list">
+                price list
+              </Link>
+              , how we{" "}
+              <Link className="text-accent-700 underline underline-offset-2" href="/blog/how-government-departments-procure-genuine-software">
+                support government procurement
+              </Link>
+              , or ask for a written quotation.
+            </>
+          )}
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <ButtonLink href="/enquiry">Get a quotation</ButtonLink>
