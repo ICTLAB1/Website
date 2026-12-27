@@ -9,7 +9,6 @@ import { PHOTOS, photoForPath, type SitePhoto } from "@/lib/page-photos";
 import { getHomeData } from "@/lib/queries/home";
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
 import { SearchBox } from "@/components/layout/search-box";
-import { PhotoBackdrop } from "@/components/marketing/page-photo";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 import { brandPagePath } from "@/lib/brand-hubs";
@@ -270,6 +269,10 @@ export async function HomePage({
   const liveBrands = new Set(await getLiveBrandSlugs());
   const team = PHOTOS.team;
   const { hero } = copy;
+  // The publishers named in the headline, in that order, for the logo row under the buttons.
+  const heroBrands = ["microsoft", "adobe", "autodesk", "google-workspace"]
+    .map((slug) => data.brands.find((brand) => brand.slug === slug))
+    .filter((brand): brand is (typeof data.brands)[number] => Boolean(brand?.logoUrl));
 
   const values = [
     data.productCount.toLocaleString("en-IN"),
@@ -284,76 +287,126 @@ export async function HomePage({
 
   return (
     <>
-      {/* Opening: the photograph sits behind the text */}
-      <section className="relative isolate overflow-hidden bg-career-navy-dark text-white">
-        <PhotoBackdrop photo={team} />
-        <div className="container-page relative py-12 lg:py-16">
-          <div className="max-w-3xl">
-            <h1 className="text-[2rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-[2.75rem]">
-              Microsoft, Adobe, Autodesk &amp; Google Workspace Licensing Partner in India
-            </h1>
-            <p className="mt-3 text-[1.25rem] font-semibold leading-snug text-white sm:text-[1.5rem]">
-              Find &amp; buy the right software for your business
-            </p>
-            <p className="mt-2 max-w-2xl text-[1rem] leading-relaxed text-white/90">
-              Search, compare and buy genuine licences. {hero.subheadline}
-            </p>
-          </div>
+      {/* Opening: a light page, the words on the left and the photograph melting into it from the right */}
+      <section className="relative isolate overflow-hidden bg-white">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-44 bg-gradient-to-r from-[#e3eeff] via-white to-[#ffeadb]"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-16 -left-24 -z-10 hidden h-52 w-[34rem] rotate-[-8deg] rounded-[50%] bg-gradient-to-r from-[#2f7bf5]/70 to-transparent lg:block"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 -right-24 -z-10 hidden h-52 w-[30rem] rotate-[-8deg] rounded-[50%] bg-gradient-to-l from-career-orange/80 to-transparent lg:block"
+        />
 
-          <div className="mt-6 max-w-3xl">
-            <SearchBox
-              size="lg"
-              label="Search products and solutions"
-              placeholder="Search products, keywords, e.g. Adobe"
-            />
-            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-white/90">
-              <span>Popular:</span>
-              {(hero.searchTerms.length > 0 ? hero.searchTerms : ["Microsoft 365", "AutoCAD", "Adobe Creative Cloud", "Windows Server"]).map((term) => (
-                <Link
-                  key={term}
-                  href={`/search?q=${encodeURIComponent(term)}`}
-                  rel="nofollow"
-                  className="rounded-full border border-white/30 px-3 py-0.5 text-white hover:bg-white/10"
-                >
-                  {term}
-                </Link>
-              ))}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href={hero.primaryCta.href}
-                className="inline-flex min-h-11 items-center gap-2 rounded-(--radius-md) bg-shop-green-600 px-5 font-semibold text-white hover:bg-shop-green-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                {hero.primaryCta.label} {arrow}
-              </Link>
-              {hero.secondaryCta ? (
-                <Link
-                  href={hero.secondaryCta.href}
-                  className="inline-flex min-h-11 items-center rounded-(--radius-md) border border-white/70 px-5 font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  {hero.secondaryCta.label}
-                </Link>
+        <div className="container-page pb-6 pt-8 lg:pb-10 lg:pt-12">
+          <div className="grid items-center lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+            <div className="relative z-10 lg:pr-6">
+              {hero.eyebrow ? (
+                <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-accent-700">
+                  {hero.eyebrow}
+                </p>
               ) : null}
+              <h1 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-tight text-graphite-900 sm:text-[2.4rem] lg:text-[2.5rem]">
+                Microsoft, Adobe, Autodesk &amp; Google Workspace{" "}
+                <span className="text-accent-700">Licensing Partner in India</span>
+              </h1>
+              <p className="mt-4 text-[1.25rem] font-semibold leading-snug text-graphite-900 sm:text-[1.4rem]">
+                Find &amp; buy the right software for your business
+              </p>
+              <p className="mt-2 max-w-xl text-[1rem] leading-relaxed text-ink-600">
+                Search, compare and buy genuine licences. {hero.subheadline}
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                  <Link
+                    href={hero.primaryCta.href}
+                    className="inline-flex min-h-12 items-center gap-2 rounded-(--radius-md) bg-accent-700 px-6 font-semibold text-white shadow-md hover:bg-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite-900"
+                  >
+                    {hero.primaryCta.label} {arrow}
+                  </Link>
+                  {hero.secondaryCta ? (
+                    <Link
+                      href={hero.secondaryCta.href}
+                      className="inline-flex min-h-12 items-center rounded-(--radius-md) border border-graphite-900 bg-white px-6 font-semibold text-graphite-900 hover:bg-graphite-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite-900"
+                    >
+                      {hero.secondaryCta.label}
+                    </Link>
+                  ) : null}
+                </div>
+
+              <div className="mt-6 max-w-xl">
+                <SearchBox
+                  size="lg"
+                  label="Search products and solutions"
+                  placeholder="Search products, keywords, e.g. Adobe"
+                />
+                <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-600">
+                  <span>Popular:</span>
+                  {(hero.searchTerms.length > 0 ? hero.searchTerms : ["Microsoft 365", "AutoCAD", "Adobe Creative Cloud", "Windows Server"]).map((term) => (
+                    <Link
+                      key={term}
+                      href={`/search?q=${encodeURIComponent(term)}`}
+                      rel="nofollow"
+                      className="rounded-full border border-line bg-white px-3 py-0.5 text-graphite-900 hover:border-graphite-900"
+                    >
+                      {term}
+                    </Link>
+                  ))}
+                </p>
+              </div>
+
+              {heroBrands.length > 0 ? (
+                <ul aria-label="Publishers we supply" className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  {heroBrands.map((brand, index) => (
+                    <li
+                      key={brand.slug}
+                      className={cn("flex items-center", index > 0 && "border-l border-line pl-6")}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={brand.logoUrl ?? ""}
+                        alt={brand.name}
+                        width={120}
+                        height={32}
+                        className="h-7 w-auto max-w-[8rem] object-contain sm:h-8"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+
+            <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-(--radius-lg) lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[55%] lg:rounded-none lg:[mask-image:linear-gradient(to_right,transparent,black_38%)]">
+              <Image
+                src={team.src}
+                alt={team.alt}
+                fill
+                priority
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 56vw, 100vw"
+                className="object-cover object-[60%_30%]"
+              />
             </div>
           </div>
 
-          <ul className="mt-10 grid grid-cols-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+          <ul className="relative z-10 mt-8 grid grid-cols-2 gap-y-5 rounded-(--radius-lg) border border-line bg-white/95 px-2 py-5 shadow-xl backdrop-blur sm:grid-cols-3 lg:mt-10 lg:grid-cols-5 lg:py-6">
             {HERO_POINTS.map(([label, href, path], index) => (
               <li
                 key={label}
-                className={cn(
-                  "px-3",
-                  index > 0 && "lg:border-l lg:border-white/25",
-                )}
+                className={cn("px-3", index > 0 && "lg:border-l lg:border-line")}
               >
                 <Link
                   href={href}
-                  className="flex flex-col items-center gap-2 text-center text-meta font-medium text-white hover:text-[#ffb27a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="flex flex-col items-center gap-2 text-center text-meta font-semibold text-graphite-900 hover:text-accent-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-graphite-900"
                 >
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 24 24"
-                    className="h-8 w-8"
+                    className="h-9 w-9 text-career-navy"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.4"
@@ -367,7 +420,6 @@ export async function HomePage({
               </li>
             ))}
           </ul>
-
         </div>
       </section>
 
