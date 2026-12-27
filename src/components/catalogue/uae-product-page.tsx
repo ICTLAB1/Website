@@ -35,6 +35,19 @@ type UaeProduct = {
   }>;
 };
 
+/** Spec rows written for the Indian site: the invoice row is restated for the UAE, others are cleaned. */
+function uaeSpecs(specs: UaeProduct["specs"]): UaeProduct["specs"] {
+  return specs
+    .map((spec) =>
+      /GST|rupee/i.test(spec.value)
+        ? /invoice|tax|price/i.test(spec.label)
+          ? { ...spec, value: `VAT invoice, prices excluding ${UAE_CONTACT.vatPercent}% UAE VAT` }
+          : { ...spec, value: uaeText(spec.value, { closer: false }) }
+        : spec,
+    )
+    .filter((spec) => spec.value.trim() !== "");
+}
+
 const UAE_QUOTE_CONFIRM = "A written quotation confirms the final price.";
 
 /**
@@ -106,7 +119,7 @@ export function UaeProductPage({
             <section className="mt-10">
               <h2 className="text-section">Specifications</h2>
               <div className="mt-4">
-                <SpecTable specs={product.specs} />
+                <SpecTable specs={uaeSpecs(product.specs)} />
               </div>
             </section>
           ) : null}

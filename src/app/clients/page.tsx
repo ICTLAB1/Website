@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -44,7 +45,7 @@ export default async function ClientsPage() {
         <h1 className="text-3xl leading-tight sm:text-[2.4rem]">Customers we work with</h1>
         <p className="mt-4 text-[18.5px] leading-relaxed text-ink-600">
           These are organisations that buy software licences and IT hardware from TechZoid. Logos are shown with the
-          customer&apos;s permission. Orders are raised against a purchase order and invoiced with GST.
+          customer&apos;s permission. Orders are raised against a purchase order and invoiced with {regionForRender() === "AE" ? "UAE VAT" : "GST"}.
         </p>
       </header>
 

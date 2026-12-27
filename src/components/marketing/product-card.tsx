@@ -1,3 +1,4 @@
+import { uaeText } from "@/lib/uae-wording";
 import { regionForRender } from "@/lib/region-server";
 import { BUY_BUTTON_LABEL, buyHref } from "@/lib/checkout";
 import { headlineVariant } from "@/lib/catalogue/headline-price";
@@ -307,7 +308,7 @@ export function ProductCard({
         ) : null}
 
         <p className="clamp-2 mt-2 text-meta leading-relaxed text-ink-600">
-          {product.shortDescription}
+          {regionForRender() === "AE" ? uaeText(product.shortDescription, { closer: false }) : product.shortDescription}
         </p>
 
         {hardware ? (

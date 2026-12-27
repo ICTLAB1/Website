@@ -3,6 +3,7 @@ import { cache } from "react";
 import { prisma } from "@/lib/db";
 import { cached } from "@/lib/queries/cached";
 import { tags } from "@/lib/cache";
+import { uaeDeep } from "@/lib/uae-wording";
 import { isIndiaPost } from "@/lib/region";
 import { isUae } from "@/lib/region-server";
 
@@ -263,7 +264,13 @@ async function relatedPostsAll(slug: string, category: string, limit: number) {
   return [...sameTopic, ...filler];
 }
 
-export const getFaqsByTopic = cache(
+/** FAQs on the UAE site: the ones about GST, rupees or Indian registrations are left out, the rest cleaned. */
+async function faqsForRegion<T extends { question: string; answer: string }>(rows: T[]): Promise<T[]> {
+  if (!(await isUae())) return rows;
+  return uaeDeep(rows).filter((row) => row.question.trim() !== "" && row.answer.trim() !== "");
+}
+
+const faqsByTopicRaw = cache(
   cached(
     async (topic: string) => {
       return prisma.faq.findMany({
@@ -277,13 +284,15 @@ export const getFaqsByTopic = cache(
   ),
 );
 
+export const getFaqsByTopic = async (topic: string) => faqsForRegion(await faqsByTopicRaw(topic));
+
 /**
  * FAQs attached to a brand.
  *
  * The landing route previously hand-rolled this Prisma call, which meant it was
  * the one FAQ read with no caching and no shared definition.
  */
-export const getFaqsByBrandSlug = cache(
+const faqsByBrandRaw = cache(
   cached(
     async (brandSlug: string) => {
       return prisma.faq.findMany({
@@ -296,3 +305,5 @@ export const getFaqsByBrandSlug = cache(
     [tags.faqs, tags.brands],
   ),
 );
+
+export const getFaqsByBrandSlug = async (brandSlug: string) => faqsForRegion(await faqsByBrandRaw(brandSlug));

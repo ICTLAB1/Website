@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
 import Link from "next/link";
 
@@ -13,6 +14,14 @@ export function PriceSourceNote({ className, display }: { className?: string; di
       <p className={className ?? "mt-3 text-meta text-ink-500"}>
         Indicative prices, converted from our rupee price list (last reviewed {priceListReviewedLabel()}) at the rate we publish. A written
         quotation fixes the final price. Orders are placed and invoiced in Indian rupees.
+      </p>
+    );
+  }
+  if (regionForRender() === "AE") {
+    return (
+      <p className={className ?? "mt-3 text-meta text-ink-500"}>
+        Prices are per user (or per device where stated) and exclude 5% UAE VAT. Source: TechZoid price list, last reviewed {priceListReviewedLabel()}. A written
+        quotation fixes the final price.
       </p>
     );
   }
@@ -72,12 +81,14 @@ export async function WhyBuyTechZoid({ path, title, className }: { path: string;
         {lines.map((line) => (
           <li key={line}>{line}</li>
         ))}
-        <li>
-          GeM-registered seller (see our <Link href="/gem-software-supplier">GeM supplier page</Link>)
-        </li>
+        {regionForRender() === "AE" ? null : (
+          <li>
+            GeM-registered seller (see our <Link href="/gem-software-supplier">GeM supplier page</Link>)
+          </li>
+        )}
         {certifications.length > 0 ? <li>{certifications.join(", ")} certified</li> : null}
-        <li>A GST invoice on every order, with the input credit claimable</li>
-        <li>India-based support from our New Delhi office</li>
+        <li>{regionForRender() === "AE" ? "A UAE VAT invoice on every order" : "A GST invoice on every order, with the input credit claimable"}</li>
+        <li>{regionForRender() === "AE" ? "Support from our Ajman Free Zone office" : "India-based support from our New Delhi office"}</li>
         <li>Orders raised against your purchase order, on a written quotation</li>
       </ul>
     </section>
