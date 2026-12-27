@@ -335,7 +335,6 @@ export default async function CrmPage() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/enquiry" className={BTN_PRIMARY}>Talk to sales</Link>
-                <Link href="/enquiry" className={BTN_GHOST}>Book a Demo</Link>
               </div>
               <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
                 {["All features enabled", "Up to 3 users", "No credit card"].map((t) => (
@@ -487,7 +486,6 @@ export default async function CrmPage() {
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/enquiry" className={BTN_PRIMARY}>Request a demo</Link>
-            <Link href="/enquiry" className={BTN_GHOST}>Book a Demo</Link>
             <Link href="/enquiry" className={BTN_GHOST}>Talk to sales</Link>
           </div>
         </div>

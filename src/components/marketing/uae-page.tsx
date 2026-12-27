@@ -26,6 +26,18 @@ export async function UaePage({ copy: authored, showOffice = false, embedded = f
   const office = config.secondaryEntity;
   const url = absoluteUrl(copy.path);
   // On the UAE site the list leaves out a link to a page that is not there and one about India prices.
+  // On the UAE site the buyers-in-India sentence and the one about rupee prices are left out.
+  const intro =
+    regionForRender() === "AE"
+      ? copy.intro
+          .map((paragraph) =>
+            (paragraph.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) ?? [paragraph])
+              .filter((sentence) => !/Buyers in India|rupee/i.test(sentence))
+              .join("")
+              .trim(),
+          )
+          .filter(Boolean)
+      : copy.intro;
   const keepReading =
     regionForRender() === "AE" ? copy.links.filter((link) => uaeLinkable(link.href) && !/india/i.test(link.label)) : copy.links;
 
@@ -50,14 +62,16 @@ export async function UaePage({ copy: authored, showOffice = false, embedded = f
         <p className="mt-3 text-meta text-ink-500">
           Last updated <time dateTime={UAE_UPDATED}>{formatDate(new Date(UAE_UPDATED))}</time>
         </p>
-        {copy.intro.map((paragraph) => (
+        {intro.map((paragraph) => (
           <Markdown authoredForUae key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-5 text-[18.5px]" />
         ))}
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href="/enquiry?market=ae" rel="nofollow">Request a quotation</ButtonLink>
-          <ButtonLink href={copy.indiaPath} variant="outline">
-            India site
-          </ButtonLink>
+          {regionForRender() === "AE" ? null : (
+            <ButtonLink href={copy.indiaPath} variant="outline">
+              India site
+            </ButtonLink>
+          )}
         </div>
       </header>
 

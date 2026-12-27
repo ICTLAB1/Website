@@ -2,7 +2,7 @@ import "server-only";
 import type { Metadata } from "next";
 
 import { appUrl } from "@/lib/env";
-import { hreflangFor, uaePathFor } from "@/lib/hreflang";
+import { UAE_NOINDEX_TWINS, hreflangFor, uaePathFor } from "@/lib/hreflang";
 import { getRegion } from "@/lib/region-server";
 import { UAE_ORIGIN } from "@/lib/region";
 import { uaeKeywords, uaeText } from "@/lib/uae-wording";
@@ -61,6 +61,16 @@ export async function regionalMetadata(meta: Metadata): Promise<Metadata> {
       ...((meta.alternates?.languages || authoredForUae) && pair ? { languages: pair } : {}),
     };
     if (!pair) delete (out.alternates as { languages?: unknown }).languages;
+  }
+
+  // On the Indian site these are thin twins of /adobe, /autodesk and the like and stay out of the index. On the
+  // UAE site they are the real landing pages, listed in its sitemap, so they are indexed.
+  if (path && UAE_NOINDEX_TWINS.has(path) && path !== "/adobe-creative-cloud-teams") {
+    out.robots = {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    };
   }
 
   out.title = words(out.title) as Metadata["title"];

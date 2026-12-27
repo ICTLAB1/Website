@@ -216,6 +216,7 @@ describe("the UAE site only links to pages it has", () => {
       "/blog/gst-input-credit-on-software-purchases",
       "/blog/how-government-departments-procure-genuine-software",
       "/blog/microsoft-365-business-basic-vs-standard-vs-premium",
+      "/blog/what-a-microsoft-csp-reseller-does-and-how-to-choose-one",
       "/ae",
       "/ae/adobe",
       "/crm",
