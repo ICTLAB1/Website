@@ -402,6 +402,14 @@ export const CONSENT_DEFAULTS = {
   wait_for_update: 500,
 } as const;
 
+/** The four, denied, with no region: what the UAE site starts from for every visitor. */
+export const CONSENT_DENIED_ALL = {
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  analytics_storage: "denied",
+} as const;
+
 /** The same four, denied, for the regions that must be asked first. */
 export const CONSENT_DEFAULTS_BY_REGION = {
   ad_storage: "denied",

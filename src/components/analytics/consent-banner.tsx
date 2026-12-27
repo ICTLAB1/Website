@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
+import { useIsUaeSite } from "@/components/enquiry/uae-site";
 import { CONSENT_KEY, DENIED, GRANTED, type ConsentChoice } from "@/lib/analytics";
 
 /**
@@ -97,6 +98,7 @@ const subscribe = (onChange: () => void) => {
 const never = () => () => {};
 
 export function ConsentBanner({ mode = "banner" }: Props) {
+  const uae = useIsUaeSite();
   const [answered, setAnswered] = useState<ConsentChoice | null>(null);
   const stored = useSyncExternalStore(
     subscribe,
@@ -172,7 +174,7 @@ export function ConsentBanner({ mode = "banner" }: Props) {
                  * know which half — Consent Mode resolves the region inside the
                  * tag, not here.
                  */
-                "You have not answered on this browser. In India, the EEA, the UK and Switzerland that means analytics is switched off; elsewhere it is on until you turn it off here."}{" "}
+                uae ? "You have not answered on this browser, so analytics and advertising measurement are switched off." : "You have not answered on this browser. In India, the EEA, the UK and Switzerland that means analytics is switched off; elsewhere it is on until you turn it off here."}{" "}
           Nothing about the site changes either way, and you can change this as often as you like.
         </p>
         <div className="mt-3">{buttons}</div>
