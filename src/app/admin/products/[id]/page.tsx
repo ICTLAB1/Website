@@ -124,7 +124,15 @@ export default async function AdminProductDetailPage({ params }: PageProps) {
       </section>
 
       <section>
-        <h2 className="mb-5 text-[1.15rem]">Licence options and pricing</h2>
+        <h2 className="mb-2 text-[1.15rem]">Licence options and pricing</h2>
+        <p className="mb-5 max-w-3xl text-[13px] leading-relaxed text-ink-600">
+          To change a price, use <strong>Edit prices</strong> on a row (the quick price panel), or open <strong>Edit</strong> under the
+          table for every field of that option. Prices of many products at once are in{" "}
+          <Link href="/admin/prices" className="text-accent-700 hover:underline">
+            Catalogue &rsaquo; Prices
+          </Link>
+          .
+        </p>
 
         {product.variants.length === 0 ? (
           <p className="mb-6 rounded-(--radius-lg) border border-dashed border-line-strong bg-white px-5 py-6 text-[13px] text-ink-500">
@@ -144,6 +152,9 @@ export default async function AdminProductDetailPage({ params }: PageProps) {
                   <Th>List</Th>
                   <Th>Sale</Th>
                   <Th>GST</Th>
+                  <Th>
+                    <span className="sr-only">Actions</span>
+                  </Th>
                 </tr>
               </thead>
               <tbody>
@@ -168,6 +179,15 @@ export default async function AdminProductDetailPage({ params }: PageProps) {
                       {variant.salePriceMinor ? formatMoney(variant.salePriceMinor) : "—"}
                     </Td>
                     <Td className="tabular-nums">{variant.gstRatePercent}%</Td>
+                    <Td className="whitespace-nowrap">
+                      <Link
+                        href={`/admin/prices?q=${encodeURIComponent(variant.sku)}`}
+                        className="text-[13px] font-medium text-accent-700 hover:underline"
+                        aria-label={`Edit prices for ${variant.sku}`}
+                      >
+                        Edit prices
+                      </Link>
+                    </Td>
                   </Tr>
                 ))}
               </tbody>
@@ -177,7 +197,12 @@ export default async function AdminProductDetailPage({ params }: PageProps) {
 
         <div className="grid gap-6 lg:grid-cols-2">
           {product.variants.map((variant) => (
-            <details key={variant.id} className="rounded-(--radius-lg) border border-line bg-white p-5">
+            <details
+              key={variant.id}
+              id={`option-${variant.id}`}
+              open={product.variants.length === 1}
+              className="rounded-(--radius-lg) border border-line bg-white p-5"
+            >
               <summary className="cursor-pointer text-[14px] font-medium text-graphite-900">
                 Edit {variant.sku}
               </summary>
