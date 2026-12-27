@@ -10,6 +10,8 @@ import { canInCompany } from "@/lib/auth/capabilities";
 import { clientIp } from "@/lib/auth/request";
 import { hit, LIMITS } from "@/lib/auth/rate-limit";
 import { recordAudit } from "@/lib/audit";
+import { crmSite } from "@/lib/region-server";
+import { UAE_ENQUIRY_COUNTRIES } from "@/lib/region";
 import { createRequirement } from "@/lib/requirement-service";
 import { globalLeadSchema, globalLines, hasCountryCode, readGlobalLead, type GlobalLead } from "@/lib/global-lead";
 import {
@@ -225,6 +227,20 @@ export async function submitRequirement(
     };
   }
 
+  /*
+   * The UAE site asks which country the enquiry is from, and requires it. The country rides on the enquiry's
+   * own country column (the Indian site's default is India), so sales sees it without opening anything.
+   */
+  const uaeSite = await crmSite();
+  const uaeCountry = String(formData.get("uaeCountry") ?? "").trim();
+  if (uaeSite && !global && !(UAE_ENQUIRY_COUNTRIES as readonly string[]).includes(uaeCountry)) {
+    return {
+      status: "error",
+      message: "Please correct the highlighted fields.",
+      fieldErrors: { uaeCountry: ["Choose your country."] },
+    };
+  }
+
   const lines = global
     ? globalLines(global)
     : Array.from({ length: REQUIREMENT_LINE_SLOTS }, (_, index) => readLine(formData, index)).filter(
@@ -265,7 +281,7 @@ export async function submitRequirement(
     };
   }
 
-  const result = await createRequirement(requirement.data, global ? { ...contact.data, country: global.country } : contact.data, {
+  const result = await createRequirement(requirement.data, global ? { ...contact.data, country: global.country } : uaeSite ? { ...contact.data, country: uaeCountry } : contact.data, {
     // Never from the form: the organisation comes from the session or not at all.
     userId: user?.id ?? null,
     companyId: user?.companyId ?? null,

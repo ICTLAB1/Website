@@ -1,0 +1,150 @@
+/**
+ * Which site this request is for, decided by the host and nothing else.
+ *
+ * One codebase serves two sites. techzoidtechnologies.com is the Indian site and is the default for
+ * every host that is not the UAE one, so a new host, a preview URL or localhost can never accidentally
+ * become the UAE site. techzoid.ae is the UAE site.
+ *
+ * No server-only imports here: the request proxy and client code use it too.
+ */
+export type Region = "IN" | "AE";
+
+export const INDIA_ORIGIN = "https://techzoidtechnologies.com";
+
+/** The UAE site's canonical origin. Always https, always the bare domain (www redirects to it). */
+export const UAE_ORIGIN = "https://techzoid.ae";
+
+/** The two hostnames that belong to the UAE site. */
+export const UAE_APEX = "techzoid.ae";
+export const UAE_WWW = "www.techzoid.ae";
+
+/** The host with any port removed, lower-case. */
+export function bareHost(host: string | null | undefined): string {
+  return (host ?? "").trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
+}
+
+export function regionForHost(host: string | null | undefined): Region {
+  const h = bareHost(host);
+  return h === UAE_APEX || h === UAE_WWW ? "AE" : "IN";
+}
+
+/** The origin a page's canonical URL, sitemap and hreflang use for this region. */
+export function originForRegion(region: Region, indiaOrigin: string): string {
+  return region === "AE" ? UAE_ORIGIN : indiaOrigin;
+}
+
+/**
+ * Contact details printed on every UAE page, exactly as supplied by the business.
+ * The Ajman address is not here: it is the branch address stored in the site settings (the one printed in
+ * the footer and registered with the Ajman Free Zone), read by `getSiteConfig`.
+ */
+export const UAE_CONTACT = {
+  phoneDisplay: "+971 58 939 7239",
+  phoneE164: "+971589397239",
+  /** WhatsApp is the same number. wa.me wants digits only. */
+  whatsappDigits: "971589397239",
+  email: "info@techzoid.ae",
+  hours: "Mon–Sat, 9 AM–6 PM (UAE time)",
+  /** schema.org opening hours: Monday to Saturday, 09:00 to 18:00. */
+  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "18:00" },
+  country: "United Arab Emirates",
+  vatPercent: 5,
+  currency: "AED",
+  /** The lead source every enquiry made on the UAE site is tagged with in the CRM. */
+  crmSource: "techzoid.ae",
+} as const;
+
+/** The countries offered on a UAE enquiry. The first is the default. */
+export const UAE_ENQUIRY_COUNTRIES = ["UAE", "Saudi Arabia", "Oman", "Qatar", "Kuwait", "Bahrain", "Other"] as const;
+export type UaeEnquiryCountry = (typeof UAE_ENQUIRY_COUNTRIES)[number];
+
+/**
+ * Paths that exist only for India: GST, GeM and government buying, the Delhi-area local pages,
+ * the rupee price lists, and every page whose address says India. On the UAE host these answer 404
+ * and are left out of the sitemap.
+ */
+const INDIA_ONLY_EXACT = new Set<string>([
+  // The rupee price lists.
+  "/price-list",
+  "/microsoft-365-price-list",
+  "/adobe-plans-and-pricing",
+  "/autodesk-plans-and-pricing",
+  "/microsoft-365-business-plans-and-pricing",
+  "/microsoft-365-enterprise-plans-and-pricing",
+  // GeM and government buying.
+  "/gem-software-supplier",
+  // The page for customers buying from outside India, which the UAE site replaces.
+  "/global",
+]);
+
+const INDIA_ONLY_PREFIXES = [
+  "/software-licensing-company-delhi",
+  "/software-licensing-company-gurugram",
+  "/software-licensing-company-noida",
+  "/microsoft-partner-delhi",
+  "/autodesk-reseller-delhi",
+  "/adobe-reseller-delhi",
+  "/autodesk-reseller-india",
+  "/google-workspace-reseller-india",
+  "/microsoft-365-partner-india",
+  "/price-list/",
+  "/global/",
+];
+
+/** A word in a page address that marks it as an India page: India, GST, GeM or an Indian city. */
+const INDIA_WORD = /(^|-)(india|indian|gst|gem|delhi|gurugram|gurgaon|noida|ncr|mumbai|bengaluru|bangalore|hyderabad|chennai|pune|kolkata|ahmedabad|inr)(-|$)/i;
+
+/**
+ * A post that exists only for India: its title or its address says India (or Indian), GST, GeM, or
+ * how government departments buy.
+ */
+export function isIndiaPost(post: { slug: string; title: string }): boolean {
+  return (
+    INDIA_WORD.test(post.slug) ||
+    /\b(india|indian|gst|gem)\b/i.test(post.title) ||
+    /government departments|\bPSUs?\b/i.test(post.title)
+  );
+}
+
+/**
+ * A path that exists only on the Indian site. Query strings and a trailing slash are ignored.
+ *
+ * Posts are decided by their title as well as their address, so a path alone cannot answer for them
+ * (see `isIndiaPost`); this function answers for them by address only, and the blog route applies the
+ * title test as well.
+ */
+export function isIndiaOnlyPath(path: string): boolean {
+  const p = (path.split("?")[0] ?? "").replace(/\/+$/, "") || "/";
+  if (p === "/ae" || p.startsWith("/ae/")) return false;
+  if (INDIA_ONLY_EXACT.has(p)) return true;
+  if (INDIA_ONLY_PREFIXES.some((prefix) => p === prefix.replace(/\/$/, "") || p.startsWith(prefix))) return true;
+  if (p.startsWith("/blog/")) return INDIA_WORD.test(p.slice("/blog/".length));
+  // A top-level page whose address says India or GST.
+  const top = p.slice(1);
+  if (top && !top.includes("/") && INDIA_WORD.test(top)) return true;
+  return false;
+}
+
+/**
+ * Pages that belong to the Indian site's customer and staff tools. On the UAE host they are sent to the
+ * Indian site, where the sign-in, the staff panel and the order pages live; cookies are per host, so
+ * a session on one site is never a session on the other.
+ */
+const INDIA_TOOL_PREFIXES = [
+  "/admin",
+  "/crm",
+  "/partner",
+  "/account",
+  "/login",
+  "/register",
+  "/forgot-password",
+  "/reset-password",
+  "/verify-email",
+  "/track-order",
+  "/buy",
+  "/documents",
+];
+
+export function isIndiaToolPath(path: string): boolean {
+  return INDIA_TOOL_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
+}

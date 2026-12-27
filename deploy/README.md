@@ -708,3 +708,38 @@ requirement — expiry is also checked at the moment a customer responds:
 
 - `purgeExpiredSessions()` in `src/lib/auth/session.ts`
 - `expireStaleQuotes()` in `src/lib/quote-service.ts`
+
+## The UAE site (techzoid.ae)
+
+`techzoid.ae` is the same application, served from the same server. The app decides
+which site a request is for from its `Host` header: `techzoidtechnologies.com` is the
+Indian site, `techzoid.ae` the UAE site. Caddy only has to obtain a certificate for the
+UAE names and pass the request on, which `deploy/Caddyfile` does in a block of its own
+(`UAE_SITE_ADDRESS` / `UAE_SITE_DOMAIN`, defaulting in `docker-compose.prod.yml` to
+`techzoid.ae, www.techzoid.ae` and `techzoid.ae`). `www.techzoid.ae` redirects to
+`techzoid.ae` in one hop.
+
+### DNS records to add
+
+At the registrar or DNS host for `techzoid.ae`:
+
+| Type | Name | Value |
+|------|------|-------|
+| A | `@` (techzoid.ae) | the server's IP address (`DEPLOY_HOST`) |
+| CNAME | `www` | `techzoid.ae.` (or an A record to the same IP) |
+
+Add nothing else, and **change no existing record**: in particular leave the MX, SPF
+(`TXT v=spf1 ...`), DKIM and DMARC records exactly as they are, so email on
+`info@techzoid.ae` keeps working. Caddy obtains the certificates by itself on the first
+request once these resolve (ports 80 and 443 must be reachable).
+
+Check with `dig +short techzoid.ae` and `dig +short www.techzoid.ae`, then
+`curl -I https://techzoid.ae/`.
+
+### Search Console and analytics
+
+`techzoid.ae` is a separate Search Console property: verify it there and submit
+`https://techzoid.ae/sitemap.xml`. Analytics uses the same GA4 property as the Indian
+site; UAE page views carry the event parameter `site_region = ae`. Register it once in
+GA4 (Admin → Custom definitions → Create custom dimension, scope Event, parameter
+`site_region`) to split reports by site.

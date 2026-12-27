@@ -1,3 +1,5 @@
+import { UAE_APEX } from "@/lib/region";
+import { isUae } from "@/lib/region-server";
 import { MobileContactBar } from "@/components/contact/product-contact";
 import { headers } from "next/headers";
 import Link from "next/link";
@@ -14,6 +16,7 @@ import { isInternationalPath } from "@/lib/international-path";
 
 export async function Footer() {
   const config = await getSiteConfig();
+  const siteHost = (await isUae()) ? UAE_APEX : undefined;
   const social = socialLinks(config.profileUrls);
   const navigation = await getNavigation();
   // /clients exists only while a customer logo is published; until then its link is left out.
@@ -264,7 +267,7 @@ export async function Footer() {
       </div>
     </footer>
     {/* Call / WhatsApp at the foot of a phone's screen, on product pages only. */}
-    <MobileContactBar phone={config.phone.sales} />
+    <MobileContactBar phone={config.phone.sales} host={siteHost} />
     </>
   );
 }

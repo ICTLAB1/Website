@@ -3,6 +3,8 @@ import { cache } from "react";
 import { prisma } from "@/lib/db";
 import { cached } from "@/lib/queries/cached";
 import { tags } from "@/lib/cache";
+import { isIndiaPost } from "@/lib/region";
+import { isUae } from "@/lib/region-server";
 
 /**
  * Brands, services, articles and FAQ reads shared across the public site.
@@ -145,7 +147,7 @@ export function parseProcess(value: unknown): ServiceProcessStep[] {
   );
 }
 
-export const getPublishedPosts = cache(
+const publishedPostsAll = cache(
   cached(
     async (options: { limit?: number; category?: string } = {}) => {
       return prisma.blogPost.findMany({
@@ -177,7 +179,7 @@ export const getPublishedPosts = cache(
   ),
 );
 
-export const getPostBySlug = cache(
+const postBySlugAll = cache(
   cached(
     async (slug: string) => {
       return prisma.blogPost.findFirst({
@@ -191,6 +193,21 @@ export const getPostBySlug = cache(
   ),
 );
 
+/**
+ * The posts as the site being served shows them. The UAE site leaves out a post about India (its title or
+ * address says so, or it is about GST or GeM): it is not listed, not linked, and its address is a 404.
+ */
+export const getPublishedPosts = cache(async (options: { limit?: number; category?: string } = {}) => {
+  if (!(await isUae())) return publishedPostsAll(options);
+  const rows = (await publishedPostsAll({ category: options.category })).filter((post) => !isIndiaPost(post));
+  return options.limit ? rows.slice(0, options.limit) : rows;
+});
+
+export const getPostBySlug = cache(async (slug: string) => {
+  const post = await postBySlugAll(slug);
+  return post && (await isUae()) && isIndiaPost(post) ? null : post;
+});
+
 export async function getPostCategories() {
   const grouped = await prisma.blogPost.groupBy({
     by: ["category"],
@@ -202,6 +219,15 @@ export async function getPostCategories() {
 }
 
 export async function getRelatedPosts(slug: string, category: string, limit = 3) {
+  if (await isUae()) {
+    // More than asked for are read, because some of them are about India and are left out.
+    const rows = await relatedPostsAll(slug, category, 40);
+    return rows.filter((post) => !isIndiaPost(post)).slice(0, limit);
+  }
+  return relatedPostsAll(slug, category, limit);
+}
+
+async function relatedPostsAll(slug: string, category: string, limit: number) {
   const select = {
     slug: true,
     title: true,

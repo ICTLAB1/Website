@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { IndiaOnly, UaeCountryField } from "@/components/enquiry/uae-site";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
 
@@ -146,6 +147,7 @@ export function BoqUploadForm({
                 autoComplete="organization"
               />
             </Field>
+            <IndiaOnly>
             <Field label="GSTIN" name="gstin" hint="If you have one. It goes on the quotation.">
               <Input
                 name="gstin"
@@ -155,6 +157,8 @@ export function BoqUploadForm({
                 autoComplete="off"
               />
             </Field>
+            </IndiaOnly>
+            <UaeCountryField />
           </div>
         </Fieldset>
       </FormStateProvider>

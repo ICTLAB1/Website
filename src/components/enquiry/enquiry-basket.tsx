@@ -1,5 +1,7 @@
 "use client";
 
+import { IndiaOnly, useIsUaeSite } from "@/components/enquiry/uae-site";
+import { UAE_ENQUIRY_COUNTRIES } from "@/lib/region";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -64,6 +66,7 @@ export function EnquiryBasket({
    * quantity the visitor chose, and the address is then cleaned so a refresh does not add it again.
    */
   const presetApplied = useRef(false);
+  const uae = useIsUaeSite();
   const [arrivedWith, setArrivedWith] = useState<string | null>(null);
   useEffect(() => {
     if (!ready || !preset || presetApplied.current) return;
@@ -378,6 +381,7 @@ export function EnquiryBasket({
               description="GSTIN is optional, but providing it now means every invoice carries it correctly from the start."
             >
               <div className="grid gap-4 sm:grid-cols-3">
+                <IndiaOnly>
                 <Field name="gstin"
                   label="GSTIN"
                   hint="15 characters"
@@ -389,12 +393,27 @@ export function EnquiryBasket({
                       className="uppercase"
                     />
 </Field>
+                </IndiaOnly>
                 <Field name="city" label="City">
 <Input
                       name="city"
                       autoComplete="address-level2"
                     />
 </Field>
+                {uae ? (
+                  <Field name="country" label="Country" required>
+                    <Select name="country" required defaultValue="">
+                      <option value="" disabled>
+                        Select your country
+                      </option>
+                      {UAE_ENQUIRY_COUNTRIES.map((country) => (
+                        <option key={country} value={country}>
+                          {country}
+                        </option>
+                      ))}
+                    </Select>
+                  </Field>
+                ) : (
                 <Field name="country" label="Country" required>
 <Input
                       name="country"
@@ -403,6 +422,7 @@ export function EnquiryBasket({
                       required
                     />
 </Field>
+                )}
               </div>
             </Fieldset>
 

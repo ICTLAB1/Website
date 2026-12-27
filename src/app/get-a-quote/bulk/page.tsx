@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import type { Metadata } from "next";
 
 import { BulkQuoteForm } from "@/components/enquiry/bulk-quote-form";
@@ -7,8 +8,9 @@ import { whatsappHref } from "@/lib/product-context";
 import { REPLY_WITHIN_LABEL } from "@/lib/reply-time";
 import { buildMetadata } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/site-config";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Bulk software licence quote (50+ seats)",
   description:
     "Ask for a quotation for 50 or more software licences. Partner pricing, GST invoice and one point of contact for renewals. We reply within one working day.",
@@ -16,6 +18,10 @@ export const metadata: Metadata = buildMetadata({
   // A form people reach from the product pages and from adverts, not a page to rank.
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 /**
  * The bulk quote form on a page of its own, for 50 seats and up.
@@ -36,7 +42,7 @@ export default async function BulkQuotePage() {
           <h1 className="text-[1.75rem] font-bold leading-tight text-graphite-900">Bulk licence quote</h1>
           <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
             Buying 50 or more seats? Tell us the product, how many seats and for how long. We reply within{" "}
-            {REPLY_WITHIN_LABEL} with an itemised quotation, and a GST invoice follows the order.
+            {REPLY_WITHIN_LABEL} with an itemised quotation{regionForRender() === "AE" ? " in AED." : ", and a GST invoice follows the order."}
           </p>
           <ul className="mt-5 space-y-2 text-[16.5px] text-ink-700">
             {["Partner pricing for large teams", "Free setup & migration help", "One point of contact for renewals"].map(
@@ -59,7 +65,7 @@ export default async function BulkQuotePage() {
         </div>
         <div className="rounded-(--radius-md) border border-line bg-white p-5 sm:p-6">
           <BulkQuoteForm source="bulk_quote_page" minSeats={50} defaultSeats={50} />
-          <PriceDisclaimer className="mt-5" />
+          <PriceDisclaimer className="mt-5" uae={regionForRender() === "AE"} />
         </div>
       </div>
     </div>

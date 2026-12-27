@@ -1,5 +1,7 @@
 import { headers } from "next/headers";
 
+import { regionForHost } from "@/lib/region";
+
 import { ConsentBanner } from "@/components/analytics/consent-banner";
 import {
   analyticsEnabled,
@@ -117,6 +119,12 @@ export async function GoogleTag() {
     `try{var c=localStorage.getItem(${JSON.stringify(CONSENT_KEY)});` +
       `if(c==='granted'){gtag('consent','update',${JSON.stringify(GRANTED)});}` +
       `else if(c==='denied'){gtag('consent','update',${JSON.stringify(DENIED)});}}catch(e){}`,
+    /*
+     * The UAE site reports to the same properties and says which site it is, so one custom dimension
+     * (event parameter `site_region`) splits the two. Written only on that host: the Indian site's script
+     * is unchanged, byte for byte.
+     */
+    ...(regionForHost(list.get("host")) === "AE" ? ["gtag('set', {'site_region': 'ae'});"] : []),
     "gtag('js', new Date());",
     ...GA_MEASUREMENT_IDS.map((id) => `gtag('config', '${id}');`),
     /*

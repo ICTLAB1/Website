@@ -1,3 +1,5 @@
+import { UAE_APEX } from "@/lib/region";
+import { isUae } from "@/lib/region-server";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { Logo } from "@/components/layout/logo";
@@ -22,6 +24,9 @@ import { currencySwitcherApplies, isProductPath, telHref } from "@/lib/product-c
  */
 export async function Header() {
   const pathname = (await headers()).get("x-pathname");
+  // The host named in a WhatsApp message: the UAE site's on the UAE site, otherwise the default.
+  const uaeSite = await isUae();
+  const siteHost = uaeSite ? UAE_APEX : undefined;
   const [user, config, rawNavigation, display, openJobs] = await Promise.all([
     getSessionUser(),
     Promise.resolve(getSiteConfig()),
@@ -60,7 +65,7 @@ export async function Header() {
             <span aria-hidden="true" className="text-shop-amber-500">★</span>
             Microsoft, Adobe, Autodesk &amp; Google Workspace licensing partner
           </p>
-          <HeaderContactLinks phone={config.phone.sales} display={config.phone.sales} />
+          <HeaderContactLinks phone={config.phone.sales} display={config.phone.sales} host={siteHost} />
           {!isProductPath(pathname) && (config.phone.sales || config.email.sales) ? (
             <ul className="ml-auto flex items-center gap-5" aria-label="Contact sales">
               {config.email.sales ? (
@@ -116,7 +121,7 @@ export async function Header() {
               * hidden below `lg`. A visitor reading in dirhams on a phone needs
               * this at least as much as one on a desktop.
               */}
-            {currencySwitcherApplies(pathname) ? (
+            {currencySwitcherApplies(pathname) && !uaeSite ? (
               <div>
                 <CurrencySwitcher current={display.currency} options={display.options} />
               </div>
@@ -162,7 +167,7 @@ export async function Header() {
       </div>
 
       {/* Call and WhatsApp on a phone, product pages only. */}
-      <HeaderContactStrip phone={config.phone.sales} display={config.phone.sales} />
+      <HeaderContactStrip phone={config.phone.sales} display={config.phone.sales} host={siteHost} />
 
       {/* Primary navigation */}
       <div className="hidden border-t border-line lg:block">

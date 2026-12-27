@@ -15,6 +15,7 @@ import { absoluteUrl, buildMetadata, JsonLd } from "@/lib/seo";
 import { SERVICE_DESCRIPTIONS } from "@/lib/content/service-meta";
 import { GetInTouchCard } from "@/components/enquiry/get-in-touch-card";
 import { getSiteConfig } from "@/lib/site-config";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -33,7 +34,7 @@ type PageProps = { params: Promise<{ slug: string }> };
  * a prerender that only refreshes on redeploy.
  */
 
-export async function generateMetadata({
+async function generateMetadataIndia({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -56,6 +57,10 @@ export async function generateMetadata({
     description: SERVICE_DESCRIPTIONS[service.slug] ?? service.summary,
     path: `/services/${service.slug}`,
   });
+}
+
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
 }
 
 export default async function ServicePage({ params }: PageProps) {

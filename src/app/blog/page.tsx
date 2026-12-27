@@ -1,3 +1,5 @@
+import { regionForRender } from "@/lib/region-server";
+import { uaeText } from "@/lib/uae-wording";
 import { cleanQuery } from "@/lib/catalogue-params";
 import { PhotoHeader } from "@/components/marketing/page-photo";
 import { photoForPath } from "@/lib/page-photos";
@@ -10,13 +12,18 @@ import { getPostCategories, getPublishedPosts } from "@/lib/queries/content";
 import { buildMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { cn } from "@/lib/utils";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Licensing & Procurement Blog",
   description:
     "Practical guidance on Microsoft, Adobe and Autodesk licensing, IT procurement, cloud cost, cybersecurity and software asset management.",
   path: "/blog",
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 type PageProps = { searchParams: Promise<{ category?: string | string[] }> };
 
@@ -105,7 +112,7 @@ export default async function BlogIndexPage({ searchParams }: PageProps) {
                     {lead.title}
                   </Link>
                 </h2>
-                <p className="clamp-3 mt-3 max-w-2xl text-[16.5px] leading-relaxed text-white/90">{lead.excerpt}</p>
+                <p className="clamp-3 mt-3 max-w-2xl text-[16.5px] leading-relaxed text-white/90">{regionForRender() === "AE" ? uaeText(lead.excerpt) : lead.excerpt}</p>
                 <p className="mt-5 text-[15px] text-white/80">
                   {formatDate(lead.publishedAt)} &middot; {lead.readMinutes} min read
                 </p>
@@ -152,7 +159,7 @@ export default async function BlogIndexPage({ searchParams }: PageProps) {
                   </Link>
                 </h2>
                 <p className="clamp-3 mt-2 flex-1 text-[15px] leading-relaxed text-ink-600">
-                  {post.excerpt}
+                  {regionForRender() === "AE" ? uaeText(post.excerpt) : post.excerpt}
                 </p>
                 <p className="mt-4 text-[13.5px] text-ink-500">
                   {formatDate(post.publishedAt)} &middot; {post.readMinutes} min

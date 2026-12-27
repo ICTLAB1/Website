@@ -1,3 +1,4 @@
+import { withRegionPrices } from "@/lib/queries/region-prices";
 import "server-only";
 import { cache } from "react";
 
@@ -95,7 +96,7 @@ export const hasHardware = cache(
  * needs to see which ones there are, not an alphabetical run of forty models
  * from three families.
  */
-export const getBrandHardware = cache(
+const getBrandHardwareRaw = cache(
   cached(
     async (brandSlug: string) => {
       const products = await prisma.product.findMany({
@@ -138,7 +139,7 @@ export const getBrandHardware = cache(
 );
 
 /** A short row of models for the homepage. */
-export const getFeaturedHardware = cache(
+const getFeaturedHardwareRaw = cache(
   cached(
     async (take: number = 4) =>
       prisma.product.findMany({
@@ -151,3 +152,7 @@ export const getFeaturedHardware = cache(
     [tags.catalogue],
   ),
 );
+
+/* On the UAE site no price leaves these queries; see `region-prices`. */
+export const getBrandHardware = withRegionPrices(getBrandHardwareRaw);
+export const getFeaturedHardware = withRegionPrices(getFeaturedHardwareRaw);

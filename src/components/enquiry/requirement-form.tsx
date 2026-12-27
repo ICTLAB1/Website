@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { IndiaOnly, UaeCountryField } from "@/components/enquiry/uae-site";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
 
@@ -280,6 +281,7 @@ export function RequirementForm({
             </Field>
             {compact ? null : (
               <>
+            <IndiaOnly>
             <Field label="GSTIN" name="gstin" hint="If you have one. It goes on the quotation.">
               <Input
                 name="gstin"
@@ -289,6 +291,8 @@ export function RequirementForm({
                 autoComplete="off"
               />
             </Field>
+            </IndiaOnly>
+            <UaeCountryField />
             <Field label="City" name="city">
               <Input name="city" maxLength={80} autoComplete="address-level2" />
             </Field>

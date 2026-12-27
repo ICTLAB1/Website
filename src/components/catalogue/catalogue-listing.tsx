@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { NavButton } from "@/components/catalogue/nav-button";
 
 import { EmptyState } from "@/components/ui/states";
@@ -252,7 +253,7 @@ export async function CatalogueListing({
         ) : (
           <>
             <ProductGrid products={items} layout="listing" />
-            <PriceDisclaimer className="mt-6" />
+            <PriceDisclaimer className="mt-6" uae={regionForRender() === "AE"} />
             <Pagination
               page={page}
               totalPages={totalPages}

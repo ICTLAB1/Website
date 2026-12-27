@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { effectivePriceMinor } from "@/lib/money";
 import { isQuoteOnly } from "@/lib/catalogue/quote-only";
 import { absoluteUrl } from "@/lib/seo";
+import { isUae } from "@/lib/region-server";
 
 /**
  * Google Merchant Center product feed (RSS 2.0, Google Shopping namespace).
@@ -23,6 +24,8 @@ const escapeXml = (value: string) =>
 const tag = (name: string, value: string) => `<${name}>${escapeXml(value)}</${name}>`;
 
 export async function GET() {
+  // The feed carries rupee prices for the Indian site; the UAE site is quote-only and has no feed.
+  if (await isUae()) return new Response("Not found", { status: 404 });
   const products = await prisma.product.findMany({
     where: { status: "ACTIVE", deletedAt: null, formFactor: null },
     orderBy: { slug: "asc" },

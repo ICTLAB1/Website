@@ -7,13 +7,18 @@ import { REQUIREMENT_LINE_SLOTS } from "@/lib/rfq";
 import { getSessionUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Tell us what you need — technology procurement",
   description:
     "Describe the requirement rather than the products: quantity, specification, timescale and where it is going. We come back with options and a written quotation.",
   path: "/requirement",
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 /**
  * The other way in.

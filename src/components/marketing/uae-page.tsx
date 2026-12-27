@@ -34,7 +34,7 @@ export async function UaePage({ copy, showOffice = false }: { copy: UaePageCopy;
           Last updated <time dateTime={UAE_UPDATED}>{formatDate(new Date(UAE_UPDATED))}</time>
         </p>
         {copy.intro.map((paragraph) => (
-          <Markdown key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-5 text-[18.5px]" />
+          <Markdown authoredForUae key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-5 text-[18.5px]" />
         ))}
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href="/enquiry?market=ae" rel="nofollow">Request a quotation</ButtonLink>
@@ -49,10 +49,10 @@ export async function UaePage({ copy, showOffice = false }: { copy: UaePageCopy;
           <section key={section.heading}>
             <h2 className="mt-12 text-[1.6rem] font-bold text-graphite-900">{section.heading}</h2>
             {section.paragraphs?.map((paragraph) => (
-              <Markdown key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-4 text-[17.5px]" />
+              <Markdown authoredForUae key={paragraph.slice(0, 40)} body={paragraph} className="prose-content mt-4 text-[17.5px]" />
             ))}
             {section.bullets ? (
-              <Markdown body={section.bullets.map((item) => `- ${item}`).join("\n")} className="prose-content mt-4 text-[17.5px]" />
+              <Markdown authoredForUae body={section.bullets.map((item) => `- ${item}`).join("\n")} className="prose-content mt-4 text-[17.5px]" />
             ) : null}
           </section>
         ))}

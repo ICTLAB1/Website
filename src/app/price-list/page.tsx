@@ -14,6 +14,7 @@ import { effectivePriceMinor } from "@/lib/money";
 import { buildMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { brandPagePath } from "@/lib/brand-hubs";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 const PRICE_GUIDES = [
   { slug: "autocad-subscription-price-in-india", label: "AutoCAD price in India" },
@@ -21,12 +22,16 @@ const PRICE_GUIDES = [
   { slug: "windows-11-pro-upgrade-licence-price-in-india", label: "Windows licence cost in India" },
 ];
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Software Price List India — Microsoft, Adobe, Autodesk and More",
   description:
     "Every product TechZoid supplies with its annual price in rupees, excluding GST, grouped by brand. Where there is no listed price you can ask for today's price.",
   path: "/price-list",
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 /**
  * One page that links every product with its price, grouped by brand.

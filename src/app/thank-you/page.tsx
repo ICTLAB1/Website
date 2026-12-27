@@ -8,13 +8,18 @@ import { whatsappHref } from "@/lib/product-context";
 import { TileShelf } from "@/components/home/product-shelves";
 import { getPopularProducts } from "@/lib/queries/catalogue";
 import { getSiteConfig } from "@/lib/site-config";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Thank you",
   description: "Your enquiry has been received.",
   path: "/thank-you",
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 /**
  * Where every enquiry form lands after it is accepted.

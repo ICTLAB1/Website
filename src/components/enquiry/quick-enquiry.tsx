@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { BulkQuoteForm } from "@/components/enquiry/bulk-quote-form";
 import { RequirementForm } from "@/components/enquiry/requirement-form";
 import { PriceDisclaimer } from "@/components/pricing/price-disclaimer";
@@ -57,7 +58,7 @@ export async function QuickEnquiry({
               {heading}
             </h2>
             <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
-              Tell us the product, seats and term. An itemised quotation follows within one working day; a GST invoice follows the order and nothing is charged by sending this.
+              {regionForRender() === "AE" ? "Tell us the product, seats and term. An itemised quotation in AED follows within one working day, and nothing is charged by sending this." : "Tell us the product, seats and term. An itemised quotation follows within one working day; a GST invoice follows the order and nothing is charged by sending this."}
             </p>
             {phone ? (
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-600">
@@ -77,7 +78,7 @@ export async function QuickEnquiry({
             ) : (
               <RequirementForm compact slots={1} subject={subject} source={source} defaults={{}} phone={phone} />
             )}
-            <PriceDisclaimer className="mt-5" short />
+            <PriceDisclaimer className="mt-5" short uae={regionForRender() === "AE"} />
           </div>
         </div>
       </div>

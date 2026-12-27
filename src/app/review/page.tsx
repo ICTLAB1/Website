@@ -4,13 +4,18 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { googleReviewHref } from "@/lib/office-map";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Review TechZoid on Google",
   description: "Thank you for choosing TechZoid. Tell other businesses how your order went by leaving a Google review.",
   path: "/review",
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 /**
  * The page the sales team sends to a customer after a delivery. It is not linked from the site and is

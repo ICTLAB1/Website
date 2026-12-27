@@ -10,6 +10,15 @@ import {
 import { META_CSP, META_ENABLED } from "@/lib/meta";
 import { isFilterFlood } from "@/lib/crawl-rules";
 import { brandPageExists, brandSlugToRedirect, isSameSiteNavigation } from "@/lib/brand-redirect";
+import {
+  INDIA_ORIGIN,
+  UAE_ORIGIN,
+  UAE_WWW,
+  bareHost,
+  isIndiaOnlyPath,
+  isIndiaToolPath,
+  regionForHost,
+} from "@/lib/region";
 
 /**
  * Request proxy: security headers and Content Security Policy.
@@ -164,6 +173,20 @@ const RETIRED_PREFIXES = [
  */
 const RETIRED_EXACT = new Set<string>([]);
 
+/**
+ * On techzoid.ae the UAE landing pages are served at the ordinary address, not under `/ae`.
+ * The home page and the four product-family pages that have UAE copy; `/adobe-creative-cloud-teams`
+ * has no other version, so it is the same address.
+ */
+const UAE_LANDING_REWRITES: Record<string, string> = {
+  "/": "/ae",
+  "/microsoft-365": "/ae/microsoft-365",
+  "/autodesk": "/ae/autodesk",
+  "/adobe": "/ae/adobe",
+  "/autocad": "/ae/autocad",
+  "/adobe-creative-cloud-teams": "/ae/adobe-creative-cloud-teams",
+};
+
 function isRetired(pathname: string): boolean {
   if (RETIRED_EXACT.has(pathname)) return true;
   return RETIRED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
@@ -193,6 +216,37 @@ export async function proxy(request: NextRequest) {
         },
       },
     );
+  }
+
+  /*
+   * The UAE site, techzoid.ae, is the same application answering on another host.
+   *
+   * Decided here, before anything else is worked out, so a page that does not belong to the UAE site never
+   * reaches its route, and so one address answers one way:
+   *   - www.techzoid.ae goes to techzoid.ae (the reverse proxy does it first; this is the safety net);
+   *   - the old /ae addresses go to the same page without the prefix;
+   *   - the Indian site's sign-in, account and staff tools go to the Indian site, which is where they live;
+   *   - a page that exists only for India (GST, GeM, the Delhi pages, the rupee price lists) is a 404.
+   * On the Indian host none of this runs.
+   */
+  const requestHost = request.headers.get("host");
+  const region = regionForHost(requestHost);
+  let rewriteTo: string | null = null;
+  if (region === "AE") {
+    if (bareHost(requestHost) === UAE_WWW) {
+      return NextResponse.redirect(`${UAE_ORIGIN}${pathname}${search}`, 301);
+    }
+    if (pathname === "/ae" || pathname.startsWith("/ae/")) {
+      return NextResponse.redirect(`${UAE_ORIGIN}${pathname.slice(3) || "/"}${search}`, 301);
+    }
+    if (isIndiaToolPath(pathname)) {
+      return NextResponse.redirect(`${INDIA_ORIGIN}${pathname}${search}`, 307);
+    }
+    if (isIndiaOnlyPath(pathname)) {
+      rewriteTo = "/_not-served-here";
+    } else if (UAE_LANDING_REWRITES[pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname]) {
+      rewriteTo = UAE_LANDING_REWRITES[pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname] ?? null;
+    }
   }
 
   /*
@@ -231,7 +285,7 @@ export async function proxy(request: NextRequest) {
    * tag. Deciding it in two places is how a page ends up loading a script its
    * own policy forbids.
    */
-  const host = request.headers.get("host");
+  const host = requestHost;
   const allowAnalytics = analyticsEnabled({ pathname, host, isDevelopment });
 
   /*
@@ -277,7 +331,9 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  const response = rewriteTo
+    ? NextResponse.rewrite(new URL(`${rewriteTo}${search}`, request.url), { request: { headers: requestHeaders } })
+    : NextResponse.next({ request: { headers: requestHeaders } });
 
   /**
    * Issue the double-submit CSRF token here rather than in a page, because a

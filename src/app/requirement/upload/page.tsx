@@ -6,13 +6,18 @@ import { BoqUploadForm } from "@/components/enquiry/boq-upload-form";
 import { getSessionUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Upload your requirement — BOQ and tender schedules",
   description:
     "Send a bill of quantities, tender annexure or requirement list as a file. We read it, confirm what it says, and come back with a written quotation.",
   path: "/requirement/upload",
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 /**
  * For the requirement that already exists as a document.

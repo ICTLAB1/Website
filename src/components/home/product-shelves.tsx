@@ -1,3 +1,4 @@
+import { withRegionPrices } from "@/lib/queries/region-prices";
 import Link from "next/link";
 import { CategoryEntry } from "@/components/catalogue/category-entry";
 
@@ -75,7 +76,7 @@ async function categoryPillsUncached() {
   });
 }
 
-const newestProducts = cached(newestProductsUncached, ["home-newest-products"], [tags.catalogue, tags.brands, tags.categories]);
+const newestProducts = withRegionPrices(cached(newestProductsUncached, ["home-newest-products"], [tags.catalogue, tags.brands, tags.categories]));
 const categoryPills = cached(categoryPillsUncached, ["home-category-pills"], [tags.categories, tags.catalogue]);
 
 export async function ProductShelves() {

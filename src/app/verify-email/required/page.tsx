@@ -12,13 +12,18 @@ import {
   confirmVerificationCode,
   resendVerificationEmail,
 } from "@/app/verify-email/required/actions";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Confirm your email",
   description: "Confirm your email address to request quotations and place orders.",
   path: "/verify-email/required",
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 /**
  * Where an unverified account lands when it tries to transact.

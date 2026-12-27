@@ -5,13 +5,18 @@ import { ButtonLink } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/seo";
 import { verifyEmailToken } from "@/lib/auth/email-verification";
 import { getSessionUser } from "@/lib/auth/session";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Confirm your email",
   description: "Confirm your email address.",
   path: "/verify-email",
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 /**
  * The target of the link in the verification email.

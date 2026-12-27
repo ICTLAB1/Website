@@ -12,6 +12,7 @@ import { whatsappHref } from "@/lib/product-context";
 import { getProductsBySlugs } from "@/lib/queries/catalogue";
 import { JsonLd, absoluteUrl, buildMetadata } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/site-config";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 /**
  * Office LTSC 2024 for buyers outside India, priced in US dollars.
@@ -38,12 +39,16 @@ const base = buildMetadata({
   path: PATH,
 });
 
-export const metadata: Metadata = {
+const indiaMetadata: Metadata = {
   ...base,
   title: { absolute: TITLE },
   openGraph: { ...base.openGraph, title: TITLE },
   twitter: { ...base.twitter, title: TITLE },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 const EDITIONS = [
   {

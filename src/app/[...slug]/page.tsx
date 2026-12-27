@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { CmsPage } from "@/lib/cms-route";
 import { getPage } from "@/lib/queries/pages";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 /**
  * CMS pages.
@@ -43,7 +44,7 @@ type PageProps = { params: Promise<{ slug: string[] }> };
 
 const AUTHORED_DESCRIPTIONS = new Set(["adobe-illustrator", "adobe-acrobat-pro", "adobe-creative-cloud", "adobe-after-effects"]);
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+async function generateMetadataIndia({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const page = await getPage(slug.join("/"));
 
@@ -65,6 +66,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     keywords: page.keywords,
     languages: hreflangFor(`/${page.slug}`),
   });
+}
+
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
 }
 
 export default async function CmsPageRoute({ params }: PageProps) {

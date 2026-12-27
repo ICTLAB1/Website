@@ -10,13 +10,18 @@ import { GetInTouchCard } from "@/components/enquiry/get-in-touch-card";
 import { getServices } from "@/lib/queries/content";
 import { getSiteConfig } from "@/lib/site-config";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Managed IT Services, Cloud & Deployment",
   description:
     "Microsoft 365 deployment, cloud migration, cybersecurity, endpoint management, backup and disaster recovery, helpdesk and software asset management.",
   path: "/services",
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 export default async function ServicesPage() {
   const [services, config] = await Promise.all([getServices(), getSiteConfig()]);

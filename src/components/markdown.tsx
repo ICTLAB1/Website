@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { regionForRender } from "@/lib/region-server";
+import { uaeBody } from "@/lib/uae-wording";
 import { safeHref } from "@/lib/blocks/schemas";
 import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
 
@@ -179,6 +181,16 @@ export function renderMarkdown(body: string): ReactNode[] {
 }
 
 /** Convenience wrapper carrying the shared prose styling. */
-export function Markdown({ body, className }: { body: string; className?: string }) {
-  return <div className={className ?? "prose-content text-[17.5px]"}>{renderMarkdown(body)}</div>;
+export function Markdown({
+  body,
+  className,
+  authoredForUae = false,
+}: {
+  body: string;
+  className?: string;
+  /** Copy written for the UAE site, which is shown as written. Everything else is cleaned of India-only wording there. */
+  authoredForUae?: boolean;
+}) {
+  const text = !authoredForUae && regionForRender() === "AE" ? uaeBody(body) : body;
+  return <div className={className ?? "prose-content text-[17.5px]"}>{renderMarkdown(text)}</div>;
 }

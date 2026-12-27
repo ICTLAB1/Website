@@ -1,3 +1,4 @@
+import { UaeSiteProvider } from "@/components/enquiry/uae-site";
 import { ClickTracker } from "@/components/analytics/click-tracker";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
@@ -22,6 +23,9 @@ import { ChatWidgetGate } from "@/components/chat/chat-widget-gate";
 import { ChristmasGreetingGate } from "@/components/marketing/christmas-greeting-gate";
 import { JsonLd, localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/seo";
 import { appUrl } from "@/lib/env";
+import { UAE_ORIGIN } from "@/lib/region";
+import { getRegion, isUae, setRegionForRender } from "@/lib/region-server";
+import { uaeText } from "@/lib/uae-wording";
 import { getSiteIdentity } from "@/lib/site-config";
 import { isInternationalPath } from "@/lib/international-path";
 
@@ -56,7 +60,7 @@ const interRupee = localFont({
   declarations: [{ prop: "unicode-range", value: "U+20B9" }],
 });
 
-export const metadata: Metadata = {
+const indiaMetadata: Metadata = {
   metadataBase: new URL(appUrl()),
   title: {
     /*
@@ -121,6 +125,17 @@ export const metadata: Metadata = {
 };
 
 /**
+ * The root metadata, for whichever site is being served: the Indian site's as it has always been, or the
+ * UAE site's with its own origin and UAE wording. Pages set their own title, description and canonical,
+ * which replace these; this is the base every page without its own builds on.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  if (!(await isUae())) return indiaMetadata;
+  const description = typeof indiaMetadata.description === "string" ? uaeText(indiaMetadata.description) : undefined;
+  return { ...indiaMetadata, metadataBase: new URL(UAE_ORIGIN), ...(description ? { description } : {}) };
+}
+
+/**
  * Nothing under this layout can be static, so say so rather than let Next
  * discover it by accident.
  *
@@ -161,12 +176,15 @@ export default async function RootLayout({
    * banner and footer are left off it. The proxy sets the path on every request.
    */
   const path = (await headers()).get("x-pathname") ?? "";
+  // Recorded before anything below renders, for the code that cannot await it (see `lib/region-server`).
+  const region = await getRegion();
+  setRegionForRender(region);
   const staffArea = path.startsWith("/admin");
   // The international page puts its own strip under its opening, with only the badges that page names.
   const ownTrustStrip = isInternationalPath(path);
 
   return (
-    <html lang="en-IN" className={`${inter.variable} ${interRupee.variable}`}>
+    <html lang={region === "AE" ? "en-AE" : "en-IN"} className={`${inter.variable} ${interRupee.variable}`}>
       <body className="flex min-h-dvh flex-col bg-white antialiased">
         {/*
           Immediately after <body>, where Google asks for it, and before the
@@ -183,6 +201,7 @@ export default async function RootLayout({
           Skip to main content
         </Link>
 
+        <UaeSiteProvider uae={region === "AE"}>
         <ToastProvider>
           <BasketProvider>
             {staffArea ? null : <Header />}
@@ -199,6 +218,7 @@ export default async function RootLayout({
             {staffArea ? null : <Footer />}
           </BasketProvider>
         </ToastProvider>
+        </UaeSiteProvider>
 
         {/* Not on the international landing pages: a popup over a paid landing page costs enquiries. */}
         {staffArea || ownTrustStrip ? null : <ChristmasGreetingGate />}

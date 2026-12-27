@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { REPLY_WITHIN_LABEL } from "@/lib/reply-time";
 import { OfficeMap } from "@/components/contact/office-map";
 import { PartnerShowcase } from "@/components/marketing/partner-showcase";
@@ -11,13 +12,18 @@ import { ContactForm } from "@/components/marketing/contact-form";
 import { buildMetadata } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/site-config";
 import { socialLinks } from "@/lib/social";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Contact Sales",
   description:
     "Talk to our sales and enterprise procurement teams about software licensing, cloud services and IT solutions. Existing orders go to the support centre.",
   path: "/contact",
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 export default async function ContactPage() {
   const config = await getSiteConfig();
@@ -78,7 +84,7 @@ export default async function ContactPage() {
                 {[
                   `We reply within ${REPLY_WITHIN_LABEL}`,
                   "Partner pricing for teams",
-                  "GST invoice with every order",
+                  regionForRender() === "AE" ? "Quotations in AED for UAE and GCC businesses" : "GST invoice with every order",
                   "Help with setup and renewals",
                 ].map((point) => (
                   <li key={point} className="flex gap-2">

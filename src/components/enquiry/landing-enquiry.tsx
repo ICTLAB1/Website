@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { LandingEnquiryForm } from "@/components/enquiry/landing-enquiry-form";
 import { PriceDisclaimer } from "@/components/pricing/price-disclaimer";
 import { TeamQuoteBlock } from "@/components/pricing/team-quote-block";
@@ -40,7 +41,9 @@ export async function LandingEnquiry({ slug }: { slug: string }) {
             </h2>
             <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
               {page.intro ??
-                "Tell us who you are and what you need. We reply with an itemised quotation, and a GST invoice follows the order. Nothing is ordered or charged by sending this."}
+                (regionForRender() === "AE"
+                  ? "Tell us who you are and what you need. We reply with an itemised quotation in AED. Nothing is ordered or charged by sending this."
+                  : "Tell us who you are and what you need. We reply with an itemised quotation, and a GST invoice follows the order. Nothing is ordered or charged by sending this.")}
             </p>
             {phone ? (
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-600">
@@ -63,7 +66,7 @@ export async function LandingEnquiry({ slug }: { slug: string }) {
               submitLabel={page.submitLabel}
               phone={phone}
             />
-            <PriceDisclaimer className="mt-5" />
+            <PriceDisclaimer className="mt-5" uae={regionForRender() === "AE"} />
           </div>
         </div>
       </div>

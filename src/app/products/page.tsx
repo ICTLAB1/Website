@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { PhotoHeader } from "@/components/marketing/page-photo";
 import { photoForPath } from "@/lib/page-photos";
 import type { Metadata } from "next";
@@ -10,12 +11,13 @@ import {
   parseCatalogueParams,
   type RawSearchParams,
 } from "@/lib/catalogue-params";
-import { TENTATIVE_PRICE_NOTE } from "@/lib/catalogue/quote-only";
+import { TENTATIVE_PRICE_NOTE, UAE_PRICE_NOTE } from "@/lib/catalogue/quote-only";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 type PageProps = { searchParams: Promise<RawSearchParams> };
 
-export async function generateMetadata({
+async function generateMetadataIndia({
   searchParams,
 }: PageProps): Promise<Metadata> {
   const params = await searchParams;
@@ -48,6 +50,10 @@ export async function generateMetadata({
   });
 }
 
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
+}
+
 export default async function ProductsPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const filters = parseCatalogueParams(params);
@@ -75,7 +81,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
             true and tells a reader nothing they can act on — and it was a third
             hand-written copy of a rule that now lives in one place.
           */}
-            {TENTATIVE_PRICE_NOTE}
+            {regionForRender() === "AE" ? UAE_PRICE_NOTE : TENTATIVE_PRICE_NOTE}
           </p>
         </PhotoHeader>
       ) : null}

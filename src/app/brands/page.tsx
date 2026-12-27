@@ -15,6 +15,7 @@ import {
   SEGMENT_LABELS,
   SEGMENT_ORDER,
 } from "@/lib/brand-segments";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 /*
  * The title says "supply", not "authorised to resell".
@@ -27,12 +28,16 @@ import {
  *
  * Narrow it per brand where the enrolment is real; do not widen it here.
  */
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Technology Brands We Supply",
   description:
     "Licensing and solutions across Microsoft, Adobe, Autodesk, Zoho, HPE and Dell Technologies — consolidated into a single procurement relationship.",
   path: "/brands",
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 type BrandRow = Awaited<ReturnType<typeof getBrands>>[number];
 

@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { showPrice, statesTaxSeparately, type PriceDisplay } from "@/lib/price-display";
@@ -195,7 +196,7 @@ export async function PlansPricingPage({ page }: { page: PlansPage }) {
                 <PlanCard key={product.slug} product={product} display={display} />
               ))}
             </ul>
-            <PriceDisclaimer display={display} />
+            <PriceDisclaimer display={display} uae={regionForRender() === "AE"} />
           </section>
         );
       })}

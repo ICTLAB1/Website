@@ -1,3 +1,6 @@
+import { isIndiaOnlyPath } from "@/lib/region";
+import { isUae } from "@/lib/region-server";
+import { withRegionPrices } from "@/lib/queries/region-prices";
 import "server-only";
 import { prisma } from "@/lib/db";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
@@ -34,7 +37,7 @@ export function normaliseQuery(raw: string | null | undefined): string {
     .slice(0, 100);
 }
 
-export async function searchProducts(term: string, limit = 8) {
+async function searchProductsRaw(term: string, limit = 8) {
   if (!term) return [];
   return prisma.product.findMany({
     where: {
@@ -66,7 +69,7 @@ export async function searchProducts(term: string, limit = 8) {
   });
 }
 
-export async function searchAll(term: string): Promise<{
+async function searchAllRaw(term: string): Promise<{
   products: SearchResult[];
   brands: SearchResult[];
   services: SearchResult[];
@@ -195,5 +198,30 @@ export async function searchAll(term: string): Promise<{
       serviceResults.length +
       articleResults.length +
       faqResults.length,
+  };
+}
+
+/* On the UAE site no price leaves these queries; see `region-prices`. */
+export const searchProducts = withRegionPrices(searchProductsRaw);
+const searchAllPriced = withRegionPrices(searchAllRaw);
+
+/** Search results as the site being served shows them: nothing about India, GST or rupee prices on the UAE site. */
+export async function searchAll(term: string): ReturnType<typeof searchAllRaw> {
+  const results = await searchAllPriced(term);
+  if (!(await isUae())) return results;
+  const keep = (result: SearchResult) =>
+    !/GST|₹|\bINR\b|\bIndia\b|\bIndian\b|\bDelhi\b|\bGeM\b/i.test(`${result.title} ${result.subtitle ?? ""}`) &&
+    !isIndiaOnlyPath(result.href.split("#")[0] ?? "");
+  const articles = results.articles.filter((result) => keep(result));
+  const faqs = results.faqs.filter((result) => keep(result));
+  const services = results.services.filter((result) => keep(result));
+  const brands = results.brands.filter((result) => keep(result));
+  return {
+    ...results,
+    articles,
+    faqs,
+    services,
+    brands,
+    total: results.products.length + brands.length + services.length + articles.length + faqs.length,
   };
 }

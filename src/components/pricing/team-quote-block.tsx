@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { QuoteJumpLink } from "@/components/pricing/quote-jump-link";
 
 /**
@@ -17,6 +18,7 @@ const POINTS = [
 ] as const;
 
 export function TeamQuoteBlock({ product }: { product?: string }) {
+  const points = POINTS.map((point) => (regionForRender() === "AE" && /GST/.test(point) ? "Licence documentation with every order" : point));
   return (
     <section aria-labelledby="team-quote-heading" className="container-page py-6 lg:py-8">
       <div className="rounded-(--radius-lg) border border-accent-200 bg-accent-50 p-5 sm:p-7">
@@ -26,7 +28,7 @@ export function TeamQuoteBlock({ product }: { product?: string }) {
               Buying for your team?
             </h2>
             <ul className="mt-3 grid gap-x-8 gap-y-2 text-[16.5px] text-ink-700 sm:grid-cols-2">
-              {POINTS.map((point) => (
+              {points.map((point) => (
                 <li key={point} className="flex gap-2">
                   <span aria-hidden="true" className="text-accent-700">✓</span>
                   <span>{point}</span>

@@ -226,3 +226,7 @@ export function isQuoteOnly(product: PriceableProduct): boolean {
    */
   return !prices.some((price) => price > 0);
 }
+
+/** What the UAE site says where the Indian site says TENTATIVE_PRICE_NOTE: there is no price to qualify. */
+export const UAE_PRICE_NOTE =
+  "Every product is quoted in AED on request. Quotations exclude 5% UAE VAT and take account of your quantity, licensing programme and commitment term.";

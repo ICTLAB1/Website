@@ -20,6 +20,7 @@ import { isM365Guide, M365PlansLink } from "@/components/marketing/m365-plans-li
 import { BLOG_META_TITLES, blogSnippet } from "@/lib/content/blog-snippets";
 import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
 import { formatDate } from "@/lib/utils";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -38,7 +39,7 @@ type PageProps = { params: Promise<{ slug: string }> };
  * a prerender that only refreshes on redeploy.
  */
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+async function generateMetadataIndia({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) {
@@ -62,6 +63,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     modifiedTime: post.updatedAt,
     keywords: post.tags,
   });
+}
+
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
 }
 
 /**

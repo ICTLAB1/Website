@@ -82,6 +82,10 @@ import { AutoCadPicker } from "@/components/marketing/pickers";
 import { PlansTab } from "@/components/catalogue/plans-tab";
 import { PriceTrustStrip } from "@/components/pricing/price-trust-strip";
 import { getDisplayCurrency } from "@/lib/display-currency";
+import { regionalMetadata } from "@/lib/regional-metadata";
+import { UaeProductPage } from "@/components/catalogue/uae-product-page";
+import { isUae } from "@/lib/region-server";
+import { UAE_CONTACT } from "@/lib/region";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -144,7 +148,7 @@ const PRODUCT_TITLE_OVERRIDES: Record<string, string> = {
   "autodesk-advance-steel": "Advance Steel License – Price in India | TechZoid",
 };
 
-export async function generateMetadata({
+async function generateMetadataIndia({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -208,6 +212,25 @@ export async function generateMetadata({
   });
 }
 
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  const india = await generateMetadataIndia(...args);
+  if (!(await isUae())) return india;
+  // The UAE site's own title and description: no rupee price, no GST, quoted in AED.
+  const { slug } = await args[0].params;
+  const product = await getProductBySlug(slug);
+  if (!product) return await regionalMetadata(india);
+  const uae = await regionalMetadata(india);
+  const title = `${product.name} – Request a Quote in AED | TechZoid`;
+  const description = `Request a written quotation in AED for ${product.name} from ${product.brand.name}. Prices exclude ${UAE_CONTACT.vatPercent}% UAE VAT.`;
+  return {
+    ...uae,
+    title: { absolute: title },
+    description,
+    openGraph: uae.openGraph ? { ...uae.openGraph, title, description } : uae.openGraph,
+    twitter: uae.twitter ? { ...uae.twitter, title, description } : uae.twitter,
+  };
+}
+
 /**
  * Turns `[label](/path)` in a product description into a link, and nothing else.
  *
@@ -244,6 +267,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
     product.brandId,
     6,
   );
+  // The UAE site shows no price anywhere: a quote-only page of its own, with no India copy on it.
+  if (await isUae()) {
+    return <UaeProductPage product={product} related={related} hardware={isHardware(product)} />;
+  }
   const config = await getSiteConfig();
   // The publisher's programme badge, only while the brand record may state it.
   const partnerBadge = (await currentPartnerBadges()).find(

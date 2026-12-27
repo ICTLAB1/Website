@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { PhotoHeader } from "@/components/marketing/page-photo";
 import { photoForPath } from "@/lib/page-photos";
 import type { Metadata } from "next";
@@ -12,7 +13,7 @@ import {
   getHardwareFormFactors,
 } from "@/lib/queries/hardware";
 import { FAMILY_LANDINGS, familyLandingKey } from "@/lib/catalogue/families";
-import { TENTATIVE_PRICE_NOTE } from "@/lib/catalogue/quote-only";
+import { TENTATIVE_PRICE_NOTE, UAE_PRICE_NOTE } from "@/lib/catalogue/quote-only";
 import {
   parseCatalogueParams,
   type RawSearchParams,
@@ -21,10 +22,11 @@ import { buildMetadata } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/site-config";
 import { safeBrandLogo } from "@/lib/brand-logo";
 import { AccreditationMark } from "@/components/marketing/accreditation-mark";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 type PageProps = { searchParams: Promise<RawSearchParams> };
 
-export async function generateMetadata({
+async function generateMetadataIndia({
   searchParams,
 }: PageProps): Promise<Metadata> {
   const params = await searchParams;
@@ -65,6 +67,10 @@ export async function generateMetadata({
     // Filtered permutations are near-duplicates of the base listing.
     noIndex: hasFilters,
   });
+}
+
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
 }
 
 /**
@@ -165,7 +171,7 @@ export default async function HardwarePage({ searchParams }: PageProps) {
             from, in the same words as every other priced surface — with the
             configuration clause that is true here and nowhere else.
           */}
-            {TENTATIVE_PRICE_NOTE} Configuration, quantity and delivery schedule
+            {regionForRender() === "AE" ? UAE_PRICE_NOTE : TENTATIVE_PRICE_NOTE} Configuration, quantity and delivery schedule
             all move a hardware figure, so a model with no price shown is quoted
             against your build.
           </p>

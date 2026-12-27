@@ -6,7 +6,8 @@ import { GOOGLE_BUSINESS_PROFILE_URL, GOOGLE_REVIEW_URL, googleReviewHref } from
 
 describe("the /review page", () => {
   it("is kept out of search", async () => {
-    const { metadata } = await import("@/app/review/page");
+    const { generateMetadata } = await import("@/app/review/page");
+    const metadata = await generateMetadata();
     expect(JSON.stringify(metadata.robots)).toMatch(/"index":false|noindex/i);
   });
 

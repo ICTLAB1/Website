@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { BUY_BUTTON_LABEL, buyHref } from "@/lib/checkout";
 import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { BrandLogoFrame } from "@/components/catalogue/brand-logo-frame";
@@ -376,9 +377,11 @@ export function ProductCard({
         <div className="mt-auto pt-5">
           {quoteOnly ? (
             <p className="text-body font-semibold text-graphite-900">
-              {hardware ? "Request a quote" : "Price on enquiry"}
+              {regionForRender() === "AE" ? "Request a quote in AED" : hardware ? "Request a quote" : "Price on enquiry"}
               <span className="mt-0.5 block text-label font-normal text-ink-500">
-                {hardware
+                {regionForRender() === "AE"
+                  ? "Excludes 5% UAE VAT"
+                  : hardware
                   ? "Priced to your configuration and quantity"
                   : "Quoted against your configuration"}
               </span>

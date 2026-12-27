@@ -7,14 +7,19 @@ import { getSessionUser } from "@/lib/auth/session";
 import { PASSWORD_MIN_LENGTH } from "@/lib/password-policy";
 import { buildMetadata } from "@/lib/seo";
 import { safeRedirectPath } from "@/lib/utils";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Create an account",
   description:
     "Create a business account to track enquiries, quotations, licences and renewals across brands.",
   path: "/register",
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ next?: string | string[] }> }) {
   const { next } = await searchParams;

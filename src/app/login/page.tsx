@@ -5,14 +5,19 @@ import { LoginExperience } from "@/components/auth/login-experience";
 import { getSessionUser } from "@/lib/auth/session";
 import { buildMetadata } from "@/lib/seo";
 import { safeRedirectPath } from "@/lib/utils";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Sign in",
   description:
     "Sign in to track enquiries, quotations, orders, licences and renewals.",
   path: "/login",
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 type PageProps = {
   searchParams: Promise<{ next?: string | string[]; registered?: string }>;

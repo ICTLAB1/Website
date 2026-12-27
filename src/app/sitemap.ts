@@ -2,9 +2,11 @@ import { isHeldBackFromSearch } from "@/lib/content/index-readiness";
 import { LOCAL_PAGES_UPDATED, LOCAL_PAGE_ROUTES } from "@/lib/content/local-pages";
 import { BRAND_GUIDES, GUIDES_UPDATED, GUIDE_ROUTES, PRODUCT_GUIDES } from "@/lib/content/guides";
 import type { MetadataRoute } from "next";
-import { hreflangFor } from "@/lib/hreflang";
+import { hreflangFor, uaePathFor } from "@/lib/hreflang";
 import { prisma } from "@/lib/db";
 import { appUrl } from "@/lib/env";
+import { UAE_ORIGIN, isIndiaOnlyPath, isIndiaPost, isIndiaToolPath } from "@/lib/region";
+import { getRegion } from "@/lib/region-server";
 import { tags } from "@/lib/cache";
 import { publishedClientLogos } from "@/lib/queries/client-logos";
 import { safeClientLogo } from "@/lib/client-logo";
@@ -86,7 +88,7 @@ const getSitemapRows = cached(
       }),
       prisma.blogPost.findMany({
         where: { status: "PUBLISHED", deletedAt: null },
-        select: { slug: true, updatedAt: true, publishedAt: true },
+        select: { slug: true, title: true, updatedAt: true, publishedAt: true },
       }),
       prisma.industry.findMany({
         where: { published: true, deletedAt: null },
@@ -100,7 +102,9 @@ const getSitemapRows = cached(
 );
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = appUrl();
+  // One sitemap per host. The UAE site lists its own addresses on techzoid.ae and none that exist only for India.
+  const region = await getRegion();
+  const base = region === "AE" ? UAE_ORIGIN : appUrl();
 
   const [rows, cmsPages, navPaths, unservedPages] = await Promise.all([
     getSitemapRows(),
@@ -122,15 +126,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const bySitemapUrl = new Map<string, MetadataRoute.Sitemap[number]>();
 
   const add = (entry: MetadataRoute.Sitemap[number]) => {
+    let path = entry.url.slice(base.length) || "/";
+    if (region === "AE") {
+      if (isIndiaOnlyPath(path) || isIndiaToolPath(path)) return;
+      // The UAE copy under /ae is served without the prefix on the UAE site.
+      if (path === "/ae" || path.startsWith("/ae/")) {
+        path = uaePathFor(path);
+        entry = { ...entry, url: path === "/" ? base : `${base}${path}` };
+      }
+    }
     const existing = bySitemapUrl.get(entry.url);
-    const path = entry.url.slice(base.length) || "/";
     if (REDIRECTED.has(path)) return;
     const languages = hreflangFor(path);
     bySitemapUrl.set(entry.url, {
       ...entry,
-      ...(languages
-        ? { alternates: { languages: Object.fromEntries(Object.entries(languages).map(([tag, p]) => [tag, `${base}${p === "/" ? "" : p}`])) } }
-        : {}),
+      ...(languages ? { alternates: { languages } } : {}),
       priority: Math.max(entry.priority ?? 0, existing?.priority ?? 0),
     });
   };
@@ -269,6 +279,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   for (const post of posts) {
+    // A post about India (its title or address says so, or it is about GST or GeM) is not on the UAE site.
+    if (region === "AE" && isIndiaPost(post)) continue;
     add({
       url: `${base}/blog/${post.slug}`,
       lastModified: post.updatedAt,

@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 
 import { headlineVariant } from "@/lib/catalogue/headline-price";
@@ -110,7 +111,7 @@ export function ProductTile({
               {rest ? <span className="ml-1 text-label font-normal text-ink-600">{rest}</span> : null}
             </>
           ) : (
-            "Price on request"
+            regionForRender() === "AE" ? "Request a quote in AED" : "Price on request"
           )}
         </p>
       </div>

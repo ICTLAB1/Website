@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { COMPANY_DESCRIPTION, absoluteUrl } from "@/lib/seo";
+import { isUae } from "@/lib/region-server";
 import { getSiteConfig } from "@/lib/site-config";
 
 /**
@@ -19,6 +20,32 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const config = await getSiteConfig();
+
+  // The UAE site's own short map: pages that exist there, no rupee or GST wording.
+  if (await isUae()) {
+    const uae = [
+      `# ${config.tradingName}`,
+      "",
+      "> Enterprise software licensing, IT hardware, cloud and IT solutions for UAE and GCC businesses. Prices are quoted in AED on request, excluding 5% UAE VAT.",
+      "",
+      "## Pages",
+      ...[
+        ["Home", "/"],
+        ["Microsoft 365 for UAE businesses", "/microsoft-365"],
+        ["Autodesk", "/autodesk"],
+        ["Adobe", "/adobe"],
+        ["Software and hardware catalogue", "/products"],
+        ["Technology brands supplied", "/brands"],
+        ["IT services", "/services"],
+        ["Solutions by use case", "/solutions"],
+        ["Industries served", "/industries"],
+        ["About TechZoid", "/about"],
+        ["Contact", "/contact"],
+      ].map(([title, path]) => `- [${title}](${absoluteUrl(path!)})`),
+      "",
+    ];
+    return new NextResponse(uae.join("\n"), { headers: { "Content-Type": "text/markdown; charset=utf-8" } });
+  }
 
   type Link = { title: string; path: string; note?: string };
   const sections: Array<{ heading: string; links: Link[] }> = [

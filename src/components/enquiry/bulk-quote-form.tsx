@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { IndiaOnly, UaeCountryField } from "@/components/enquiry/uae-site";
 import { useActionState, useEffect, useId, useState } from "react";
 import { useFormStatus } from "react-dom";
 
@@ -137,9 +138,12 @@ export function BulkQuoteForm({
           <Field label="Company name" name="companyName" required>
             <Input {...bind("companyName")} required maxLength={160} autoComplete="organization" />
           </Field>
-          <Field label="GSTIN" name="gstin" hint="For the GST invoice.">
-            <Input {...bind("gstin")} maxLength={15} autoComplete="off" />
-          </Field>
+          <IndiaOnly>
+            <Field label="GSTIN" name="gstin" hint="For the GST invoice.">
+              <Input {...bind("gstin")} maxLength={15} autoComplete="off" />
+            </Field>
+          </IndiaOnly>
+          <UaeCountryField />
           <Field label="Your name" name="contactName" required>
             <Input {...bind("contactName")} required maxLength={120} autoComplete="name" />
           </Field>

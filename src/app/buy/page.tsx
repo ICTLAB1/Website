@@ -10,13 +10,18 @@ import { effectivePriceMinor } from "@/lib/money";
 import { buildMetadata } from "@/lib/seo";
 import { availablePaymentGateways } from "@/lib/payments/config";
 import { ONLINE_CHECKOUT_ENABLED, quoteHrefForBuyParams } from "@/lib/checkout";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Place an order",
   description: "Order a licence against your purchase order.",
   path: "/buy",
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 type PageProps = { searchParams: Promise<{ sku?: string | string[]; qty?: string | string[]; quantity?: string | string[] }> };
 

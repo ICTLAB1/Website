@@ -7,13 +7,14 @@ import { leadSourceLines } from "@/lib/lead-source";
  * What an enquiry stores about where it came from, and the lines its email shows.
  * One function, so the record, the email and the CRM payload cannot drift apart.
  */
-export function leadSourceRecord(attribution: Attribution | undefined | null) {
+export function leadSourceRecord(attribution: Attribution | undefined | null, site?: string) {
   const source = leadSourceOf(attribution);
   const { first } = touchesOf(attribution);
   const t = source.touch;
 
   const columns = {
-    leadSourceLabel: source.label,
+    // An enquiry from the UAE site is tagged with that site, so the CRM can separate the two.
+    leadSourceLabel: site ?? source.label,
     utmSource: t.utm_source ?? null,
     utmMedium: t.utm_medium ?? null,
     utmCampaign: t.utm_campaign ?? null,
@@ -26,5 +27,9 @@ export function leadSourceRecord(attribution: Attribution | undefined | null) {
     firstTouchJson: (Object.keys(first).length > 0 ? first : undefined) as Prisma.InputJsonValue | undefined,
   };
 
-  return { label: source.label, columns, lines: leadSourceLines(source) };
+  return {
+    label: site ?? source.label,
+    columns,
+    lines: site ? [`Website: ${site}`, ...leadSourceLines(source)] : leadSourceLines(source),
+  };
 }

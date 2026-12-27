@@ -7,10 +7,11 @@ import { SearchBox } from "@/components/layout/search-box";
 import { ButtonLink } from "@/components/ui/button";
 import { normaliseQuery, searchAll, type SearchResult } from "@/lib/queries/search";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 type PageProps = { searchParams: Promise<{ q?: string | string[] }> };
 
-export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+async function generateMetadataIndia({ searchParams }: PageProps): Promise<Metadata> {
   const params = await searchParams;
   const raw = Array.isArray(params.q) ? params.q[0] : params.q;
   const term = normaliseQuery(raw);
@@ -23,6 +24,10 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     // Search result pages are not useful in an index and create unbounded URLs.
     noIndex: true,
   });
+}
+
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
 }
 
 function ResultGroup({ heading, results }: { heading: string; results: SearchResult[] }) {

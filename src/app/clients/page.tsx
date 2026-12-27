@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { publishedClientLogos } from "@/lib/queries/client-logos";
 import { safeClientLogo } from "@/lib/client-logo";
 import { buildMetadata } from "@/lib/seo";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 /**
  * The customers' logo wall.
@@ -16,7 +17,7 @@ import { buildMetadata } from "@/lib/seo";
  * not shown anywhere. With no published logo the page does not exist — it 404s and
  * leaves the sitemap — rather than presenting an empty wall.
  */
-export async function generateMetadata(): Promise<Metadata> {
+async function generateMetadataIndia(): Promise<Metadata> {
   return buildMetadata({
     title: "Our Customers – Organisations We Supply Software & IT To | TechZoid",
     absoluteTitle: true,
@@ -24,6 +25,10 @@ export async function generateMetadata(): Promise<Metadata> {
       "Customers who buy software licences and IT hardware from TechZoid in India: government, public-sector and education organisations. Get a quote today.",
     path: "/clients",
   });
+}
+
+export async function generateMetadata(...args: Parameters<typeof generateMetadataIndia>): Promise<Metadata> {
+  return regionalMetadata(await generateMetadataIndia(...args));
 }
 
 export default async function ClientsPage() {

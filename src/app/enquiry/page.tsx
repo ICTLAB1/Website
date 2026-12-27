@@ -1,3 +1,4 @@
+import { regionForRender } from "@/lib/region-server";
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { PartnerShowcase } from "@/components/marketing/partner-showcase";
 import Link from "next/link";
@@ -9,8 +10,9 @@ import { getSessionUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import { buildMetadata } from "@/lib/seo";
 import { effectivePriceMinor } from "@/lib/money";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Enquiry Basket — Request an Enterprise Quote",
   description:
     "Build a multi-brand enquiry and request a single consolidated quotation covering every product, with GST invoicing and one purchase order.",
@@ -18,6 +20,10 @@ export const metadata: Metadata = buildMetadata({
   // Transactional page: useful to visitors, not to a search index.
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 type PageProps = { searchParams: Promise<{ sku?: string | string[]; qty?: string | string[] }> };
 
@@ -93,7 +99,7 @@ export default async function EnquiryPage({ searchParams }: PageProps) {
           <p className="mt-4 text-[17.5px] leading-relaxed text-ink-600">
             Add products from any brand to a single enquiry. We return one
             consolidated, itemised quotation covering all of them — which
-            becomes one purchase order and one GST invoice.
+            becomes one purchase order and one {regionForRender() === "AE" ? "invoice" : "GST invoice"}.
           </p>
           <p className="mt-3 text-[16.5px] leading-relaxed text-ink-600">
             Not sure which products you need?{" "}

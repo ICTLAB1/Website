@@ -15,13 +15,18 @@ import { isDirectlyPurchasable } from "@/lib/catalogue/audience";
 import { internationalCheckoutAvailable } from "@/lib/international-availability";
 import { overseasCurrencyFor, overseasUnitPriceMinor, INTERNATIONAL_FEE_PERCENT } from "@/lib/international-checkout";
 import { quoteHrefForBuyParams } from "@/lib/checkout";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: "Buy online from outside India",
   description: "Pay by card for a licence if you are buying from outside India.",
   path: "/buy/international",
   noIndex: true,
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 type PageProps = { searchParams: Promise<{ sku?: string | string[]; qty?: string | string[] }> };
 

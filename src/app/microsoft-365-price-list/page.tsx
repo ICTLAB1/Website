@@ -11,6 +11,7 @@ import { loadPlanRows, lastChange, type PlanRow } from "@/lib/catalogue/plan-pri
 import { formatMoney } from "@/lib/money";
 import { JsonLd, absoluteUrl, buildMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
+import { regionalMetadata } from "@/lib/regional-metadata";
 
 /**
  * Every Microsoft 365 plan we sell, with its price, in one table.
@@ -23,13 +24,17 @@ const TITLE = "Microsoft 365 Price List – Every Plan We Sell | TechZoid";
 const DESCRIPTION =
   "The Microsoft 365 price list: every plan we sell with its yearly price per user excluding and including 18% GST, and a link to buy or get a quote.";
 
-export const metadata: Metadata = buildMetadata({
+const indiaMetadata: Metadata = buildMetadata({
   title: TITLE,
   absoluteTitle: true,
   description: DESCRIPTION,
   finalDescription: true,
   path: "/microsoft-365-price-list",
 });
+
+export async function generateMetadata(): Promise<Metadata> {
+  return regionalMetadata(indiaMetadata);
+}
 
 /** In the order a buyer thinks of them: business, apps, enterprise, Office 365, home, add-on. */
 const SLUGS = [
