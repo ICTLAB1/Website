@@ -18,6 +18,7 @@ import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import { buildMetadata } from "@/lib/seo";
 import { regionalMetadata } from "@/lib/regional-metadata";
 import { regionForRender } from "@/lib/region-server";
+import { UAE_INDUSTRY_NOTES } from "@/lib/content/uae-industry-notes";
 
 /**
  * One sector.
@@ -242,6 +243,24 @@ export default async function IndustryPage({
               body={industry.description}
               className="prose-content mt-3 text-body"
             />
+          </div>
+        </section>
+      ) : null}
+
+      {regionForRender() === "AE" && UAE_INDUSTRY_NOTES[industry.slug] ? (
+        <section className="container-page pt-12" aria-labelledby="uae-notes">
+          <div className="max-w-3xl">
+            <h2 id="uae-notes" className="text-section">
+              {UAE_INDUSTRY_NOTES[industry.slug]!.heading}
+            </h2>
+            <p className="prose-content mt-3 text-body">{UAE_INDUSTRY_NOTES[industry.slug]!.lead}</p>
+            <h3 className="mt-6 text-[1.1rem] font-semibold text-graphite-900">What to settle before you ask for a quotation</h3>
+            <ul className="prose-content mt-3 text-body">
+              {UAE_INDUSTRY_NOTES[industry.slug]!.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <p className="prose-content mt-4 text-body">{UAE_INDUSTRY_NOTES[industry.slug]!.close}</p>
           </div>
         </section>
       ) : null}

@@ -1,4 +1,5 @@
 import { uaeText } from "@/lib/uae-wording";
+import { uaeBrandGuide, uaeFaqs } from "@/lib/uae-guides";
 import { pricesForRegion } from "@/lib/queries/region-prices";
 import { regionForRender } from "@/lib/region-server";
 import { MicrosoftPriceNotice } from "@/components/marketing/microsoft-price-notice";
@@ -217,9 +218,11 @@ export default async function BrandPage({ params }: PageProps) {
    * them and says nothing about what they sell — the mistake the comment
    * further down records.
    */
-  const guide = BRAND_GUIDES[brand.slug];
+  const indiaGuide = BRAND_GUIDES[brand.slug];
+  const onUae = regionForRender() === "AE";
+  const guide = indiaGuide && onUae ? uaeBrandGuide(indiaGuide) : indiaGuide;
   const heading = guide
-    ? `${brand.name} reseller in India`
+    ? `${brand.name} reseller in ${onUae ? "the UAE" : "India"}`
     : shape.licences > 0 && shape.hardware > 0
       ? `${brand.name} licensing & hardware`
       : shape.licences > 0
@@ -264,6 +267,7 @@ export default async function BrandPage({ params }: PageProps) {
         ),
       ]
     : brand.faqs;
+  const faqItemsForSite = onUae ? uaeFaqs(faqItems) : faqItems;
 
   /*
    * The copy below deliberately names no category of goods.
@@ -558,7 +562,7 @@ export default async function BrandPage({ params }: PageProps) {
 
         <CustomerSay brandSlug={brand.slug} className="border-t border-line py-14" />
 
-        {faqItems.length > 0 ? (
+        {faqItemsForSite.length > 0 ? (
           <section id="faq" className="max-w-3xl scroll-mt-32 border-t border-line py-14">
             {/*
               Third instance of the same wrong claim, found after the title and
@@ -568,7 +572,7 @@ export default async function BrandPage({ params }: PageProps) {
               claim. Neutral wording, so it cannot be wrong for any brand.
             */}
             <SectionHeader title={`${brand.name} questions`} as="h2" className="mb-6" />
-            <FaqList url={absoluteUrl(`/brands/${brand.slug}`)} items={faqItems.map((faq) => ({ question: faq.question, answer: faq.answer }))} />
+            <FaqList url={absoluteUrl(`/brands/${brand.slug}`)} items={faqItemsForSite.map((faq) => ({ question: faq.question, answer: faq.answer }))} />
           </section>
         ) : null}
 

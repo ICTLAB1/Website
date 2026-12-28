@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { IndiaOnly, UaeCountryField } from "@/components/enquiry/uae-site";
+import { IndiaOnly, UaeCountryField, useIsUaeSite } from "@/components/enquiry/uae-site";
 import { useActionState, useEffect, useId, useState } from "react";
 import { useFormStatus } from "react-dom";
 
@@ -53,6 +53,7 @@ export function BulkQuoteForm({
   defaultSeats?: number;
   id?: string;
 }) {
+  const onUae = useIsUaeSite();
   const pathname = usePathname();
   const listId = useId();
   const [state, formAction] = useActionState<RequirementState, FormData>(submitRequirement, { status: "idle" });
@@ -150,7 +151,7 @@ export function BulkQuoteForm({
           <Field label="Work email" name="contactEmail" required>
             <Input {...bind("contactEmail")} type="email" required autoComplete="email" inputMode="email" />
           </Field>
-          <Field label="Phone number" name="contactPhone" required hint="With or without +91, e.g. 97114 92098.">
+          <Field label="Phone number" name="contactPhone" required hint={onUae ? "With or without +971, e.g. 50 123 4567." : "With or without +91, e.g. 97114 92098."}>
             <Input {...bind("contactPhone")} type="tel" required autoComplete="tel" inputMode="tel" />
           </Field>
         </div>

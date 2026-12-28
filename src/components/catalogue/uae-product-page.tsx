@@ -151,8 +151,10 @@ export function UaeProductPage({
               </>
             ) : (
               <>
-                <p className="mt-1 text-2xl font-semibold text-graphite-900">Request a quote</p>
-                <p className="mt-2 text-meta text-ink-600">Prices exclude {UAE_CONTACT.vatPercent}% UAE VAT.</p>
+                <p className="mt-1 text-2xl font-semibold text-graphite-900">Price on request</p>
+                <p className="mt-2 text-meta text-ink-600">
+                  No price is listed for this product yet. Tell us the seats and term and a written quotation in dirhams follows. Prices exclude {UAE_CONTACT.vatPercent}% UAE VAT.
+                </p>
               </>
             )}
             <div className="mt-5 flex flex-wrap gap-3">

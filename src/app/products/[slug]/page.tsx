@@ -87,6 +87,7 @@ import { getDisplayCurrency } from "@/lib/display-currency";
 import { regionalMetadata } from "@/lib/regional-metadata";
 import { UaeProductPage } from "@/components/catalogue/uae-product-page";
 import { isUae } from "@/lib/region-server";
+import { uaeDescription, uaeTitle } from "@/lib/uae-meta";
 import { uaeShowsPrices } from "@/lib/queries/region-prices";
 import { UAE_CONTACT } from "@/lib/region";
 
@@ -225,10 +226,14 @@ export async function generateMetadata(...args: Parameters<typeof generateMetada
   if (!product) return await regionalMetadata(india);
   const uae = await regionalMetadata(india);
   const priced = await uaeShowsPrices();
-  const title = priced ? `${product.name} – Price and Quote | TechZoid` : `${product.name} – Request a Quote | TechZoid`;
-  const description = priced
-    ? `See the price of ${product.name} from ${product.brand.name} and request a written quotation. Prices exclude ${UAE_CONTACT.vatPercent}% UAE VAT.`
-    : `Request a written quotation for ${product.name} from ${product.brand.name}. Prices exclude ${UAE_CONTACT.vatPercent}% UAE VAT.`;
+  const path = `/products/${product.slug}`;
+  const title = uaeTitle(`${product.name} – ${priced ? "Price and Quote" : "Request a Quote"}`, { absolute: true, authored: true, path });
+  const description = uaeDescription(
+    priced
+      ? `See the price of ${product.name} from ${product.brand.name} and request a written quotation. Prices exclude ${UAE_CONTACT.vatPercent}% UAE VAT.`
+      : `Request a written quotation for ${product.name} from ${product.brand.name}. Prices exclude ${UAE_CONTACT.vatPercent}% UAE VAT.`,
+    { title: product.name, path, authored: true },
+  );
   return {
     ...uae,
     title: { absolute: title },

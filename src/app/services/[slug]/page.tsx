@@ -16,6 +16,8 @@ import { SERVICE_DESCRIPTIONS } from "@/lib/content/service-meta";
 import { GetInTouchCard } from "@/components/enquiry/get-in-touch-card";
 import { getSiteConfig } from "@/lib/site-config";
 import { regionalMetadata } from "@/lib/regional-metadata";
+import { isUae } from "@/lib/region-server";
+import { uaeDeep } from "@/lib/uae-wording";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -65,8 +67,10 @@ export async function generateMetadata(...args: Parameters<typeof generateMetada
 
 export default async function ServicePage({ params }: PageProps) {
   const { slug } = await params;
-  const service = await getServiceBySlug(slug);
-  if (!service) notFound();
+  const indiaService = await getServiceBySlug(slug);
+  if (!indiaService) notFound();
+  // On the UAE site the service reads in UAE wording: GST becomes VAT, India-only sentences go.
+  const service = (await isUae()) ? uaeDeep(indiaService) : indiaService;
 
   const steps = parseProcess(service.process);
   const [config, quotes] = await Promise.all([

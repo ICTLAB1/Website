@@ -4,6 +4,7 @@ import { cached } from "@/lib/queries/cached";
 import { tags } from "@/lib/cache";
 import { UAE_HARDWARE_BRAND_SLUGS, UAE_HARDWARE_CATEGORY_SLUGS } from "@/lib/catalogue/uae-hardware";
 import { isUae } from "@/lib/region-server";
+import { isIndiaOnlyPath } from "@/lib/region";
 import { uaeDeep } from "@/lib/uae-wording";
 
 const industrySelect = {
@@ -59,12 +60,14 @@ const industryBySlugAll = (slug: string) =>
  */
 export async function publishedIndustries() {
   const rows = await publishedIndustriesAll();
-  return (await isUae()) ? uaeDeep(rows) : rows;
+  return (await isUae()) ? uaeDeep(rows).filter((row) => !isIndiaOnlyPath(`/industries/${row.slug}`)) : rows;
 }
 
 export async function industryBySlug(slug: string) {
   const row = await industryBySlugAll(slug);
   if (!row || !(await isUae())) return row;
+  // A sector that exists only for Indian buyers (government and PSU buying) is not served on the UAE site.
+  if (isIndiaOnlyPath(`/industries/${row.slug}`)) return null;
   const clean = uaeDeep(row);
   return {
     ...clean,

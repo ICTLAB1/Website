@@ -1,5 +1,7 @@
 import { regionForRender } from "@/lib/region-server";
 import { uaeLinkable } from "@/lib/region";
+import { uaeCategoryGuide, uaeFaqs } from "@/lib/uae-guides";
+import { uaeText } from "@/lib/uae-wording";
 import { getDisplayCurrency } from "@/lib/display-currency";
 import { headlinePriceMinor } from "@/lib/catalogue/headline-price";
 import { showPrice, statesTaxSeparately } from "@/lib/price-display";
@@ -43,13 +45,16 @@ const PRICE_ANCHORS: Array<{ slug: string; label: string }> = [
   { slug: "revit", label: "Revit price in India" },
 ];
 
-export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
+export async function CategoryGuidePage({ guide: indiaGuide }: { guide: CategoryGuide }) {
+  const onUae = regionForRender() === "AE";
+  // The UAE site reads the same guide with India wording turned into UAE wording, sentence by sentence.
+  const guide = onUae ? uaeCategoryGuide(indiaGuide) : indiaGuide;
   const display = await getDisplayCurrency();
   const config = await getSiteConfig();
   const products = await getProductsBySlugs(guide.products.map((entry) => entry.slug));
   const bySlug = new Map(products.map((product) => [product.slug, product]));
 
-  const guideFaqs = withBuyerFaqs(`/${guide.slug}`, guide.faqs);
+  const guideFaqs = onUae ? uaeFaqs(withBuyerFaqs(`/${guide.slug}`, guide.faqs)) : withBuyerFaqs(`/${guide.slug}`, guide.faqs);
   const texts = [guide.intro, ...guide.sections.map((section) => section.markdown), ...guideFaqs.map((faq) => faq.answer)];
   const resolved = await resolvePriceTokens(texts);
   const intro = resolved[0]!;
@@ -111,8 +116,8 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
           </h2>
           <p className="mt-2 text-[17.5px] leading-relaxed text-graphite-900">
             TechZoid supplies {products.length} products in this category, including {products.slice(0, 3).map((product) => product.name).join(", ")}. Prices
-            shown in the comparison table come from our catalogue{statesTaxSeparately(display) ? ", exclude GST" : ""} and are confirmed on a written quotation. Where no price is listed, use the
-            price link to ask for today&apos;s quote with a GST invoice.
+            shown in the comparison table come from our catalogue{onUae ? ", exclude 5% UAE VAT" : statesTaxSeparately(display) ? ", exclude GST" : ""} and are confirmed on a written quotation. Where no price is listed, use the
+            price link to ask for today&apos;s quote{onUae ? "." : " with a GST invoice."}
           </p>
         </section>
       )}
@@ -127,8 +132,12 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
             const product = bySlug.get(entry.slug);
             return product ? product.variants.some((variant) => effectivePriceMinor(variant.listPriceMinor, variant.salePriceMinor) > 0) : false;
           })
-            ? `${statesTaxSeparately(display) ? "Prices exclude 18% GST. " : "Prices are converted from our rupee price list. "}Prices are indicative and confirmed on a written quotation. Source: TechZoid price list, last reviewed ${priceListReviewedLabel()}.`
-            : "Hardware is quoted to your configuration and quantity, with a GST invoice. Ask for today's price on a written quotation."}
+            ? onUae
+              ? "Prices are shown in dirhams (AED) and exclude 5% UAE VAT. A written quotation confirms the final price."
+              : `${statesTaxSeparately(display) ? "Prices exclude 18% GST. " : "Prices are converted from our rupee price list. "}Prices are indicative and confirmed on a written quotation. Source: TechZoid price list, last reviewed ${priceListReviewedLabel()}.`
+            : onUae
+              ? "These products are quoted to your seats and term. Ask for today's price on a written quotation."
+              : "Hardware is quoted to your configuration and quantity, with a GST invoice. Ask for today's price on a written quotation."}
         </p>
         <TableWrap className="mt-5">
           <Table className="min-w-[48rem]">
@@ -138,7 +147,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
                 {guide.products.some((entry) => entry.type) ? <Th>Type</Th> : null}
                 <Th>Used for</Th>
                 <Th>Who it is for</Th>
-                <Th className="text-right">{statesTaxSeparately(display) ? "Price (excl. GST)" : "Price"}</Th>
+                <Th className="text-right">{onUae ? "Price (excl. VAT)" : statesTaxSeparately(display) ? "Price (excl. GST)" : "Price"}</Th>
               </tr>
             </thead>
             <tbody>
@@ -196,7 +205,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
               <span key={anchor.slug}>
                 {index > 0 ? " · " : ""}
                 <Link href={`/products/${anchor.slug}`} className="font-medium text-accent-700 underline underline-offset-2">
-                  {anchor.label}
+                  {onUae ? uaeText(anchor.label, { closer: false }) : anchor.label}
                 </Link>
               </span>
             ))}
@@ -231,7 +240,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
           <p className="mt-2 max-w-3xl text-[16.5px] text-ink-600">
             {products.length > 0
               ? "More brands are quoted on request, on the same purchase order."
-              : "These brands are quoted on request rather than listed with prices. Tell us what you need and we return a written quotation with a GST invoice."}
+              : `These brands are quoted on request rather than listed with prices. Tell us what you need and we return a written quotation${onUae ? "." : " with a GST invoice."}`}
           </p>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {brandCards.map((brand) => (
@@ -240,7 +249,7 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
                   href={brandPagePath(brand.slug)}
                   className="flex h-full flex-col rounded-(--radius-lg) border border-line bg-white p-5 transition-colors hover:border-graphite-300"
                 >
-                  <span className="text-[16.5px] font-semibold text-graphite-900">{brand.name} reseller in India</span>
+                  <span className="text-[16.5px] font-semibold text-graphite-900">{brand.name} reseller in {onUae ? "the UAE" : "India"}</span>
                   <span className="mt-1.5 text-[15px] leading-relaxed text-ink-600">{brand.summary}</span>
                 </Link>
               </li>

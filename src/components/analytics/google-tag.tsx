@@ -71,6 +71,7 @@ export async function GoogleTag() {
    * is what makes them safe to interpolate into a script body here.
    */
   const [loader] = GA_MEASUREMENT_IDS;
+  const onUae = regionForHost(list.get("host")) === "AE";
 
   /*
    * The order here is the whole of Consent Mode.
@@ -171,17 +172,42 @@ export async function GoogleTag() {
         the document is parsed, and runs in source order, so the queue is
         already correct before either loader touches it.
       */}
-      {loader ? (
-        <script defer nonce={nonce} src={`https://www.googletagmanager.com/gtag/js?id=${loader}`} />
-      ) : null}
-
-      {GTM_ENABLED ? (
+      {onUae ? (
+        /*
+          On techzoid.ae the two Google loaders (about 250 KB of script) are not part of the first paint: they are
+          added by this small script on the visitor's first touch, scroll or key press, or four seconds after the
+          page has loaded, whichever comes first. The consent defaults above are already in the queue, so nothing
+          measured is sent before the page has said what it allows. The Indian site keeps its deferred tags as they were.
+        */
         <script
-          defer
           nonce={nonce}
-          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`}
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var urls=" +
+              JSON.stringify([
+                ...(loader ? [`https://www.googletagmanager.com/gtag/js?id=${loader}`] : []),
+                ...(GTM_ENABLED ? [`https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`] : []),
+              ]) +
+              ";var done=false;function load(){if(done)return;done=true;urls.forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});}" +
+              "['pointerdown','keydown','scroll','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true});});" +
+              "window.addEventListener('load',function(){setTimeout(load,4000);});})();",
+          }}
         />
-      ) : null}
+      ) : (
+        <>
+          {loader ? (
+            <script defer nonce={nonce} src={`https://www.googletagmanager.com/gtag/js?id=${loader}`} />
+          ) : null}
+
+          {GTM_ENABLED ? (
+            <script
+              defer
+              nonce={nonce}
+              src={`https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`}
+            />
+          ) : null}
+        </>
+      )}
 
       {/*
         Rendered by the same component that decides the tag runs at all, so a
