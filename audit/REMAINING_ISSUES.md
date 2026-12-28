@@ -10,6 +10,6 @@ Legal / owner:
 Technical:
 6. Core Web Vitals not measured; run Lighthouse/PageSpeed from a UAE location.
 7. 87 long titles and 5 near-duplicate description groups (Indian build crawl) still to rewrite.
-8. Dedicated UAE landing pages for Windows Server, Revit, AEC Collection, Acrobat Pro, Office LTSC 2024, M365 Business Standard/Premium, Google Workspace migration and Enterprise IT services.
+8. Landing pages: all twelve topics have a UAE page; GST/India wording and the thin /microsoft-365 and /autocad pages were fixed in the landing-page release. Still to write, with sourced facts only: a dedicated Google Workspace to Microsoft 365 migration page (the existing /services/email-migration page covers migration in general).
 9. Authenticated security testing, external-link checking, real-device tests.
 10. The 3 Jan 2027 Christmas pop-up takedown is scheduled; until then it covers the cookie notice on first load (visitors must close it first).

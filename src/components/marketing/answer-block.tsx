@@ -1,4 +1,5 @@
 import { uaeLinkable } from "@/lib/region";
+import { uaeText } from "@/lib/uae-wording";
 import { regionForRender } from "@/lib/region-server";
 import Link from "next/link";
 
@@ -32,7 +33,10 @@ export async function AnswerBlock({ path, inline = false }: { path: string; inli
     reseller = `${/^[aeiou]/i.test(phrase) ? "an" : "a"} ${phrase}`;
   }
 
-  const texts = [entry.answer, ...entry.qas.map((qa) => qa.a)].map((text) => text.replace("{reseller}", reseller));
+  // On the UAE site the sentences about GST and India are left out or reworded, as on the rest of the page.
+  const onUae = regionForRender() === "AE";
+  const clean = (text: string) => (onUae ? uaeText(text, { closer: false }) : text);
+  const texts = [entry.answer, ...entry.qas.map((qa) => qa.a)].map((text) => clean(text.replace("{reseller}", reseller)));
   const resolved = await resolvePriceTokens(texts);
   const guide = entry.guide
     ? await prisma.blogPost.findFirst({
@@ -76,7 +80,7 @@ export async function AnswerBlock({ path, inline = false }: { path: string; inli
           <div className="mt-6">
             <FaqAccordion
               items={entry.qas.map((qa, index) => ({
-                question: qa.q,
+                question: clean(qa.q),
                 answer: resolved[index + 1]!,
                 content: <Markdown body={resolved[index + 1]!} className="prose-content text-[16px]" />,
               }))}

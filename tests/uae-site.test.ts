@@ -270,3 +270,17 @@ describe("links inside page content on the UAE site", () => {
     expect(uaeDeep(cards).map((card) => card.href)).toEqual(["/zoho-crm", "/contact"]);
   });
 });
+
+describe("the quick answers on the UAE money pages", () => {
+  it("drop the GST sentence and keep the rest", async () => {
+    const { uaeText } = await import("@/lib/uae-wording");
+    const out = uaeText("TechZoid quotes with a GST invoice. TechZoid is an Adobe Certified Reseller.", { closer: false });
+    expect(out).not.toMatch(/GST/);
+    expect(out).toMatch(/Adobe Certified Reseller/);
+  });
+
+  it("say UAE where a question says India", async () => {
+    const { uaeText } = await import("@/lib/uae-wording");
+    expect(uaeText("How much does Revit cost in India?", { closer: false })).not.toMatch(/India/);
+  });
+});
