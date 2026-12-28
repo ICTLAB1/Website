@@ -196,7 +196,16 @@ export const getNavigation = cache(async (): Promise<SiteNavigation> => {
   const nav = await loadNavigation();
   // Every page can reach the home page from the menu, on both sites.
   const withHome = (primary: PrimaryNavItem[]): PrimaryNavItem[] =>
-    primary.some((item) => item.href === "/") ? primary : [{ label: "Home", href: "/" }, ...primary];
+    {
+      // Home first, About next to it.
+      const rest = primary.filter((item) => item.href !== "/");
+      const about = rest.find((item) => item.href === "/about" || item.label === "About");
+      return [
+        primary.find((item) => item.href === "/") ?? { label: "Home", href: "/" },
+        ...(about ? [about] : []),
+        ...rest.filter((item) => item !== about),
+      ];
+    };
   if (!(await isUae())) return { ...nav, primary: withHome(nav.primary) };
   const regional = forRegion(nav);
   return { ...regional, primary: withHome(uaePrimary(regional.primary)) };
