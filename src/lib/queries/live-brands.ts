@@ -2,6 +2,9 @@ import { prisma } from "@/lib/db";
 import { tags } from "@/lib/cache";
 import { BRAND_GUIDES } from "@/lib/content/guides";
 import { cached } from "@/lib/queries/cached";
+import { NOT_HARDWARE } from "@/lib/catalogue/uae-hardware";
+import { isIndiaOnlyPath } from "@/lib/region";
+import { isUae } from "@/lib/region-server";
 
 /**
  * Brands that have a page worth visiting: a published product, or a written hub page.
@@ -11,7 +14,7 @@ import { cached } from "@/lib/queries/cached";
  * noindexed but still linked keeps being crawled, which is the cost this avoids. The day a
  * brand gets its first product it becomes live and every link to it reappears with no edit.
  */
-export const getLiveBrandSlugs = cached(
+const getLiveBrandSlugsAll = cached(
   async (): Promise<string[]> => {
     const rows = await prisma.brand.findMany({
       where: {
@@ -25,3 +28,34 @@ export const getLiveBrandSlugs = cached(
   ["live-brand-slugs-v1"],
   [tags.catalogue, tags.brands],
 );
+
+/** Brands whose every product is hardware: HP, Dell, HPE, Cisco, Fortinet and the like. */
+const getHardwareOnlyBrandSlugs = cached(
+  async (): Promise<string[]> => {
+    const [all, soft] = await Promise.all([
+      prisma.brand.findMany({
+        where: { deletedAt: null, products: { some: { status: "ACTIVE", deletedAt: null } } },
+        select: { slug: true },
+      }),
+      prisma.brand.findMany({
+        where: { deletedAt: null, products: { some: { status: "ACTIVE", deletedAt: null, ...NOT_HARDWARE } } },
+        select: { slug: true },
+      }),
+    ]);
+    const keep = new Set(soft.map((row) => row.slug));
+    return all.map((row) => row.slug).filter((slug) => !keep.has(slug));
+  },
+  ["hardware-only-brand-slugs-v1"],
+  [tags.catalogue, tags.brands],
+);
+
+/**
+ * The brands that have a page, for the site being served. The UAE site does not sell hardware, so a brand
+ * that sells only hardware has no page there and nothing links to it.
+ */
+export async function getLiveBrandSlugs(): Promise<string[]> {
+  const live = await getLiveBrandSlugsAll();
+  if (!(await isUae())) return live;
+  const hardwareOnly = new Set(await getHardwareOnlyBrandSlugs());
+  return live.filter((slug) => !hardwareOnly.has(slug) && !isIndiaOnlyPath(`/brands/${slug}`));
+}

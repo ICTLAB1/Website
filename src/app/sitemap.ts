@@ -8,6 +8,7 @@ import { prisma } from "@/lib/db";
 import { appUrl } from "@/lib/env";
 import { UAE_ORIGIN, isIndiaOnlyPath, isIndiaPost, isIndiaToolPath } from "@/lib/region";
 import { getRegion } from "@/lib/region-server";
+import { isHardwareProduct } from "@/lib/catalogue/uae-hardware";
 import { tags } from "@/lib/cache";
 import { publishedClientLogos } from "@/lib/queries/client-logos";
 import { safeClientLogo } from "@/lib/client-logo";
@@ -53,7 +54,7 @@ const getSitemapRows = cached(
     const [products, brands, services, posts, industries] = await Promise.all([
       prisma.product.findMany({
         where: { status: "ACTIVE", deletedAt: null },
-        select: { slug: true, updatedAt: true, featured: true },
+        select: { slug: true, updatedAt: true, featured: true, formFactor: true, category: { select: { slug: true } } },
       }),
       /*
        * Only brands with something behind them.
@@ -125,6 +126,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * `changeFrequency`; `priority` keeps the highest claim from either source.
    */
   const bySitemapUrl = new Map<string, MetadataRoute.Sitemap[number]>();
+  const hardwareProductPaths = new Set<string>();
 
   const add = (entry: MetadataRoute.Sitemap[number]) => {
     let path = entry.url.slice(base.length) || "/";
@@ -138,7 +140,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
     const existing = bySitemapUrl.get(entry.url);
     if (REDIRECTED.has(path)) return;
-    const languages = hreflangFor(path);
+    const languages = hardwareProductPaths.has(path) ? undefined : hreflangFor(path);
     bySitemapUrl.set(entry.url, {
       ...entry,
       ...(languages ? { alternates: { languages } } : {}),
@@ -231,6 +233,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const product of products) {
     // Pages asked not to be indexed do not belong in the sitemap (see index-readiness.ts).
     if (isHeldBackFromSearch(product.slug)) continue;
+    // Hardware is not sold on the UAE site: it is not listed there, and the Indian listing names no UAE twin.
+    const hardware = isHardwareProduct(product);
+    if (hardware && region === "AE") continue;
+    if (hardware) hardwareProductPaths.add(`/products/${product.slug}`);
     add({
       url: `${base}/products/${product.slug}`,
       // A product with a written guide was revised on the guide's date at the earliest.

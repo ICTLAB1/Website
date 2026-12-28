@@ -17,6 +17,22 @@ const GST_CLOSERS =
 /** A sentence that cannot stand on the UAE site once the place names are swapped. */
 const UNUSABLE = /GST|₹|\bINR\b|\bRs\.?\s?\d|\bDelhi\b|Gurugram|Gurgaon|\bNoida\b|\bNCR\b|\bGeM\b|\bPSUs?\b|input tax credit|\bGSTIN\b|\bUdyam\b|Startup India/i;
 
+/**
+ * What the UAE site must not say: it does not sell hardware. A sentence that still names hardware after the
+ * phrases below are tidied is dropped, the same way a sentence about GST is.
+ */
+const HARDWARE =
+  /\bhardware\b|\b(?:business|commercial) (?:laptops?|desktops?|computers?|PCs?)\b|\blaptops? and desktops?\b|\bdesktops? and laptops?\b|\brack servers?\b|\bstorage arrays?\b|\bproliant\b|\bpoweredge\b|\bthinkpad\b|\belitebook\b|\bfortigate\b|\bworkstations?\b|\blaptops?\b/i;
+
+/** "Software and IT hardware" becomes "Software", "licensing, hardware and cloud" becomes "licensing and cloud", and so on. */
+function withoutHardwarePhrases(text: string): string {
+  return text
+    .replace(/\b(software|licensing|cloud|services?)(?:,)? (?:and|&|\+) (?:IT |commercial |business |enterprise )?hardware(?: (?:and accessories(?: supply)?|procurement|supply|sourcing))?/gi, "$1")
+    .replace(/,\s+(?:IT |commercial |business |enterprise )?hardware(?: (?:and accessories(?: supply)?|procurement|supply|sourcing))?(?=,| and | &)/gi, "")
+    .replace(/\b(?:IT |commercial |business |enterprise )?hardware(?: (?:and accessories(?: supply)?|procurement|supply|sourcing))?,\s+/gi, "")
+    .replace(/\s{2,}/g, " ");
+}
+
 const UAE_CLOSER = "Supplied to UAE and GCC businesses.";
 
 export function uaeText(input: string, options: { closer?: boolean } = {}): string {
@@ -38,11 +54,13 @@ export function uaeText(input: string, options: { closer?: boolean } = {}): stri
   text = text.replace(/\bIndian\b/g, "UAE");
   text = text.replace(/\bIndia\b/g, "UAE");
 
-  // Drop whatever sentence still names something that only exists in India.
+  text = withoutHardwarePhrases(text);
+
+  // Drop whatever sentence still names something that only exists in India, or that the UAE site does not sell.
   const sentences = text.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) ?? [text];
-  const kept = sentences.filter((s) => !UNUSABLE.test(s)).join("").replace(/\s{2,}/g, " ").trim();
+  const kept = sentences.filter((s) => !UNUSABLE.test(s) && !HARDWARE.test(s)).join("").replace(/\s{2,}/g, " ").trim();
   const dropped = kept.length < text.trim().length;
-  const result = kept || text.replace(UNUSABLE, "").trim();
+  const result = kept || (HARDWARE.test(text) ? "" : text.replace(UNUSABLE, "").trim());
   // A description that lost its closing sentence says where it quotes from.
   if (options.closer !== false && dropped && result.length > 0 && !/\bUAE\b/.test(result)) return `${result} ${UAE_CLOSER}`.trim();
   return result;
@@ -76,7 +94,7 @@ export function uaeBody(body: string): string {
           if (/\]\(/.test(line)) {
             // A line with a link keeps its link: only the other sentences on it are cleaned.
             const parts = line.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) ?? [line];
-            const kept = parts.filter((part) => /\]\(/.test(part) || !UNUSABLE.test(part)).join("");
+            const kept = parts.filter((part) => !HARDWARE.test(part) && (/\]\(/.test(part) || !UNUSABLE.test(part))).join("");
             return kept.trim() ? kept : "";
           }
           const marker = line.match(/^(-\s|\d+\.\s)/)?.[0] ?? "";

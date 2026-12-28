@@ -1,4 +1,6 @@
 import { withRegionPrices } from "@/lib/queries/region-prices";
+import { NOT_HARDWARE, isHardwareProduct, withoutHardware } from "@/lib/catalogue/uae-hardware";
+import { isUae } from "@/lib/region-server";
 import "server-only";
 import { headlinePriceMinor } from "@/lib/catalogue/headline-price";
 import { cache } from "react";
@@ -61,6 +63,8 @@ export type CatalogueFilters = {
    * form-factor facet, which narrows within hardware.
    */
   kind?: "hardware" | "software";
+  /** Set for the UAE site, which does not sell hardware. Set by the query wrapper, never by a visitor. */
+  noHardware?: boolean;
   minPriceMinor?: number;
   maxPriceMinor?: number;
   sort?: SortOption;
@@ -157,6 +161,8 @@ function buildWhere(filters: CatalogueFilters): Prisma.ProductWhereInput {
     deletedAt: null,
   };
 
+  if (filters.noHardware) where.AND = [NOT_HARDWARE];
+
   const term = filters.q?.trim().toLowerCase();
   if (term) {
     // `searchText` is a denormalised lowercase haystack maintained on write.
@@ -221,7 +227,7 @@ function buildWhere(filters: CatalogueFilters): Prisma.ProductWhereInput {
     });
   }
 
-  if (groups.length) where.AND = groups;
+  if (groups.length) where.AND = [...((where.AND as Prisma.ProductWhereInput[] | undefined) ?? []), ...groups];
 
   const licenceTypes = asLicenceTypes(filters.licenceType);
   const availabilities = asAvailabilities(filters.availability);
@@ -340,10 +346,11 @@ async function listProductsRaw(filters: CatalogueFilters): Promise<{
  * what clicking it returns is worse than a missing facet, because the visitor
  * concludes the search is broken rather than that the range is empty.
  */
-async function getFacetsUncached(kind?: "hardware" | "software") {
+async function getFacetsUncached(kind?: "hardware" | "software", noHardware = false) {
   const scope: Prisma.ProductWhereInput = {
     status: "ACTIVE",
     deletedAt: null,
+    ...(noHardware ? NOT_HARDWARE : {}),
     ...(kind === "hardware" ? { formFactor: { not: null } } : {}),
     ...(kind === "software" ? { formFactor: null } : {}),
   };
@@ -630,13 +637,16 @@ export async function resolveVariantsBySku(skus: string[]) {
  * grouped counts are the most expensive query on the page, and they only move
  * when the catalogue, its brands or its categories do.
  */
-export const getFacets = cache(
+const getFacetsCached = cache(
   cached(getFacetsUncached, ["catalogue-facets"], [tags.catalogue, tags.brands, tags.categories]),
 );
 
+/** On the UAE site the counts leave hardware out, so every facet matches what the listing returns. */
+export const getFacets = async (kind?: "hardware" | "software") => getFacetsCached(kind, await isUae());
+
 export const getAllProductSlugs = cache(async () => {
   return prisma.product.findMany({
-    where: { status: "ACTIVE", deletedAt: null },
+    where: { status: "ACTIVE", deletedAt: null, ...((await isUae()) ? NOT_HARDWARE : {}) },
     select: { slug: true, updatedAt: true },
     orderBy: { name: "asc" },
   });
@@ -656,10 +666,35 @@ async function getProductsBySlugsUncached(slugs: string[]): Promise<ProductListI
 /** Cached on the catalogue tags: category guides and CMS grids list the same products on every request. */
 const getProductsBySlugsRaw = cached(getProductsBySlugsUncached, ["products-by-slugs"], [tags.catalogue, tags.brands, tags.categories]);
 
-/* On the UAE site no price leaves these queries; see `region-prices`. */
-export const listProducts = withRegionPrices(listProductsRaw);
-export const getProductBySlug = withRegionPrices(getProductBySlugRaw);
-export const getRelatedProducts = withRegionPrices(getRelatedProductsRaw);
-export const getFeaturedProducts = withRegionPrices(getFeaturedProductsRaw);
-export const getPopularProducts = withRegionPrices(getPopularProductsRaw);
-export const getProductsBySlugs = withRegionPrices(getProductsBySlugsRaw);
+/* On the UAE site no price leaves these queries; see `region-prices`. Hardware is not sold there either. */
+const priced = {
+  listProducts: withRegionPrices(listProductsRaw),
+  getProductBySlug: withRegionPrices(getProductBySlugRaw),
+  getRelatedProducts: withRegionPrices(getRelatedProductsRaw),
+  getFeaturedProducts: withRegionPrices(getFeaturedProductsRaw),
+  getPopularProducts: withRegionPrices(getPopularProductsRaw),
+  getProductsBySlugs: withRegionPrices(getProductsBySlugsRaw),
+};
+
+export const listProducts = async (filters: CatalogueFilters) =>
+  priced.listProducts((await isUae()) ? { ...filters, noHardware: true } : filters);
+export const getProductBySlug = async (...args: Parameters<typeof getProductBySlugRaw>) => {
+  const product = await priced.getProductBySlug(...args);
+  return product && (await isUae()) && isHardwareProduct(product) ? null : product;
+};
+export const getRelatedProducts = async (...args: Parameters<typeof getRelatedProductsRaw>) => {
+  const rows = await priced.getRelatedProducts(...args);
+  return (await isUae()) ? withoutHardware(rows) : rows;
+};
+export const getFeaturedProducts = async (...args: Parameters<typeof getFeaturedProductsRaw>) => {
+  const rows = await priced.getFeaturedProducts(...args);
+  return (await isUae()) ? withoutHardware(rows) : rows;
+};
+export const getPopularProducts = async (...args: Parameters<typeof getPopularProductsRaw>) => {
+  const rows = await priced.getPopularProducts(...args);
+  return (await isUae()) ? withoutHardware(rows) : rows;
+};
+export const getProductsBySlugs = async (...args: Parameters<typeof getProductsBySlugsRaw>) => {
+  const rows = await priced.getProductsBySlugs(...args);
+  return (await isUae()) ? withoutHardware(rows) : rows;
+};

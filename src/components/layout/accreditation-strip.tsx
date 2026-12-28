@@ -1,3 +1,5 @@
+import { isUae } from "@/lib/region-server";
+import { UAE_HARDWARE_BRAND_SLUGS } from "@/lib/catalogue/uae-hardware";
 import "server-only";
 
 import { cache } from "react";
@@ -20,7 +22,7 @@ import { currentPartnerBadge, currentPartnerLabel } from "@/lib/brand-partner";
  * where the only lawful way to show artwork drawn for a light ground was to sit
  * it on a white plate — see that file for why that is gone.
  */
-export const currentPartnerBadges = cache(
+const currentPartnerBadgesAll = cache(
   cached(
     async () => {
       const brands = await prisma.brand.findMany({
@@ -57,3 +59,9 @@ export const currentPartnerBadges = cache(
     [tags.brands],
   ),
 );
+
+/** The badges this business may show, for the site being served. The UAE site does not sell hardware, so a hardware maker's badge is not shown there. */
+export async function currentPartnerBadges() {
+  const all = await currentPartnerBadgesAll();
+  return (await isUae()) ? all.filter((badge) => !(UAE_HARDWARE_BRAND_SLUGS as readonly string[]).includes(badge.slug)) : all;
+}

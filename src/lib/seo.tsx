@@ -234,6 +234,9 @@ export const COMPANY_DESCRIPTION =
 
 export async function organizationSchema() {
   const config = await getSiteConfig();
+  const description = regionForRender() === "AE"
+    ? "Enterprise software licensing, cloud and IT solutions across Microsoft, Adobe, Autodesk, Zoho and Google Workspace, for businesses in the UAE and the GCC."
+    : COMPANY_DESCRIPTION;
   const certifications = await currentCertifications();
   return {
     "@context": "https://schema.org",
@@ -293,7 +296,7 @@ export async function organizationSchema() {
           })),
         }
       : {}),
-    description: COMPANY_DESCRIPTION,
+    description,
     ...(config.email.sales || config.phone.sales
       ? {
           contactPoint: [

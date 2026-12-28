@@ -46,6 +46,7 @@ import { productTitle } from "@/lib/seo-copy";
 import { OwnerLink } from "@/components/marketing/owner-link";
 import { composeSnippet, credentialFor, priceLabel, priceTitle, priceSnippet } from "@/lib/catalogue/price-snippet";
 import { hreflangFor } from "@/lib/hreflang";
+import { isHardwareProduct } from "@/lib/catalogue/uae-hardware";
 import { brandHubPath } from "@/lib/brand-hubs";
 import { ConsumerPlanSections } from "@/components/catalogue/consumer-plan-sections";
 import { PRODUCT_FACTS, PRODUCT_POINTERS } from "@/lib/content/product-facts";
@@ -209,7 +210,8 @@ async function generateMetadataIndia({
     path: `/products/${product.slug}`,
     // Model-name pages with no stored specification ask not to be indexed yet (see index-readiness.ts).
     noIndex: isHeldBackFromSearch(product.slug) ? "thin" : undefined,
-    languages: hreflangFor(`/products/${product.slug}`),
+    // Hardware is not sold on the UAE site, so it has no UAE twin to point at.
+    languages: isHardwareProduct(product) ? undefined : hreflangFor(`/products/${product.slug}`),
     keywords: [...product.keywords, product.brand.name, product.name],
   });
 }

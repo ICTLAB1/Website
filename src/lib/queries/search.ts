@@ -1,4 +1,5 @@
 import { isIndiaOnlyPath } from "@/lib/region";
+import { withoutHardware } from "@/lib/catalogue/uae-hardware";
 import { isUae } from "@/lib/region-server";
 import { withRegionPrices } from "@/lib/queries/region-prices";
 import "server-only";
@@ -56,6 +57,7 @@ async function searchProductsRaw(term: string, limit = 8) {
       shortDescription: true,
       popularity: true,
       formFactor: true,
+      category: { select: { slug: true } },
       brand: { select: { name: true } },
       variants: {
         where: publicVariantWhere,
@@ -202,7 +204,13 @@ async function searchAllRaw(term: string): Promise<{
 }
 
 /* On the UAE site no price leaves these queries; see `region-prices`. */
-export const searchProducts = withRegionPrices(searchProductsRaw);
+const searchProductsPriced = withRegionPrices(searchProductsRaw);
+export const searchProducts = async (term: string, limit = 8) => {
+  // The UAE site does not sell hardware: ask for more, drop it, and trim back to what was asked for.
+  if (!(await isUae())) return searchProductsPriced(term, limit);
+  const rows = await searchProductsPriced(term, limit * 4);
+  return withoutHardware(rows).slice(0, limit);
+};
 const searchAllPriced = withRegionPrices(searchAllRaw);
 
 /** Search results as the site being served shows them: nothing about India, GST or rupee prices on the UAE site. */

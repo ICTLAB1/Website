@@ -1,9 +1,11 @@
 import { withRegionPrices } from "@/lib/queries/region-prices";
+import { isUae } from "@/lib/region-server";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import "server-only";
 import { prisma } from "@/lib/db";
 import { cached } from "@/lib/queries/cached";
 import { tags } from "@/lib/cache";
+import { UAE_HARDWARE_BRAND_SLUGS, UAE_HARDWARE_CATEGORY_SLUGS, withoutHardware } from "@/lib/catalogue/uae-hardware";
 import { productListSelect, type ProductListItem } from "@/lib/queries/catalogue";
 import { getFaqsByBrandSlug, getFaqsByTopic } from "@/lib/queries/content";
 import { publishedTestimonials } from "@/lib/queries/reviews";
@@ -368,6 +370,7 @@ export async function resolveBlocks(
   blocks: ParsedBlock[],
   page: { brandSlug: string | null; faqTopic: string | null },
 ): Promise<ResolvedBlockData> {
+  const uae = await isUae();
   const products = new Map<string, ProductListItem[]>();
   const collections = new Map<string, unknown[]>();
   const faqs = new Map<string, Array<{ question: string; answer: string }>>();
@@ -382,11 +385,11 @@ export async function resolveBlocks(
 
   await Promise.all([
     ...blocks.map(async (block) => {
-      if (block.type === "PRODUCT_GRID") products.set(block.id, await productsFor(block));
-      else if (block.type === "PRICE_COMPARISON") products.set(block.id, await comparisonFor(block));
-      else if (block.type === "PLANS") products.set(block.id, await plansFor(block));
-      else if (block.type === "COLLECTION_GRID") collections.set(block.id, await collectionFor(block));
-      else if (block.type === "LOGO_MARQUEE") collections.set(block.id, await marqueeFor(block));
+      if (block.type === "PRODUCT_GRID") products.set(block.id, await noHardwareOnUae(await productsFor(block), uae));
+      else if (block.type === "PRICE_COMPARISON") products.set(block.id, await noHardwareOnUae(await comparisonFor(block), uae));
+      else if (block.type === "PLANS") products.set(block.id, await noHardwareOnUae(await plansFor(block), uae));
+      else if (block.type === "COLLECTION_GRID") collections.set(block.id, uae ? withoutHardwareRows(await collectionFor(block)) : await collectionFor(block));
+      else if (block.type === "LOGO_MARQUEE") collections.set(block.id, uae ? withoutHardwareRows(await marqueeFor(block)) : await marqueeFor(block));
       else if (block.type === "INDUSTRY_GRID")
         collections.set(block.id, (await publishedIndustries()).slice(0, block.data.limit));
       else if (block.type === "FAQ") faqs.set(block.id, await faqsFor(block, page));
@@ -412,6 +415,21 @@ export async function resolveBlocks(
       ? await getCounts()
       : { productCount: 0, skuCount: 0, brandCount: 0, categoryCount: 0 },
   };
+}
+
+/** The UAE site does not sell hardware: products, hardware brands and hardware categories are left out of every block there. */
+async function noHardwareOnUae<T extends ProductListItem>(rows: T[], uae: boolean): Promise<T[]> {
+  return uae ? withoutHardware(rows) : rows;
+}
+
+const HARDWARE_BRANDS: ReadonlySet<string> = new Set(UAE_HARDWARE_BRAND_SLUGS);
+const HARDWARE_CATEGORIES: ReadonlySet<string> = new Set(UAE_HARDWARE_CATEGORY_SLUGS);
+
+function withoutHardwareRows(rows: unknown[]): unknown[] {
+  return rows.filter((row) => {
+    const slug = (row as { slug?: string }).slug;
+    return !slug || !(HARDWARE_BRANDS.has(slug) || HARDWARE_CATEGORIES.has(slug));
+  });
 }
 
 /** Cached with the catalogue and content tags, so a home page does not repeat the queries on every request. */

@@ -23,7 +23,8 @@ const MapPin = (p: IconProps) => <Svg {...p}><path d="M12 21s7-5.6 7-11a7 7 0 10
  * The techzoid.ae home page: a dark hero, the partner strip, the four solution areas and a band of facts.
  *
  * The statements on it were confirmed by the business for this page: the customer, brand and
- * satisfaction figures, and the partner names shown in the strip. The partner badges and the logo are
+ * satisfaction figures, and the partner names shown in the strip. (HP, Lenovo, Dell and Cisco were taken out of the
+ * strip when the UAE site stopped showing hardware.) The partner badges and the logo are
  * the ones already used on the site.
  */
 const PARTNERS: Array<{ name: string; logo: string; note?: string; w: number; h: number }> = [
@@ -32,10 +33,6 @@ const PARTNERS: Array<{ name: string; logo: string; note?: string; w: number; h:
   { name: "Autodesk", logo: "/brands/autodesk.svg", note: "Authorized Partner", w: 120, h: 28 },
   { name: "Google Workspace", logo: "/brands/google-workspace.png", note: "Partner", w: 130, h: 28 },
   { name: "Zoho", logo: "/brands/zoho.svg", w: 80, h: 28 },
-  { name: "HP", logo: "/brands/hp.png", w: 48, h: 40 },
-  { name: "Lenovo", logo: "/brands/lenovo.png", w: 100, h: 28 },
-  { name: "Dell", logo: "/brands/dell.svg", w: 56, h: 40 },
-  { name: "Cisco", logo: "/brands/cisco.svg", w: 80, h: 32 },
 ];
 
 const SOLUTIONS = [

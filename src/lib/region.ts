@@ -9,6 +9,8 @@
  */
 export type Region = "IN" | "AE";
 
+import { UAE_HARDWARE_BRAND_SLUGS } from "@/lib/catalogue/uae-hardware";
+
 export const INDIA_ORIGIN = "https://techzoidtechnologies.com";
 
 /** The UAE site's canonical origin. Always https, always the bare domain (www redirects to it). */
@@ -75,9 +77,20 @@ const INDIA_ONLY_EXACT = new Set<string>([
   "/gem-software-supplier",
   // The page for customers buying from outside India, which the UAE site replaces.
   "/global",
+  // Hardware is not sold on the UAE site. These are the hardware pages and the pages of brands that sell
+  // only hardware. (Each answers 404 there, is left out of the sitemap and is not linked to; the Indian site
+  // is untouched.)
+  "/hardware",
+  "/business-laptops",
+  "/enterprise-it-hardware",
+  "/firewall-security",
+  "/web-application-firewall",
+  "/data-centre-solutions",
+  ...UAE_HARDWARE_BRAND_SLUGS.map((slug) => `/brands/${slug}`),
 ]);
 
 const INDIA_ONLY_PREFIXES = [
+  "/hardware/",
   "/software-licensing-company-delhi",
   "/software-licensing-company-gurugram",
   "/software-licensing-company-noida",
@@ -189,11 +202,18 @@ export function uaeHref(href: string): string {
   return target ? `${target}${rest}` : href;
 }
 
+/** A catalogue link that asks for hardware: `/products?category=servers`, `?kind=hardware` and the like. */
+function isHardwareQuery(href: string): boolean {
+  const query = href.split("#")[0]?.split("?")[1] ?? "";
+  return /(?:^|&)category=(?:infrastructure-hardware|networking|servers|storage|workstations)(?:&|$)/.test(query) || /(?:^|&)kind=hardware(?:&|$)/.test(query);
+}
+
 export function uaeLinkable(href: string): boolean {
   if (!href.startsWith("/") || href.startsWith("//")) return true;
   const path = ((href.split(/[?#]/)[0] ?? "").replace(/\/+$/, "")) || "/";
   if (path === "/ae" || path.startsWith("/ae/")) return false;
   if (isIndiaOnlyPath(path)) return false;
+  if (isHardwareQuery(href)) return false;
   if (isIndiaToolPath(path)) return (UAE_UTILITY_LINKS as readonly string[]).includes(path);
   return true;
 }

@@ -312,7 +312,7 @@ export function MegaMenu({ nav }: { nav: PrimaryNavItem[] }) {
                         // wherever in the bar the button sits. It used to be
                         // centred on the button — which put most of a 72rem
                         // panel off-screen for the leftmost menus.
-                        ? "inset-x-0 p-6"
+                        ? "right-0 w-[min(72rem,calc(100vw_-_3rem))] p-6"
                         : "left-0 w-80 p-3",
                     )}
                   >
@@ -329,7 +329,7 @@ export function MegaMenu({ nav }: { nav: PrimaryNavItem[] }) {
                               <Link
                                 href={column.href} rel={facetRel(column.href)}
                                 onClick={closeNow}
-                                className="link-reveal mb-3 inline-block text-label font-semibold uppercase tracking-[0.1em] text-accent-700"
+                                className="link-reveal mb-3 inline-block whitespace-nowrap text-label font-semibold uppercase tracking-[0.1em] text-accent-700"
                               >
                                 {column.heading}
                               </Link>

@@ -95,19 +95,20 @@ export default async function ProductsPage({ searchParams }: PageProps) {
         <div className="mt-14 rounded-(--radius-lg) border border-line bg-surface-muted p-6 sm:p-8">
           <h2 className="text-[1.25rem]">Cannot find what you need?</h2>
           <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-ink-600">
-            This catalogue lists our most-requested licensing. We source
-            considerably more than is listed here, including hardware
-            configurations and publisher products that are only ever quoted.
-            Tell us the requirement and we will price it.
+            {regionForRender() === "AE"
+              ? "This catalogue lists our most-requested licensing. We source more than is listed here, including publisher products that are only ever quoted. Tell us the requirement and we will price it."
+              : "This catalogue lists our most-requested licensing. We source considerably more than is listed here, including hardware configurations and publisher products that are only ever quoted. Tell us the requirement and we will price it."}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <ButtonLink href="/enquiry">Request enterprise pricing</ButtonLink>
             <ButtonLink href="/contact" variant="outline">
               Talk to a specialist
             </ButtonLink>
-            <ButtonLink href="/hardware" variant="outline">
-              Business laptops &amp; desktops
-            </ButtonLink>
+            {regionForRender() === "AE" ? null : (
+              <ButtonLink href="/hardware" variant="outline">
+                Business laptops &amp; desktops
+              </ButtonLink>
+            )}
           </div>
         </div>
       </div>

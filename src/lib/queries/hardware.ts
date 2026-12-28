@@ -1,4 +1,5 @@
 import { withRegionPrices } from "@/lib/queries/region-prices";
+import { isUae } from "@/lib/region-server";
 import "server-only";
 import { cache } from "react";
 
@@ -153,6 +154,10 @@ const getFeaturedHardwareRaw = cache(
   ),
 );
 
-/* On the UAE site no price leaves these queries; see `region-prices`. */
-export const getBrandHardware = withRegionPrices(getBrandHardwareRaw);
-export const getFeaturedHardware = withRegionPrices(getFeaturedHardwareRaw);
+/* On the UAE site no price leaves these queries; see `region-prices`. Hardware is not sold there at all. */
+const brandHardwarePriced = withRegionPrices(getBrandHardwareRaw);
+const featuredHardwarePriced = withRegionPrices(getFeaturedHardwareRaw);
+export const getBrandHardware = async (...args: Parameters<typeof getBrandHardwareRaw>): ReturnType<typeof getBrandHardwareRaw> =>
+  (await isUae()) ? [] : brandHardwarePriced(...args);
+export const getFeaturedHardware = async (...args: Parameters<typeof getFeaturedHardwareRaw>): ReturnType<typeof getFeaturedHardwareRaw> =>
+  (await isUae()) ? [] : featuredHardwarePriced(...args);

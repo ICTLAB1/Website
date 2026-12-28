@@ -9,6 +9,8 @@ import { BrandCard } from "@/components/marketing/brand-card";
 import { ButtonLink } from "@/components/ui/button";
 import { getBrands } from "@/lib/queries/content";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
+import { isIndiaOnlyPath } from "@/lib/region";
+import { isUae } from "@/lib/region-server";
 import { buildMetadata } from "@/lib/seo";
 import {
   SEGMENT_DESCRIPTIONS,
@@ -52,11 +54,14 @@ type BrandRow = Awaited<ReturnType<typeof getBrands>>[number];
  */
 export default async function BrandsPage() {
   const brands = await getBrands();
+  const uae = await isUae();
   const live = new Set(await getLiveBrandSlugs());
 
   const withCatalogue = brands.filter((brand) => live.has(brand.slug));
   const onRequest = brands
     .filter((brand) => !live.has(brand.slug))
+    // The UAE site does not sell hardware, so it does not list hardware manufacturers as brands to source.
+    .filter((brand) => !uae || !isIndiaOnlyPath(`/brands/${brand.slug}`))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const bySegment = new Map<BrandSegment | "OTHER", BrandRow[]>();

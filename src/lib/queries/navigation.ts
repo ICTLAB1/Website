@@ -177,7 +177,7 @@ function uaePrimary(primary: PrimaryNavItem[]): PrimaryNavItem[] {
   const asLink = (item: PrimaryNavItem | undefined) => (item ? [{ heading: item.label, href: item.href, links: [] as NavLink[] }] : []);
 
   const software = withMenu(find("Products"), asColumn(find("Brands"), "Brands"));
-  const cloud = withMenu(find("Solutions"), asColumn(find("Hardware"), "Hardware"));
+  const cloud = find("Solutions");
   const resources = find("Resources");
   const about = withMenu(find("About"), asLink(find("Careers")));
 
@@ -194,9 +194,21 @@ function uaePrimary(primary: PrimaryNavItem[]): PrimaryNavItem[] {
 
 export const getNavigation = cache(async (): Promise<SiteNavigation> => {
   const nav = await loadNavigation();
-  if (!(await isUae())) return nav;
+  // Every page can reach the home page from the menu, on both sites.
+  const withHome = (primary: PrimaryNavItem[]): PrimaryNavItem[] =>
+    {
+      // Home first, About next to it.
+      const rest = primary.filter((item) => item.href !== "/");
+      const about = rest.find((item) => item.href === "/about" || item.label === "About");
+      return [
+        primary.find((item) => item.href === "/") ?? { label: "Home", href: "/" },
+        ...(about ? [about] : []),
+        ...rest.filter((item) => item !== about),
+      ];
+    };
+  if (!(await isUae())) return { ...nav, primary: withHome(nav.primary) };
   const regional = forRegion(nav);
-  return { ...regional, primary: uaePrimary(regional.primary) };
+  return { ...regional, primary: withHome(uaePrimary(regional.primary)) };
 });
 
 /** Paths worth including in the sitemap, taken from the navigation itself. */
