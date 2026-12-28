@@ -1,6 +1,7 @@
 import "server-only";
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
 import { ABOUT_UAE, WHAT_WE_DO, WHAT_WE_DO_UAE } from "@/lib/emails/acknowledgement-template";
+import { appUrl } from "@/lib/env";
 import { UAE_ORIGIN } from "@/lib/region";
 import { escapeHtml } from "@/lib/mail";
 import { currentCertifications } from "@/lib/queries/certifications";
@@ -194,7 +195,7 @@ export function renderEmailText(content: EmailContent, config: SiteConfig): stri
     config.tagline,
     config.formattedAddress,
     contact ? `${contact} — reply to this email and it goes to our team.` : null,
-    config.url,
+    config.url ?? appUrl(),
   ]
     .filter((line): line is string => line !== null && line !== undefined)
     .join("\n");
@@ -203,7 +204,7 @@ export function renderEmailText(content: EmailContent, config: SiteConfig): stri
 export function renderEmailHtml(content: EmailContent, config: SiteConfig): string {
   const details = presentDetails(content.details);
   const contact = config.email.sales ?? config.email.support;
-  const url = config.url;
+  const url = config.url ?? appUrl();
   const uae = url === UAE_ORIGIN;
   const logoUrl = `${url}/email-logo-light.png`;
   const preheader = content.preheader ?? content.paragraphs[0] ?? content.heading;
