@@ -11,11 +11,13 @@ import { listCrmQuotationsForUser } from "@/lib/queries/crm-quotations";
 import { CrmQuotationsTable } from "@/components/quotes/crm-quotations-table";
 import { formatMoney } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
+import { isUae } from "@/lib/region-server";
 
 export const metadata: Metadata = { title: "Quotations" };
 
 export default async function AccountQuotesPage() {
   const user = await requireUser("/account/quotes");
+  const uae = await isUae();
   const [quotes, crmQuotations] = await Promise.all([listUserQuotes(user), listCrmQuotationsForUser(user)]);
 
   if (quotes.length === 0 && crmQuotations.length === 0) {
@@ -43,7 +45,7 @@ export default async function AccountQuotesPage() {
         <>
       <h2 className="mb-2 text-[1.15rem]">Quotations</h2>
       <p className="mb-5 text-[16px] text-ink-600">
-        Open a quotation to review its lines and accept or decline it.
+        {uae ? "Open a quotation to review its lines, ask a question or ask for changes." : "Open a quotation to review its lines and accept or decline it."}
       </p>
       <TableWrap>
         <Table>
@@ -53,7 +55,7 @@ export default async function AccountQuotesPage() {
               <Th>Issued</Th>
               <Th>Valid until</Th>
               <Th>Lines</Th>
-              <Th>Total (incl. GST)</Th>
+              <Th>{uae ? "Total" : "Total (incl. GST)"}</Th>
               <Th>Status</Th>
             </tr>
           </thead>

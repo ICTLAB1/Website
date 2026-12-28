@@ -17,6 +17,7 @@ import {
   bareHost,
   isIndiaOnlyPath,
   isIndiaToolPath,
+  isUaePanelPath,
   regionForHost,
 } from "@/lib/region";
 
@@ -239,7 +240,7 @@ export async function proxy(request: NextRequest) {
     if (pathname === "/ae" || pathname.startsWith("/ae/")) {
       return NextResponse.redirect(`${UAE_ORIGIN}${pathname.slice(3) || "/"}${search}`, 301);
     }
-    if (isIndiaToolPath(pathname)) {
+    if (isIndiaToolPath(pathname) && !isUaePanelPath(pathname) && !pathname.startsWith("/account")) {
       return NextResponse.redirect(`${INDIA_ORIGIN}${pathname}${search}`, 307);
     }
     if (isIndiaOnlyPath(pathname)) {

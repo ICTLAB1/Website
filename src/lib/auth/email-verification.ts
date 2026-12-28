@@ -1,6 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/db";
-import { appUrl } from "@/lib/env";
+import { siteOrigin } from "@/lib/region-server";
 import { generateToken, hashToken, safeEqual } from "@/lib/auth/tokens";
 import {
   CODE_TTL_MINUTES,
@@ -86,7 +86,7 @@ export async function sendVerificationEmail(user: {
   });
 
   const config = await getSiteConfig();
-  const link = `${appUrl()}/verify-email?token=${token}`;
+  const link = `${await siteOrigin()}/verify-email?token=${token}`;
 
   const { delivered } = await sendMail({
     to: user.email,
@@ -94,8 +94,8 @@ export async function sendVerificationEmail(user: {
     text: [
       `Hello ${user.name},`,
       "",
-      "Please confirm this address so we can send you quotations, order",
-      "confirmations and licence details.",
+      "Please confirm this address so we can send you quotations and replies",
+      "about your enquiries.",
       "",
       `Your verification code is ${formatCodeForDisplay(code)}`,
       "",
@@ -111,7 +111,7 @@ export async function sendVerificationEmail(user: {
     ].join("\n"),
     html: [
       `<p>Hello ${escapeHtml(user.name)},</p>`,
-      "<p>Please confirm this address so we can send you quotations, order confirmations and licence details.</p>",
+      "<p>Please confirm this address so we can send you quotations and replies about your enquiries.</p>",
       /*
        * The code as text, not as an image and not in a table with a background
        * colour. It has to survive a plain-text client, a screen reader and a

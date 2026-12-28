@@ -11,6 +11,7 @@ import { fieldErrorsOf, registerSchema } from "@/lib/validation";
 import { recordAudit } from "@/lib/audit";
 import { sendVerificationEmail, verificationEnforced } from "@/lib/auth/email-verification";
 import { logger } from "@/lib/logger";
+import { getRegion } from "@/lib/region-server";
 
 export const POST = withErrorHandling("auth.register", async (request: Request) => {
   if (await verifyCsrf(request)) {
@@ -61,11 +62,12 @@ export const POST = withErrorHandling("auth.register", async (request: Request) 
     return jsonOk({ redirectTo: "/login?registered=1" });
   }
 
+  const region = await getRegion();
   const passwordHash = await hashPassword(password);
 
   const user = await prisma.$transaction(async (tx) => {
     const company = await tx.company.create({
-      data: { name: companyName, country: "India" },
+      data: { name: companyName, country: region === "AE" ? "UAE" : "India" },
       select: { id: true },
     });
     return tx.user.create({
@@ -77,6 +79,7 @@ export const POST = withErrorHandling("auth.register", async (request: Request) 
         // The role is fixed server-side. A client cannot request a role: it is
         // not part of the schema, and unknown keys are stripped by Zod.
         role: "CUSTOMER",
+        region,
         companyId: company.id,
         /*
          * Whoever registers the organisation administers it: they are its only

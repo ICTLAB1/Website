@@ -6,6 +6,8 @@ import { getSessionUser } from "@/lib/auth/session";
 import { buildMetadata } from "@/lib/seo";
 import { safeRedirectPath } from "@/lib/utils";
 import { regionalMetadata } from "@/lib/regional-metadata";
+import { UaeLogin } from "@/components/auth/uae-auth";
+import { isUae } from "@/lib/region-server";
 
 const indiaMetadata: Metadata = buildMetadata({
   title: "Sign in",
@@ -32,6 +34,8 @@ export default async function LoginPage({ searchParams }: PageProps) {
   // Only same-site relative paths survive, so `?next=` cannot become an open
   // redirect to an attacker's domain.
   const next = safeRedirectPath(rawNext, "");
+
+  if (await isUae()) return <UaeLogin next={next || undefined} registered={Boolean(params.registered)} />;
 
   return (
     <LoginExperience

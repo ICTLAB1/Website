@@ -4,6 +4,7 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 import { requireUser } from "@/lib/auth/guards";
 import { verificationEnforced } from "@/lib/auth/email-verification";
 import { ButtonLink } from "@/components/ui/button";
+import { isUae } from "@/lib/region-server";
 
 export const metadata: Metadata = {
   title: { default: "My account", template: "%s | My account" },
@@ -22,6 +23,7 @@ export default async function AccountLayout({
   children: React.ReactNode;
 }) {
   const user = await requireUser("/account");
+  const uae = await isUae();
 
   return (
     <div className="container-page py-10 lg:py-14">
@@ -65,8 +67,8 @@ export default async function AccountLayout({
             </p>
             <p className="mt-1 text-[15px] leading-relaxed text-ink-700">
               We sent a link to {user.email}. Until you open it you can browse
-              and use your account, but not submit an enquiry, accept a
-              quotation or place an order.
+              and use your account, but not{" "}
+              {uae ? "submit an enquiry." : "submit an enquiry, accept a quotation or place an order."}
             </p>
           </div>
           <ButtonLink href="/verify-email/required" variant="outline" size="sm">

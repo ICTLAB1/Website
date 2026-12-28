@@ -91,6 +91,14 @@ const INDIA_ONLY_EXACT = new Set<string>([
 
 const INDIA_ONLY_PREFIXES = [
   "/hardware/",
+  // The parts of the account area the UAE panel does not have (see `isUaePanelPath`).
+  "/account/orders",
+  "/account/licences",
+  "/account/renewals",
+  "/account/devices",
+  "/account/company",
+  "/account/reviews",
+  "/account/quotes/crm",
   "/software-licensing-company-delhi",
   "/software-licensing-company-gurugram",
   "/software-licensing-company-noida",
@@ -171,6 +179,20 @@ const INDIA_TOOL_PREFIXES = [
   "/documents",
 ];
 
+/**
+ * The customer panel the UAE site has of its own: sign-in and sign-up, password reset, email confirmation and
+ * a small account area (overview, profile, enquiries, quotations, support). Orders, licences, renewals,
+ * devices, the company area and reviews stay on the Indian site, which is where payment and GST invoicing are.
+ */
+const UAE_PANEL_EXACT = ["/login", "/register", "/forgot-password", "/reset-password", "/verify-email", "/account"];
+const UAE_PANEL_PREFIXES = ["/verify-email/", "/account/profile", "/account/enquiries", "/account/quotes", "/account/support"];
+
+export function isUaePanelPath(path: string): boolean {
+  const p = (path.split("?")[0] ?? "").replace(/\/+$/, "") || "/";
+  if (p.startsWith("/account/quotes/crm")) return false;
+  return UAE_PANEL_EXACT.includes(p) || UAE_PANEL_PREFIXES.some((prefix) => p === prefix || p.startsWith(`${prefix}/`) || p.startsWith(prefix));
+}
+
 export function isIndiaToolPath(path: string): boolean {
   return INDIA_TOOL_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 }
@@ -214,6 +236,6 @@ export function uaeLinkable(href: string): boolean {
   if (path === "/ae" || path.startsWith("/ae/")) return false;
   if (isIndiaOnlyPath(path)) return false;
   if (isHardwareQuery(href)) return false;
-  if (isIndiaToolPath(path)) return (UAE_UTILITY_LINKS as readonly string[]).includes(path);
+  if (isIndiaToolPath(path)) return (UAE_UTILITY_LINKS as readonly string[]).includes(path) || isUaePanelPath(path);
   return true;
 }

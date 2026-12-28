@@ -17,6 +17,7 @@ import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { isQuoteExpired, priceLine } from "@/lib/pricing";
 import { formatDate } from "@/lib/utils";
+import { isUae } from "@/lib/region-server";
 
 export const metadata: Metadata = { title: "Quotation" };
 
@@ -25,6 +26,7 @@ type PageProps = { params: Promise<{ reference: string }> };
 export default async function AccountQuoteDetailPage({ params }: PageProps) {
   const { reference } = await params;
   const user = await requireUser(`/account/quotes/${reference}`);
+  const uae = await isUae();
 
   /**
    * Scoped to the organisation, so another organisation's quotation returns
@@ -253,7 +255,16 @@ export default async function AccountQuoteDetailPage({ params }: PageProps) {
         </section>
       ) : null}
 
-      {quote.orders.length > 0 ? (
+      {uae ? (
+        <section className="max-w-xl rounded-(--radius-lg) border border-line bg-surface-muted p-5">
+          <h3 className="text-[16.5px] font-semibold text-graphite-900">Going ahead with this quotation</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
+            {expired
+              ? "This quotation has expired. Ask us to re-price it and we will issue a fresh one."
+              : "Send us a message above to confirm, to ask a question or to ask for changes. Our team replies here and by email."}
+          </p>
+        </section>
+      ) : quote.orders.length > 0 ? (
         <section className="rounded-(--radius-lg) border border-success-600/30 bg-success-50 p-5">
           <h3 className="text-[16.5px] font-semibold text-success-700">Order raised</h3>
           <p className="mt-2 text-[15px] leading-relaxed text-ink-700">

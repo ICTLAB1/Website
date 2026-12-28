@@ -8,6 +8,8 @@ import { PASSWORD_MIN_LENGTH } from "@/lib/password-policy";
 import { buildMetadata } from "@/lib/seo";
 import { safeRedirectPath } from "@/lib/utils";
 import { regionalMetadata } from "@/lib/regional-metadata";
+import { UaeBenefits } from "@/components/auth/uae-auth";
+import { isUae } from "@/lib/region-server";
 
 const indiaMetadata: Metadata = buildMetadata({
   title: "Create an account",
@@ -26,6 +28,18 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
   const target = safeRedirectPath(Array.isArray(next) ? next[0] : next, "/account");
   const user = await getSessionUser();
   if (user) redirect(target);
+
+  if (await isUae()) {
+    return (
+      <AuthLayout
+        title="Create an account"
+        description="For organisations asking for software quotations. One account follows your enquiries and quotations."
+        aside={<UaeBenefits heading="Why create an account" />}
+      >
+        <RegisterForm passwordMinLength={PASSWORD_MIN_LENGTH} next={target === "/account" ? undefined : target} />
+      </AuthLayout>
+    );
+  }
 
   return (
     <AuthLayout

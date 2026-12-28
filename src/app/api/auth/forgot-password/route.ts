@@ -7,7 +7,7 @@ import { generateToken, hashToken } from "@/lib/auth/tokens";
 import { prisma } from "@/lib/db";
 import { fieldErrorsOf, forgotPasswordSchema } from "@/lib/validation";
 import { escapeHtml, sendMail } from "@/lib/mail";
-import { appUrl } from "@/lib/env";
+import { getRegion, siteOrigin } from "@/lib/region-server";
 import { getSiteConfig } from "@/lib/site-config";
 import { recordAudit } from "@/lib/audit";
 import { logger } from "@/lib/logger";
@@ -44,12 +44,13 @@ export const POST = withErrorHandling("auth.forgotPassword", async (request: Req
   const { email } = parsed.data;
   const user = await prisma.user.findUnique({
     where: { email },
-    select: { id: true, name: true, deletedAt: true },
+    select: { id: true, name: true, deletedAt: true, region: true },
   });
 
   // The response below is identical whether or not the address exists, so this
   // endpoint cannot be used to discover registered email addresses.
-  if (user && !user.deletedAt) {
+  // Only the site the account belongs to sends it a reset link; the answer to the visitor is the same either way.
+  if (user && !user.deletedAt && user.region === (await getRegion())) {
     // Invalidate any outstanding token so only the newest link works.
     await prisma.passwordResetToken.updateMany({
       where: { userId: user.id, usedAt: null },
@@ -66,7 +67,7 @@ export const POST = withErrorHandling("auth.forgotPassword", async (request: Req
     });
 
     const config = await getSiteConfig();
-    const link = `${appUrl()}/reset-password?token=${encodeURIComponent(token)}`;
+    const link = `${await siteOrigin()}/reset-password?token=${encodeURIComponent(token)}`;
 
     // The raw token appears only in this email. The database holds its HMAC,
     // and it is never written to a log.
