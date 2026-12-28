@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { useIsUaeSite } from "@/components/enquiry/uae-site";
 
@@ -26,11 +27,20 @@ export function AccountNav() {
   const pathname = usePathname();
   const uae = useIsUaeSite();
   const links = uae ? LINKS.filter((link) => UAE_LINKS.has(link.href)) : LINKS;
+  const list = useRef<HTMLUListElement>(null);
+
+  // On a phone the menu is a strip that scrolls sideways: bring the current page's tab into view.
+  useEffect(() => {
+    const strip = list.current;
+    const current = strip?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!strip || !current) return;
+    strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
+  }, [pathname]);
 
   return (
     <nav aria-label="Account" className="lg:sticky lg:top-32">
       {/* Horizontal scroller on small screens, vertical list from lg up. */}
-      <ul className="scroll-x flex gap-1 rounded-(--radius-lg) border border-line bg-white p-1.5 shadow-[0_8px_24px_-18px_rgba(11,42,91,0.35)] lg:flex-col lg:gap-0.5">
+      <ul ref={list} className="scroll-x relative flex gap-1 rounded-(--radius-lg) border border-line bg-white p-1.5 shadow-[0_8px_24px_-18px_rgba(11,42,91,0.35)] lg:flex-col lg:gap-0.5">
         {links.map((link) => {
           const active = link.exact
             ? pathname === link.href
