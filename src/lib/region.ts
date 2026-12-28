@@ -176,6 +176,19 @@ export const UAE_UTILITY_LINKS = ["/enquiry", "/search", "/login", "/track-order
  * few above. The sitemap is built from the same rules (see `isIndiaOnlyPath`), so a link that passes here
  * is to a page the sitemap lists or to one of the utility pages.
  */
+export const UAE_LINK_REWRITES: Readonly<Record<string, string>> = {
+  // Both are permanent redirects in next.config.ts; the UAE site links to where they lead.
+  "/microsoft-365/business-standard": "/products/microsoft-365-business-standard",
+  "/microsoft-365/business-premium": "/products/microsoft-365-business-premium",
+};
+
+/** An internal link on the UAE site, pointed at the page a redirect leads to, so no page links to a redirect. */
+export function uaeHref(href: string): string {
+  const [path, rest = ""] = href.split(/(?=[?#])/, 2) as [string, string?];
+  const target = UAE_LINK_REWRITES[path.replace(/\/+$/, "")];
+  return target ? `${target}${rest}` : href;
+}
+
 export function uaeLinkable(href: string): boolean {
   if (!href.startsWith("/") || href.startsWith("//")) return true;
   const path = ((href.split(/[?#]/)[0] ?? "").replace(/\/+$/, "")) || "/";

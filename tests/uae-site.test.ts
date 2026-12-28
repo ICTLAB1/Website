@@ -284,3 +284,12 @@ describe("the quick answers on the UAE money pages", () => {
     expect(uaeText("How much does Revit cost in India?", { closer: false })).not.toMatch(/India/);
   });
 });
+
+describe("links to redirects on the UAE site", () => {
+  it("point at the page the redirect leads to", async () => {
+    const { uaeHref } = await import("@/lib/region");
+    expect(uaeHref("/microsoft-365/business-standard")).toBe("/products/microsoft-365-business-standard");
+    expect(uaeHref("/microsoft-365/business-premium#faq")).toBe("/products/microsoft-365-business-premium#faq");
+    expect(uaeHref("/products/autocad")).toBe("/products/autocad");
+  });
+});
