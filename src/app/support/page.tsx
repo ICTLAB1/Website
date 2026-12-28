@@ -14,6 +14,7 @@ import { buildMetadata } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/site-config";
 import { TICKET_CATEGORIES, TICKET_STATUSES } from "@/lib/support";
 import { regionalMetadata } from "@/lib/regional-metadata";
+import { isUae } from "@/lib/region-server";
 
 const indiaMetadata: Metadata = buildMetadata({
   title: "Support Centre",
@@ -72,6 +73,8 @@ export default async function SupportPage() {
             </ButtonLink>
           </div>
 
+          {/* The UAE site has no orders to track; enquiries and quotations are in the account. */}
+          {!(await isUae()) ? (
           <div className="rounded-(--radius-lg) border border-line bg-white p-5">
             <h2 className="text-[16.5px] font-semibold text-graphite-900">
               Track an order
@@ -90,6 +93,7 @@ export default async function SupportPage() {
               Track order
             </ButtonLink>
           </div>
+          ) : null}
 
           <div className="rounded-(--radius-lg) border border-line bg-white p-5">
             <h2 className="text-[16.5px] font-semibold text-graphite-900">

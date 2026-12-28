@@ -202,7 +202,7 @@ export function isIndiaToolPath(path: string): boolean {
  * search, the sign-in page and order tracking. The forms and search are left out of every sitemap on purpose; the last two are
  * answered by the Indian site, where accounts and orders live.
  */
-export const UAE_UTILITY_LINKS = ["/enquiry", "/search", "/login", "/track-order", "/requirement"] as const;
+export const UAE_UTILITY_LINKS = ["/enquiry", "/search", "/login", "/requirement"] as const;
 
 /**
  * Whether the UAE site may link to this address. An external link, a mail or phone link and an in-page anchor
