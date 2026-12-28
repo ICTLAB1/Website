@@ -204,9 +204,9 @@ export function ConsentBanner({ mode = "banner" }: Props) {
         <p className="max-w-2xl text-label leading-snug text-ink-600">
           <span className="sm:hidden">We use analytics cookies. </span>
           <span className="hidden sm:inline">
-            We use Google Analytics and Google advertising measurement to see what is useful. Where
-            the law requires it they stay off until you accept; elsewhere you can switch them off
-            here. Neither runs once you are signed in.{" "}
+            {uae
+              ? "We use Google Analytics and Google advertising measurement to see what is useful. They stay off until you accept, and you can change your choice at any time. Neither runs once you are signed in."
+              : "We use Google Analytics and Google advertising measurement to see what is useful. Where the law requires it they stay off until you accept; elsewhere you can switch them off here. Neither runs once you are signed in."}{" "}
           </span>
           <Link href="/cookie-policy" className="text-accent-700 underline underline-offset-2">
             Cookie policy

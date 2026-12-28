@@ -121,7 +121,21 @@ function forRegion(nav: SiteNavigation): SiteNavigation {
   const links = (list: NavLink[]) => list.filter(keep).map(point);
   return {
     utility: links(nav.utility),
-    footer: nav.footer.map((column) => ({ ...column, links: links(column.links) })).filter((column) => column.links.length > 0),
+    footer: [
+      ...nav.footer.map((column) => ({ ...column, links: links(column.links) })).filter((column) => column.links.length > 0),
+      // Policies that exist only on the UAE site.
+      {
+        heading: "UAE policies",
+        links: [
+          { label: "Legal notice", href: "/legal-notice" },
+          { label: "Acceptable use", href: "/acceptable-use-policy" },
+          { label: "Website disclaimer", href: "/website-disclaimer" },
+          { label: "Accessibility", href: "/accessibility" },
+          { label: "Support policy", href: "/support-policy" },
+          { label: "Service levels", href: "/service-level-agreement" },
+        ],
+      },
+    ],
     primary: nav.primary
       .filter(keep)
       .map((item) => {
