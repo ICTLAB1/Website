@@ -1,5 +1,6 @@
 import { appUrl } from "@/lib/env";
 import { isIndiaOnlyPath, UAE_ORIGIN } from "@/lib/region";
+import { UAE_ONLY_LEGAL_PATHS } from "@/lib/content/uae-legal";
 
 /**
  * hreflang for the two sites: en-IN is techzoidtechnologies.com, en-AE is techzoid.ae, and x-default
@@ -43,7 +44,7 @@ export function hreflangFor(path: string): Record<string, string> | undefined {
    * languages: its content is now served at techzoid.ae, which is what the Indian page declares as its
    * en-AE alternate.
    */
-  if (normal === "/ae" || normal.startsWith("/ae/") || isIndiaOnlyPath(normal) || UAE_NOINDEX_TWINS.has(normal)) {
+  if (normal === "/ae" || normal.startsWith("/ae/") || isIndiaOnlyPath(normal) || UAE_NOINDEX_TWINS.has(normal) || (UAE_ONLY_LEGAL_PATHS as readonly string[]).includes(normal)) {
     return undefined;
   }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { LEGAL_ENTITY_NAME_TO_VERIFY, UAE_LEGAL } from "@/lib/content/uae-legal";
+import { LEGAL_ENTITY_NAME_TO_VERIFY, UAE_LEGAL, UAE_ONLY_LEGAL_PATHS } from "@/lib/content/uae-legal";
 
 const text = (doc: (typeof UAE_LEGAL)[keyof typeof UAE_LEGAL]) =>
   [doc.title, doc.description, doc.h1, doc.intro, ...doc.sections.flatMap((s) => [s.heading, ...(s.paragraphs ?? []), ...(s.bullets ?? [])])].join("\n");
@@ -8,8 +8,11 @@ const text = (doc: (typeof UAE_LEGAL)[keyof typeof UAE_LEGAL]) =>
 describe("the UAE legal pages", () => {
   const docs = Object.values(UAE_LEGAL);
 
-  it("cover terms, privacy, refunds and cancellation, delivery and cookies", () => {
-    expect(docs.map((d) => d.path).sort()).toEqual(["/cookie-policy", "/delivery-policy", "/privacy", "/refund-policy", "/terms"]);
+  it("cover every policy the UAE site publishes", () => {
+    expect(docs.map((d) => d.path).sort()).toEqual([
+      "/acceptable-use-policy", "/accessibility", "/cookie-policy", "/delivery-policy", "/legal-notice", "/privacy",
+      "/refund-policy", "/service-level-agreement", "/support-policy", "/terms", "/website-disclaimer",
+    ]);
   });
 
   it("cite no Indian law and no Indian tax", () => {
@@ -51,5 +54,16 @@ describe("the UAE legal pages", () => {
     expect(body).toMatch(/cannot lawfully be limited/);
     expect(body).toMatch(/does not work through no fault of yours/);
     expect(body).not.toMatch(/all (digital )?(products|licences) are (non-refundable|final)/i);
+  });
+
+  it("list the pages that exist only on the UAE site, each with its text", () => {
+    for (const path of UAE_ONLY_LEGAL_PATHS) expect(docs.map((d) => d.path)).toContain(path);
+  });
+
+  it("promise no fixed response time, uptime or accessibility conformance", () => {
+    for (const key of ["support", "sla", "accessibility"] as const) {
+      expect(text({ ...UAE_LEGAL[key], sections: UAE_LEGAL[key].sections.filter((x) => x.heading !== "Complaints") }), key).not.toMatch(/\b\d{2,3}(\.\d+)?\s?%|within \d+ (minutes|hours)|99\./i);
+    }
+    expect(text(UAE_LEGAL.accessibility)).toMatch(/not had the website independently audited/);
   });
 });

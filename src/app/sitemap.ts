@@ -2,6 +2,7 @@ import { isHeldBackFromSearch } from "@/lib/content/index-readiness";
 import { LOCAL_PAGES_UPDATED, LOCAL_PAGE_ROUTES } from "@/lib/content/local-pages";
 import { BRAND_GUIDES, GUIDES_UPDATED, GUIDE_ROUTES, PRODUCT_GUIDES } from "@/lib/content/guides";
 import type { MetadataRoute } from "next";
+import { UAE_ONLY_LEGAL_PATHS } from "@/lib/content/uae-legal";
 import { hreflangFor, uaePathFor } from "@/lib/hreflang";
 import { prisma } from "@/lib/db";
 import { appUrl } from "@/lib/env";
@@ -200,6 +201,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The three "reseller in India" pages are route files, so they are named here.
   for (const route of ["/autodesk-reseller-india", "/microsoft-365-partner-india", "/google-workspace-reseller-india"]) {
     add({ url: canonical(route), lastModified: new Date("2026-12-08"), changeFrequency: "monthly", priority: 0.8 });
+  }
+
+  // Policy pages that exist only on the UAE site.
+  if (region === "AE") {
+    for (const route of UAE_ONLY_LEGAL_PATHS) add({ url: `${base}${route}`, changeFrequency: "yearly", priority: 0.3 });
   }
 
   // The Delhi / NCR pages, with the date they were last revised.
