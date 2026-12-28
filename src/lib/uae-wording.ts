@@ -1,4 +1,4 @@
-import { uaeLinkable } from "@/lib/region";
+import { uaeHref, uaeLinkable } from "@/lib/region";
 /**
  * India wording to UAE wording, for the text a search engine shows (titles, descriptions, keywords) and
  * for the headings of pages that are the same on both sites.
@@ -151,6 +151,7 @@ const IDENTIFIER_LIKE = /^[a-z0-9_:./#?&=%{}-]+$/i;
  */
 export function uaeDeep<T>(value: T, key = ""): T {
   if (typeof value === "string") {
+    if (/^(href|url)$/i.test(key) && value.startsWith("/")) return uaeHref(value) as unknown as T;
     if (STRUCTURAL_KEY.test(key) || IDENTIFIER_LIKE.test(value) || value.length < 4) return value;
     return uaeText(value, { closer: false }) as unknown as T;
   }
