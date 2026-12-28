@@ -1,7 +1,7 @@
 import "server-only";
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
-import { WHAT_WE_DO } from "@/lib/emails/acknowledgement-template";
-import { appUrl } from "@/lib/env";
+import { ABOUT_UAE, WHAT_WE_DO, WHAT_WE_DO_UAE } from "@/lib/emails/acknowledgement-template";
+import { UAE_ORIGIN } from "@/lib/region";
 import { escapeHtml } from "@/lib/mail";
 import { currentCertifications } from "@/lib/queries/certifications";
 import type { SiteConfig } from "@/lib/site-config";
@@ -194,7 +194,7 @@ export function renderEmailText(content: EmailContent, config: SiteConfig): stri
     config.tagline,
     config.formattedAddress,
     contact ? `${contact} — reply to this email and it goes to our team.` : null,
-    appUrl(),
+    config.url,
   ]
     .filter((line): line is string => line !== null && line !== undefined)
     .join("\n");
@@ -203,7 +203,8 @@ export function renderEmailText(content: EmailContent, config: SiteConfig): stri
 export function renderEmailHtml(content: EmailContent, config: SiteConfig): string {
   const details = presentDetails(content.details);
   const contact = config.email.sales ?? config.email.support;
-  const url = appUrl();
+  const url = config.url;
+  const uae = url === UAE_ORIGIN;
   const logoUrl = `${url}/email-logo-light.png`;
   const preheader = content.preheader ?? content.paragraphs[0] ?? content.heading;
   const hasLines = Boolean(content.lines && content.lines.length > 0);
@@ -302,7 +303,7 @@ export function renderEmailHtml(content: EmailContent, config: SiteConfig): stri
 
   const whatWeDo = [0, 2]
     .map(
-      (start) => `<tr>${WHAT_WE_DO.slice(start, start + 2)
+      (start) => `<tr>${(uae ? WHAT_WE_DO_UAE : WHAT_WE_DO).slice(start, start + 2)
         .map(
           ([title, text], j) => `<td class="stack" valign="top" width="50%" style="padding:0 ${j === 0 ? "14px" : "0"} 18px 0">
         <div style="border-top:2px solid ${ACCENT};padding-top:10px">
@@ -376,7 +377,7 @@ export function renderEmailHtml(content: EmailContent, config: SiteConfig): stri
   <tr><td class="px" style="padding:28px 36px 0">
     ${label("Who we are", ACCENT)}
     <div style="font-family:${SERIF};font-size:20px;line-height:1.35;color:${NAVY};font-weight:700;margin-top:10px">${escapeHtml(config.tagline)}</div>
-    <p style="font-size:14px;color:${INK};line-height:1.75;margin:12px 0 0">${escapeHtml(config.tradingName)} is an enterprise technology partner. We supply software licensing, IT hardware, and cloud and IT solutions from the publishers and manufacturers your organisation already relies on, consolidated into a single procurement relationship: one team, one point of contact, and written quotations you can take straight to your finance department.</p>
+    <p style="font-size:14px;color:${INK};line-height:1.75;margin:12px 0 0">${escapeHtml(config.tradingName)} ${uae ? ABOUT_UAE : "is an enterprise technology partner. We supply software licensing, IT hardware, and cloud and IT solutions from the publishers and manufacturers your organisation already relies on, consolidated into a single procurement relationship: one team, one point of contact, and written quotations you can take straight to your finance department."}</p>
   </td></tr>
 
   <tr><td class="px" style="padding:22px 36px 0">

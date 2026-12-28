@@ -12,6 +12,8 @@
  * through the markup.
  */
 
+import { UAE_ORIGIN } from "@/lib/region";
+
 export type AckKind = "enquiry" | "requirement" | "message";
 
 export type AckInput = {
@@ -98,6 +100,19 @@ export const WHAT_WE_DO: Array<[string, string]> = [
   ["Cloud and security", "Microsoft 365 and Azure, backup and recovery, firewalls and endpoint protection."],
   ["Managed IT services", "Deployment, migration and ongoing support, so what you buy keeps working."],
 ];
+
+/** The UAE site sells no hardware: its emails describe the same business without that line. */
+export const WHAT_WE_DO_UAE: Array<[string, string]> = [
+  WHAT_WE_DO[0]!,
+  ["One written quotation", "Software from several publishers on a single quotation, with one point of contact."],
+  WHAT_WE_DO[2]!,
+  WHAT_WE_DO[3]!,
+];
+
+export const ABOUT_UAE =
+  "is an enterprise software licensing and IT solutions partner. We supply software licensing and cloud and IT solutions from the publishers your organisation already relies on, with one team, one point of contact and written quotations you can take straight to your finance department.";
+
+const isUaeCompany = (url: string) => url === UAE_ORIGIN;
 
 function hoursLabel(hours: number): string {
   return hours === 24 ? "one working day" : `${hours} hours`;
@@ -252,14 +267,14 @@ export function renderAcknowledgementHtml(input: AckInput): string {
   <tr><td class="px" style="padding:30px 36px 0">
     ${label(`Who we are`, ACCENT)}
     <div style="font-family:${SERIF};font-size:21px;line-height:1.35;color:${NAVY};font-weight:700;margin-top:10px">${esc(input.company.tagline)}</div>
-    <p style="font-size:14px;color:${INK};line-height:1.75;margin:12px 0 0">${esc(input.company.name)} is an enterprise technology partner. We supply software licensing, IT hardware, and cloud and IT solutions from the publishers and manufacturers your organisation already relies on, consolidated into a single procurement relationship: one team, one point of contact, and written quotations you can take straight to your finance department.</p>
+    <p style="font-size:14px;color:${INK};line-height:1.75;margin:12px 0 0">${esc(input.company.name)} ${isUaeCompany(input.company.url) ? ABOUT_UAE : "is an enterprise technology partner. We supply software licensing, IT hardware, and cloud and IT solutions from the publishers and manufacturers your organisation already relies on, consolidated into a single procurement relationship: one team, one point of contact, and written quotations you can take straight to your finance department."}</p>
   </td></tr>
 
   <tr><td class="px" style="padding:22px 36px 0">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
       ${[0, 2]
         .map(
-          (start) => `<tr>${WHAT_WE_DO.slice(start, start + 2)
+          (start) => `<tr>${(isUaeCompany(input.company.url) ? WHAT_WE_DO_UAE : WHAT_WE_DO).slice(start, start + 2)
             .map(
               ([title, body], j) => `<td class="stack" valign="top" width="50%" style="padding:0 ${j === 0 ? "14px" : "0"} 18px 0">
         <div style="border-top:2px solid ${ACCENT};padding-top:10px">
@@ -339,7 +354,9 @@ export function renderAcknowledgementText(input: AckInput): string {
     input.trackUrl ? "" : "",
     `About ${input.company.name}`,
     input.company.tagline,
-    "Software licensing, IT hardware, cloud and IT solutions from the publishers and manufacturers you already rely on, consolidated into a single procurement relationship.",
+    isUaeCompany(input.company.url)
+      ? "Software licensing, cloud and IT solutions from the publishers you already rely on, on one written quotation."
+      : "Software licensing, IT hardware, cloud and IT solutions from the publishers and manufacturers you already rely on, consolidated into a single procurement relationship.",
     input.credentials.length > 0 ? `Standards and partnerships: ${input.credentials.join(", ")}` : "",
     "",
     "Something to add? Reply to this email and it goes straight to our team. Keep the reference in the subject.",
