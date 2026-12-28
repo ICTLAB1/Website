@@ -1,4 +1,5 @@
 import "server-only";
+import { siteOrigin } from "@/lib/region-server";
 import { appUrl } from "@/lib/env";
 import { notifyInternal, sendMail } from "@/lib/mail";
 import { formatMoney } from "@/lib/money";
@@ -97,7 +98,7 @@ export async function notifyTicketRaised(ticket: {
       ["Subject", ticket.subject],
       ["Category", humanise(ticket.category)],
     ],
-    action: { label: "View this request", url: `${appUrl()}/account/support` },
+    action: { label: "View this request", url: `${await siteOrigin()}/account/support` },
   });
 
 

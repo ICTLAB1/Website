@@ -5,6 +5,8 @@ import { resetGraphToken, sendViaGraph } from "@/lib/mail/graph";
 import { resetAzureAcsClient, sendViaAzureAcs } from "@/lib/mail/azure-acs";
 import { logger } from "@/lib/logger";
 import { getSiteConfig } from "@/lib/site-config";
+import { smtp } from "@/lib/env";
+import { isUae } from "@/lib/region-server";
 
 /**
  * Outbound email.
@@ -129,7 +131,14 @@ async function tryAzureAcs(
   config: MailConfig,
 ): Promise<{ ok: true } | { ok: false; detail: string } | null> {
   if (message.purpose !== "transactional" || !config.acs) return null;
-  return sendViaAzureAcs(config.acs, message);
+  /*
+   * Mail raised on the UAE site goes out as that site's own no-reply address, when one is set. Only here:
+   * the Azure channel is the one where a sender must be a verified domain address, so naming one is a
+   * deliberate act, whereas an SMTP or Microsoft mailbox may refuse to send as an address it does not own.
+   */
+  const uaeSender = (await isUae()) ? smtp.uaeSender() : null;
+  const acs = uaeSender ? { ...config.acs, senderAddress: uaeSender } : config.acs;
+  return sendViaAzureAcs(acs, message);
 }
 
 export async function sendMailVerbose(message: MailMessage): Promise<VerboseMailResult> {

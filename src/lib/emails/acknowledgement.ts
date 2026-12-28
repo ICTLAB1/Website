@@ -1,7 +1,7 @@
 import "server-only";
 
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
-import { appUrl } from "@/lib/env";
+import { UAE_ORIGIN } from "@/lib/region";
 import { sendMail } from "@/lib/mail";
 import { currentCertifications } from "@/lib/queries/certifications";
 import { getSiteConfig } from "@/lib/site-config";
@@ -35,10 +35,12 @@ export type AcknowledgementRequest = {
 
 const receivedOn = () =>
   new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date());
+const receivedOnUae = () =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Dubai" }).format(new Date());
 
 export async function buildAcknowledgement(request: AcknowledgementRequest): Promise<{ subject: string; html: string; text: string }> {
   const [config, certifications, partners] = await Promise.all([getSiteConfig(), currentCertifications(), currentPartnerBadges()]);
-  const url = appUrl();
+  const url = config.url;
   const input: AckInput = {
     kind: request.kind,
     name: request.name,
@@ -48,7 +50,7 @@ export async function buildAcknowledgement(request: AcknowledgementRequest): Pro
     message: request.message,
     trackUrl: request.trackUrl,
     replyWithinHours: ACK_REPLY_WITHIN_HOURS,
-    receivedOn: receivedOn(),
+    receivedOn: url === UAE_ORIGIN ? receivedOnUae() : receivedOn(),
     company: {
       name: config.tradingName,
       legalName: config.entityName,

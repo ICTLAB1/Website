@@ -54,6 +54,12 @@ export const smtp = {
   password: () => optional("SMTP_PASSWORD"),
   from: () => optional("MAIL_FROM"),
   salesNotification: () => optional("SALES_NOTIFICATION_EMAIL"),
+  /**
+   * The no-reply address mail from the UAE site is sent as (noreply@techzoid.ae). Used only on the Azure
+   * Communication Services channel, and only once that domain is verified there; unset, UAE mail goes out
+   * from the same sender as before.
+   */
+  uaeSender: () => optional("MAIL_SENDER_UAE"),
 };
 
 export { optional as optionalEnv, required as requiredEnv };
