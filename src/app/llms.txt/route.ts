@@ -26,7 +26,7 @@ export async function GET() {
     const uae = [
       `# ${config.tradingName}`,
       "",
-      "> Enterprise software licensing, IT hardware, cloud and IT solutions for UAE and GCC businesses. Prices are in dirhams, excluding 5% UAE VAT.",
+      "> Enterprise software licensing, cloud and IT solutions for UAE and GCC businesses. Prices are in dirhams, excluding 5% UAE VAT.",
       "",
       "## Pages",
       ...[
@@ -34,7 +34,7 @@ export async function GET() {
         ["Microsoft 365 for UAE businesses", "/microsoft-365"],
         ["Autodesk", "/autodesk"],
         ["Adobe", "/adobe"],
-        ["Software and hardware catalogue", "/products"],
+        ["Software catalogue", "/products"],
         ["Technology brands supplied", "/brands"],
         ["IT services", "/services"],
         ["Solutions by use case", "/solutions"],

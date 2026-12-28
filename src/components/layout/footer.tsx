@@ -53,8 +53,9 @@ export async function Footer() {
           <div className="max-w-sm">
             <Logo name={config.tradingName} onDark withStrapline className="h-auto" />
             <p className="mt-5 text-meta leading-relaxed text-white/80">
-              Enterprise software licensing, IT hardware, cloud and IT solutions. Software
-              publishers and hardware manufacturers consolidated into a single procurement relationship.
+              {uaeSite
+                ? "Enterprise software licensing, cloud and IT solutions for businesses in the UAE and the GCC, from the software publishers below, on one quotation."
+                : "Enterprise software licensing, IT hardware, cloud and IT solutions. Software publishers and hardware manufacturers consolidated into a single procurement relationship."}
             </p>
 
             <dl className="mt-6 space-y-2 text-meta">
@@ -279,8 +280,7 @@ export async function Footer() {
           */}
           <p className="max-w-2xl text-white/80">
             Third-party product names, logos and trademarks are the property of their
-            respective owners and are used here only to identify the software and
-            hardware supplied. Where we describe a partner relationship, that
+            respective owners and are used here only to identify the software{uaeSite ? "" : " and hardware"} supplied. Where we describe a partner relationship, that
             relationship is a reselling or programme relationship and does not make us
             an agent of that company.
           </p>

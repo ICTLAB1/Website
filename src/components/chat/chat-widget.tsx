@@ -1,5 +1,6 @@
 "use client";
 
+import { useIsUaeSite } from "@/components/enquiry/uae-site";
 import { trackGenerateLead } from "@/lib/analytics-events";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -106,6 +107,7 @@ export function ChatWidget({
   salesPhone: string | null;
 }) {
   const pathname = usePathname();
+  const onUae = useIsUaeSite();
   const [open, setOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -228,7 +230,7 @@ export function ChatWidget({
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
             {messages.length === 0 ? (
               <p className="text-meta leading-relaxed text-ink-600">
-                Hi, I&rsquo;m {assistantName}. Ask me about our software licensing or hardware, and
+                Hi, I&rsquo;m {assistantName}. Ask me about our software licensing{onUae ? "" : " or hardware"}, and
                 I can point you in the right direction — or take your details for a call back.
               </p>
             ) : null}

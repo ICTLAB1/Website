@@ -132,7 +132,13 @@ const indiaMetadata: Metadata = {
 export async function generateMetadata(): Promise<Metadata> {
   if (!(await isUae())) return indiaMetadata;
   const description = typeof indiaMetadata.description === "string" ? uaeText(indiaMetadata.description) : undefined;
-  return { ...indiaMetadata, metadataBase: new URL(UAE_ORIGIN), ...(description ? { description } : {}) };
+  return {
+    ...indiaMetadata,
+    metadataBase: new URL(UAE_ORIGIN),
+    // The UAE site does not sell hardware, so the fallback title does not mention it.
+    title: { default: `${getSiteIdentity().tradingName} | Software Licensing & IT Solutions`, template: `%s | ${getSiteIdentity().tradingName}` },
+    ...(description ? { description } : {}),
+  };
 }
 
 /**

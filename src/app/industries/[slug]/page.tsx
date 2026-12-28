@@ -17,6 +17,7 @@ import { industryBySlug, publishedIndustries } from "@/lib/queries/industries";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import { buildMetadata } from "@/lib/seo";
 import { regionalMetadata } from "@/lib/regional-metadata";
+import { regionForRender } from "@/lib/region-server";
 
 /**
  * One sector.
@@ -249,7 +250,7 @@ export default async function IndustryPage({
         <section className="container-page pt-12">
           <SectionHeader
             title="What we supply"
-            description="Licensing, hardware and services quoted together on one document, against one purchase order."
+            description={regionForRender() === "AE" ? "Licensing and services quoted together on one document, against one purchase order." : "Licensing, hardware and services quoted together on one document, against one purchase order."}
             className="mb-5"
             as="h2"
           />
@@ -365,8 +366,9 @@ export default async function IndustryPage({
         <div className="rounded-(--radius-lg) border border-line bg-surface-muted p-6 sm:p-8">
           <h2 className="text-section">How the purchase runs</h2>
           <p className="mt-3 max-w-3xl text-body leading-relaxed text-ink-600">
-            Tell us the requirement and we quote it — licensing, hardware and
-            services on one document, priced to your configuration and quantity.
+            {regionForRender() === "AE"
+              ? "Tell us the requirement and we quote it — licensing and services on one document, priced to your configuration and quantity."
+              : "Tell us the requirement and we quote it — licensing, hardware and services on one document, priced to your configuration and quantity."}
             You raise one purchase order, we fulfil against it, and the
             entitlements and renewal dates stay on your account so the next
             cycle starts from a record rather than from a search of

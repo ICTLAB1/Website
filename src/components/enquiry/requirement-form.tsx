@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { IndiaOnly, UaeCountryField } from "@/components/enquiry/uae-site";
+import { IndiaOnly, UaeCountryField, useIsUaeSite } from "@/components/enquiry/uae-site";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
 
@@ -48,6 +48,7 @@ function LineSlot({
   defaultDescription?: string;
 }) {
   const name = (field: string) => `lines.${index}.${field}`;
+  const onUae = useIsUaeSite();
 
   return (
     <Fieldset legend={index === 0 ? "What you need" : `Also needed (optional)`}>
@@ -56,7 +57,7 @@ function LineSlot({
           label="Description"
           name={name("description")}
           required={required}
-          hint={index === 0 ? "In your own words — “laptops for the design team”, “Adobe Acrobat”." : undefined}
+          hint={index === 0 ? (onUae ? "In your own words — “Microsoft 365 for the sales team”, “Adobe Acrobat”." : "In your own words — “laptops for the design team”, “Adobe Acrobat”.") : undefined}
         >
           <Input
             name={name("description")}

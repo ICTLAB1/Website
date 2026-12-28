@@ -47,6 +47,8 @@ export function ProductGridBlock({
   products: ProductListItem[];
   tone?: "plain" | "muted";
 }) {
+  // On the UAE site a grid of hardware is empty (hardware is not sold there): the whole section is left out.
+  if (products.length === 0 && regionForRender() === "AE") return null;
   return (
     <BlockSection tone={tone}>
       {data.action ? (
