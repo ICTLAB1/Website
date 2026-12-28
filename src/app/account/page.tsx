@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/guards";
 import { getAccountSummary, listUserEnquiries } from "@/lib/queries/account";
 import { formatDate } from "@/lib/utils";
+import { isUae } from "@/lib/region-server";
 
 export const metadata: Metadata = { title: "Overview" };
 
@@ -16,6 +17,7 @@ export default async function AccountOverviewPage({
   searchParams: Promise<{ verified?: string }>;
 }) {
   const user = await requireUser("/account");
+  const uae = await isUae();
   /*
    * The one acknowledgement that confirming an address actually worked.
    *
@@ -31,7 +33,7 @@ export default async function AccountOverviewPage({
     listUserEnquiries(user),
   ]);
 
-  const tiles = [
+  const allTiles = [
     { label: "Enquiries", value: summary.enquiries, href: "/account/enquiries" },
     { label: "Quotations", value: summary.quotes, href: "/account/quotes" },
     { label: "Orders", value: summary.orders, href: "/account/orders" },
@@ -41,14 +43,15 @@ export default async function AccountOverviewPage({
     { label: "Open tickets", value: summary.tickets, href: "/account/support" },
   ];
 
+  const tiles = uae ? allTiles.filter((tile) => ["/account/enquiries", "/account/quotes", "/account/support"].includes(tile.href)) : allTiles;
+
   const recent = enquiries.slice(0, 5);
 
   return (
     <div className="space-y-10">
       {justVerified ? (
         <p className="rounded-(--radius-md) border border-success-600/40 bg-success-50 px-4 py-3 text-[16px] text-ink-700">
-          <strong className="text-graphite-900">Your email address is confirmed.</strong> You can
-          now request quotations, accept them and place orders.
+          <strong className="text-graphite-900">Your email address is confirmed.</strong> {uae ? "You can now ask for quotations." : "You can now request quotations, accept them and place orders."}
         </p>
       ) : null}
 
@@ -114,8 +117,7 @@ export default async function AccountOverviewPage({
       <section className="rounded-(--radius-lg) border border-line bg-surface-muted p-6">
         <h2 className="text-[1.1rem]">Need something?</h2>
         <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
-          Add products to an enquiry for a consolidated quotation, or raise a support ticket if
-          something is not working as expected.
+          {uae ? "Ask for a quotation, or raise a support request if you need our team." : "Add products to an enquiry for a consolidated quotation, or raise a support ticket if something is not working as expected."}
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <ButtonLink href="/products">Browse catalogue</ButtonLink>

@@ -220,7 +220,7 @@ describe("the UAE site only links to pages it has", () => {
       "/ae",
       "/ae/adobe",
       "/crm",
-      "/account",
+      "/account/orders",
       "/price-list?x=1",
     ]) {
       expect(uaeLinkable(href), href).toBe(false);

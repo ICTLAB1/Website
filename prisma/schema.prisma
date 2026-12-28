@@ -384,6 +384,8 @@ enum PurchaseTimeline {
 model User {
   id            String      @id @default(cuid())
   email         String      @unique
+  /// The site the account belongs to: "IN" or "AE". A site signs in only its own accounts.
+  region        String      @default("IN")
   passwordHash  String
   name          String
   phone         String?

@@ -10,6 +10,7 @@ import { fieldErrorsOf, loginSchema } from "@/lib/validation";
 import { recordAudit } from "@/lib/audit";
 import { logger } from "@/lib/logger";
 import { safeRedirectPath } from "@/lib/utils";
+import { getRegion } from "@/lib/region-server";
 
 /** Consecutive failures before the account is temporarily locked. */
 const LOCK_THRESHOLD = 10;
@@ -55,6 +56,7 @@ export const POST = withErrorHandling("auth.login", async (request: Request) => 
       id: true,
       passwordHash: true,
       role: true,
+      region: true,
       deletedAt: true,
       failedLogins: true,
       lockedUntil: true,
@@ -66,7 +68,14 @@ export const POST = withErrorHandling("auth.login", async (request: Request) => 
   const genericFailure = () =>
     jsonError("unauthorized", "That email address and password do not match an account.");
 
-  if (!user || user.deletedAt) {
+  /*
+   * Each site signs in its own accounts only. The UAE site also signs in customers only: the staff panel is on
+   * the Indian site. A mismatch answers exactly as an unknown address does.
+   */
+  const region = await getRegion();
+  const wrongSite = Boolean(user) && (user!.region !== region || (region === "AE" && user!.role !== "CUSTOMER"));
+
+  if (!user || user.deletedAt || wrongSite) {
     // Spend comparable time so timing does not distinguish the cases.
     await fakeVerify();
     logger.warn("login_failed_unknown_account", {});

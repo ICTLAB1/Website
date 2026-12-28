@@ -6,6 +6,7 @@ import { buildMetadata } from "@/lib/seo";
 import { verifyEmailToken } from "@/lib/auth/email-verification";
 import { getSessionUser } from "@/lib/auth/session";
 import { regionalMetadata } from "@/lib/regional-metadata";
+import { isUae } from "@/lib/region-server";
 
 const indiaMetadata: Metadata = buildMetadata({
   title: "Confirm your email",
@@ -72,7 +73,9 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
           <p className="mt-4 text-[17.5px] leading-relaxed text-ink-600">
             {result.alreadyVerified
               ? "Nothing more to do. You can carry on where you left off."
-              : "Thank you. You can now request quotations and place orders, and we can send you quotations, order confirmations and licence details."}
+              : (await isUae())
+                ? "Thank you. You can now ask for quotations, and we can send you quotations and replies about your enquiries."
+                : "Thank you. You can now request quotations and place orders, and we can send you quotations, order confirmations and licence details."}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink href={user ? "/account" : "/login"}>

@@ -13,6 +13,7 @@ import {
   resendVerificationEmail,
 } from "@/app/verify-email/required/actions";
 import { regionalMetadata } from "@/lib/regional-metadata";
+import { isUae } from "@/lib/region-server";
 
 const indiaMetadata: Metadata = buildMetadata({
   title: "Confirm your email",
@@ -38,6 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function VerificationRequiredPage() {
   const user = await requireUser("/verify-email/required");
+  const uae = await isUae();
 
   if (!(await verificationEnforced()) || user.emailVerified) redirect("/account");
 
@@ -100,8 +102,8 @@ export default async function VerificationRequiredPage() {
         <div className="mt-8 rounded-(--radius-lg) border border-line bg-white p-5">
           <h2 className="text-[16.5px] font-semibold text-graphite-900">Why we ask</h2>
           <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
-            Quotations, order confirmations, invoices and licence keys are all sent to this
-            address. A single mistyped character would send yours to somebody else, or nowhere
+            {uae ? "Quotations and replies to your enquiries are sent to this address." : "Quotations, order confirmations, invoices and licence keys are all sent to this address."}
+            {" "} A single mistyped character would send yours to somebody else, or nowhere
             at all — so we confirm it before anything is issued.
           </p>
         </div>
@@ -112,8 +114,7 @@ export default async function VerificationRequiredPage() {
           </h2>
           <p className="mt-2 text-[16px] leading-relaxed text-ink-600">
             Everything except transacting. Browse the catalogue, build an enquiry basket and use
-            your account as normal. Only submitting an enquiry, accepting a quotation and
-            placing an order wait for confirmation.
+            your account as normal. {uae ? "Only submitting an enquiry waits for confirmation." : "Only submitting an enquiry, accepting a quotation and placing an order wait for confirmation."}
           </p>
         </div>
 

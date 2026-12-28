@@ -1,6 +1,7 @@
 import "server-only";
 import { headers } from "next/headers";
 import { appUrl } from "@/lib/env";
+import { UAE_ORIGIN } from "@/lib/region";
 
 /**
  * The client IP, for rate-limit keys and audit logs. Only ever stored as a
@@ -61,7 +62,9 @@ export function ipFromRequest(request: Request): string {
 }
 
 function allowedOrigins(): string[] {
-  const origins = new Set<string>([appUrl()]);
+  // Both sites are this application's own origins; a cookie is per host, so a form can only be posted from the
+  // site that issued its token.
+  const origins = new Set<string>([appUrl(), UAE_ORIGIN]);
   if (process.env.NODE_ENV !== "production") {
     origins.add("http://localhost:3000");
     origins.add("http://127.0.0.1:3000");

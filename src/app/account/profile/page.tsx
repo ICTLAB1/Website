@@ -8,11 +8,13 @@ import { deleteAccount } from "@/app/account/profile/delete-actions";
 import { requireUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
 import { formatDate } from "@/lib/utils";
+import { isUae } from "@/lib/region-server";
 
 export const metadata: Metadata = { title: "Profile" };
 
 export default async function AccountProfilePage() {
   const session = await requireUser("/account/profile");
+  const uae = await isUae();
   const user = await prisma.user.findUnique({
     where: { id: session.id },
     // The password hash is never selected, so it cannot reach a component.
@@ -71,10 +73,8 @@ export default async function AccountProfilePage() {
           <h3 className="text-[16.5px] font-semibold text-graphite-900">Delete your account</h3>
           <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
             This removes your name, email address and phone number from your account and ends your
-            sign-in. It cannot be undone. Invoices, orders and licence records that we are required
-            by law to keep stay on file, without your sign-in, for the periods in our{" "}
-            <Link href="/privacy" className="underline">privacy policy</Link>. To have an enquiry erased as
-            well, write to our grievance officer.
+            sign-in. It cannot be undone. {uae ? "Records that we are required by law to keep stay on file" : "Invoices, orders and licence records that we are required by law to keep stay on file"}, without your sign-in, for the periods in our{" "}
+            <Link href="/privacy" className="underline">privacy policy</Link>. {uae ? "To have an enquiry erased as well, write to us." : "To have an enquiry erased as well, write to our grievance officer."}
           </p>
           <details className="mt-4">
             <summary className="cursor-pointer text-[15px] font-medium text-graphite-900">

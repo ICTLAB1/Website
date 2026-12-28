@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useIsUaeSite } from "@/components/enquiry/uae-site";
 
 const LINKS = [
   { href: "/account", label: "Overview", exact: true },
@@ -18,14 +19,19 @@ const LINKS = [
   { href: "/account/support", label: "Support" },
 ];
 
+/** What the UAE panel has: no orders, licences, renewals, devices, company or review pages. */
+const UAE_LINKS = new Set(["/account", "/account/profile", "/account/enquiries", "/account/quotes", "/account/support"]);
+
 export function AccountNav() {
   const pathname = usePathname();
+  const uae = useIsUaeSite();
+  const links = uae ? LINKS.filter((link) => UAE_LINKS.has(link.href)) : LINKS;
 
   return (
     <nav aria-label="Account" className="lg:sticky lg:top-32">
       {/* Horizontal scroller on small screens, vertical list from lg up. */}
       <ul className="scroll-x flex gap-1 rounded-(--radius-lg) border border-line bg-white p-1.5 shadow-[0_8px_24px_-18px_rgba(11,42,91,0.35)] lg:flex-col lg:gap-0.5">
-        {LINKS.map((link) => {
+        {links.map((link) => {
           const active = link.exact
             ? pathname === link.href
             : pathname.startsWith(link.href);
