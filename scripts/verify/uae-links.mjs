@@ -23,7 +23,7 @@ import https from "node:https";
 
 const BASE = new URL(process.env.BASE ?? "http://localhost:3000");
 const HOST = process.env.UAE_HOST ?? "techzoid.ae";
-const UTILITY = new Set(["/enquiry", "/search", "/login", "/track-order", "/requirement"]);
+const UTILITY = new Set(["/enquiry", "/search", "/login", "/requirement"]);
 
 function get(path, host = HOST) {
   return new Promise((resolve, reject) => {

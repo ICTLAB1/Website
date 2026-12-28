@@ -221,6 +221,7 @@ describe("the UAE site only links to pages it has", () => {
       "/ae/adobe",
       "/crm",
       "/account/orders",
+      "/track-order",
       "/price-list?x=1",
     ]) {
       expect(uaeLinkable(href), href).toBe(false);
@@ -235,7 +236,6 @@ describe("the UAE site only links to pages it has", () => {
       "/blog/windows-server-2025-licensing-explained",
       "/enquiry?market=ae",
       "/login",
-      "/track-order",
       "https://techzoidtechnologies.com",
       "mailto:info@techzoid.ae",
       "tel:+971589397239",
