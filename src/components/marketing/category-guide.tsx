@@ -62,7 +62,10 @@ export async function CategoryGuidePage({ guide }: { guide: CategoryGuide }) {
         select: { slug: true, name: true, summary: true },
       })
     : [];
-  const brandCards = (guide.brands ?? []).flatMap((slug) => brandRows.filter((row) => row.slug === slug));
+  // A brand with no page on the UAE site (hardware makers) is not offered there.
+  const brandCards = (guide.brands ?? [])
+    .filter((slug) => regionForRender() !== "AE" || uaeLinkable(brandPagePath(slug)))
+    .flatMap((slug) => brandRows.filter((row) => row.slug === slug));
 
   const url = absoluteUrl(`/${guide.slug}`);
   const itemList = {
