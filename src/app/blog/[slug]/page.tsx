@@ -21,6 +21,8 @@ import { BLOG_META_TITLES, blogSnippet } from "@/lib/content/blog-snippets";
 import { withBuyerFaqs } from "@/lib/content/buyer-faqs";
 import { formatDate } from "@/lib/utils";
 import { regionalMetadata } from "@/lib/regional-metadata";
+import { regionForRender } from "@/lib/region-server";
+import { uaeText } from "@/lib/uae-wording";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -85,6 +87,8 @@ export default async function BlogPostPage({ params }: PageProps) {
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 
+  // On techzoid.ae the summary is rewritten for UAE buyers (VAT, dirhams); the India site shows it as written.
+  const excerpt = regionForRender() === "AE" ? uaeText(post.excerpt, { closer: false }) : post.excerpt;
   const related = await getRelatedPosts(post.slug, post.category, 3);
   // Questions written for this article, stored under the topic `blog:<slug>`.
   const rawFaqs = await getFaqsByTopic(`blog:${post.slug}`);
@@ -113,7 +117,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {post.category}
           </p>
           <h1 className="mt-3 text-3xl leading-tight sm:text-[2.4rem]">{post.title}</h1>
-          <p className="mt-4 text-[18.5px] leading-relaxed text-ink-600">{post.excerpt}</p>
+          {excerpt ? <p className="mt-4 text-[18.5px] leading-relaxed text-ink-600">{excerpt}</p> : null}
           <p className="mt-5 text-[15px] text-ink-500">
             <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
             {" · "}
@@ -223,7 +227,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           "@context": "https://schema.org",
           "@type": "Article",
           headline: post.title,
-          description: post.excerpt,
+          description: excerpt || undefined,
           articleSection: post.category,
           keywords: post.tags.join(", "),
           url: absoluteUrl(`/blog/${post.slug}`),

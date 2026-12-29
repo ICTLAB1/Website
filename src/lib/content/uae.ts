@@ -193,6 +193,32 @@ export const UAE_PAGES: Record<"home" | "microsoft-365" | "autodesk" | "adobe" |
           "The [CAD software](/cad-software) and [BIM software](/bim-software) guides compare the options, and the [Autodesk page](/autodesk) lists the whole range.",
         ],
       },
+      {
+        heading: "Which Autodesk products suit which teams",
+        bullets: [
+          "Drafting and detailing teams use [AutoCAD](/autocad). Teams that only draw in 2D can compare it with AutoCAD LT in our guide to [AutoCAD vs AutoCAD LT](/blog/autocad-vs-autocad-lt), and an AutoCAD subscription includes seven industry toolsets.",
+          "Architecture and building-services practices that coordinate a building as one model work in [Revit](/revit), and the [AEC Collection](/aec-collection) bundles Revit, AutoCAD, Civil 3D and Navisworks for firms that use several of them.",
+          "Product design and manufacturing teams can look at [Fusion](/fusion-360), which brings CAD, CAM, simulation and electronics into one product.",
+          "Animation, effects and games studios work in [Maya](/maya) or 3ds Max; our guide to [Maya vs 3ds Max](/blog/maya-vs-3ds-max-which-autodesk-tool-to-buy) compares them by type of work.",
+          "Contractors and design teams who share drawings and models on a project can look at [Autodesk Construction Cloud](/autodesk-construction-cloud).",
+        ],
+      },
+      {
+        heading: "Named-user and flexible licensing",
+        paragraphs: [
+          "Autodesk licenses its subscriptions to named users, and the move away from shared network licences changed how firms should allocate seats. Our article on [named-user licensing](/blog/autodesk-named-user-licensing-what-changed) explains what changed.",
+          "Autodesk also offers Flex, where a firm pre-pays for tokens that are drawn down for each day of use. Whether Flex or a named-user subscription costs less depends on how often each person actually uses the software, so it is a sum worth doing before you buy. See [Flex versus named-user subscriptions](/blog/autodesk-flex-versus-named-user-subscriptions), and the [Autodesk licensing page](/autodesk-licensing) for how we handle renewals.",
+        ],
+      },
+      {
+        heading: "How quoting works for Autodesk",
+        bullets: [
+          "Tell us the products, the number of users, the term and the company to be invoiced.",
+          "We return a written quotation in dirhams. UAE VAT at 5% is shown as its own line, and the quotation says how the licences are delivered.",
+          "If you are unsure whether one collection or two separate products suits your team, tell us which applications each person opens and we will set out the options in the quotation.",
+          "If you also need Microsoft or Adobe software, ask for one quotation across brands.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -243,6 +269,34 @@ export const UAE_PAGES: Record<"home" | "microsoft-365" | "autodesk" | "adobe" |
         ],
         paragraphs: [
           "Our [PDF software](/pdf-software) and [video editing software](/video-editing-software) guides help you choose, and the [Adobe page](/adobe) lists the whole range.",
+        ],
+      },
+      {
+        heading: "Which Adobe products suit which teams",
+        paragraphs: [
+          "Adobe sells its business software in two shapes: the full Creative Cloud set of applications, and single-app subscriptions for people who only use one tool. Choosing between them is mostly a question of what each person opens every week.",
+        ],
+        bullets: [
+          "Designers and art directors usually work across several applications. [Creative Cloud](/adobe-creative-cloud) gives each named user the full set, and the single apps such as [Photoshop](/adobe-photoshop), [Illustrator](/adobe-illustrator) and [InDesign](/adobe-indesign) suit people whose work stays in one tool.",
+          "Video and motion teams work in [Premiere Pro](/adobe-premiere-pro) and [After Effects](/adobe-after-effects). Photographers often need only [Lightroom](/adobe-lightroom).",
+          "Marketing and communications teams that make social posts and short documents from templates can look at [Adobe Express](/adobe-express), and at [Firefly](/adobe-firefly) if generative images are part of the work.",
+          "Office teams that mainly read, edit, sign and combine documents need [Acrobat](/adobe-acrobat), not a creative suite. Our [PDF software guide](/pdf-software) explains the difference between the editions.",
+        ],
+      },
+      {
+        heading: "Teams or enterprise licensing",
+        paragraphs: [
+          "Adobe's Teams plans and its enterprise agreements are not the same product at different sizes. The difference is who controls the identity, the shared assets and the deployment, and it is worth settling before you choose seat numbers. Our guide to [Creative Cloud for enterprise](/blog/adobe-creative-cloud-for-enterprise) sets out the questions to ask.",
+          "Adobe also sells through its Value Incentive Plan, and the plan can be bought directly or through a marketplace route. What changes between the two is who holds the commercial relationship, how billing works and who watches the renewal date. Our article on [VIP and VIP Marketplace](/blog/adobe-vip-versus-vip-marketplace) explains this, and the [Adobe licensing page](/adobe-licensing) covers how we handle renewals.",
+        ],
+      },
+      {
+        heading: "How quoting works for Adobe",
+        bullets: [
+          "Tell us the products, the number of named users, the term and the company to be invoiced. A request that names all four lets us answer in a single reply.",
+          "We return a written quotation in dirhams. UAE VAT at 5% is shown as its own line, and the quotation says how the licences are delivered.",
+          "Each seat is assigned to a named person in Adobe's Admin Console. If someone leaves, the seat can be reassigned to the next person, so a renewal does not have to start from zero.",
+          "If you also need Microsoft or Autodesk software, ask for one quotation across brands.",
         ],
       },
     ],
