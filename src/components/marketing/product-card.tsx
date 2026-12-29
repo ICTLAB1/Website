@@ -93,6 +93,7 @@ export function ProductCard({
    * with the listing beside it.
    */
   const quoteOnly = isQuoteOnly(product);
+  const onUae = regionForRender() === "AE";
   /*
    * An annual per-user price, in rupees, is shown in the one wording
    * ("₹2,040 /user/year (≈ ₹170/month) + GST"). A converted figure keeps its own
@@ -153,8 +154,9 @@ export function ProductCard({
           label: formatTerm(v.termMonths),
           amount,
           rest,
-          unitPriceMinor: unit > 0 ? unit : null,
-          currency: v.currency,
+          // The UAE site sends no rupee figure to the browser: the line carries no price and says AED.
+          unitPriceMinor: !onUae && unit > 0 ? unit : null,
+          currency: onUae ? "AED" : v.currency,
         };
       });
     return (
@@ -487,8 +489,8 @@ export function ProductCard({
                 enquiry the customer submits, while a priced software row
                 carries the indicative figure it is showing on the card.
               */
-              unitPriceMinor: quoteOnly || price <= 0 ? null : price,
-              currency: variant.currency,
+              unitPriceMinor: onUae || quoteOnly || price <= 0 ? null : price,
+              currency: onUae ? "AED" : variant.currency,
             }}
             compact
           />

@@ -1,4 +1,4 @@
-import { badgeSize } from "@/lib/badge-size";
+import { badgeSize, smallBadge } from "@/lib/badge-size";
 import Image from "next/image";
 
 import "server-only";
@@ -10,6 +10,7 @@ import { currentCertifications } from "@/lib/queries/certifications";
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
 import { getSiteConfig } from "@/lib/site-config";
 import { glyph } from "@/lib/glyphs";
+import { regionForRender } from "@/lib/region-server";
 
 /**
  * Certifications and partner badges, in one band under the navigation.
@@ -77,6 +78,7 @@ export async function TrustBar({
   const certifications = only
     ? allCertifications.filter((certification) => only.standards.some((pattern) => pattern.test(certification.standard)))
     : allCertifications;
+  const onUae = regionForRender() === "AE";
   const offices = !only && config.secondaryEntity ? ["India", "UAE"] : [];
 
   if (certifications.length === 0 && badges.length === 0 && offices.length === 0) return null;
@@ -148,10 +150,10 @@ export async function TrustBar({
                 */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={brand.badge}
+                  src={onUae ? smallBadge(brand.badge) : brand.badge}
                   alt={`${brand.name} ${brand.label}`}
                   className="h-6 w-auto object-contain sm:h-10"
-                  {...badgeSize(brand.badge)}
+                  {...badgeSize(onUae ? smallBadge(brand.badge) : brand.badge)}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"

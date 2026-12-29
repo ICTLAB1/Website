@@ -14,6 +14,7 @@ import { JobsSkeleton, LiveJobs, HR_EMAIL } from "@/components/careers/live-jobs
 import { PORTAL_URL } from "@/lib/hr-feed";
 import { buildMetadata } from "@/lib/seo";
 import { regionalMetadata } from "@/lib/regional-metadata";
+import { regionForRender } from "@/lib/region-server";
 
 /**
  * Careers: the open jobs, live from the HR system.
@@ -234,7 +235,7 @@ export default function CareersPage() {
               Build your skills. Solve real business challenges. Grow with TechZoid.
             </p>
             <p className="mt-2 max-w-md text-[16.5px] leading-relaxed text-ink-600">
-              Build India&rsquo;s digital backbone with people who care.
+              {regionForRender() === "AE" ? "Build dependable technology for businesses with people who care." : "Build India\u2019s digital backbone with people who care."}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <CareerLink href="#jobs" arrow className="w-full sm:w-auto">
@@ -260,13 +261,16 @@ export default function CareersPage() {
           </p>
         </Reveal>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CATEGORIES.map((category, index) => (
+          {CATEGORIES.map((india, index) => {
+            const category = regionForRender() === "AE" ? { ...india, description: india.description.replace("Indian businesses", "businesses across the UAE and GCC") } : india;
+            return (
             <li key={category.title}>
               <Reveal delay={index * 90} className="h-full">
                 <CategoryCard {...category} />
               </Reveal>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </section>
 

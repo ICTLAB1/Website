@@ -30,10 +30,11 @@ export function BrandGuideSections({
   hasCatalogue: boolean;
   brandSlug: string;
 }) {
-  const keepReading = regionForRender() === "AE" ? guide.related.filter((link) => uaeLinkable(link.href)) : guide.related;
+  const onUae = regionForRender() === "AE";
+  const keepReading = onUae ? guide.related.filter((link) => uaeLinkable(link.href)) : guide.related;
   return (
     <div className="max-w-3xl pb-4">
-      <h2 className="mt-12 text-[1.6rem] font-bold text-graphite-900">About {guide.displayName} for Indian businesses</h2>
+      <h2 className="mt-12 text-[1.6rem] font-bold text-graphite-900">{onUae ? `About ${guide.displayName} for UAE businesses` : `About ${guide.displayName} for Indian businesses`}</h2>
       <Markdown body={guide.intro} className="prose-content mt-4 text-[17.5px]" />
 
       <h2 className={H2}>{guide.displayName} product lines we quote</h2>
@@ -71,7 +72,7 @@ export function BrandGuideSections({
 
       <h2 className={H2}>Why buy {guide.displayName} from TechZoid</h2>
       <ul className="prose-content mt-4 text-[17.5px]">
-        <li>{guide.displayName} reseller: we quote and supply it alongside the rest of your software and hardware</li>
+        <li>{guide.displayName} reseller: we quote and supply it alongside the rest of your software{onUae ? "" : " and hardware"}</li>
         <li>{regionForRender() === "AE" ? "A UAE VAT invoice on every order" : "A GST invoice on every order, with the input credit usually claimable by GST-registered buyers"}</li>
         {certifications.length > 0 ? <li>{certifications.join(", ")} certified</li> : null}
         <li>Deployment and activation support through our managed IT services</li>

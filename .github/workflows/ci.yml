@@ -211,6 +211,12 @@ jobs:
         # page, which answers 404 there, fails the pull request.
         run: BASE=http://localhost:3000 CONCURRENCY=4 node scripts/verify/uae-links.mjs
 
+      - name: UAE titles, descriptions and headings are clean
+        # Every page of the UAE site: a title of at most 60 characters, a description of 140 to 160,
+        # no rupee, GST, India or Delhi in a title, description or main heading, and no price in rupees in
+        # the page data sent to the browser.
+        run: BASE=http://localhost:3000 CONCURRENCY=4 node scripts/verify/uae-meta.mjs
+
       - name: No page in either sitemap is noindex
         # A sitemap offers pages to the index, so a page in it must not say noindex.
         # Checked for the Indian site and the UAE site (the same container, reached

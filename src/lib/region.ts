@@ -75,6 +75,7 @@ const INDIA_ONLY_EXACT = new Set<string>([
   "/microsoft-365-enterprise-plans-and-pricing",
   // GeM and government buying.
   "/gem-software-supplier",
+  "/industries/government-psu",
   // The page for customers buying from outside India, which the UAE site replaces.
   "/global",
   // Hardware is not sold on the UAE site. These are the hardware pages and the pages of brands that sell

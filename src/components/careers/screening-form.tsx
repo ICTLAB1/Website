@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useIsUaeSite } from "@/components/enquiry/uae-site";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -25,6 +26,7 @@ import {
 
 /** The short first-round questionnaire on /careers. Answers go to HR as a message; it is not an application. */
 export function ScreeningForm() {
+  const onUae = useIsUaeSite();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reference, setReference] = useState<string | null>(null);
@@ -139,7 +141,7 @@ export function ScreeningForm() {
           <Field name="currentEmployer" label="Current or last employer" hint="Optional.">
             <Input name="currentEmployer" autoComplete="organization" />
           </Field>
-          <Field name="officeBased" label="Can you work from our New Delhi office?" required>
+          <Field name="officeBased" label={onUae ? "Can you work from our office?" : "Can you work from our New Delhi office?"} required>
             <Select name="officeBased" defaultValue="">
               <option value="" disabled>
                 Choose one

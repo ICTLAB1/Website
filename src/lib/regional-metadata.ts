@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 
 import { appUrl } from "@/lib/env";
 import { UAE_NOINDEX_TWINS, hreflangFor, uaePathFor } from "@/lib/hreflang";
+import { UAE_ONLY_LEGAL_PATHS } from "@/lib/content/uae-legal";
 import { getRegion } from "@/lib/region-server";
 import { UAE_ORIGIN } from "@/lib/region";
-import { uaeKeywords, uaeText } from "@/lib/uae-wording";
+import { SITE_SUFFIX, nameFromPath, uaeDescription, uaeTitle } from "@/lib/uae-meta";
+import { uaeKeywords } from "@/lib/uae-wording";
 
 /**
  * A page's metadata as it should read on the site being served.
@@ -42,15 +44,6 @@ export async function regionalMetadata(meta: Metadata): Promise<Metadata> {
     }
     return value;
   };
-  const words = (value: unknown): unknown => {
-    if (authoredForUae) return value;
-    if (typeof value === "string") return uaeText(value);
-    if (value && typeof value === "object" && "absolute" in value && typeof (value as { absolute: unknown }).absolute === "string") {
-      return { ...(value as object), absolute: uaeText((value as { absolute: string }).absolute) };
-    }
-    return value;
-  };
-
   const out = swap(meta) as Metadata;
   if (path) {
     const pair = hreflangFor(path === "/" ? "/" : path);
@@ -60,7 +53,14 @@ export async function regionalMetadata(meta: Metadata): Promise<Metadata> {
       // The UAE copy under /ae declares no languages on the Indian site (it is not served there as a pair), so it is given its pair here.
       ...((meta.alternates?.languages || authoredForUae) && pair ? { languages: pair } : {}),
     };
-    if (!pair) delete (out.alternates as { languages?: unknown }).languages;
+    if (!pair) {
+      delete (out.alternates as { languages?: unknown }).languages;
+      // A page that exists only here (the six UAE legal pages) or whose Indian twin stays out of the index (/adobe,
+      // /autocad, /autodesk) has no pair to name, so it names itself: en-AE, at its own address.
+      if (UAE_NOINDEX_TWINS.has(path) || (UAE_ONLY_LEGAL_PATHS as readonly string[]).includes(path)) {
+        out.alternates = { ...out.alternates, languages: { "en-AE": `${UAE_ORIGIN}${path}` } };
+      }
+    }
   }
 
   // On the Indian site these are thin twins of /adobe, /autodesk and the like and stay out of the index. On the
@@ -73,22 +73,29 @@ export async function regionalMetadata(meta: Metadata): Promise<Metadata> {
     };
   }
 
-  out.title = words(out.title) as Metadata["title"];
-  if (typeof out.description === "string") out.description = words(out.description) as string;
+  // Title and description are rebuilt from the page's own words, fitted to what a result can show.
+  const rawTitle = typeof out.title === "string" ? out.title : out.title && typeof out.title === "object" && "absolute" in out.title ? String((out.title as { absolute: string }).absolute) : "";
+  const absolute = typeof out.title !== "string";
+  const fittedTitle = rawTitle ? uaeTitle(rawTitle, { path: path ?? undefined, absolute, authored: authoredForUae }) : "";
+  if (rawTitle) out.title = absolute ? { ...(out.title as object), absolute: fittedTitle } as Metadata["title"] : fittedTitle;
+  const fullTitle = fittedTitle ? (absolute ? fittedTitle : `${fittedTitle}${SITE_SUFFIX}`) : "";
+  if (typeof out.description === "string") {
+    out.description = uaeDescription(out.description, { title: fittedTitle || nameFromPath(path ?? ""), path: path ?? "", authored: authoredForUae });
+  }
   if (out.keywords && !authoredForUae) {
     const list = Array.isArray(out.keywords) ? out.keywords : typeof out.keywords === "string" ? [out.keywords] : [];
     out.keywords = uaeKeywords(list);
   }
   if (out.openGraph) {
     const og = out.openGraph as Record<string, unknown>;
-    og.title = words(og.title);
-    og.description = words(og.description);
+    if (fullTitle) og.title = fullTitle;
+    if (typeof out.description === "string") og.description = out.description;
     og.locale = "en_AE";
   }
   if (out.twitter) {
     const tw = out.twitter as Record<string, unknown>;
-    tw.title = words(tw.title);
-    tw.description = words(tw.description);
+    if (fullTitle) tw.title = fullTitle;
+    if (typeof out.description === "string") tw.description = out.description;
   }
   return out;
 }

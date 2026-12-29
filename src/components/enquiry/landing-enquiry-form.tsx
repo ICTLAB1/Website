@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { UaeCountryField } from "@/components/enquiry/uae-site";
+import { UaeCountryField, useIsUaeSite } from "@/components/enquiry/uae-site";
 import { useFormStatus } from "react-dom";
 
 import { Button } from "@/components/ui/button";
@@ -65,6 +65,7 @@ export function LandingEnquiryForm({
   /** The sales number, for the thank-you line. */
   phone?: string | null;
 }) {
+  const onUae = useIsUaeSite();
   const [state, formAction] = useActionState<RequirementState, FormData>(submitRequirement, {
     status: "idle",
   });
@@ -136,7 +137,7 @@ export function LandingEnquiryForm({
           <Field label="Corporate email" name="contactEmail" required>
             <Input {...bind("contactEmail")} type="email" required autoComplete="email" inputMode="email" />
           </Field>
-          <Field label="Phone number" name="contactPhone" required hint="With or without +91, e.g. 97114 92098.">
+          <Field label="Phone number" name="contactPhone" required hint={onUae ? "With or without +971, e.g. 50 123 4567." : "With or without +91, e.g. 97114 92098."}>
             <Input {...bind("contactPhone")} type="tel" required autoComplete="tel" inputMode="tel" />
           </Field>
           <Field label="Product interested in" name="lines.0.description" required>

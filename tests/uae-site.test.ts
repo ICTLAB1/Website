@@ -145,10 +145,10 @@ describe("UAE wording", () => {
     expect(uaeKeywords(["autocad price in india gst", "autocad", "revit india"])).toEqual(["autocad", "revit UAE"]);
   });
 
-  it("cleans a page body without touching headings or links", () => {
+  it("cleans a page body, headings included, and keeps its links", () => {
     const body = "## Heading in India\n\nOne GST invoice for all. Second sentence stays.\n\nSee [the guide](/blog/x) for GST details.";
     const cleaned = uaeBody(body);
-    expect(cleaned).toContain("## Heading in India");
+    expect(cleaned).toContain("## Heading in the UAE");
     expect(cleaned).toContain("Second sentence stays.");
     expect(cleaned).not.toContain("One GST invoice");
     expect(cleaned).toContain("[the guide](/blog/x)");
