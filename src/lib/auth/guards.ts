@@ -19,8 +19,22 @@ import { can, type Capability } from "@/lib/auth/capabilities";
  * for tried to sign in. What each of them may actually *do* once inside is a
  * separate question, answered by `lib/auth/capabilities`.
  */
-export function isStaff(user: { role: UserRole } | null): boolean {
-  return user != null && user.role !== "CUSTOMER";
+export function isStaff(user: { role: UserRole; region?: string } | null): boolean {
+  // The Indian admin is for Indian staff only: a UAE staff account (region AE) has its own panel on techzoid.ae.
+  return user != null && user.role !== "CUSTOMER" && (user.region ?? "IN") !== "AE";
+}
+
+/** Staff of the UAE site: an account of region AE that is not a customer. Used only by the UAE admin. */
+export function isUaeStaff(user: { role: UserRole; region?: string } | null): boolean {
+  return user != null && user.role !== "CUSTOMER" && user.region === "AE";
+}
+
+/** For the UAE admin's pages: sign-in, then a UAE staff account. Anyone else gets the 404-style response. */
+export async function requireUaeStaff(returnTo = "/admin"): Promise<SessionUser> {
+  const user = await getSessionUser();
+  if (!user) redirect(`/login?next=${encodeURIComponent(returnTo)}`);
+  if (!isUaeStaff(user)) redirect("/not-found");
+  return user;
 }
 
 /** The super administrator, who holds every capability. */

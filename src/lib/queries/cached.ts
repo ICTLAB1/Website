@@ -60,6 +60,7 @@ export const DATE_KEYS = new Set([
   "dispatchedAt",
   "dueAt",
   "effectiveFrom",
+  "changedAt",
   "emailVerified",
   "endsAt",
   "expectedAt",

@@ -241,6 +241,8 @@ export async function proxy(request: NextRequest) {
   if (region !== "AE") {
     const uaeAddress = uaeAddressForAePath(pathname);
     if (uaeAddress) return NextResponse.redirect(uaeAddress, 301);
+    // The UAE admin exists on techzoid.ae only.
+    if (pathname === "/uae-admin" || pathname.startsWith("/uae-admin/")) rewriteTo = "/_not-served-here";
   }
   if (region === "AE") {
     if (bareHost(requestHost) === UAE_WWW) {
@@ -249,10 +251,17 @@ export async function proxy(request: NextRequest) {
     if (pathname === "/ae" || pathname.startsWith("/ae/")) {
       return NextResponse.redirect(`${UAE_ORIGIN}${pathname.slice(3) || "/"}${search}`, 301);
     }
-    if (isIndiaToolPath(pathname) && !isUaePanelPath(pathname) && !pathname.startsWith("/account")) {
+    // The UAE site's own admin: /admin on techzoid.ae is served by the /uae-admin routes, never by the Indian admin.
+    if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+      rewriteTo = `/uae-admin${pathname.slice("/admin".length)}`;
+    } else if (pathname === "/uae-admin" || pathname.startsWith("/uae-admin/")) {
+      rewriteTo = "/_not-served-here";
+    } else if (isIndiaToolPath(pathname) && !isUaePanelPath(pathname) && !pathname.startsWith("/account")) {
       return NextResponse.redirect(`${INDIA_ORIGIN}${pathname}${search}`, 307);
     }
-    if (isIndiaOnlyPath(pathname)) {
+    if (rewriteTo) {
+      // already decided above
+    } else if (isIndiaOnlyPath(pathname)) {
       rewriteTo = "/_not-served-here";
     } else if (UAE_LANDING_REWRITES[pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname]) {
       rewriteTo = UAE_LANDING_REWRITES[pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname] ?? null;
