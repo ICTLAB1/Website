@@ -465,7 +465,7 @@ export function EnquiryBasket({
             <Honeypot />
 
             <div className="flex flex-wrap items-center gap-4 border-t border-line pt-6">
-              <Button type="submit" size="lg" disabled={submitting}>
+              <Button type="submit" size="lg" disabled={submitting} progress={submitting}>
                 {submitting ? "Submitting…" : "Request Enterprise Quote"}
               </Button>
               <FormPrivacyNotice purpose="prepare and send your quotation" className="" />

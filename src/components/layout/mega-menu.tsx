@@ -66,6 +66,21 @@ export function MegaMenu({ nav }: { nav: PrimaryNavItem[] }) {
   const closeRef = useRef<() => void>(() => {});
 
   /*
+   * Each panel grows from the button that opened it: its transform origin is set to that button's horizontal centre,
+   * measured against the panel. A wide panel spans the container, so without this every one of them grew from the
+   * middle, whichever item it belonged to.
+   */
+  useEffect(() => {
+    if (openIndex === null) return;
+    const panel = containerRef.current?.querySelector<HTMLElement>(`#megamenu-${openIndex}`);
+    const trigger = containerRef.current?.querySelector<HTMLElement>(`[aria-controls="megamenu-${openIndex}"]`);
+    if (!panel || !trigger) return;
+    const t = trigger.getBoundingClientRect();
+    const p = panel.getBoundingClientRect();
+    panel.style.transformOrigin = `${Math.round(t.left + t.width / 2 - p.left)}px 0`;
+  }, [openIndex]);
+
+  /*
    * Every timer, cleared on unmount.
    *
    * Three pending callbacks that each call `setState` on a component that may

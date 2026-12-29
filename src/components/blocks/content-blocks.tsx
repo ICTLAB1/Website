@@ -10,6 +10,7 @@ import { FaqList } from "@/components/ui/accordion";
 import { PhotoBackdrop } from "@/components/marketing/page-photo";
 import type { SitePhoto } from "@/lib/page-photos";
 import { ButtonLink } from "@/components/ui/button";
+import { MagneticLink } from "@/components/ui/magnetic-link";
 import { SearchBox } from "@/components/layout/search-box";
 import { AccreditationMark } from "@/components/marketing/accreditation-mark";
 import {
@@ -219,9 +220,9 @@ export function HeroBlock({
                 style={{ animationDelay: "160ms" }}
               >
                 {data.primaryCta ? (
-                  <ButtonLink href={data.primaryCta.href} size="lg">
+                  <MagneticLink href={data.primaryCta.href} size="lg">
                     {data.primaryCta.label}
-                  </ButtonLink>
+                  </MagneticLink>
                 ) : null}
                 {data.secondaryCta ? (
                   <ButtonLink
@@ -872,9 +873,9 @@ export async function CtaBannerBlock({
           {data.primaryCta || data.secondaryCta || contactEmail ? (
             <div className="flex shrink-0 flex-wrap items-center gap-3">
               {data.primaryCta ? (
-                <ButtonLink href={data.primaryCta.href} size="lg">
+                <MagneticLink href={data.primaryCta.href} size="lg">
                   {data.primaryCta.label}
-                </ButtonLink>
+                </MagneticLink>
               ) : null}
               {contactEmail ? (
                 <a

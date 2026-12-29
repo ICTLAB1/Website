@@ -17,7 +17,7 @@ import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" size="lg" disabled={pending}>
+    <Button type="submit" size="lg" disabled={pending} progress={pending}>
       {pending ? "Uploading…" : "Upload my requirement"}
     </Button>
   );

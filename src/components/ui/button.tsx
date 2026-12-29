@@ -36,6 +36,8 @@ const SIZES: Record<Size, string> = {
 };
 
 type CommonProps = {
+  /** Shows the button working: a soft band sweeps across it. For a submit button while its form is being sent. */
+  progress?: boolean;
   variant?: Variant;
   size?: Size;
   fullWidth?: boolean;
@@ -47,13 +49,15 @@ export function Button({
   variant = "primary",
   size = "md",
   fullWidth,
+  progress,
   className,
   children,
   ...props
 }: CommonProps & ComponentPropsWithoutRef<"button">) {
   return (
     <button
-      className={cn(BASE, VARIANTS[variant], SIZES[size], fullWidth && "w-full", className)}
+      className={cn(BASE, VARIANTS[variant], SIZES[size], fullWidth && "w-full", progress && "btn-progress", className)}
+      aria-busy={progress || undefined}
       {...props}
     >
       {children}
@@ -65,6 +69,7 @@ export function ButtonLink({
   variant = "primary",
   size = "md",
   fullWidth,
+  progress: _progress,
   className,
   children,
   href,

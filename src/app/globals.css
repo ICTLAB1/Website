@@ -1183,3 +1183,25 @@
 .shelf-btn-ghost {
   @apply border border-line bg-white font-medium text-graphite-900 hover:border-graphite-300;
 }
+
+/* A button that is working: a soft band sweeps across it. Reduced motion gets a still tint instead. */
+.btn-progress {
+  position: relative;
+  overflow: hidden;
+}
+.btn-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+  animation: btn-sweep 1.1s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes btn-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(230%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-progress::after { animation: none; width: 100%; background: rgb(255 255 255 / 0.14); }
+}

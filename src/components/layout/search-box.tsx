@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 type Suggestion = { title: string; subtitle: string; href: string; badge?: string };
@@ -168,13 +169,23 @@ export function SearchBox({
       {open && queryIsSearchable ? (
         <div className="absolute left-0 right-0 top-[calc(100%+0.375rem)] z-50 overflow-hidden rounded-(--radius-lg) border border-line bg-white shadow-(--shadow-overlay)">
           {loading && visibleSuggestions.length === 0 ? (
-            <p className="px-4 py-3 text-meta text-ink-500">Searching…</p>
+            <div aria-live="polite">
+              <span className="sr-only">Searching…</span>
+              <ul aria-hidden="true" className="divide-y divide-line">
+                {[0, 1, 2].map((row) => (
+                  <li key={row} className="space-y-2 px-4 py-3">
+                    <Skeleton className="h-3.5 w-2/3" />
+                    <Skeleton className="h-3 w-1/3" />
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : visibleSuggestions.length === 0 ? (
             <p className="px-4 py-3 text-meta text-ink-500">
               No matches. Press Search to look across the whole site.
             </p>
           ) : (
-            <ul id={listId} role="listbox" aria-label="Search suggestions" className="max-h-96 overflow-y-auto">
+            <ul id={listId} role="listbox" aria-label="Search suggestions" className="max-h-96 animate-fade-in overflow-y-auto">
               {visibleSuggestions.map((suggestion, index) => (
                 <li key={suggestion.href} role="none">
                   <Link

@@ -244,7 +244,8 @@ export function LoginForm({ next }: { next?: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-12 w-full items-center justify-center rounded-(--radius-md) bg-[#F47716] px-6 text-[17.5px] font-bold text-[#101F3B] shadow-[0_10px_24px_-12px_rgba(244,119,22,0.9)] transition-colors hover:bg-[#ff8a33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101F3B] disabled:pointer-events-none disabled:opacity-60"
+          aria-busy={pending || undefined}
+          className={`${pending ? "btn-progress " : ""}inline-flex h-12 w-full items-center justify-center rounded-(--radius-md) bg-[#F47716] px-6 text-[17.5px] font-bold text-[#101F3B] shadow-[0_10px_24px_-12px_rgba(244,119,22,0.9)] transition-colors hover:bg-[#ff8a33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101F3B] disabled:pointer-events-none disabled:opacity-60`}
         >
           {pending ? "Signing in…" : "Sign in"}
         </button>

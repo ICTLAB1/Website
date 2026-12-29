@@ -39,7 +39,7 @@ export function ForgotPasswordForm() {
           <Input name="email" type="email" autoComplete="email" autoFocus required />
         </Field>
 
-        <Button type="submit" size="lg" fullWidth disabled={pending}>
+        <Button type="submit" size="lg" fullWidth disabled={pending} progress={pending}>
           {pending ? "Sending…" : "Send reset link"}
         </Button>
 
@@ -109,7 +109,7 @@ export function ResetPasswordForm({
           />
         </Field>
 
-        <Button type="submit" size="lg" fullWidth disabled={pending}>
+        <Button type="submit" size="lg" fullWidth disabled={pending} progress={pending}>
           {pending ? "Changing password…" : "Change password"}
         </Button>
 

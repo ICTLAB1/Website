@@ -6,6 +6,7 @@ import { Logo } from "@/components/layout/logo";
 import { MegaMenu } from "@/components/layout/mega-menu";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { BasketButton } from "@/components/layout/basket-button";
+import { ExpandingSearch } from "@/components/layout/expanding-search";
 import { SearchBox } from "@/components/layout/search-box";
 import { ButtonLink } from "@/components/ui/button";
 import { getNavigation } from "@/lib/queries/navigation";
@@ -67,12 +68,7 @@ export async function Header() {
             ) : null}
             <div className="ml-auto flex h-full items-center gap-6">
               <span className="font-semibold text-white">UAE (AED)</span>
-              <Link href="/search" className="inline-flex items-center text-white/90 hover:text-white">
-                <span className="sr-only">Search</span>
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 3.4 9.83l3.14 3.13a1 1 0 0 0 1.41-1.41l-3.13-3.14A5.5 5.5 0 0 0 9 3.5M5.5 9a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0" clipRule="evenodd" />
-                </svg>
-              </Link>
+              <ExpandingSearch />
               <Link href={user ? "/account" : "/login"} className="text-white/90 hover:text-white hover:underline">
                 {user ? `Account (${user.name.split(" ")[0]})` : "Customer Portal"}
               </Link>
