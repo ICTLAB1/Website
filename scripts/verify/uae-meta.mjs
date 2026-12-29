@@ -7,7 +7,8 @@ import https from "node:https";
  * Reads the UAE sitemap from a running server, fetches each page as the UAE host, and fails, listing the pages,
  * if any page has a title over 60 characters, a description outside 140 to 160, a title, description or main
  * heading that names the rupee, INR, GST, India or Delhi, a broken "Supplied to UAE and GCC businesses." fragment,
- * or page data that still carries a price in rupees.
+ * page data that still carries a price in rupees, or (on a blog post) body text or related-post summaries that
+ * name GST, the rupee or India.
  *
  *   BASE=http://localhost:3000 node scripts/verify/uae-meta.mjs
  */
@@ -68,6 +69,20 @@ async function check(path) {
   if (description.length < 140 || description.length > 160) problems.push(`${path}: description is ${description.length} characters`);
   for (const [name, value] of [["title", title], ["description", description], ["heading", h1]]) {
     if (BANNED.test(value)) problems.push(`${path}: ${name} says "${value}"`);
+  }
+  // A blog post's own text (summary, body, related-post summaries) must read for UAE buyers too. Other pages
+  // may name India on purpose (the head office on contact and legal pages, a customer's own name), so only
+  // the blog is read for body text here.
+  if (path.startsWith("/blog/")) {
+    const main = (body.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "")
+      .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "")
+      .replace(/<[^>]+>/g, " ");
+    const text = unescape(main).replace(/\s+/g, " ");
+    for (const match of text.matchAll(/GST|₹|\bINR\b|\bIndia\b|\bIndian\b|\bDelhi\b/g)) {
+      const at = match.index ?? 0;
+      problems.push(`${path}: body text says "…${text.slice(Math.max(0, at - 40), at + 40)}…"`);
+      break;
+    }
   }
   if (/unitPriceMinor\\?":\d|currency\\?":\\?"INR/.test(body)) problems.push(`${path}: page data still carries a price in rupees`);
 }

@@ -116,4 +116,6 @@ export const UAE_DESCRIPTIONS: Readonly<Record<string, string>> = {
   "/adobe-firefly": "Adobe Firefly plans for UAE businesses: generative AI for images, video and audio in three plans that differ by monthly credits. Quoted in dirhams.",
   "/adobe-indesign": "Adobe InDesign for UAE teams: page layout for brochures, reports and publications on a named-user subscription, quoted in dirhams excluding VAT.",
   "/adobe-lightroom": "Adobe Lightroom for UAE teams: photo editing and organisation across desktop and mobile, with seats quoted in writing in dirhams excluding VAT.",
+  "/blog/windows-server-2025-licensing-explained": "Windows Server 2025 licensing for UAE buyers: how the cores in a server, the users connecting to it and the virtual machines you run each shape what to license.",
+  "/blog/revit-vs-autocad": "Revit builds a coordinated BIM model and AutoCAD is flexible drafting. Compare features, hardware needs and when the AEC Collection beats buying both.",
 };
