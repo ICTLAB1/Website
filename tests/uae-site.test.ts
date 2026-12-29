@@ -46,7 +46,7 @@ describe("the site is chosen by the host", () => {
 
   it("carries the UAE contact details as given", () => {
     expect(UAE_CONTACT.phoneDisplay).toBe("+971 58 939 7239");
-    expect(UAE_CONTACT.email).toBe("info@techzoid.ae");
+    expect(UAE_CONTACT.email).toBe("abhinav.jain@techzoid.ae");
     expect(UAE_CONTACT.whatsappDigits).toBe("971589397239");
     expect(UAE_CONTACT.crmSource).toBe("techzoid.ae");
     expect(UAE_CONTACT.vatPercent).toBe(5);
@@ -237,7 +237,7 @@ describe("the UAE site only links to pages it has", () => {
       "/enquiry?market=ae",
       "/login",
       "https://techzoidtechnologies.com",
-      "mailto:info@techzoid.ae",
+      "mailto:abhinav.jain@techzoid.ae",
       "tel:+971589397239",
       "#faq",
     ]) {

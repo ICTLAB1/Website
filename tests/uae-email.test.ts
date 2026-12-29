@@ -8,7 +8,7 @@ const input = (url: string): AckInput => ({
   name: "Sam",
   reference: "ENQ-1",
   company: { name: "TechZoid", legalName: "TechZoid", tagline: "Tagline", url, logoUrl: `${url}/email-logo-light.png`, address: "Ajman" },
-  contact: { email: "info@techzoid.ae", phone: null },
+  contact: { email: "abhinav.jain@techzoid.ae", phone: null },
   credentials: [],
 });
 

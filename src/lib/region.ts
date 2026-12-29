@@ -45,7 +45,7 @@ export const UAE_CONTACT = {
   phoneE164: "+971589397239",
   /** WhatsApp is the same number. wa.me wants digits only. */
   whatsappDigits: "971589397239",
-  email: "info@techzoid.ae",
+  email: "abhinav.jain@techzoid.ae",
   hours: "Mon–Sat, 9 AM–6 PM (UAE time)",
   /** schema.org opening hours: Monday to Saturday, 09:00 to 18:00. */
   openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "18:00" },

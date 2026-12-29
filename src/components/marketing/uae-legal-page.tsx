@@ -6,6 +6,7 @@ import { Markdown } from "@/components/markdown";
 import { JsonLd, absoluteUrl } from "@/lib/seo";
 import { getSiteConfig } from "@/lib/site-config";
 import { UAE_LEGAL_UPDATED, type UaeLegalDoc } from "@/lib/content/uae-legal";
+import { UAE_CONTACT } from "@/lib/region";
 import { formatDate } from "@/lib/utils";
 
 const OTHER_POLICIES = [
@@ -61,7 +62,7 @@ export async function UaeLegalPage({ doc, manageCookies = false }: { doc: UaeLeg
               </>
             ) : null}
             <span className="mt-1 block">
-              <a href="mailto:info@techzoid.ae" className="text-accent-700 underline underline-offset-2">info@techzoid.ae</a>
+              <a href={`mailto:${UAE_CONTACT.email}`} className="text-accent-700 underline underline-offset-2">{UAE_CONTACT.email}</a>
             </span>
           </address>
         </section>
