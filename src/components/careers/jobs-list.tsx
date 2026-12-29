@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 
 import { CareerLink } from "@/components/careers/career-button";
+import { useIsUaeSite } from "@/components/enquiry/uae-site";
 import { cn } from "@/lib/utils";
 import type { DisplayJob } from "@/lib/queries/hr-feed";
 
@@ -39,6 +40,8 @@ function JobCard({ job }: { job: DisplayJob }) {
   const [open, setOpen] = useState(false);
   const detailId = useId();
   const hasDetail = job.responsibilities.length > 0 || job.requirements.length > 0;
+  // These roles are all in the India head office, so techzoid.ae says so on every listing.
+  const onUae = useIsUaeSite();
 
   return (
     <li className="group rounded-[1rem] border border-line bg-white p-5 transition-all duration-200 hover:border-career-blue/40 hover:shadow-[0_14px_36px_-16px_rgba(11,42,91,0.28)] motion-reduce:transition-none sm:p-7">
@@ -55,7 +58,7 @@ function JobCard({ job }: { job: DisplayJob }) {
       </h3>
 
       <ul className="mt-3 flex flex-wrap gap-2">
-        {job.location ? <Chip>{job.location}</Chip> : null}
+        {onUae ? <Chip>Location: New Delhi, India</Chip> : job.location ? <Chip>{job.location}</Chip> : null}
         {job.employmentType ? <Chip>{job.employmentType}</Chip> : null}
         {job.experience ? <Chip>{job.experience}</Chip> : null}
         {job.salary ? <Chip>{job.salary}</Chip> : null}
