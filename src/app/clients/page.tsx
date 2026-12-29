@@ -49,7 +49,11 @@ export default async function ClientsPage() {
         </p>
       </header>
 
-      <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {regionForRender() === "AE" ? (
+        <h2 className="mt-10 text-[1.25rem] font-bold text-graphite-900">Organisations we&apos;ve supplied from our India office</h2>
+      ) : null}
+
+      <ul className={`${regionForRender() === "AE" ? "mt-4" : "mt-10"} grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4`}>
         {logos.map((logo) => (
           <li
             key={logo.name}
