@@ -17,6 +17,8 @@ export type SessionUser = {
   email: string;
   name: string;
   role: UserRole;
+  /** Which site this account belongs to: IN (techzoidtechnologies.com) or AE (techzoid.ae). */
+  region: string;
   companyId: string | null;
   companyName: string | null;
   /**
@@ -91,6 +93,7 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
           email: true,
           name: true,
           role: true,
+          region: true,
           companyRole: true,
           emailVerified: true,
           deletedAt: true,
@@ -118,6 +121,7 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
     email: session.user.email,
     name: session.user.name,
     role: session.user.role,
+    region: session.user.region,
     companyId: session.user.companyId,
     companyName: session.user.company?.name ?? null,
     companyRole: session.user.companyRole,

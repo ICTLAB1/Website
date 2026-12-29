@@ -437,10 +437,10 @@ model User {
   devices          Device[]
   reviews          ProductReview[]
   reviewsModerated ProductReview[]          @relation("ReviewModerator")
+  crmQuotations    CrmQuotation[]
 
   @@index([companyId])
   @@index([role])
-  crmQuotations CrmQuotation[]
 }
 
 /// A customer organisation.
@@ -476,25 +476,25 @@ model Company {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  users      User[]
-  enquiries  Enquiry[]
-  quotes     Quote[]
-  orders     Order[]
-  licences   Licence[]
+  users           User[]
+  enquiries       Enquiry[]
+  quotes          Quote[]
+  orders          Order[]
+  licences        Licence[]
   /// Present once the company has applied to resell through the partner portal.
   resellerAccount ResellerAccount?
-  tickets    SupportTicket[]
-  addresses  CompanyAddress[]
-  contacts   CompanyContact[]
-  documents  Document[]
-  devices    Device[]
-  deals      Deal[]
-  activities Activity[]
+  tickets         SupportTicket[]
+  addresses       CompanyAddress[]
+  contacts        CompanyContact[]
+  documents       Document[]
+  devices         Device[]
+  deals           Deal[]
+  activities      Activity[]
+  crmQuotations   CrmQuotation[]
 
   @@index([name])
   @@index([gstin])
   @@index([accountManagerId])
-  crmQuotations CrmQuotation[]
 }
 
 /// A delivery or billing address belonging to a company.
@@ -888,6 +888,9 @@ model ProductVariant {
   seats       Int             @default(1)
   isDefault   Boolean         @default(false)
 
+  /// The UAE site's own dirham price for this option, if one has been set. Never derived from the rupee price.
+  uaePrice UaePrice?
+
   // Current price, denormalised for catalogue queries. Historical changes live
   // in the Price table.
   currency       String @default("INR")
@@ -1024,11 +1027,11 @@ model Enquiry {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  items     EnquiryItem[]
+  items         EnquiryItem[]
   crmQuotations CrmQuotation[]
-  quotes    Quote[]
-  documents Document[]
-  deals     Deal[]
+  quotes        Quote[]
+  documents     Document[]
+  deals         Deal[]
 
   @@index([status])
   @@index([userId])
@@ -2079,10 +2082,10 @@ model Banner {
   title        String?
   /// Page paths it shows on, one per line, `*` as a trailing wildcard.
   /// Empty means every public page.
-  pages        String[]   @default([])
+  pages        String[]          @default([])
   frequency    CampaignFrequency @default(ONCE_PER_DAY)
   /// Seconds after arrival before a MODAL opens.
-  delaySeconds Int        @default(4)
+  delaySeconds Int               @default(4)
 
   @@index([active, startsAt, endsAt])
 }
@@ -3361,67 +3364,67 @@ model ResellerAccount {
   /// Onboarding details, beyond what the company record already holds
   /// (legal name, GSTIN, PAN and address live on `Company`).
   /// ISO 3166 alpha-2 country of the reseller, e.g. "IN", "AE", "GB".
-  country            String   @default("IN")
+  country                String          @default("IN")
   /// What this reseller is billed in. INR, or a currency with an administrator-set rate.
-  billingCurrency    String   @default("INR")
+  billingCurrency        String          @default("INR")
   /// Indian GST is charged on rupee supplies only; a supply billed abroad is an export.
-  taxMode            ResellerTaxMode @default(INDIAN_GST)
+  taxMode                ResellerTaxMode @default(INDIAN_GST)
   /// Private limited, LLP, LLC, FZ-LLC, sole proprietorship and so on.
-  entityType         String?
+  entityType             String?
   /// Company or trade-licence number (CIN in India).
-  registrationNumber String?
-  incorporatedOn     DateTime?
+  registrationNumber     String?
+  incorporatedOn         DateTime?
   /// What the tax ID is called in the reseller's country (GSTIN, TRN, VAT number...) and its value.
-  taxIdType          String?
-  taxId              String?
+  taxIdType              String?
+  taxId                  String?
   /// Free-text billing address when it differs from the registered one.
-  billingAddress     String?
-  financeContactName   String?
-  financeContactEmail  String?
-  technicalContactName  String?
-  technicalContactEmail String?
-  signatoryName      String?
-  signatoryTitle     String?
-  annualTurnoverBand String?
-  customerSegments   String?
-  regionsServed      String?
-  otherBrands       String?
-  currentMicrosoftSeats Int?
-  hearAboutUs        String?
+  billingAddress         String?
+  financeContactName     String?
+  financeContactEmail    String?
+  technicalContactName   String?
+  technicalContactEmail  String?
+  signatoryName          String?
+  signatoryTitle         String?
+  annualTurnoverBand     String?
+  customerSegments       String?
+  regionsServed          String?
+  otherBrands            String?
+  currentMicrosoftSeats  Int?
+  hearAboutUs            String?
   /// What the applicant asked for, in `billingCurrency` minor units. Staff decide the real limit.
-  requestedCreditMinor Int?
-  requestedPaymentTerms String?
+  requestedCreditMinor   Int?
+  requestedPaymentTerms  String?
   /// [{ name, company, email, phone }] — trade references.
-  references         Json?
-  complianceAcceptedAt DateTime?
+  references             Json?
+  complianceAcceptedAt   DateTime?
   /// The official email address proven by a one-time code, and when. Changing
   /// the address afterwards clears this: a code proves one address, not the next.
   contactEmailVerifiedAt DateTime?
   contactEmailVerified   String?
   /// [{ name, country, percent, role }]: people owning or controlling 25% or more.
-  owners             Json?
+  owners                 Json?
   /// Set when the applicant says no individual owns 25% or more (for example a listed company).
-  noOwnerOver25      Boolean?
-  pepDeclared        Boolean?
-  pepDetails         String?
+  noOwnerOver25          Boolean?
+  pepDeclared            Boolean?
+  pepDetails             String?
   /// Which declarations were accepted, with the version of each and when.
-  declarations       Json?
+  declarations           Json?
   /// LOW, MEDIUM, HIGH or BLOCKED, computed from the application and re-computed when staff open it.
-  riskLevel          String?
-  riskReasons        Json?
+  riskLevel              String?
+  riskReasons            Json?
   /// When the checks should be repeated. Set on approval, a year out.
-  kycReviewDueAt     DateTime?
-  tradeName          String?
-  website            String?
+  kycReviewDueAt         DateTime?
+  tradeName              String?
+  website                String?
   /// Microsoft Partner Network ID, if the applicant has one.
-  mpnId              String?
-  yearsInBusiness    Int?
-  expectedMonthlySeats Int?
-  submittedAt        DateTime?
+  mpnId                  String?
+  yearsInBusiness        Int?
+  expectedMonthlySeats   Int?
+  submittedAt            DateTime?
   /// What staff asked the applicant to add or correct.
-  infoRequest        String?
+  infoRequest            String?
   /// The invitation this application came from, if any.
-  inviteId           String?
+  inviteId               String?
 
   agreementVersion    String?
   agreementAcceptedAt DateTime?
@@ -3431,16 +3434,16 @@ model ResellerAccount {
   decidedAt       DateTime?
   decidedByUserId String?
 
-  customers ResellerCustomer[]
-  kycDocuments ResellerKycDocument[]
+  customers        ResellerCustomer[]
+  kycDocuments     ResellerKycDocument[]
   complianceChecks ResellerComplianceCheck[]
   termsAcceptances ResellerTermsAcceptance[]
   onboardingEvents ResellerOnboardingEvent[]
-  emailCodes ResellerEmailCode[]
-  changes   ResellerChangeRequest[]
-  invoices  ResellerInvoice[]
-  orders    ResellerOrder[]
-  ledger    ResellerLedgerEntry[]
+  emailCodes       ResellerEmailCode[]
+  changes          ResellerChangeRequest[]
+  invoices         ResellerInvoice[]
+  orders           ResellerOrder[]
+  ledger           ResellerLedgerEntry[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -3616,22 +3619,22 @@ enum ResellerChangeStatus {
 /// Adding seats is a new order; everything else goes through staff, because
 /// Microsoft's own rules decide what can be reduced or cancelled and when.
 model ResellerChangeRequest {
-  id          String               @id @default(cuid())
-  resellerId  String
-  reseller    ResellerAccount      @relation(fields: [resellerId], references: [id], onDelete: Restrict)
-  orderId     String
-  order       ResellerOrder        @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  lineId      String
-  line        ResellerOrderLine    @relation(fields: [lineId], references: [id], onDelete: Cascade)
-  kind        ResellerChangeKind
-  seats       Int?
-  note        String?
-  status      ResellerChangeStatus @default(OPEN)
-  resolution  String?
+  id                String               @id @default(cuid())
+  resellerId        String
+  reseller          ResellerAccount      @relation(fields: [resellerId], references: [id], onDelete: Restrict)
+  orderId           String
+  order             ResellerOrder        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  lineId            String
+  line              ResellerOrderLine    @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  kind              ResellerChangeKind
+  seats             Int?
+  note              String?
+  status            ResellerChangeStatus @default(OPEN)
+  resolution        String?
   requestedByUserId String
   resolvedByUserId  String?
-  resolvedAt  DateTime?
-  createdAt   DateTime             @default(now())
+  resolvedAt        DateTime?
+  createdAt         DateTime             @default(now())
 
   @@index([resellerId, createdAt])
   @@index([status, createdAt])
@@ -3699,18 +3702,18 @@ model ResellerKycDocument {
 /// email; only its hash is stored. Accepting it pre-fills the application with
 /// the tier and credit limit staff chose, but approval is still a person's call.
 model ResellerInvite {
-  id              String    @id @default(cuid())
-  tokenHash       String    @unique
-  email           String
-  companyName     String?
-  tierId          String?
-  creditLimitMinor Int      @default(0)
-  note            String?
-  billingCurrency String    @default("INR")
-  expiresAt       DateTime
-  usedAt          DateTime?
-  createdByUserId String
-  createdAt       DateTime  @default(now())
+  id               String    @id @default(cuid())
+  tokenHash        String    @unique
+  email            String
+  companyName      String?
+  tierId           String?
+  creditLimitMinor Int       @default(0)
+  note             String?
+  billingCurrency  String    @default("INR")
+  expiresAt        DateTime
+  usedAt           DateTime?
+  createdByUserId  String
+  createdAt        DateTime  @default(now())
 
   @@index([email])
 }
@@ -3742,16 +3745,16 @@ enum ResellerCheckStatus {
 /// because it depends on the country and the risk level; this is the record of
 /// what was done, by whom and what they found.
 model ResellerComplianceCheck {
-  id          String              @id @default(cuid())
-  accountId   String
-  account     ResellerAccount     @relation(fields: [accountId], references: [id], onDelete: Cascade)
-  key         String
-  status      ResellerCheckStatus @default(PENDING)
+  id              String              @id @default(cuid())
+  accountId       String
+  account         ResellerAccount     @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  key             String
+  status          ResellerCheckStatus @default(PENDING)
   /// What was checked, against what, and the result. Required to pass or fail.
-  note        String?
+  note            String?
   checkedByUserId String?
-  checkedAt   DateTime?
-  updatedAt   DateTime            @updatedAt
+  checkedAt       DateTime?
+  updatedAt       DateTime            @updatedAt
 
   @@unique([accountId, key])
 }
@@ -3856,19 +3859,19 @@ model CrmQuotation {
   status     String
 
   /// Dates exactly as the CRM prints them (YYYY-MM-DD), not reinterpreted.
-  issuedOn   String?
-  validUntil String?
-  subject    String?
-  currency   String  @default("INR")
-  taxType    String?
-  referenceNo String?
+  issuedOn      String?
+  validUntil    String?
+  subject       String?
+  currency      String  @default("INR")
+  taxType       String?
+  referenceNo   String?
   paymentTerms  String?
   deliveryTerms String?
   preparedBy    String?
   intro         String?
   footer        String?
-  terms Json @default("[]")
-  items Json @default("[]")
+  terms         Json    @default("[]")
+  items         Json    @default("[]")
 
   taxableMinor BigInt @default(0)
   taxMinor     BigInt @default(0)
@@ -3898,4 +3901,36 @@ model CrmQuotation {
   @@index([enquiryId])
   @@index([userId])
   @@index([companyId])
+}
+
+// ------------------------------ UAE prices ----------------------------------
+
+/// The price of one product option on techzoid.ae, in dirhams (fils), set by hand in the UAE admin. It lives apart
+/// from the rupee catalogue: editing one never touches the other. An option with no row here is "price on request".
+model UaePrice {
+  id          String         @id @default(cuid())
+  variantId   String         @unique
+  variant     ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  /// Fils (1/100 of a dirham), before VAT.
+  listFils    Int
+  saleFils    Int?
+  vatPercent  Int            @default(5)
+  updatedById String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+/// Every change to a UAE price, newest last: who changed what, and from which figure.
+model UaePriceChange {
+  id          String   @id @default(cuid())
+  variantId   String
+  sku         String
+  fromFils    Int?
+  toFils      Int
+  saleFils    Int?
+  vatPercent  Int
+  changedById String?
+  changedAt   DateTime @default(now())
+
+  @@index([variantId, changedAt])
 }

@@ -69,11 +69,12 @@ export const POST = withErrorHandling("auth.login", async (request: Request) => 
     jsonError("unauthorized", "That email address and password do not match an account.");
 
   /*
-   * Each site signs in its own accounts only. The UAE site also signs in customers only: the staff panel is on
-   * the Indian site. A mismatch answers exactly as an unknown address does.
+   * Each site signs in its own accounts only, staff included: the UAE site has its own admin, and an Indian
+   * account cannot sign in there any more than a UAE one can here. A mismatch answers exactly as an unknown
+   * address does.
    */
   const region = await getRegion();
-  const wrongSite = Boolean(user) && (user!.region !== region || (region === "AE" && user!.role !== "CUSTOMER"));
+  const wrongSite = Boolean(user) && user!.region !== region;
 
   if (!user || user.deletedAt || wrongSite) {
     // Spend comparable time so timing does not distinguish the cases.
