@@ -4,6 +4,15 @@ import { absoluteUrl, jsonLdHtml } from "@/lib/seo";
 export type Crumb = { label: string; href?: string };
 
 /**
+ * The crumbs the structured data lists. Google requires an address on every item except the last, so a crumb in the
+ * middle of the trail that has no page of its own (a category with no landing page) stays in the visible trail as text
+ * and is left out of the markup. The rest are numbered again from one.
+ */
+export function structuredCrumbs(items: Crumb[]): Crumb[] {
+  return items.filter((item, index) => Boolean(item.href) || index === items.length - 1);
+}
+
+/**
  * Renders the visible trail and the matching BreadcrumbList structured data
  * from one source, so the two can never drift apart.
  */
@@ -12,7 +21,7 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
+    itemListElement: structuredCrumbs(items).map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: item.label,

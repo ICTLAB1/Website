@@ -112,12 +112,17 @@ export async function VariantPriceTable({ name, variants }: { name: string; vari
   );
 }
 
-/** "Last updated: December 2026", from the date the product record last changed. */
-export function LastUpdated({ date, className }: { date: Date; className?: string }) {
-  const month = date.toLocaleString("en-IN", { month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+/**
+ * "Last updated: December 2026", from the date the product record last changed. A page that was read through on a stated
+ * day (`reviewed`) says "Last reviewed: 29 December 2026" instead.
+ */
+export function LastUpdated({ date, className, reviewed = false }: { date: Date; className?: string; reviewed?: boolean }) {
+  const shown = reviewed
+    ? date.toLocaleString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })
+    : date.toLocaleString("en-IN", { month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
   return (
     <p className={className ?? "mt-3 text-meta text-ink-500"}>
-      Last updated: <time dateTime={date.toISOString()}>{month}</time>
+      {reviewed ? "Last reviewed" : "Last updated"}: <time dateTime={date.toISOString()}>{shown}</time>
     </p>
   );
 }

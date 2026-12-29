@@ -259,6 +259,7 @@ export const GUIDE_ANSWERS: Record<string, Answer> = {
     brand: "multi",
     answer:
       "AutoCAD is sold as a named-user subscription, not a one-time purchase, and for a seat you expect to keep, the annual term is the whole decision. If you will still need the seat in twelve months, buy the annual subscription, which includes the industry toolsets. AutoCAD LT is a separate 2D subscription. Monthly and multi-year terms are not listed, so ask for a quotation, which is invoiced with GST.",
+    priceLine: "Price in India: {{price:autocad}}/yr + GST per user for the 1-year subscription.",
     qas: [],
   },
   "/blog/microsoft-office-ltsc-2024-vs-microsoft-365": {

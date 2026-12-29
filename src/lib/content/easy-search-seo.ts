@@ -97,7 +97,8 @@ export const EASY_SEARCH_META: Record<string, EasySearchMeta> = {
       ),
   },
   "windows-11-pro-upgrade": {
-    title: "Windows 11 Pro Price in India – Licence | TechZoid",
+    // Back to the 10 December wording (see docs/seo/title-freeze.md).
+    title: "Windows 11 Pro Licence Price in India | TechZoid",
     description: (credential) =>
       withCredential(
         "Windows 11 Pro licence price in India per device: Upgrade or Full licence, with a GST invoice and activation help.",

@@ -3,7 +3,7 @@ import { GOOGLE_BUSINESS_PROFILE_URL } from "@/lib/office-map";
 import { fitDescription, fitTitle } from "@/lib/seo-copy";
 import type { Metadata } from "next";
 import { appUrl } from "@/lib/env";
-import { hreflangFor } from "@/lib/hreflang";
+import { hreflangFor, indiaOnlyHreflang } from "@/lib/hreflang";
 import { UAE_CONTACT, UAE_ORIGIN } from "@/lib/region";
 import { regionForRender } from "@/lib/region-server";
 import { getSiteConfig, getSiteIdentity } from "@/lib/site-config";
@@ -142,7 +142,7 @@ export function buildMetadata(input: {
   // Always absolute: the fitting decides whether the name is there, so the layout
   // must not append it a second time.
   const shownTitle = fitTitle(SHORT_TITLES[input.path] ?? input.title);
-  const languages = input.languages === null ? undefined : (input.languages ?? (input.noIndex ? undefined : hreflangFor(input.path)));
+  const languages = input.languages === null ? undefined : (input.languages ?? (input.noIndex ? undefined : (hreflangFor(input.path) ?? indiaOnlyHreflang(input.path))));
   return {
     title: { absolute: shownTitle },
     description,

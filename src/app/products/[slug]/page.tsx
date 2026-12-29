@@ -53,6 +53,7 @@ import { PRODUCT_FACTS, PRODUCT_POINTERS } from "@/lib/content/product-facts";
 import { DirectAnswer, QuickFacts } from "@/components/catalogue/quick-facts";
 import { LastUpdated, ProductPriceAnswer, VariantPriceTable } from "@/components/catalogue/price-answer";
 import { answerFor } from "@/lib/content/answers";
+import { reviewedOn } from "@/lib/content/reviewed";
 import { ADOBE_CC_FAQS } from "@/lib/content/adobe-cc-seo";
 import { M365_BUSINESS_FAQS } from "@/lib/content/m365-business-seo";
 import { resolvePriceTokens } from "@/lib/price-tokens";
@@ -327,7 +328,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
   // A real price on show: the same test the structured data uses for its Offer.
   const hasRealPrice = Boolean(lowestPrice) && !isQuoteOnly(product);
   // "Last updated": the later of the record's own change and the last review of the product copy.
-  const lastUpdated = new Date(Math.max(product.updatedAt.getTime(), new Date(GUIDES_UPDATED).getTime()));
+  // A page that was read through on a stated day says "Last reviewed" with that day (see `lib/content/reviewed`).
+  const reviewedDay = reviewedOn(`/products/${product.slug}`);
+  const lastUpdated = new Date(Math.max(product.updatedAt.getTime(), new Date(GUIDES_UPDATED).getTime(), reviewedDay ? new Date(reviewedDay).getTime() : 0));
 
   /**
    * What a figure in the structured data actually means.
@@ -747,7 +750,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           {guide?.subheading ? (
             <p className="mt-2 max-w-2xl text-lead font-medium text-ink-600">{guide.subheading}</p>
           ) : null}
-          {(hasRealPrice || guide?.whatIs || answerFor(`/products/${product.slug}`)) && !hardware ? <LastUpdated date={lastUpdated} /> : null}
+          {(hasRealPrice || guide?.whatIs || answerFor(`/products/${product.slug}`) || reviewedDay) && !hardware ? <LastUpdated date={lastUpdated} reviewed={Boolean(reviewedDay)} /> : null}
 
           {hardware ? (
             <p className="mt-2 text-lead font-medium text-ink-600">

@@ -10,6 +10,7 @@ import { Table, TableWrap, Th } from "@/components/ui/table";
 import { prisma } from "@/lib/db";
 import { publicVariantWhere } from "@/lib/catalogue/audience";
 import { GUIDES_UPDATED } from "@/lib/content/guides";
+import { reviewedOn } from "@/lib/content/reviewed";
 import { effectivePriceMinor } from "@/lib/money";
 import { buildMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
@@ -100,7 +101,8 @@ export default async function PriceListPage() {
           guides compare products side by side.
         </p>
         <p className="mt-2 text-meta text-ink-500">
-          Last updated <time dateTime={GUIDES_UPDATED}>{formatDate(new Date(GUIDES_UPDATED))}</time>
+          {reviewedOn("/price-list") ? "Last reviewed" : "Last updated"}{" "}
+          <time dateTime={reviewedOn("/price-list") ?? GUIDES_UPDATED}>{formatDate(new Date(reviewedOn("/price-list") ?? GUIDES_UPDATED))}</time>
         </p>
         <nav aria-label="Brands on this page" className="mt-5 flex flex-wrap gap-2">
           {ordered.map(([slug, group]) => (

@@ -12,7 +12,7 @@ export const INBOUND_TARGETS: InboundTarget[] = [
   {
     href: "/blog/autocad-subscription-price-in-india",
     label: "AutoCAD price in India: subscription plans explained",
-    from: ["/products/autocad", "/products/autocad-lt", "/blog/revit-vs-autocad"],
+    from: ["/products/autocad", "/products/autocad-lt", "/blog/revit-vs-autocad", "/blog/autocad-vs-autocad-lt"],
   },
   {
     href: "/products/visio-plan-1",
@@ -48,6 +48,22 @@ export const INBOUND_TARGETS: InboundTarget[] = [
     href: "/products/microsoft-office-ltsc-professional-plus-2024",
     label: "Office LTSC Professional Plus 2024 price in India",
     from: ["/products/microsoft-office-ltsc-standard-2024", "/products/microsoft-office-home-and-business-2024", "/blog/microsoft-office-ltsc-2024-vs-microsoft-365"],
+  },
+  // The pages that lost search clicks in December 2026 (see docs/seo/title-freeze.md).
+  {
+    href: "/products/microsoft-office-ltsc-standard-2024",
+    label: "Office LTSC Standard 2024: what it is and how to buy it",
+    from: ["/products/microsoft-office-ltsc-professional-plus-2024", "/products/microsoft-office-home-and-business-2024", "/blog/microsoft-office-ltsc-2024-vs-microsoft-365"],
+  },
+  {
+    href: "/products/windows-11-pro-upgrade",
+    label: "Windows 11 Pro licence price in India",
+    from: ["/blog/windows-11-pro-upgrade-licence-price-in-india", "/blog/windows-11-pro-versus-enterprise-for-business", "/blog/windows-10-end-of-support-upgrade-to-windows-11-pro-india"],
+  },
+  {
+    href: "/price-list",
+    label: "Software price list for India",
+    from: ["/products/autocad", "/products/microsoft-365-business-standard", "/blog/autocad-subscription-price-in-india"],
   },
   {
     href: "/zoho-crm",

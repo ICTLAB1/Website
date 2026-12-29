@@ -52,6 +52,7 @@ import { ltAndAcrobatPrices } from "./2026-12-lt-and-acrobat-prices";
 import { competitorGuides } from "./2026-12-competitor-guides";
 import { competitorKeywordPages } from "./2026-12-competitor-keyword-pages";
 import { rankingLinks } from "./2026-12-ranking-links";
+import { searchRecovery } from "./2026-12-search-recovery";
 import { consolidatePricePages } from "./2026-12-consolidate-price-pages";
 import { gbpProfileLink } from "./2026-12-gbp-profile-link";
 import { m365PlanArticleTitles } from "./2026-12-m365-plan-article-titles";
@@ -410,6 +411,8 @@ export const contentMigrations: ContentMigration[] = [
   privacyPaymentsAndTracking,
   // After the one above: some of its wording is what this rewrites.
   consentIndiaAndMetaCookies,
+  /* After the home block (ranking links) and the AutoCAD price article exist. */
+  searchRecovery,
 ];
 
 export type { ContentMigration };
