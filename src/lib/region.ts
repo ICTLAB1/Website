@@ -16,6 +16,28 @@ export const INDIA_ORIGIN = "https://techzoidtechnologies.com";
 /** The UAE site's canonical origin. Always https, always the bare domain (www redirects to it). */
 export const UAE_ORIGIN = "https://techzoid.ae";
 
+/**
+ * The UAE pages that were once served on the Indian site under `/ae`, and the address each has on techzoid.ae. Every
+ * `/ae` address on the Indian site is redirected for good to the matching one of these, or to the UAE home page where
+ * there is no match.
+ */
+const UAE_PAGE_FOR_AE_PATH: Record<string, string> = {
+  "/ae": "/",
+  "/ae/microsoft-365": "/microsoft-365",
+  "/ae/autodesk": "/autodesk",
+  "/ae/adobe": "/adobe",
+  "/ae/autocad": "/autocad",
+  "/ae/adobe-creative-cloud-teams": "/adobe-creative-cloud-teams",
+};
+
+/** Where an old `/ae` address on the Indian site goes on techzoid.ae, or null for an address that is not under `/ae`. */
+export function uaeAddressForAePath(pathname: string): string | null {
+  const bare = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (bare !== "/ae" && !bare.startsWith("/ae/")) return null;
+  const match = UAE_PAGE_FOR_AE_PATH[bare.toLowerCase()] ?? "/";
+  return match === "/" ? UAE_ORIGIN : `${UAE_ORIGIN}${match}`;
+}
+
 /** The two hostnames that belong to the UAE site. */
 export const UAE_APEX = "techzoid.ae";
 export const UAE_WWW = "www.techzoid.ae";

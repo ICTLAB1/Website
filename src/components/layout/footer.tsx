@@ -1,4 +1,4 @@
-import { INDIA_ORIGIN, UAE_APEX } from "@/lib/region";
+import { INDIA_ORIGIN, UAE_APEX, UAE_ORIGIN } from "@/lib/region";
 import { isUae } from "@/lib/region-server";
 import { MobileContactBar } from "@/components/contact/product-contact";
 import { headers } from "next/headers";
@@ -248,7 +248,7 @@ export async function Footer() {
                     India
                   </Link>
                   <span aria-hidden="true">|</span>
-                  <Link href="/ae" hrefLang="en-AE" lang="en-AE" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
+                  <Link href={UAE_ORIGIN} hrefLang="en-AE" lang="en-AE" className="inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-white">
                     UAE
                   </Link>
                   <span aria-hidden="true">|</span>
