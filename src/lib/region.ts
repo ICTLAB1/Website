@@ -200,6 +200,7 @@ const INDIA_TOOL_PREFIXES = [
   "/track-order",
   "/buy",
   "/documents",
+  "/lab",
 ];
 
 /**
