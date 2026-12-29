@@ -86,6 +86,18 @@
   {
    "question": "What is Office LTSC 2024, and how is it different from Microsoft 365?",
    "answer": "Office LTSC 2024 is Microsoft's long-term servicing channel edition of the core Office apps, available through volume licensing. According to Microsoft, it receives no feature updates after launch and has five years of mainstream support, whereas Microsoft 365 Apps keep receiving new features. Choose LTSC when a fixed version suits regulated or locked-down machines."
+  },
+  {
+   "question": "What is the Office LTSC Professional Plus 2024 price in India?",
+   "answer": "TechZoid's price is {{price:microsoft-office-ltsc-professional-plus-2024}} per device excluding GST, or {{gst:microsoft-office-ltsc-professional-plus-2024}} with 18% GST. It is a one-time, perpetual volume licence for a single device, not a subscription. A written quotation fixes the final amount."
+  },
+  {
+   "question": "Where do I get the Office LTSC Professional Plus 2024 installer or ISO?",
+   "answer": "TechZoid supplies the licence with a GST invoice and helps with activation and with assigning licences. Microsoft publishes the installation media and the deployment steps for volume-licensed Office LTSC 2024, so follow Microsoft's current instructions, or ask us to take you through them when you order."
+  },
+  {
+   "question": "How do I buy Office LTSC Professional Plus 2024 for my office?",
+   "answer": "Send us the number of devices that need it. We reply with a written quotation, and once you accept it we supply the licence with a GST invoice. Compare it with [Office LTSC Standard 2024](/products/microsoft-office-ltsc-standard-2024) if your users do not need the extra applications."
   }
  ],
  "related": [

@@ -36,7 +36,9 @@ export async function AnswerBlock({ path, inline = false }: { path: string; inli
   // On the UAE site the sentences about GST and India are left out or reworded, as on the rest of the page.
   const onUae = regionForRender() === "AE";
   const clean = (text: string) => (onUae ? uaeText(text, { closer: false }) : text);
-  const texts = [entry.answer, ...entry.qas.map((qa) => qa.a)].map((text) => clean(text.replace("{reseller}", reseller)));
+  // The catalogue price sentence is for the Indian site: the UAE site quotes on request and states no rupee figure.
+  const opening = entry.priceLine && !onUae ? `${entry.answer} ${entry.priceLine}` : entry.answer;
+  const texts = [opening, ...entry.qas.map((qa) => qa.a)].map((text) => clean(text.replace("{reseller}", reseller)));
   const resolved = await resolvePriceTokens(texts);
   const guide = entry.guide
     ? await prisma.blogPost.findFirst({

@@ -54,6 +54,18 @@
   {
    "question": "Which one do I need, Upgrade or Full licence?",
    "answer": "Buy the Upgrade if every device already runs a genuine qualifying Windows edition. Buy the Full licence if a device has no Windows, for example a self-assembled PC. Mixed estates are common, so send us the device list and we will quote each group accordingly."
+  },
+  {
+   "question": "How much does it cost to upgrade Windows 11 Home to Pro in India?",
+   "answer": "TechZoid's Windows 11 Pro Upgrade licence is {{price:windows-11-pro-upgrade}} per device excluding GST, or {{gst:windows-11-pro-upgrade}} with 18% GST. It is a one-time, perpetual licence for a device that already runs a genuine, qualifying Windows edition such as Windows 11 Home. A written quotation fixes the price."
+  },
+  {
+   "question": "What is the cost of a Windows 11 Pro licence for a business PC in India?",
+   "answer": "For a PC that already runs Windows 11 Home, the Upgrade licence is {{price:windows-11-pro-upgrade}} per device excluding GST. For a PC with no qualifying Windows, the Full licence is quoted on request, because its price depends on the channel and the quantity. Either way TechZoid supplies a GST invoice."
+  },
+  {
+   "question": "Where can I buy a Windows 11 Pro licence with a GST invoice?",
+   "answer": "From TechZoid. Send us the number of devices and the Windows edition each runs today, and we reply with a written quotation, supply the licence with a GST invoice and help with activation."
   }
  ],
  "related": [
@@ -71,7 +83,7 @@
   "Hardware requirements (4 GB RAM, 64 GB storage, TPM 2.0, Secure Boot, DirectX 12) as of the last confirmed Microsoft list",
   "The comparison alternative slug points at Microsoft 365 E3 (which carries Windows Enterprise rights) as there is no Windows 11 Enterprise product page; confirm alternative linking"
  ],
- "seoTitle": "Windows 11 Pro Price in India – Licence | TechZoid",
+ "seoTitle": "Windows 11 Pro Licence Price in India | TechZoid",
  "seoDescription": "Windows 11 Pro licence price in India per device, excluding and including 18% GST, how it upgrades Windows 11 Home, and how to get a GST-invoiced quote.",
  "h1": "Windows 11 Pro price in India: licence for business PCs",
  "ownFaqsOnly": true

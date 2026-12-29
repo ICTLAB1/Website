@@ -20,6 +20,11 @@ export type Answer = {
   guide?: { slug: string; label: string };
   /** For a landing page about one product: the product whose price it states, for Product and Offer markup. */
   schemaProduct?: string;
+  /**
+   * The catalogue price, as a price-token sentence added to the end of the answer on the Indian site only (the UAE
+   * site quotes on request and shows no rupee figure). Used only where a page's own product has a catalogue price.
+   */
+  priceLine?: string;
 };
 
 const AUTOCAD: Answer = {
@@ -122,6 +127,7 @@ const ANSWERS: Record<string, Answer> = {
     brand: "microsoft",
     answer:
       "Office LTSC Professional Plus 2024 is Microsoft's volume-licensed, one-time-purchase Office suite for organisations. It suits organisations that want a fixed Office version without a subscription. TechZoid is {reseller}.",
+    priceLine: "Price in India: {{price:microsoft-office-ltsc-professional-plus-2024}} + GST per device, one-time.",
     qas: [
       { q: "How much does Office LTSC Professional Plus 2024 cost in India?", a: "Ask for a written quotation for the current price. GST is charged at 18% on top, and the quotation confirms the final amount." },
       { q: "Which is better, Office LTSC or Microsoft 365?", a: "Office LTSC is bought once and stays on a fixed version. Microsoft 365 is a subscription that adds email, Teams and cloud services and keeps updating. Our [Office 2024 vs Microsoft 365](/blog/microsoft-office-ltsc-2024-vs-microsoft-365) article explains the choice." },
@@ -135,6 +141,8 @@ const ANSWERS: Record<string, Answer> = {
     qas: [
       { q: "Are these prices final?", a: "No. Prices on the website are indicative and exclude GST. A written quotation, which takes account of your quantity and licensing programme, fixes the price." },
       { q: "Do the prices include GST?", a: "No. Every order is invoiced with 18% GST on top. GST-registered buyers can usually claim it as input credit." },
+      { q: "What is the price of software in India?", a: "It depends on the product and the term. This list shows every product we supply with its annual price in rupees, excluding 18% GST, grouped by brand. A product with no listed price is quoted on request, and a written quotation fixes the final amount." },
+      { q: "Where can I buy computer software online in India with a GST invoice?", a: "From TechZoid. Find the product in the list, open its page and ask for a written quotation. We supply Microsoft, Adobe, Autodesk and Zoho software with a GST invoice and help with activation." },
     ],
   },
   "/zoho-workplace": {
@@ -161,6 +169,7 @@ const ANSWERS: Record<string, Answer> = {
     brand: "microsoft",
     answer:
       "Windows 11 Pro in our catalogue is the upgrade licence: a one-time, perpetual licence that takes a device running Windows 11 Home up to Pro, with domain join, BitLocker and Group Policy. Microsoft sells Windows through retail, preinstalled (OEM) and commercial licensing channels, and this is a commercial licence for organisations; a full Windows 11 Pro licence for a PC with no qualifying Windows is quoted on request.",
+    priceLine: "Price in India: the Upgrade licence is {{price:windows-11-pro-upgrade}} + GST per device.",
     qas: [
       { q: "How much does the Windows 11 Pro upgrade cost in India?", a: "Ask for a written quotation for the current price. GST is charged at 18% on top, and the quotation confirms the final amount." },
       { q: "What is the difference between the upgrade and a full licence?", a: "The upgrade moves a device that already has Windows 11 Home to Pro. A full Windows 11 Pro licence is for a device with no qualifying Windows licence, and is quoted on request." },

@@ -1,3 +1,4 @@
+import { answerFor } from "@/lib/content/answers";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -136,8 +137,23 @@ describe("Quick answers state no prices", () => {
     for (const file of ["answers", "answers-competitor", "answers-guides", "answers-prompt18"]) {
       const lines = readFileSync(`src/lib/content/${file}.ts`, "utf8")
         .split("\n")
-        .filter((line) => !line.trim().startsWith("*") && !line.trim().startsWith("//"));
+        .filter((line) => !line.trim().startsWith("*") && !line.trim().startsWith("//"))
+        // The one place a price may sit is a page's own `priceLine`, checked below.
+        .filter((line) => !line.trim().startsWith("priceLine:"));
       expect(lines.filter((line) => /\{\{(annual|price|gst):/.test(line))).toEqual([]);
+    }
+  });
+
+  it("a price line is on only the pages whose own product has a catalogue price", () => {
+    const withPrice = [
+      "/products/microsoft-office-ltsc-professional-plus-2024",
+      "/products/windows-11-pro-upgrade",
+      "/blog/autocad-subscription-price-in-india",
+    ];
+    for (const path of withPrice) expect(answerFor(path)?.priceLine, path).toMatch(/\{\{price:[a-z0-9-]+\}\}/);
+    // Quoted on request, so no price: the Standard page and the price list.
+    for (const path of ["/products/microsoft-office-ltsc-standard-2024", "/price-list"]) {
+      expect(answerFor(path)?.priceLine, path).toBeUndefined();
     }
   });
 });

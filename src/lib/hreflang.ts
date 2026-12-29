@@ -54,3 +54,21 @@ export function hreflangFor(path: string): Record<string, string> | undefined {
     "x-default": join(india, normal),
   };
 }
+
+/**
+ * The hreflang of an Indian page that has no UAE twin: it names itself, as en-IN and as x-default.
+ *
+ * A page with no pair still says which audience it is for, so Google does not have to guess. This covers the pages that
+ * are India-only (GST, GeM, the Delhi-area pages, the rupee price lists, India-titled guides) and the pages whose UAE copy
+ * stays out of the index. It does not cover the old UAE copy under /ae (served at techzoid.ae, which names it), the
+ * /global pages for buyers outside India (they are not Indian-English pages), or the legal pages that exist only on the
+ * UAE site.
+ */
+export function indiaOnlyHreflang(path: string): Record<string, string> | undefined {
+  const normal = normalise(path);
+  if (normal === "/ae" || normal.startsWith("/ae/") || normal === "/global" || normal.startsWith("/global/")) return undefined;
+  if ((UAE_ONLY_LEGAL_PATHS as readonly string[]).includes(normal)) return undefined;
+  if (!isIndiaOnlyPath(normal) && !UAE_NOINDEX_TWINS.has(normal)) return undefined;
+  const own = normal === "/" ? appUrl() : `${appUrl()}${normal}`;
+  return { "en-IN": own, "x-default": own };
+}

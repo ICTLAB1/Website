@@ -2628,6 +2628,18 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "What is Office LTSC 2024, and how is it different from Microsoft 365?",
         "answer": "Office LTSC 2024 is Microsoft's long-term servicing channel edition of the core Office apps, available through volume licensing. According to Microsoft, it receives no feature updates after launch and has five years of mainstream support, whereas Microsoft 365 Apps keep receiving new features. Choose LTSC when a fixed version suits regulated or locked-down machines."
+      },
+      {
+        "question": "What is the Office LTSC Professional Plus 2024 price in India?",
+        "answer": "TechZoid's price is {{price:microsoft-office-ltsc-professional-plus-2024}} per device excluding GST, or {{gst:microsoft-office-ltsc-professional-plus-2024}} with 18% GST. It is a one-time, perpetual volume licence for a single device, not a subscription. A written quotation fixes the final amount."
+      },
+      {
+        "question": "Where do I get the Office LTSC Professional Plus 2024 installer or ISO?",
+        "answer": "TechZoid supplies the licence with a GST invoice and helps with activation and with assigning licences. Microsoft publishes the installation media and the deployment steps for volume-licensed Office LTSC 2024, so follow Microsoft's current instructions, or ask us to take you through them when you order."
+      },
+      {
+        "question": "How do I buy Office LTSC Professional Plus 2024 for my office?",
+        "answer": "Send us the number of devices that need it. We reply with a written quotation, and once you accept it we supply the licence with a GST invoice. Compare it with [Office LTSC Standard 2024](/products/microsoft-office-ltsc-standard-2024) if your users do not need the extra applications."
       }
     ],
     "related": [
@@ -2708,6 +2720,18 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Do we get a GST invoice and help with activation?",
         "answer": "TechZoid issues a GST invoice on every order, with 18% GST on software, and input credit is usually claimable by GST-registered buyers. We also help with activation and with assigning licences."
+      },
+      {
+        "question": "What is Office LTSC Standard 2024?",
+        "answer": "Office LTSC Standard 2024 is Microsoft's long-term servicing channel edition of the core Office apps, sold through volume licensing to organisations. According to Microsoft, it is the most recent Office LTSC edition and, unlike Microsoft 365 Apps, receives no feature updates after launch. It is a one-time purchase, not a subscription."
+      },
+      {
+        "question": "What is the Office LTSC Standard 2024 price in India?",
+        "answer": "TechZoid quotes Office LTSC Standard 2024 on request. Send us the number of users or devices and we reply with a written quotation. 18% GST is charged on top and every order has a GST invoice."
+      },
+      {
+        "question": "Which is the latest Microsoft Office LTSC version?",
+        "answer": "Microsoft describes Office LTSC 2024 as its most recent Office LTSC edition. It comes as Office LTSC Standard 2024, which is this page, and [Office LTSC Professional Plus 2024](/products/microsoft-office-ltsc-professional-plus-2024). Our [Office LTSC 2024 Standard and Professional Plus comparison](/microsoft-office-ltsc) sets the two side by side."
       }
     ],
     "related": [
@@ -3297,6 +3321,18 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       {
         "question": "Which one do I need, Upgrade or Full licence?",
         "answer": "Buy the Upgrade if every device already runs a genuine qualifying Windows edition. Buy the Full licence if a device has no Windows, for example a self-assembled PC. Mixed estates are common, so send us the device list and we will quote each group accordingly."
+      },
+      {
+        "question": "How much does it cost to upgrade Windows 11 Home to Pro in India?",
+        "answer": "TechZoid's Windows 11 Pro Upgrade licence is {{price:windows-11-pro-upgrade}} per device excluding GST, or {{gst:windows-11-pro-upgrade}} with 18% GST. It is a one-time, perpetual licence for a device that already runs a genuine, qualifying Windows edition such as Windows 11 Home. A written quotation fixes the price."
+      },
+      {
+        "question": "What is the cost of a Windows 11 Pro licence for a business PC in India?",
+        "answer": "For a PC that already runs Windows 11 Home, the Upgrade licence is {{price:windows-11-pro-upgrade}} per device excluding GST. For a PC with no qualifying Windows, the Full licence is quoted on request, because its price depends on the channel and the quantity. Either way TechZoid supplies a GST invoice."
+      },
+      {
+        "question": "Where can I buy a Windows 11 Pro licence with a GST invoice?",
+        "answer": "From TechZoid. Send us the number of devices and the Windows edition each runs today, and we reply with a written quotation, supply the licence with a GST invoice and help with activation."
       }
     ],
     "related": [
@@ -3305,7 +3341,7 @@ export const PRODUCT_GUIDE_DATA: Record<string, ProductGuide> = {
       "microsoft-365-e3",
       "windows-server-2025-standard"
     ],
-    "seoTitle": "Windows 11 Pro Price in India – Licence | TechZoid",
+    "seoTitle": "Windows 11 Pro Licence Price in India | TechZoid",
     "seoDescription": "Windows 11 Pro licence price in India per device, excluding and including 18% GST, how it upgrades Windows 11 Home, and how to get a GST-invoiced quote.",
     "h1": "Windows 11 Pro price in India: licence for business PCs",
     "ownFaqsOnly": true

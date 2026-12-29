@@ -74,6 +74,10 @@ Object.assign(GUIDES, {
   "/services/aws": ["top-10-cloud-computing-services-india", "planning-a-cloud-migration-that-does-not-cost-more"],
   "/services/email-migration": ["secure-business-email-providers-india", "microsoft-365-versus-google-workspace-for-indian-smes"],
   "/products/microsoft-365-business-basic": ["microsoft-365-business-basic-price-in-india", "microsoft-365-business-basic-vs-standard-vs-premium"],
+  // The pages that lost search clicks in December 2026 (see docs/seo/title-freeze.md): the guides that answer the same questions.
+  "/products/microsoft-office-ltsc-standard-2024": ["microsoft-office-ltsc-2024-vs-microsoft-365", "how-to-buy-genuine-microsoft-licences-in-india"],
+  "/products/microsoft-office-ltsc-professional-plus-2024": ["microsoft-office-ltsc-2024-vs-microsoft-365", "how-to-buy-genuine-microsoft-licences-in-india"],
+  "/products/windows-11-pro-upgrade": ["windows-11-pro-upgrade-licence-price-in-india", "windows-11-pro-versus-enterprise-for-business", "windows-10-end-of-support-upgrade-to-windows-11-pro-india"],
   "/products/microsoft-365-business-standard": ["microsoft-365-business-standard-price-in-india", "microsoft-365-business-basic-vs-standard-vs-premium", "microsoft-office-ltsc-2024-vs-microsoft-365"],
   "/products/microsoft-365-business-premium": ["microsoft-365-business-premium-price-in-india", "microsoft-365-business-standard-vs-business-premium"],
   "/products/microsoft-365-copilot": ["microsoft-365-copilot-licensing-in-india"],
@@ -181,6 +185,10 @@ for (const { guides, pages } of TOPICS) {
  * one. Chosen by hand for the posts that otherwise end a reader's path.
  */
 export const BLOG_SEE_ALSO: Record<string, string[]> = {
+  "autocad-lifetime-licence-or-older-version": ["autocad-subscription-price-in-india", "autocad-vs-autocad-lt"],
+  "autocad-subscription-versus-the-alternatives": ["autocad-subscription-price-in-india", "autocad-vs-autocad-lt"],
+  "windows-11-pro-versus-enterprise-for-business": ["windows-11-pro-upgrade-licence-price-in-india"],
+  "windows-10-end-of-support-upgrade-to-windows-11-pro-india": ["windows-11-pro-upgrade-licence-price-in-india"],
   "best-cad-software-india": ["autocad-vs-autocad-lt", "revit-vs-autocad"],
   "autocad-vs-autocad-lt": ["best-cad-software-india", "autocad-subscription-price-in-india"],
   "revit-vs-autocad": ["best-cad-software-india", "autodesk-aec-collection-explained"],
