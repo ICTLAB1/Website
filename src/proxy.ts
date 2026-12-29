@@ -19,6 +19,7 @@ import {
   isIndiaToolPath,
   isUaePanelPath,
   regionForHost,
+  uaeAddressForAePath,
 } from "@/lib/region";
 
 /**
@@ -233,6 +234,14 @@ export async function proxy(request: NextRequest) {
   const requestHost = request.headers.get("host");
   const region = regionForHost(requestHost);
   let rewriteTo: string | null = null;
+  /*
+   * The UAE copy used to be served on the Indian site under /ae. It lives on techzoid.ae now, so every /ae address on
+   * the Indian site moves there for good: to the matching page, or to the UAE home page where there is none.
+   */
+  if (region !== "AE") {
+    const uaeAddress = uaeAddressForAePath(pathname);
+    if (uaeAddress) return NextResponse.redirect(uaeAddress, 301);
+  }
   if (region === "AE") {
     if (bareHost(requestHost) === UAE_WWW) {
       return NextResponse.redirect(`${UAE_ORIGIN}${pathname}${search}`, 301);

@@ -27,14 +27,15 @@ import { getPage } from "@/lib/queries/pages";
 import { resolveBlocks } from "@/lib/blocks/resolve";
 import { M365PlansLink } from "@/components/marketing/m365-plans-link";
 import { OwnerLink } from "@/components/marketing/owner-link";
+import { UAE_ORIGIN } from "@/lib/region";
 import { buildMetadata } from "@/lib/seo";
 import { RESELLER_PAGE_FOR } from "@/lib/content/reseller-india";
 
 /** The UAE page that counterparts an India hub, so each is linked in both directions. */
 const UAE_COUNTERPART: Record<string, { href: string; label: string }> = {
-  "microsoft-365": { href: "/ae/microsoft-365", label: "See Microsoft 365 for the UAE" },
-  adobe: { href: "/ae/adobe", label: "See Adobe for the UAE" },
-  autodesk: { href: "/ae/autodesk", label: "See Autodesk for the UAE" },
+  "microsoft-365": { href: `${UAE_ORIGIN}/microsoft-365`, label: "See Microsoft 365 for the UAE" },
+  adobe: { href: `${UAE_ORIGIN}/adobe`, label: "See Adobe for the UAE" },
+  autodesk: { href: `${UAE_ORIGIN}/autodesk`, label: "See Autodesk for the UAE" },
 };
 
 /**

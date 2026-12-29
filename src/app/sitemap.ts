@@ -130,6 +130,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const add = (entry: MetadataRoute.Sitemap[number]) => {
     let path = entry.url.slice(base.length) || "/";
+    // The /ae pages moved to techzoid.ae and redirect there for good: a redirect does not belong in the Indian sitemap.
+    if (region !== "AE" && (path === "/ae" || path.startsWith("/ae/"))) return;
     if (region === "AE") {
       if (isIndiaOnlyPath(path) || isIndiaToolPath(path)) return;
       // The UAE copy under /ae is served without the prefix on the UAE site.
