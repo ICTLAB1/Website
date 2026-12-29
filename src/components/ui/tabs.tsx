@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export type TabItem = { id: string; label: string; content: ReactNode };
@@ -12,6 +12,20 @@ export type TabItem = { id: string; label: string; content: ReactNode };
 export function Tabs({ items, className }: { items: TabItem[]; className?: string }) {
   const baseId = useId();
   const [active, setActive] = useState(items[0]?.id ?? "");
+  // The sliding bar under the selected tab. Until it has been measured (and with JavaScript off) the selected tab
+  // draws its own underline, so nothing flashes or goes missing.
+  const row = useRef<HTMLDivElement>(null);
+  const [bar, setBar] = useState<{ left: number; width: number } | null>(null);
+  useEffect(() => {
+    const measure = () => {
+      const tab = document.getElementById(`${baseId}-tab-${active}`);
+      if (tab) setBar({ left: tab.offsetLeft, width: tab.offsetWidth });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (row.current) observer.observe(row.current);
+    return () => observer.disconnect();
+  }, [active, baseId]);
   if (items.length === 0) return null;
 
   function move(offset: number) {
@@ -26,7 +40,14 @@ export function Tabs({ items, className }: { items: TabItem[]; className?: strin
   return (
     <div className={className}>
       <div role="tablist" aria-label="Product information" className="scroll-x border-b border-line">
-        <div className="flex min-w-max gap-1">
+        <div ref={row} className="relative flex min-w-max gap-1">
+          {bar ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 h-[3px] bg-shop-blue-700 transition-[left,width] duration-300 ease-out motion-reduce:transition-none"
+              style={{ left: bar.left, width: bar.width }}
+            />
+          ) : null}
           {items.map((item) => {
             const selected = item.id === active;
             return (
@@ -48,7 +69,7 @@ export function Tabs({ items, className }: { items: TabItem[]; className?: strin
                 className={cn(
                   "-mb-px border-b-[3px] px-5 py-3.5 text-[16.5px] font-semibold transition-colors",
                   selected
-                    ? "border-shop-blue-700 text-shop-blue-700"
+                    ? cn("text-shop-blue-700", bar ? "border-transparent" : "border-shop-blue-700")
                     : "border-transparent text-ink-500 hover:border-line-strong hover:text-graphite-800",
                 )}
               >

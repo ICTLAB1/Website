@@ -1,5 +1,6 @@
 import { withRegionPrices } from "@/lib/queries/region-prices";
 import Link from "next/link";
+import { TiltGroup } from "@/components/ui/tilt-group";
 import { CategoryEntry } from "@/components/catalogue/category-entry";
 
 import { ProductTile } from "@/components/marketing/product-tile";
@@ -44,11 +45,13 @@ const BANNERS = [
 function PromoBanners() {
   return (
     <section aria-label="Featured brands" className="container-page py-6 lg:py-8">
+      <TiltGroup>
       <ul className="grid gap-4 md:grid-cols-3">
         {BANNERS.map((banner) => (
           <li key={banner.href}>
             <Link
               href={banner.href}
+              data-tilt
               className={`flex h-full min-h-[10rem] flex-col justify-between rounded-(--radius-lg) bg-gradient-to-br ${banner.from} ${banner.to} p-6 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shop-blue-600`}
             >
               <span>
@@ -63,6 +66,7 @@ function PromoBanners() {
           </li>
         ))}
       </ul>
+      </TiltGroup>
     </section>
   );
 }

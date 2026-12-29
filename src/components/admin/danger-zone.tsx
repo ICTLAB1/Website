@@ -71,6 +71,7 @@ export function DangerZone({
               submitLabel={archived ? `Restore this ${noun}` : `Archive this ${noun}`}
               pendingLabel="Working…"
               variant={archived ? "outline" : "danger"}
+              hold={false}
               hidden={{ __deletable: config.key, __id: id }}
               compact
             />

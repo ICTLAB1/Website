@@ -43,7 +43,7 @@ import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 function SubmitButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
+    <Button type="submit" size="lg" disabled={pending} progress={pending} className="w-full sm:w-auto">
       {pending ? "Sending…" : label}
     </Button>
   );

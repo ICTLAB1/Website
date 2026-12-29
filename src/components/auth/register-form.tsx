@@ -77,7 +77,7 @@ export function RegisterForm({ passwordMinLength, next }: { passwordMinLength: n
           .
         </p>
 
-        <Button type="submit" size="lg" fullWidth disabled={pending}>
+        <Button type="submit" size="lg" fullWidth disabled={pending} progress={pending}>
           {pending ? "Creating account…" : "Create account"}
         </Button>
 
