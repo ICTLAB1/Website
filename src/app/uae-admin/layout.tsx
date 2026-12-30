@@ -33,6 +33,9 @@ export default async function UaeAdminLayout({ children }: { children: React.Rea
               <Link href="/admin/enquiries" className="text-white/85 hover:text-white hover:underline">
                 Enquiries
               </Link>
+              <Link href="/admin/quotes" className="text-white/85 hover:text-white hover:underline">
+                Quotations
+              </Link>
               <Link href="/admin/customers" className="text-white/85 hover:text-white hover:underline">
                 Customers
               </Link>
