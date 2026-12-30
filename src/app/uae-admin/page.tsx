@@ -4,16 +4,22 @@ import Link from "next/link";
 import { requireUaeStaff } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
 import { dirhamField } from "@/lib/admin/uae-price-rows";
+import { uaeEnquiryCounts } from "@/lib/queries/uae-admin";
 
 export const metadata: Metadata = { title: "Overview" };
 
 export default async function UaeAdminHome() {
   await requireUaeStaff();
-  const [options, priced, recent] = await Promise.all([
+  const [options, priced, recent, enquiryCounts, customers] = await Promise.all([
     prisma.productVariant.count({ where: { deletedAt: null, product: { status: "ACTIVE", deletedAt: null } } }),
     prisma.uaePrice.count(),
     prisma.uaePriceChange.findMany({ orderBy: { changedAt: "desc" }, take: 10 }),
+    uaeEnquiryCounts(),
+    prisma.user.count({ where: { role: "CUSTOMER", region: "AE", deletedAt: null } }),
   ]);
+  const openEnquiries = Object.entries(enquiryCounts)
+    .filter(([status]) => status === "SUBMITTED" || status === "UNDER_REVIEW")
+    .reduce((sum, [, count]) => sum + (count ?? 0), 0);
   return (
     <div className="space-y-6">
       <header>
@@ -23,7 +29,15 @@ export default async function UaeAdminHome() {
           never changes the other.
         </p>
       </header>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <Link href="/admin/enquiries" className="rounded-(--radius-lg) border border-line bg-white p-5 hover:border-graphite-900">
+          <p className="text-meta text-ink-600">New enquiries</p>
+          <p className="mt-1 text-2xl font-semibold">{openEnquiries}</p>
+        </Link>
+        <Link href="/admin/customers" className="rounded-(--radius-lg) border border-line bg-white p-5 hover:border-graphite-900">
+          <p className="text-meta text-ink-600">Customers</p>
+          <p className="mt-1 text-2xl font-semibold">{customers}</p>
+        </Link>
         <div className="rounded-(--radius-lg) border border-line bg-white p-5">
           <p className="text-meta text-ink-600">Product options</p>
           <p className="mt-1 text-2xl font-semibold">{options}</p>

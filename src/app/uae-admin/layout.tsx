@@ -26,9 +26,15 @@ export default async function UaeAdminLayout({ children }: { children: React.Rea
             <Link href="/admin" className="text-[16px] font-semibold !text-white">
               techzoid.ae admin
             </Link>
-            <nav aria-label="UAE admin" className="flex gap-4 text-[14px]">
+            <nav aria-label="UAE admin" className="flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
               <Link href="/admin" className="text-white/85 hover:text-white hover:underline">
                 Overview
+              </Link>
+              <Link href="/admin/enquiries" className="text-white/85 hover:text-white hover:underline">
+                Enquiries
+              </Link>
+              <Link href="/admin/customers" className="text-white/85 hover:text-white hover:underline">
+                Customers
               </Link>
               <Link href="/admin/prices" className="text-white/85 hover:text-white hover:underline">
                 Prices

@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import type { EnquiryStatus } from "@prisma/client";
 
 import type { AdminActionState } from "@/lib/admin/types";
 import { checkUaeRow, parseDirhams } from "@/lib/admin/uae-price-rows";
@@ -9,6 +11,8 @@ import { requireUaeStaff } from "@/lib/auth/guards";
 import { clientIp } from "@/lib/auth/request";
 import { invalidate, tags } from "@/lib/cache";
 import { prisma } from "@/lib/db";
+import { uaeEnquiryWhere } from "@/lib/queries/uae-admin";
+import { canTransition, RFQ_STATUSES, RFQ_STATUS_LABELS } from "@/lib/rfq";
 
 const MAX_ROWS = 300;
 
@@ -93,4 +97,53 @@ export async function saveUaePrices(_previous: AdminActionState, formData: FormD
   invalidate(tags.catalogue, ...new Set(changes.map((change) => tags.product(change.slug))));
   revalidatePath("/admin/prices");
   return { status: "success", message: `${changes.length} price${changes.length === 1 ? "" : "s"} saved for techzoid.ae.` };
+}
+
+const enquiryUpdateSchema = z.object({
+  reference: z.string().trim().min(1).max(40),
+  status: z.enum(RFQ_STATUSES as [EnquiryStatus, ...EnquiryStatus[]]),
+  internalNotes: z.string().max(6000).optional(),
+});
+
+/**
+ * Moves a UAE enquiry to another status and saves the staff-only notes.
+ * Only an enquiry that came from the UAE site can be changed here, and the move is checked with the same
+ * rules as the Indian admin (a status cannot jump to one the enquiry has not reached).
+ */
+export async function updateUaeEnquiry(_previous: AdminActionState, formData: FormData): Promise<AdminActionState> {
+  const staff = await requireUaeStaff();
+  const parsed = enquiryUpdateSchema.safeParse({
+    reference: formData.get("reference"),
+    status: formData.get("status"),
+    internalNotes: formData.get("internalNotes") ?? undefined,
+  });
+  if (!parsed.success) return { status: "error", message: "That update could not be applied." };
+
+  const current = await prisma.enquiry.findFirst({
+    where: uaeEnquiryWhere({ reference: parsed.data.reference }),
+    select: { status: true },
+  });
+  if (!current) return { status: "error", message: "That enquiry no longer exists." };
+  if (parsed.data.status !== current.status && !canTransition(current.status, parsed.data.status)) {
+    return {
+      status: "error",
+      message: `A requirement that is ${RFQ_STATUS_LABELS[current.status].toLowerCase()} cannot be moved to ${RFQ_STATUS_LABELS[parsed.data.status].toLowerCase()}.`,
+    };
+  }
+
+  await prisma.enquiry.update({
+    where: { reference: parsed.data.reference },
+    data: { status: parsed.data.status, internalNotes: parsed.data.internalNotes?.trim() || null },
+  });
+  await recordAudit({
+    actorId: staff.id,
+    action: "uae_admin.enquiry_updated",
+    entityType: "Enquiry",
+    entityId: parsed.data.reference,
+    metadata: { status: parsed.data.status },
+    ip: await clientIp(),
+  });
+  revalidatePath("/admin/enquiries");
+  revalidatePath(`/admin/enquiries/${parsed.data.reference}`);
+  return { status: "success", message: "Enquiry updated." };
 }
