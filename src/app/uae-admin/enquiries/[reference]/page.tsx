@@ -9,8 +9,11 @@ import { StatusBadge } from "@/components/ui/badge";
 import { Field, Select, Textarea } from "@/components/ui/form";
 import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/table";
 import { updateUaeEnquiry } from "@/app/uae-admin/actions";
+import { draftUaeQuote } from "@/app/uae-admin/quote-actions";
+import { quoteTotals } from "@/lib/admin/uae-quote";
+import { formatMoney } from "@/lib/money";
 import { requireUaeStaff } from "@/lib/auth/guards";
-import { getUaeEnquiry } from "@/lib/queries/uae-admin";
+import { getUaeEnquiry, listUaeQuotesForEnquiry } from "@/lib/queries/uae-admin";
 import { allowedTransitions, RFQ_STATUS_HINTS, RFQ_STATUS_LABELS } from "@/lib/rfq";
 import { formatDateTime, humanise } from "@/lib/utils";
 
@@ -23,6 +26,7 @@ export default async function UaeEnquiryPage({ params }: PageProps) {
   const { reference } = await params;
   const enquiry = await getUaeEnquiry(reference);
   if (!enquiry) notFound();
+  const quotes = await listUaeQuotesForEnquiry(enquiry.id);
 
   return (
     <div className="space-y-8">
@@ -89,6 +93,29 @@ export default async function UaeEnquiryPage({ params }: PageProps) {
                 {enquiry.requirements || "No additional requirements were provided."}
               </p>
             </div>
+          </section>
+
+          <section className="rounded-(--radius-lg) border border-accent-600/40 bg-accent-50 p-5">
+            <h2 className="text-[15px] font-semibold text-graphite-900">Quotation</h2>
+            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-ink-700">
+              Starts a quotation in dirhams from the products above, priced from the UAE price table. You can change quantities, prices and discounts before marking it sent.
+            </p>
+            <div className="mt-4">
+              <AdminForm action={draftUaeQuote} submitLabel="Draft quotation" pendingLabel="Drafting…" hidden={{ reference: enquiry.reference }} compact />
+            </div>
+            {quotes.length > 0 ? (
+              <ul className="mt-4 divide-y divide-line border-t border-line text-[13px]">
+                {quotes.map((quote) => (
+                  <li key={quote.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <Link href={`/admin/quotes/${quote.reference}`} className="font-mono text-accent-700 hover:underline">
+                      {quote.reference}
+                    </Link>
+                    <span className="tabular-nums">{formatMoney(quoteTotals(quote.items).total, "AED")}</span>
+                    <StatusBadge status={quote.status} />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </section>
         </div>
 

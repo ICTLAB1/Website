@@ -1032,6 +1032,7 @@ model Enquiry {
   quotes        Quote[]
   documents     Document[]
   deals         Deal[]
+  uaeQuotes     UaeQuote[]
 
   @@index([status])
   @@index([userId])
@@ -3933,4 +3934,53 @@ model UaePriceChange {
   changedAt   DateTime @default(now())
 
   @@index([variantId, changedAt])
+}
+
+enum UaeQuoteStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  DECLINED
+  EXPIRED
+}
+
+/// A quotation made in the UAE admin, in dirhams. Kept apart from the Indian `Quote`, which is rupees with GST.
+/// Customer details are copied from the enquiry so the quotation stands on its own.
+model UaeQuote {
+  id            String         @id @default(cuid())
+  reference     String         @unique
+  status        UaeQuoteStatus @default(DRAFT)
+  enquiryId     String?
+  enquiry       Enquiry?       @relation(fields: [enquiryId], references: [id], onDelete: SetNull)
+  companyName   String
+  customerName  String
+  customerEmail String
+  validUntil    DateTime?
+  paymentTerms  String?
+  notes         String?
+  sentAt        DateTime?
+  createdById   String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  items         UaeQuoteItem[]
+
+  @@index([status, createdAt])
+  @@index([enquiryId])
+}
+
+model UaeQuoteItem {
+  id           String   @id @default(cuid())
+  quoteId      String
+  quote        UaeQuote @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  position     Int      @default(0)
+  sku          String
+  productName  String
+  quantity     Int
+  /// Fils (1/100 of a dirham), before VAT, for one unit.
+  unitFils     Int
+  /// Fils taken off the whole line, before VAT.
+  discountFils Int      @default(0)
+  vatPercent   Int      @default(5)
+
+  @@index([quoteId])
 }

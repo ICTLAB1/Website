@@ -2,6 +2,7 @@ import type { EnquiryStatus, Prisma } from "@prisma/client";
 
 import { prisma } from "@/lib/db";
 import { UAE_CONTACT } from "@/lib/region";
+import { UAE_QUOTE_STATUSES } from "@/lib/admin/uae-quote";
 import { RFQ_STATUSES } from "@/lib/rfq";
 
 /** What an enquiry from the UAE site carries as its source. Only these enquiries are shown in the UAE admin. */
@@ -124,4 +125,52 @@ export async function listUaeCustomers(options: { q?: string; page?: number } = 
     prisma.user.count({ where }),
   ]);
   return { items, total, page, totalPages: Math.max(1, Math.ceil(total / PAGE_SIZE)) };
+}
+
+export async function listUaeQuotes(options: { status?: string; q?: string; page?: number } = {}) {
+  const page = Math.max(1, options.page ?? 1);
+  const status = UAE_QUOTE_STATUSES.find((value) => value === options.status);
+  const term = options.q?.trim();
+  const where: Prisma.UaeQuoteWhereInput = {
+    ...(status ? { status } : {}),
+    ...(term
+      ? {
+          OR: [
+            { reference: { contains: term, mode: "insensitive" } },
+            { companyName: { contains: term, mode: "insensitive" } },
+            { customerName: { contains: term, mode: "insensitive" } },
+            { customerEmail: { contains: term, mode: "insensitive" } },
+          ],
+        }
+      : {}),
+  };
+  const [items, total] = await Promise.all([
+    prisma.uaeQuote.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+      include: { items: { select: { quantity: true, unitFils: true, discountFils: true, vatPercent: true } } },
+    }),
+    prisma.uaeQuote.count({ where }),
+  ]);
+  return { items, total, page, totalPages: Math.max(1, Math.ceil(total / PAGE_SIZE)) };
+}
+
+export async function getUaeQuote(reference: string) {
+  return prisma.uaeQuote.findUnique({
+    where: { reference },
+    include: {
+      items: { orderBy: { position: "asc" } },
+      enquiry: { select: { reference: true } },
+    },
+  });
+}
+
+export async function listUaeQuotesForEnquiry(enquiryId: string) {
+  return prisma.uaeQuote.findMany({
+    where: { enquiryId },
+    orderBy: { createdAt: "desc" },
+    include: { items: { select: { quantity: true, unitFils: true, discountFils: true, vatPercent: true } } },
+  });
 }
