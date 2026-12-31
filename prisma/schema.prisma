@@ -3984,3 +3984,24 @@ model UaeQuoteItem {
 
   @@index([quoteId])
 }
+
+/// An article written in the UAE admin. Shown only on techzoid.ae, beside the shared articles that are not about India.
+/// Same fields as `BlogPost` so the article page can show either one.
+model UaePost {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  title       String
+  excerpt     String
+  body        String
+  category    String
+  tags        String[]
+  status      PostStatus @default(DRAFT)
+  readMinutes Int        @default(5)
+  authorId    String?
+  publishedAt DateTime?
+  deletedAt   DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([status, publishedAt])
+}
