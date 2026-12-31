@@ -174,3 +174,91 @@ export async function listUaeQuotesForEnquiry(enquiryId: string) {
     include: { items: { select: { quantity: true, unitFils: true, discountFils: true, vatPercent: true } } },
   });
 }
+
+/** How many of a product's options have a UAE price. Read-only: nothing here changes the shared catalogue. */
+export function priceCoverage(variants: Array<{ uaePrice: { id: string } | null }>) {
+  const priced = variants.filter((variant) => variant.uaePrice).length;
+  return { priced, total: variants.length };
+}
+
+const LIVE_PRODUCT = { deletedAt: null, status: "ACTIVE" } as const;
+
+export async function listUaeProducts(options: { q?: string; brand?: string; category?: string; page?: number } = {}) {
+  const page = Math.max(1, options.page ?? 1);
+  const term = options.q?.trim();
+  const where: Prisma.ProductWhereInput = {
+    ...LIVE_PRODUCT,
+    ...(options.brand ? { brand: { slug: options.brand } } : {}),
+    ...(options.category ? { category: { slug: options.category } } : {}),
+    ...(term
+      ? {
+          OR: [
+            { name: { contains: term, mode: "insensitive" } },
+            { variants: { some: { sku: { contains: term, mode: "insensitive" }, deletedAt: null } } },
+          ],
+        }
+      : {}),
+  };
+  const [items, total, brands, categories] = await Promise.all([
+    prisma.product.findMany({
+      where,
+      orderBy: [{ brand: { name: "asc" } }, { name: "asc" }],
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+      select: {
+        id: true,
+        slug: true,
+        name: true,
+        brand: { select: { name: true } },
+        category: { select: { name: true } },
+        variants: { where: { deletedAt: null }, select: { uaePrice: { select: { id: true } } } },
+      },
+    }),
+    prisma.product.count({ where }),
+    prisma.brand.findMany({ where: { deletedAt: null, products: { some: LIVE_PRODUCT } }, orderBy: { name: "asc" }, select: { slug: true, name: true } }),
+    prisma.category.findMany({ where: { deletedAt: null, products: { some: LIVE_PRODUCT } }, orderBy: { name: "asc" }, select: { slug: true, name: true } }),
+  ]);
+  return { items, total, brands, categories, page, totalPages: Math.max(1, Math.ceil(total / PAGE_SIZE)) };
+}
+
+export async function getUaeProduct(slug: string) {
+  return prisma.product.findFirst({
+    where: { slug, ...LIVE_PRODUCT },
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      description: true,
+      brand: { select: { name: true, slug: true } },
+      category: { select: { name: true, slug: true } },
+      variants: {
+        where: { deletedAt: null },
+        orderBy: [{ termMonths: "asc" }, { sku: "asc" }],
+        select: {
+          id: true,
+          sku: true,
+          name: true,
+          termMonths: true,
+          uaePrice: { select: { id: true, listFils: true, saleFils: true, vatPercent: true, updatedAt: true } },
+        },
+      },
+    },
+  });
+}
+
+export async function listUaeCategories() {
+  const categories = await prisma.category.findMany({
+    where: { deletedAt: null },
+    orderBy: [{ displayOrder: "asc" }, { name: "asc" }],
+    select: {
+      slug: true,
+      name: true,
+      parent: { select: { name: true } },
+      products: { where: LIVE_PRODUCT, select: { variants: { where: { deletedAt: null }, select: { uaePrice: { select: { id: true } } } } } },
+    },
+  });
+  return categories.map((category) => {
+    const variants = category.products.flatMap((product) => product.variants);
+    return { slug: category.slug, name: category.name, parent: category.parent?.name ?? null, products: category.products.length, ...priceCoverage(variants) };
+  });
+}
