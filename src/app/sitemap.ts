@@ -51,7 +51,7 @@ const REDIRECTED = new Set([
 /** The catalogue rows the sitemap needs, cached under the tags that own them. */
 const getSitemapRows = cached(
   async () => {
-    const [products, brands, services, posts, industries] = await Promise.all([
+    const [products, brands, services, posts, industries, uaePosts] = await Promise.all([
       prisma.product.findMany({
         where: { status: "ACTIVE", deletedAt: null },
         select: { slug: true, updatedAt: true, featured: true, formFactor: true, category: { select: { slug: true } } },
@@ -96,8 +96,12 @@ const getSitemapRows = cached(
         where: { published: true, deletedAt: null },
         select: { slug: true, updatedAt: true },
       }),
+      prisma.uaePost.findMany({
+        where: { status: "PUBLISHED", deletedAt: null, publishedAt: { lte: new Date() } },
+        select: { slug: true, updatedAt: true },
+      }),
     ]);
-    return { products, brands, services, posts, industries };
+    return { products, brands, services, posts, industries, uaePosts };
   },
   ["sitemap-rows"],
   [tags.catalogue, tags.brands, tags.services, tags.posts, tags.industries],
@@ -114,7 +118,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getNavigationPaths(),
     getUnservedPageSlugs(),
   ]);
-  const { products, brands, services, posts, industries } = rows;
+  const { products, brands, services, posts, industries, uaePosts } = rows;
 
   /**
    * Keyed by URL so a page listed twice is published once.
@@ -290,6 +294,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.7,
     });
+  }
+
+  if (region === "AE") {
+    // Articles written in the UAE admin are listed on techzoid.ae only.
+    for (const post of uaePosts) {
+      add({ url: `${base}/blog/${post.slug}`, lastModified: post.updatedAt, changeFrequency: "yearly", priority: 0.6 });
+    }
   }
 
   for (const post of posts) {

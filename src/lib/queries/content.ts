@@ -194,17 +194,65 @@ const postBySlugAll = cache(
   ),
 );
 
+/** Articles written in the UAE admin. They are shown on techzoid.ae only. */
+const uaePostsPublished = cache(
+  cached(
+    async () => {
+      return prisma.uaePost.findMany({
+        where: { status: "PUBLISHED", deletedAt: null, publishedAt: { lte: new Date() } },
+        orderBy: { publishedAt: "desc" },
+        select: {
+          slug: true,
+          title: true,
+          excerpt: true,
+          category: true,
+          tags: true,
+          readMinutes: true,
+          publishedAt: true,
+          updatedAt: true,
+        },
+      });
+    },
+    ["uae-posts-published"],
+    [tags.posts],
+    300,
+  ),
+);
+
+const uaePostBySlug = cache(
+  cached(
+    async (slug: string) => {
+      return prisma.uaePost.findFirst({
+        where: { slug, status: "PUBLISHED", deletedAt: null, publishedAt: { lte: new Date() } },
+      });
+    },
+    ["uae-post-by-slug"],
+    [tags.posts],
+    300,
+  ),
+);
+
 /**
  * The posts as the site being served shows them. The UAE site leaves out a post about India (its title or
  * address says so, or it is about GST or GeM): it is not listed, not linked, and its address is a 404.
  */
 export const getPublishedPosts = cache(async (options: { limit?: number; category?: string } = {}) => {
   if (!(await isUae())) return publishedPostsAll(options);
-  const rows = (await publishedPostsAll({ category: options.category })).filter((post) => !isIndiaPost(post));
+  const own = (await uaePostsPublished()).filter((post) => !options.category || post.category === options.category);
+  const ownSlugs = new Set(own.map((post) => post.slug));
+  const shared = (await publishedPostsAll({ category: options.category })).filter(
+    (post) => !isIndiaPost(post) && !ownSlugs.has(post.slug),
+  );
+  // Newest first across both lists; an article written for the UAE site wins over a shared one with the same address.
+  const rows = [...own, ...shared].sort((a, b) => (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0));
   return options.limit ? rows.slice(0, options.limit) : rows;
 });
 
 export const getPostBySlug = cache(async (slug: string) => {
+  if (await isUae()) {
+    const own = await uaePostBySlug(slug);
+    if (own) return { ...own, author: null };
+  }
   const post = await postBySlugAll(slug);
   return post && (await isUae()) && isIndiaPost(post) ? null : post;
 });
@@ -216,7 +264,11 @@ export async function getPostCategories() {
     _count: { _all: true },
     orderBy: { category: "asc" },
   });
-  return grouped.map((group) => ({ name: group.category, count: group._count._all }));
+  const counts = new Map(grouped.map((group) => [group.category, group._count._all]));
+  if (await isUae()) {
+    for (const post of await uaePostsPublished()) counts.set(post.category, (counts.get(post.category) ?? 0) + 1);
+  }
+  return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 export async function getRelatedPosts(slug: string, category: string, limit = 3) {

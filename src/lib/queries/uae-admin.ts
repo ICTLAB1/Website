@@ -1,7 +1,7 @@
 import type { EnquiryStatus, Prisma } from "@prisma/client";
 
 import { prisma } from "@/lib/db";
-import { UAE_CONTACT } from "@/lib/region";
+import { UAE_CONTACT, isIndiaOnlyPath } from "@/lib/region";
 import { UAE_QUOTE_STATUSES } from "@/lib/admin/uae-quote";
 import { RFQ_STATUSES } from "@/lib/rfq";
 
@@ -261,4 +261,40 @@ export async function listUaeCategories() {
     const variants = category.products.flatMap((product) => product.variants);
     return { slug: category.slug, name: category.name, parent: category.parent?.name ?? null, products: category.products.length, ...priceCoverage(variants) };
   });
+}
+
+export async function listUaePosts(options: { q?: string; status?: string } = {}) {
+  const term = options.q?.trim();
+  return prisma.uaePost.findMany({
+    where: {
+      deletedAt: null,
+      ...(options.status === "DRAFT" || options.status === "PUBLISHED" ? { status: options.status } : {}),
+      ...(term
+        ? {
+            OR: [
+              { title: { contains: term, mode: "insensitive" } },
+              { slug: { contains: term, mode: "insensitive" } },
+              { category: { contains: term, mode: "insensitive" } },
+            ],
+          }
+        : {}),
+    },
+    orderBy: { updatedAt: "desc" },
+    take: 200,
+    select: { id: true, slug: true, title: true, category: true, status: true, publishedAt: true, updatedAt: true },
+  });
+}
+
+export async function getUaePost(id: string) {
+  return prisma.uaePost.findFirst({ where: { id, deletedAt: null } });
+}
+
+/** The shared pages and whether techzoid.ae serves each one. They are edited in the Indian admin. */
+export async function listSharedPages() {
+  const rows = await prisma.page.findMany({
+    where: { deletedAt: null, status: "PUBLISHED" },
+    orderBy: { title: "asc" },
+    select: { slug: true, title: true, updatedAt: true },
+  });
+  return rows.map((row) => ({ ...row, onUae: !isIndiaOnlyPath(`/${row.slug}`) }));
 }
