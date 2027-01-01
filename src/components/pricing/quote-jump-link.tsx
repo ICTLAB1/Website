@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { QUOTE_PRODUCT_EVENT } from "@/lib/quote-preselect";
@@ -16,6 +17,7 @@ import { QUOTE_PRODUCT_EVENT } from "@/lib/quote-preselect";
  * product already filled in, so a button that promises a quote always leads somewhere.
  */
 export function QuoteJumpLink({ product, children }: { product?: string; children: ReactNode }) {
+  const router = useRouter();
   return (
     <a
       href="#quote"
@@ -24,7 +26,7 @@ export function QuoteJumpLink({ product, children }: { product?: string; childre
         if (!form) {
           event.preventDefault();
           const query = product ? `?product=${encodeURIComponent(product)}` : "";
-          window.location.assign(`/requirement${query}`);
+          router.push(`/requirement${query}`);
           return;
         }
         if (product) {
