@@ -32,7 +32,7 @@ const allCurrentCertifications = cache(
          * whether or not anything prints it — which is View Source away from
          * being published. `id` is the key instead.
          */
-        select: { id: true, standard: true, title: true },
+        select: { id: true, standard: true, title: true, reference: true },
       }),
     ["current-certifications"],
     [tags.certifications],

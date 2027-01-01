@@ -245,7 +245,7 @@ async function collectionForUncached(
          * that decision. The row's id is the key, so the
          * number need not travel either.
          */
-        select: { id: true, standard: true, title: true, scope: true },
+        select: { id: true, standard: true, title: true, scope: true, reference: true },
       });
     case "postCategories": {
       // Grouped rather than listed: the chip carries the article count, so the

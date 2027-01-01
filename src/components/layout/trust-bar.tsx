@@ -9,6 +9,7 @@ import { certificationLogo, certificationSealAlt } from "@/lib/certification-log
 import { currentCertifications } from "@/lib/queries/certifications";
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
 import { getSiteConfig } from "@/lib/site-config";
+import { certificationBadgeLabel } from "@/lib/certification-label";
 import { glyph } from "@/lib/glyphs";
 import { regionForRender } from "@/lib/region-server";
 
@@ -258,7 +259,7 @@ export async function TrustBar({
                     </span>
                   )}
                   <span className="text-[12px] font-semibold text-graphite-900 sm:text-label">
-                    {certification.standard}
+                    {certificationBadgeLabel(certification)}
                   </span>
                 </li>
               );

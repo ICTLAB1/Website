@@ -280,3 +280,41 @@ describe("tagline", () => {
     );
   });
 });
+
+describe("the Managing Director is never named", () => {
+  it("has no option, setting or render for a director's name", () => {
+    expect(read("src/lib/blocks/schemas.ts")).not.toContain("showDirector");
+    expect(read("src/components/blocks/content-blocks.tsx")).not.toMatch(
+      /config\.director|showDirector/,
+    );
+    expect(read("src/lib/site-config.ts")).not.toMatch(
+      /directorName|director:/,
+    );
+    expect(read("src/components/admin/settings-form.tsx")).not.toContain(
+      "directorName",
+    );
+    expect(read("prisma/seed-data/pages.ts")).not.toContain("showDirector");
+  });
+});
+
+describe("the DPIIT badge", () => {
+  it("reads DPIIT Recognition No. with the number, as plain text, and other badges are unchanged", async () => {
+    const { certificationBadgeLabel } =
+      await import("@/lib/certification-label");
+    expect(
+      certificationBadgeLabel({
+        standard: "Startup India",
+        reference: "DIPP208811",
+      }),
+    ).toBe("DPIIT Recognition No. DIPP208811");
+    expect(
+      certificationBadgeLabel({ standard: "ISO 27001", reference: "X1" }),
+    ).toBe("ISO 27001");
+    expect(read("src/components/layout/trust-bar.tsx")).toContain(
+      "certificationBadgeLabel",
+    );
+    expect(read("src/components/blocks/collection-blocks.tsx")).toContain(
+      "certificationBadgeLabel",
+    );
+  });
+});
