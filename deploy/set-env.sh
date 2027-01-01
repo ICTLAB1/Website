@@ -25,16 +25,22 @@ if [ -z "$value" ]; then
   exit 0
 fi
 
-# Tokens are URL-safe characters. Anything else (a quote, a $, a newline) would
-# change what compose reads, so refuse it rather than write it.
-if [[ ! "$value" =~ ^[A-Za-z0-9._~+=-]+$ ]]; then
-  echo "set-env: value for $key has unexpected characters; refusing" >&2
+# Plain tokens are written in double quotes, as before. A password may use other characters ($, @,
+# #, ! ...), so anything outside the plain set is written in single quotes, which compose and the
+# shell both read literally. Only a single quote (which would end the quoting) is refused.
+if [[ "$value" == *"'"* ]]; then
+  echo "set-env: value for $key contains a single quote; refusing" >&2
   exit 1
+fi
+if [[ "$value" =~ ^[A-Za-z0-9._~+=-]+$ ]]; then
+  line="$key=\"$value\""
+else
+  line="$key='$value'"
 fi
 
 tmp="$(mktemp "$env_file.XXXXXX")"
 trap 'rm -f "$tmp"' EXIT
-{ grep -v "^${key}=" "$env_file" || true; printf '%s="%s"\n' "$key" "$value"; } > "$tmp"
+{ grep -v "^${key}=" "$env_file" || true; printf '%s\n' "$line"; } > "$tmp"
 chown --reference="$env_file" "$tmp"
 chmod --reference="$env_file" "$tmp"
 mv "$tmp" "$env_file"
