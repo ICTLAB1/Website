@@ -81,3 +81,28 @@ export function certificationSealAlt(standard: string): string {
 export function certificationLogo(standard: string): string | null {
   return LOGOS[standard.trim()] ?? null;
 }
+
+/**
+ * The official marks for the two government registrations, supplied by the business: the MSME emblem
+ * for Udyam Registration and the DPIIT / Startup India mark. Unlike the ISO seals these are not square,
+ * so they carry their own dimensions, and they are kept out of `LOGOS` so they do not ride along into
+ * quotation PDFs and emails, which draw the certification seals only.
+ */
+const REGISTRATION_MARKS: Record<string, { src: string; width: number; height: number; alt: string }> = {
+  "Udyam Registration": {
+    src: "/certifications/MSME-Udyam.png",
+    width: 140,
+    height: 160,
+    alt: "MSME Udyam Registration",
+  },
+  "Startup India": {
+    src: "/certifications/DPIIT-Startup-India.png",
+    width: 421,
+    height: 160,
+    alt: "DPIIT recognised startup, Startup India",
+  },
+};
+
+export function registrationMark(standard: string) {
+  return REGISTRATION_MARKS[standard.trim()] ?? null;
+}
