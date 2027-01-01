@@ -8,6 +8,7 @@ import {
 } from "@/components/pricing/price-disclaimer";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { publicVariantWhere } from "@/lib/catalogue/audience";
+import { headlineVariant } from "@/lib/catalogue/headline-price";
 import { isQuoteOnly } from "@/lib/catalogue/quote-only";
 import {
   COMPARISONS_UPDATED,
@@ -42,6 +43,9 @@ export async function ComparisonPage({ page }: { page: Comparison }) {
           listPriceMinor: true,
           salePriceMinor: true,
           gstRatePercent: true,
+          termMonths: true,
+          seats: true,
+          isDefault: true,
         },
       },
     },
@@ -56,17 +60,8 @@ export async function ComparisonPage({ page }: { page: Comparison }) {
     const priced = product.variants.filter(
       (v) => effectivePriceMinor(v.listPriceMinor, v.salePriceMinor) > 0,
     );
-    const lowest = quoteOnly
-      ? undefined
-      : priced.reduce<(typeof priced)[number] | undefined>(
-          (best, v) =>
-            !best ||
-            effectivePriceMinor(v.listPriceMinor, v.salePriceMinor) <
-              effectivePriceMinor(best.listPriceMinor, best.salePriceMinor)
-              ? v
-              : best,
-          undefined,
-        );
+    // The headline option, the one the product page and its price line show, so the table agrees with them.
+    const lowest = quoteOnly ? undefined : headlineVariant(priced);
     const price = lowest
       ? effectivePriceMinor(lowest.listPriceMinor, lowest.salePriceMinor)
       : 0;

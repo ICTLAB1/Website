@@ -117,6 +117,8 @@ services:
       # Server-only. Meta Conversions API: the token, and the optional Events
       # Manager test code. Never exposed to the browser.
       META_CAPI_TOKEN: ${META_CAPI_TOKEN:-}
+      # Server-only. Live Google reviews (Places API). Empty = the site uses the rating entered in Settings.
+      GOOGLE_PLACES_API_KEY: ${GOOGLE_PLACES_API_KEY:-}
       META_TEST_EVENT_CODE: ${META_TEST_EVENT_CODE:-}
 
       # Server-only. Reaches the order confirmation email and nothing else.
