@@ -66,6 +66,22 @@
   {
    "question": "Where can I buy a Windows 11 Pro licence with a GST invoice?",
    "answer": "From TechZoid. Send us the number of devices and the Windows edition each runs today, and we reply with a written quotation, supply the licence with a GST invoice and help with activation."
+  },
+  {
+   "question": "What does Windows 11 Pro have that Windows 11 Home does not?",
+   "answer": "Windows 11 Pro adds the capabilities a managed office relies on: domain join and Microsoft Entra ID join, Group Policy and Windows Update for Business, BitLocker drive encryption with recovery keys held centrally, a Remote Desktop host, Hyper-V virtual machines and Windows Sandbox, and enrolment into Intune and similar device-management tools."
+  },
+  {
+   "question": "Is there a separate price for the full Windows 11 Pro licence?",
+   "answer": "Yes. The Upgrade is {{price:windows-11-pro-upgrade}} per device excluding GST. The Full licence, for a device with no qualifying Windows, is quoted on request because its price depends on the channel and the quantity. Send us the device count and we quote it in writing."
+  },
+  {
+   "question": "Is GST charged on a Windows 11 Pro licence, and can I claim it?",
+   "answer": "Yes, 18% GST is added, so the Upgrade is {{gst:windows-11-pro-upgrade}} per device including GST. Every order is invoiced with GST, which GST-registered buyers can usually claim as input credit."
+  },
+  {
+   "question": "Can I buy Windows 11 Pro for many PCs at once?",
+   "answer": "Yes. Send us the number of devices and the Windows edition each runs today, and we reply with a written quotation that prices each group, Upgrade or Full. You can also ask for a price on WhatsApp or a call back using the short form on this page."
   }
  ],
  "related": [

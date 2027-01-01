@@ -136,7 +136,8 @@ export async function queueEnquiryForCrm(reference: string, kind: LeadSourceInpu
   await queueLeadForCrm({
     reference: row.reference,
     kind,
-    company: row.companyName,
+    // "Not given" is what the website stores where no company was asked for; the CRM should not file a customer under it.
+    company: row.companyName === "Not given" ? null : row.companyName,
     contact: row.contactName,
     email: row.contactEmail,
     phone: row.contactPhone,

@@ -36,11 +36,21 @@ import { emailSchema, fieldErrorsOf, phoneSchema } from "@/lib/validation";
  * a supplier finds out about a tender after it closed.
  */
 
+/** Stored where the visitor gave no company. */
+const NO_COMPANY = "Not given";
+
 const contactSchema = z.object({
   contactName: z.string().trim().min(2, "Enter your name.").max(120),
   contactEmail: emailSchema,
   contactPhone: phoneSchema,
-  companyName: z.string().trim().min(2, "Enter your organisation.").max(160),
+  // Optional: a buyer asking what something costs should not have to name a company first. The column
+  // cannot be empty, so a blank is stored as "Not given". The international form still asks for one (below).
+  companyName: z
+    .string()
+    .trim()
+    .max(160)
+    .refine((value) => value === "" || value.length >= 2, "Enter your organisation, or leave it empty.")
+    .transform((value) => (value === "" ? NO_COMPANY : value)),
   gstin: z.string().trim().max(15).optional().or(z.literal("")),
   city: z.string().trim().max(80).optional().or(z.literal("")),
 });
@@ -159,7 +169,7 @@ export async function submitRequirement(
     // Indian numbers are accepted with or without +91 and with any spacing, and
     // stored the one way (`+91 9711492098`); anything else is left as typed.
     contactPhone: formatIndianPhone(String(formData.get("contactPhone") ?? "").trim()),
-    companyName: formData.get("companyName"),
+    companyName: String(formData.get("companyName") ?? ""),
     gstin: String(formData.get("gstin") ?? "").toUpperCase(),
     // Absent, not blank, on the compact form — which has no city field — and
     // `null` is not a string as far as the schema is concerned.
@@ -197,6 +207,7 @@ export async function submitRequirement(
   if (formKind === "global") {
     const parsed = globalLeadSchema.safeParse(readGlobalLead(formData));
     const errors: Record<string, string[]> = parsed.success ? {} : fieldErrorsOf(parsed.error);
+    if (contact.data.companyName === NO_COMPANY) errors.companyName = ["Enter your organisation."];
     if (!hasCountryCode(contact.data.contactPhone)) {
       errors.contactPhone = ["Include your country code, for example +971 50 123 4567."];
     }
@@ -211,6 +222,11 @@ export async function submitRequirement(
   const landing = formKind === "landing" || formKind === "quick" || bulk;
   const designation = String(formData.get("contactDesignation") ?? "").trim();
   const landingErrors: Record<string, string[]> = {};
+  // The seven-field landing form still asks for a company (its own list of what sales needs); the quote
+  // forms that carry a GSTIN do not.
+  if (formKind === "landing" && contact.data.companyName === NO_COMPANY) {
+    landingErrors.companyName = ["Enter your organisation."];
+  }
   if (landing) {
     // Optional: only a value that is there has to make sense.
     if (designation.length > 120) landingErrors.contactDesignation = ["Keep your designation under 120 characters."];

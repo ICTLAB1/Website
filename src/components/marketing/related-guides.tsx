@@ -130,7 +130,7 @@ const TOPICS: Array<{ guides: string[]; pages: string[] }> = [
   },
   {
     guides: ["zoho-mail-price-plans-and-setup-india", "zoho-pricing-in-india-how-it-works"],
-    pages: ["/zoho", "/zoho-mail", "/zoho-workplace", "/zoho-books", "/zoho-crm", "/business-email", "/services/email-migration", "/products/zoho-mail", "/products/zoho-workplace"],
+    pages: ["/zoho", "/zoho-mail", "/zoho-workplace", "/zoho-books", "/zoho-crm", "/zoho-crm-price-in-india", "/business-email", "/services/email-migration", "/products/zoho-mail", "/products/zoho-workplace"],
   },
   {
     guides: ["what-is-business-email-hosting-india", "secure-business-email-providers-india"],
@@ -138,7 +138,7 @@ const TOPICS: Array<{ guides: string[]; pages: string[] }> = [
   },
   {
     guides: ["microsoft-365-versus-google-workspace-for-indian-smes", "teams-vs-google-meet-vs-zoom-for-business"],
-    pages: ["/google-workspace", "/microsoft-365", "/business-email", "/services/microsoft-365", "/solutions/modern-workplace", "/brands/google-workspace"],
+    pages: ["/google-workspace", "/google-workspace-price-in-india", "/microsoft-365", "/business-email", "/services/microsoft-365", "/solutions/modern-workplace", "/brands/google-workspace"],
   },
   {
     guides: ["best-video-editing-software-for-business-india"],

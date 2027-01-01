@@ -6,6 +6,7 @@ import { UAE_ONLY_LEGAL_PATHS } from "@/lib/content/uae-legal";
 import { hreflangFor, uaePathFor } from "@/lib/hreflang";
 import { prisma } from "@/lib/db";
 import { appUrl } from "@/lib/env";
+import { PRICE_PAGES, PRICE_PAGES_UPDATED } from "@/lib/content/price-pages";
 import { UAE_ORIGIN, isIndiaOnlyPath, isIndiaPost, isIndiaToolPath } from "@/lib/region";
 import { getRegion } from "@/lib/region-server";
 import { isHardwareProduct } from "@/lib/catalogue/uae-hardware";
@@ -205,6 +206,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The three "reseller in India" pages are route files, so they are named here.
   for (const route of ["/autodesk-reseller-india", "/microsoft-365-partner-india", "/google-workspace-reseller-india"]) {
     add({ url: canonical(route), lastModified: new Date("2026-12-08"), changeFrequency: "monthly", priority: 0.8 });
+  }
+
+  // The "price in India" pages are route files, so they are named here.
+  for (const route of Object.keys(PRICE_PAGES)) {
+    add({ url: canonical(`/${route}`), lastModified: new Date(PRICE_PAGES_UPDATED), changeFrequency: "weekly", priority: 0.8 });
   }
 
   // Policy pages that exist only on the UAE site.

@@ -13,6 +13,7 @@ import { getSiteConfig } from "@/lib/site-config";
 import { socialLinks } from "@/lib/social";
 import { CertificationStrip } from "@/components/layout/certification-strip";
 import { isInternationalPath } from "@/lib/international-path";
+import { QuickCallbackForm } from "@/components/enquiry/quick-callback-form";
 
 export async function Footer() {
   const config = await getSiteConfig();
@@ -47,6 +48,16 @@ export async function Footer() {
             Contact us
           </Link>
         </div>
+        {/* A name, a mobile number and the product, for the visitor who wants a price without filling in a form. India only. */}
+        {uaeSite || international ? null : (
+          <div className="container-page pb-8">
+            <div className="rounded-(--radius-lg) bg-white p-5 text-ink-900 sm:p-6">
+              <h2 className="text-[1.15rem] font-bold text-graphite-900">Want a price quickly?</h2>
+              <p className="mb-4 mt-1 text-meta text-ink-600">Give us your name, mobile number and the product. We reply on WhatsApp or call you back.</p>
+              <QuickCallbackForm layout="row" />
+            </div>
+          </div>
+        )}
       </div>
       <div className="container-page py-14">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))]">
