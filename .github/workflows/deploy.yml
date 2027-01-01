@@ -93,6 +93,8 @@ jobs:
       # and written into deploy/.env by deploy/set-env.sh. Empty = leave the
       # VM's .env as it is.
       META_CAPI_TOKEN: ${{ secrets.META_CAPI_TOKEN }}
+      # Server-only key for the Google Places API (live Google reviews). Same route as the token above.
+      GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
     steps:
       - name: Configure SSH
         run: |
@@ -134,7 +136,7 @@ jobs:
           # missing one in the container is a failure or just not configured yet.
           expect_meta=0
           if [ -n "$META_CAPI_TOKEN" ]; then expect_meta=1; fi
-          printf '%s' "$META_CAPI_TOKEN" | ssh -T -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+          printf '%s\n%s\n' "$META_CAPI_TOKEN" "$GOOGLE_PLACES_API_KEY" | ssh -T -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
             "$DEPLOY_USER@$DEPLOY_HOST" \
             "expect_meta=$expect_meta; "'set -eu
              # The repo (owned by azureuser) lives at /home/azureuser/app.
@@ -147,6 +149,8 @@ jobs:
              # anything else here reads stdin; nothing below does (each is
              # redirected from /dev/null). Prints the length, never the value.
              sudo bash /home/azureuser/app/deploy/set-env.sh META_CAPI_TOKEN
+             # Second line on stdin: the Google Places key. Empty leaves .env as it is.
+             sudo bash /home/azureuser/app/deploy/set-env.sh GOOGLE_PLACES_API_KEY
              # The CRM outbox retries itself: makes sure there is a delivery token
              # in .env (generated here if absent, never printed) and installs the
              # once-a-minute cron entry. Idempotent. Not allowed to fail the deploy:
