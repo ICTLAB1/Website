@@ -12,6 +12,7 @@ import { hit, LIMITS } from "@/lib/auth/rate-limit";
 import { recordAudit } from "@/lib/audit";
 import { crmSite } from "@/lib/region-server";
 import { UAE_ENQUIRY_COUNTRIES } from "@/lib/region";
+import { gstinNoteLines } from "@/lib/gstin-note";
 import { createRequirement } from "@/lib/requirement-service";
 import { globalLeadSchema, globalLines, hasCountryCode, readGlobalLead, type GlobalLead } from "@/lib/global-lead";
 import {
@@ -275,9 +276,13 @@ export async function submitRequirement(
       ? global.message
         ? `Message:\n${global.message}`
         : undefined
-      : bulk
-        ? bulkContext(formData, contact.data.gstin)
-        : String(formData.get("context") ?? "").trim() || undefined,
+      : [
+          bulk ? bulkContext(formData, contact.data.gstin) : String(formData.get("context") ?? "").trim(),
+          ...(await gstinNoteLines(formData, contact.data.gstin)),
+        ]
+          .filter(Boolean)
+          .join("\n")
+          .slice(0, 2000) || undefined,
     international: global
       ? { country: global.country, customerType: global.customerType, currency: global.currency, users: global.users }
       : undefined,

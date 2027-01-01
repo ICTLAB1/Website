@@ -12,6 +12,7 @@ import { useFormStatus } from "react-dom";
 
 import { submitRequirement } from "@/app/requirement/actions";
 import { AttributionFields } from "@/components/analytics/attribution-fields";
+import { GstinField } from "@/components/enquiry/gstin-field";
 import { useRequirementConversion } from "@/components/enquiry/use-requirement-conversion";
 import { Button } from "@/components/ui/button";
 import {
@@ -192,9 +193,11 @@ export function BulkQuoteForm({
             />
           </Field>
           <IndiaOnly>
-            <Field label="GSTIN" name="gstin" hint="For the GST invoice.">
-              <Input {...bind("gstin")} maxLength={15} autoComplete="off" />
-            </Field>
+            <GstinField
+              hint="For the GST invoice. We can fill in the company details from it."
+              defaultValue={values.gstin ?? ""}
+              onChange={(next) => setValues((current) => ({ ...current, gstin: next }))}
+            />
           </IndiaOnly>
           <UaeCountryField />
           <Field label="Your name" name="contactName" required>

@@ -292,17 +292,7 @@ export async function lookupGstin(entered: string): Promise<GstinLookup> {
   };
 }
 
-/**
- * Whether a status word means the registration is currently good to trade with.
- *
- * Compared case-insensitively against the one word that means yes, rather than
- * against a list of the words that mean no. A provider inventing a new failure
- * state should read as "not active" and prompt somebody to look, which is the
- * safe direction; a new *good* state is not a thing that happens.
- */
-export function registrationIsActive(status: string | null): boolean {
-  return status?.trim().toLowerCase() === "active";
-}
+export { registrationIsActive } from "@/lib/gstin-lookup-status";
 
 /**
  * What the admin form is allowed to see.

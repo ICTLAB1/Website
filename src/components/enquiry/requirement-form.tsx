@@ -22,6 +22,7 @@ import { submitRequirement } from "@/app/requirement/actions";
 import type { RequirementState } from "@/lib/rfq";
 import { AttributionFields } from "@/components/analytics/attribution-fields";
 import { useRequirementConversion } from "@/components/enquiry/use-requirement-conversion";
+import { GstinField } from "@/components/enquiry/gstin-field";
 import { QuoteThanks } from "@/components/enquiry/quote-thanks";
 import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 
@@ -332,19 +333,7 @@ export function RequirementForm({
             {compact ? null : (
               <>
                 <IndiaOnly>
-                  <Field
-                    label="GSTIN"
-                    name="gstin"
-                    hint="It goes on the quotation if you give one."
-                  >
-                    <Input
-                      name="gstin"
-                      maxLength={15}
-                      className="uppercase"
-                      defaultValue={defaults.gstin}
-                      autoComplete="off"
-                    />
-                  </Field>
+                  <GstinField defaultValue={defaults.gstin} />
                 </IndiaOnly>
                 <UaeCountryField />
                 <Field label="City" name="city">

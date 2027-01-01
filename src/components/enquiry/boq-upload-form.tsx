@@ -11,6 +11,7 @@ import { uploadRequirement } from "@/app/requirement/upload/actions";
 import { ACCEPTED_DOCUMENTS, DOCUMENT_ACCEPT_ATTRIBUTE } from "@/lib/document-bytes";
 import type { RequirementState } from "@/lib/rfq";
 import { AttributionFields } from "@/components/analytics/attribution-fields";
+import { GstinField } from "@/components/enquiry/gstin-field";
 import { useRequirementConversion } from "@/components/enquiry/use-requirement-conversion";
 import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 
@@ -148,15 +149,7 @@ export function BoqUploadForm({
               />
             </Field>
             <IndiaOnly>
-            <Field label="GSTIN" name="gstin" hint="If you have one. It goes on the quotation.">
-              <Input
-                name="gstin"
-                maxLength={15}
-                className="uppercase"
-                defaultValue={defaults.gstin}
-                autoComplete="off"
-              />
-            </Field>
+            <GstinField hint="If you have one. It goes on the quotation." defaultValue={defaults.gstin} />
             </IndiaOnly>
             <UaeCountryField />
           </div>
