@@ -75,6 +75,8 @@ export const LIMITS = {
   enquiry: { limit: 10, windowSeconds: 3600 },
   contact: { limit: 6, windowSeconds: 3600 },
   search: { limit: 90, windowSeconds: 60 },
+  /* Each uncached GSTIN lookup is a paid call to the GST provider. */
+  gstinLookup: { limit: 20, windowSeconds: 3600 },
   adminWrite: { limit: 120, windowSeconds: 60 },
   /*
    * Each message is a paid model call, so this is the one limiter here also

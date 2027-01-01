@@ -4042,3 +4042,16 @@ model CaseStudy {
 
   @@index([published, displayOrder])
 }
+
+/// One answer from the GST lookup, kept for 30 days so a GSTIN typed into several forms
+/// (or by several people) costs one call to the provider, not one each. Only good answers
+/// are stored: a failed or refused call is never cached, so an outage is not remembered.
+model GstinLookupCache {
+  gstin     String   @id
+  /// The provider's answer as the site reads it (name, address, status).
+  details   Json
+  fetchedAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}

@@ -1,5 +1,6 @@
 "use server";
 
+import { gstinNoteLines } from "@/lib/gstin-note";
 import { attributionFromForm } from "@/lib/attribution";
 import { z } from "zod";
 
@@ -135,7 +136,11 @@ export async function uploadRequirement(
     lines,
     requiredBy: contact.data.requiredBy || undefined,
     deliveryLocation: contact.data.deliveryLocation || undefined,
-    context: contact.data.context || undefined,
+    context:
+      [contact.data.context, ...(await gstinNoteLines(formData, contact.data.gstin))]
+        .filter(Boolean)
+        .join("\n")
+        .slice(0, 2000) || undefined,
     attribution: attributionFromForm(formData),
   });
   if (!requirement.success) {

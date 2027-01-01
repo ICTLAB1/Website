@@ -153,6 +153,28 @@ export function panFromGstin(gstin: string | null | undefined): string | null {
   return PAN_SHAPE.test(pan) ? pan : null;
 }
 
+/**
+ * The instant check, run as somebody types: no network, no provider.
+ *
+ * `partial` while there are fewer than 15 characters (nothing to say yet), `shape` when the 15
+ * are not a GSTIN's layout, `checksum` when the layout is right but the last character does not
+ * match the other 14 (almost always a mistyped character), and `ok` otherwise. On `ok` the state
+ * and PAN come out of the number itself.
+ */
+export type OfflineGstinCheck =
+  | { status: "empty" | "partial" | "shape" | "checksum" }
+  | { status: "ok"; gstin: string; stateName: string | null; pan: string | null };
+
+export function offlineGstinCheck(value: string | null | undefined): OfflineGstinCheck {
+  const cleaned = (value ?? "").replace(/\s+/g, "").toUpperCase();
+  if (cleaned.length === 0) return { status: "empty" };
+  if (cleaned.length < 15) return { status: "partial" };
+  const gstin = normaliseGstin(cleaned);
+  if (!gstin) return { status: "shape" };
+  if (!isValidGstin(gstin)) return { status: "checksum" };
+  return { status: "ok", gstin, stateName: gstStateName(gstin), pan: panFromGstin(gstin) };
+}
+
 export type TaxTreatment = "intra_state" | "inter_state" | "unknown";
 
 /**
