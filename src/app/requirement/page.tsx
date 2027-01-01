@@ -29,7 +29,15 @@ export async function generateMetadata(): Promise<Metadata> {
  * where that requirement can be written down, and it produces the same
  * enquiry, the same reference and the same quotation as anything else.
  */
-export default async function RequirementPage() {
+export default async function RequirementPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ product?: string | string[] }>;
+}) {
+  const { product } = await searchParams;
+  // A product named by the button that sent the visitor here: plain text, one line, capped.
+  const subject =
+    (Array.isArray(product) ? product[0] : product)?.replace(/[\r\n]+/g, " ").trim().slice(0, 120) || undefined;
   const user = await getSessionUser();
 
   // Prefill from the signed-in account only, and never trusted on submit — the
@@ -71,6 +79,7 @@ export default async function RequirementPage() {
       <div className="max-w-3xl">
         <RequirementForm
           slots={REQUIREMENT_LINE_SLOTS}
+          subject={subject}
           defaults={{
             contactName: user?.name,
             contactEmail: user?.email,
