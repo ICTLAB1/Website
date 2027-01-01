@@ -1,9 +1,10 @@
 import { regionForRender } from "@/lib/region-server";
+import Link from "next/link";
 import Image from "next/image";
 
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
 import { currentCertifications } from "@/lib/queries/certifications";
-import { googleRatingLabel, GOOGLE_RATING } from "@/lib/trust";
+import { GoogleRatingBadge } from "@/components/trust/google-rating-badge";
 import { whatsappHref } from "@/lib/product-context";
 import { getSiteConfig } from "@/lib/site-config";
 
@@ -49,13 +50,13 @@ export async function PriceTrustStrip({ productName, path }: { productName: stri
           <span aria-hidden="true" className="text-accent-700">✓</span>
           {regionForRender() === "AE" ? "Prices excluding 5% UAE VAT" : "GST invoice with every order"}
         </li>
-        <li className="flex gap-2">
-          <span aria-hidden="true" className="text-accent-700">★</span>
-          <a href={GOOGLE_RATING.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-            {googleRatingLabel()}
-          </a>
-        </li>
       </ul>
+      <GoogleRatingBadge />
+      {regionForRender() === "AE" ? null : (
+        <p>
+          <Link href="/genuine-licences" className="underline underline-offset-2">How to confirm your licence is genuine</Link>
+        </p>
+      )}
       {badges.length > 0 ? (
         <ul className="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Authorised partner">
           {badges.map((badge) => (

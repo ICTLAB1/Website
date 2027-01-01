@@ -43,7 +43,7 @@ function Buttons({ row }: { row: boolean }) {
   );
 }
 
-export function QuickCallbackForm({ className = "", layout = "stacked" }: { className?: string; /** "row": the three fields side by side from the small breakpoint up, for a wide place such as the footer. */ layout?: "stacked" | "row" }) {
+export function QuickCallbackForm({ className = "", layout = "stacked", product }: { className?: string; /** A product to prefill, where the page is not about one (a comparison column, say). */ product?: string; /** "row": the three fields side by side from the small breakpoint up, for a wide place such as the footer. */ layout?: "stacked" | "row" }) {
   const row = layout === "row";
   const pathname = usePathname();
   const pageProduct = useSyncExternalStore(
@@ -51,7 +51,7 @@ export function QuickCallbackForm({ className = "", layout = "stacked" }: { clas
     () => document.querySelector<HTMLElement>("[data-product-name]")?.dataset.productName?.trim() || productNameFor(pathname),
     () => productNameFor(pathname),
   );
-  const suggested = pageProduct === "your products" ? "" : pageProduct;
+  const suggested = product ?? (pageProduct === "your products" ? "" : pageProduct);
 
   const [state, formAction] = useActionState<RequirementState, FormData>(submitQuickEnquiry, { status: "idle" });
   useRequirementConversion(state, "quick_callback", false);

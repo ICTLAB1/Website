@@ -1,5 +1,6 @@
 import { UaeSiteProvider } from "@/components/enquiry/uae-site";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { SiteChat } from "@/components/chat/site-chat";
 import { IndiaWhatsAppButton } from "@/components/layout/india-whatsapp-button";
 import { ClickTracker } from "@/components/analytics/click-tracker";
 import type { Metadata, Viewport } from "next";
@@ -224,7 +225,7 @@ export default async function RootLayout({
               {children}
             </main>
             {staffArea ? null : <Footer />}
-            {staffArea ? null : region === "AE" ? <WhatsAppButton /> : <IndiaWhatsAppButton />}
+            {staffArea ? null : region === "AE" ? <WhatsAppButton /> : <><IndiaWhatsAppButton /><SiteChat /></>}
           </BasketProvider>
         </ToastProvider>
         </UaeSiteProvider>

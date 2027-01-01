@@ -1,3 +1,4 @@
+import { certificationBadgeLabel } from "@/lib/certification-label";
 import { uaeText } from "@/lib/uae-wording";
 import { isIndiaPost } from "@/lib/region";
 import { regionForRender } from "@/lib/region-server";
@@ -267,6 +268,7 @@ type CertificationRow = {
   standard: string;
   title: string;
   scope: string | null;
+  reference?: string | null;
 };
 
 /**
@@ -327,7 +329,7 @@ function CertificationCard({ certification }: { certification: CertificationRow 
         {certification.title}
       </p>
       <p className="mt-1.5 text-lead font-semibold leading-tight text-graphite-900">
-        {certification.standard}
+        {certificationBadgeLabel(certification)}
       </p>
 
       {certification.scope ? (

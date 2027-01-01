@@ -1,7 +1,6 @@
 import { isUae } from "@/lib/region-server";
 import { currentCertifications } from "@/lib/queries/certifications";
 import { getSiteConfig } from "@/lib/site-config";
-import { FOUNDED_YEAR } from "@/lib/trust";
 
 /**
  * "Why organisations work with us" and "Talk to our team", side by side, under
@@ -20,7 +19,7 @@ export async function WhyUsBand() {
   const points = [
     "Microsoft, Adobe and Autodesk licensing on one quotation and one purchase order",
     ...(uae ? ["Quotations for UAE and GCC businesses"] : ["GST invoice with every order"]),
-    `Founded in ${FOUNDED_YEAR}`,
+    ...(!uae && config.foundedYear ? [`In business since ${config.foundedYear}`] : []),
     "Partner pricing for teams, with help on setup and renewals",
     ...(certifications.length > 0 ? [`Certified: ${certifications.map((c) => c.standard).join(", ")}`] : []),
     ...(config.secondaryEntity ? ["Offices in India and the UAE"] : []),

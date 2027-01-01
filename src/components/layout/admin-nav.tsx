@@ -75,6 +75,8 @@ const SECTIONS: Array<{
       { href: "/admin/testimonials", label: "Testimonials", adminOnly: true },
       { href: "/admin/industries", label: "Industries", adminOnly: true },
       { href: "/admin/clients", label: "Customer logos", adminOnly: true },
+      { href: "/admin/caseStudies", label: "Case studies", adminOnly: true },
+      { href: "/admin/team", label: "Team", adminOnly: true },
     ],
   },
   {

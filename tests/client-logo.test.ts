@@ -25,7 +25,7 @@ describe("safeClientLogo", () => {
 });
 
 describe("mayShowClientLogo", () => {
-  const allowed = { logoUrl: "/clients/acme.svg", published: true };
+  const allowed = { logoUrl: "/clients/acme.svg", published: true, permissionReceived: true };
 
   it("shows a customer with artwork and a publish", () => {
     expect(mayShowClientLogo(allowed)).toBe(true);
@@ -34,6 +34,7 @@ describe("mayShowClientLogo", () => {
   it("needs both, not one", () => {
     expect(mayShowClientLogo({ ...allowed, logoUrl: null })).toBe(false);
     expect(mayShowClientLogo({ ...allowed, published: false })).toBe(false);
+    expect(mayShowClientLogo({ ...allowed, permissionReceived: false })).toBe(false);
   });
 
   it("does not require a recorded permission date", () => {
@@ -44,13 +45,13 @@ describe("mayShowClientLogo", () => {
      * while tidying, and so the reverse is caught too: nothing anywhere fakes a
      * date to get a mark published.
      */
-    expect(mayShowClientLogo({ logoUrl: "/clients/acme.svg", published: true })).toBe(true);
+    expect(mayShowClientLogo({ logoUrl: "/clients/acme.svg", published: true, permissionReceived: true })).toBe(true);
   });
 
   it("keeps `published` off as the thing that has to be chosen", () => {
     // A row created with artwork but never published stays off the site, which
     // is what stops a half-finished record appearing.
-    expect(mayShowClientLogo({ logoUrl: "/clients/acme.svg", published: false })).toBe(false);
+    expect(mayShowClientLogo({ logoUrl: "/clients/acme.svg", published: false, permissionReceived: true })).toBe(false);
   });
 
   it("refuses artwork that is not a client file even when published", () => {

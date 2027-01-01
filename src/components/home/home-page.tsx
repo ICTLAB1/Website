@@ -4,6 +4,9 @@ import { ProductShelves } from "@/components/home/product-shelves";
 import { getLiveBrandSlugs } from "@/lib/queries/live-brands";
 import Image from "next/image";
 import Link from "next/link";
+import { GoogleRatingBadge } from "@/components/trust/google-rating-badge";
+import { HomeProof } from "@/components/trust/home-proof";
+import { SinceLine } from "@/components/trust/since-line";
 
 import { PHOTOS, photoForPath, type SitePhoto } from "@/lib/page-photos";
 import { getHomeData } from "@/lib/queries/home";
@@ -298,6 +301,7 @@ export async function HomePage({
             <p className="mt-2 max-w-2xl text-[1rem] leading-relaxed text-white/90">
               Search, compare and buy genuine licences. {hero.subheadline}
             </p>
+            <SinceLine className="mt-3 text-white/90" />
           </div>
 
           <div className="mt-6 max-w-3xl">
@@ -335,6 +339,7 @@ export async function HomePage({
                 </Link>
               ) : null}
             </div>
+            <GoogleRatingBadge onDark className="mt-4" />
           </div>
 
           <ul className="mt-10 grid grid-cols-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
@@ -654,6 +659,7 @@ export async function HomePage({
         </Band>
       ) : null}
       {slots.afterCertifications}
+      <HomeProof />
       {slots.beforeClose}
     </>
   );

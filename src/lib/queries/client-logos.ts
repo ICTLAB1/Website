@@ -23,6 +23,7 @@ export const publishedClientLogos = cached(
       where: {
         deletedAt: null,
         published: true,
+        permissionReceived: true,
         NOT: { logoUrl: null },
       },
       orderBy: [{ displayOrder: "asc" }, { name: "asc" }],
@@ -32,6 +33,7 @@ export const publishedClientLogos = cached(
         website: true,
         sector: true,
         published: true,
+        permissionReceived: true,
       },
     });
 

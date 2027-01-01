@@ -23,12 +23,14 @@ export function safeClientLogo(value: string | null | undefined): string | null 
 export type ClientPermission = {
   logoUrl: string | null;
   published: boolean;
+  /** The customer has agreed to their logo being shown. */
+  permissionReceived: boolean;
 };
 
 /**
  * Whether a customer's mark may appear on the public site.
  *
- * Two conditions: artwork on file, and `published` turned on deliberately.
+ * Three conditions: artwork on file, `permissionReceived` ticked, and `published` turned on deliberately.
  *
  *  - **Artwork on file.** There is no wordmark fallback here as there is for a
  *    brand. A publisher's name set in type is a reasonable stand-in for its
@@ -69,5 +71,5 @@ export type ClientPermission = {
  */
 export function mayShowClientLogo(client: ClientPermission): boolean {
   if (!safeClientLogo(client.logoUrl)) return false;
-  return client.published;
+  return client.published && client.permissionReceived;
 }

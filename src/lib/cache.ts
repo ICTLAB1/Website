@@ -52,6 +52,12 @@ export const tags = {
    * be shown in several of those at once.
    */
   testimonials: "testimonials",
+  /** The team section on the About page. */
+  team: "team",
+  /** Customer case studies and the /case-studies page. */
+  caseStudies: "case-studies",
+  /** The live Google reviews, refreshed daily. */
+  googleReviews: "google-reviews",
   /**
    * Approved product reviews. Per product as well as globally: moderating one
    * review must refresh that product's page and the listing that shows its

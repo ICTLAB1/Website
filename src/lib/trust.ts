@@ -1,24 +1,17 @@
-import { GOOGLE_BUSINESS_PROFILE_URL } from "@/lib/office-map";
-
 /**
- * The one place the public review figure lives.
+ * Small, pure helpers for the trust statements on the site.
  *
- * Shown as visible text only ("4.6★ on Google, 21 reviews") and linked to the
- * business's own Google listing, where a visitor can check it. It is never put
- * into structured data: a rating this site states about itself, with no
- * reviews of its own to back it, is the self-served markup search engines
- * penalise. Change the two numbers here when the listing changes and every
- * page that shows them follows.
+ * The figures themselves are not here. The Google rating and review count, and the year the company started, are
+ * entered in the admin panel (Settings) and read through `getSiteConfig`; the block that shows each stays hidden until
+ * its value is entered, so a number nobody supplied can never appear.
  */
-export const GOOGLE_RATING = {
-  rating: 4.6,
-  reviews: 21,
-  url: GOOGLE_BUSINESS_PROFILE_URL,
-} as const;
 
-export function googleRatingLabel(): string {
-  return `${GOOGLE_RATING.rating.toFixed(1)}★ on Google, ${GOOGLE_RATING.reviews} reviews`;
+/** "★ 4.6 on Google · 24 reviews" — visible text only, never put into structured data. */
+export function googleRatingLabel(rating: number, count: number): string {
+  return `★ ${rating.toFixed(1)} on Google · ${count} ${count === 1 ? "review" : "reviews"}`;
 }
 
-/** The year the company was founded, as the owner stated it. It matches the year in the company registration number. */
-export const FOUNDED_YEAR = 2021;
+/** "Since 2021", or null while no year is set. */
+export function sinceLabel(year: number | null | undefined): string | null {
+  return year ? `Since ${year}` : null;
+}

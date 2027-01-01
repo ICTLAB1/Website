@@ -108,15 +108,6 @@ function stored(value: string | null | undefined): string | null {
   return trimmed ? trimmed : null;
 }
 
-/** A named officer, only when the designation to print them under is known too. */
-function director(
-  name: string | null | undefined,
-  title: string | null | undefined,
-): { name: string; title: string } | null {
-  const both = { name: stored(name), title: stored(title) };
-  return both.name && both.title ? { name: both.name, title: both.title } : null;
-}
-
 /**
  * One profile URL per line, `https` only, deduplicated, order preserved.
  *
@@ -198,6 +189,12 @@ const getIndiaSiteConfig = cache(async () => {
      * quotation letterhead included.
      */
     tagline: stored(row?.tagline) ?? identity.tagline,
+    /** Entered in the admin panel; null hides whatever shows them. */
+    google: {
+      rating: row?.googleRatingTenths != null ? row.googleRatingTenths / 10 : null,
+      reviewCount: row?.googleReviewCount ?? null,
+    },
+    foundedYear: row?.foundedYear ?? null,
     email: {
       sales: stored(row?.emailSales) ?? optionalEnv("COMPANY_EMAIL_SALES") ?? null,
       support: stored(row?.emailSupport) ?? optionalEnv("COMPANY_EMAIL_SUPPORT") ?? null,
@@ -218,22 +215,6 @@ const getIndiaSiteConfig = cache(async () => {
       email: stored(row?.grievanceEmail) ?? optionalEnv("COMPANY_GRIEVANCE_OFFICER_EMAIL") ?? null,
       phone: formatIndianPhone(stored(row?.grievancePhone) ?? optionalEnv("COMPANY_GRIEVANCE_OFFICER_PHONE") ?? null),
     },
-    /**
-     * The individual who runs the business, and the designation they hold —
-     * named on the about page because an acquiring bank matches it against the
-     * merchant account's KYC.
-     *
-     * Both or neither, the same rule `secondaryEntity` applies to a name and an
-     * address. The designation is the label the name is printed under and
-     * cannot be inferred: proprietor, partner and managing director are
-     * different legal positions, and defaulting to one of them would put a
-     * claim about somebody's role on the page a bank reads to check it. So an
-     * unlabelled name is dropped rather than given a guessed title.
-     */
-    director: director(
-      stored(row?.directorName) ?? optionalEnv("COMPANY_DIRECTOR_NAME"),
-      stored(row?.directorTitle) ?? optionalEnv("COMPANY_DIRECTOR_TITLE"),
-    ),
     address,
     hasAddress,
     formattedAddress: hasAddress
@@ -390,6 +371,9 @@ function uaeOverlay(config: IndiaConfig): IndiaConfig {
   const address = config.secondaryEntity?.address ?? AJMAN_ADDRESS_FALLBACK;
   return {
     ...config,
+    // The India site's Google listing and its start year are not the UAE site's.
+    google: { rating: null, reviewCount: null },
+    foundedYear: null,
     email: { sales: UAE_CONTACT.email, support: UAE_CONTACT.email, enterprise: UAE_CONTACT.email },
     phone: { sales: UAE_CONTACT.phoneDisplay, support: UAE_CONTACT.phoneDisplay },
     grievance: { name: null, email: null, phone: null },

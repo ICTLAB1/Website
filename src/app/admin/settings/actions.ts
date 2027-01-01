@@ -44,6 +44,22 @@ const rateField = z
     },
   );
 
+/** A rating typed as "4.6", kept as tenths (46). Between 1.0 and 5.0. */
+const ratingField = z
+  .string()
+  .trim()
+  .transform((value) => (value.length > 0 ? Math.round(Number(value) * 10) : null))
+  .refine((value) => value === null || (Number.isInteger(value) && value >= 10 && value <= 50), {
+    message: "Enter the rating as shown on Google, for example 4.6.",
+  });
+
+const countField = (min: number, max: number, message: string) =>
+  z
+    .string()
+    .trim()
+    .transform((value) => (value.length > 0 ? Number(value) : null))
+    .refine((value) => value === null || (Number.isInteger(value) && value >= min && value <= max), { message });
+
 const optionalText = (max: number) =>
   z
     .string()
@@ -179,6 +195,11 @@ const settingsSchema = z.object({
   usdRatePaise: rateField,
   aedRatePaise: rateField,
 
+  /* Our Google rating and review count, and the year we started. Each block they feed stays hidden until its value is entered. */
+  googleRatingTenths: ratingField,
+  googleReviewCount: countField(1, 1_000_000, "Enter the number of Google reviews, for example 24."),
+  foundedYear: countField(1980, new Date().getFullYear(), "Enter a four-digit year, for example 2021."),
+
   /*
    * Profile URLs, one per line, for `sameAs` on the Organization schema.
    *
@@ -203,18 +224,6 @@ const settingsSchema = z.object({
   grievanceName: optionalText(120),
   grievanceEmail: optionalEmail,
   grievancePhone: optionalPhone,
-
-  /*
-   * Stored independently of one another, and paired only when read.
-   *
-   * Rejecting a half-filled pair here would stop an administrator saving the
-   * form after typing the name but before the designation, which is the order
-   * anyone fills two fields in. `getSiteConfig` drops an unpaired name instead,
-   * so a half-finished edit publishes nothing rather than publishing a name
-   * under a title nobody chose.
-   */
-  directorName: optionalText(120),
-  directorTitle: optionalText(80),
 });
 
 /** The first line that is not a well-formed `https` URL, or null. */

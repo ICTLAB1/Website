@@ -179,6 +179,15 @@ export async function saveResource(
     };
   }
 
+  // A case study is somebody's business story: it needs their permission on record before it can be shown.
+  if (config.key === "caseStudies" && data.published && !data.consentOn) {
+    return {
+      status: "error",
+      message: "Record the customer's permission before publishing this.",
+      fieldErrors: { consentOn: ["Enter the date the customer agreed we could publish this."] },
+    };
+  }
+
   const saved = recordId
     ? await delegate.update({ where: { id: recordId }, data, select: { id: true } })
     : await delegate.create({ data, select: { id: true } });

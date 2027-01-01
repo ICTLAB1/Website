@@ -7,6 +7,8 @@ import { hreflangFor, uaePathFor } from "@/lib/hreflang";
 import { prisma } from "@/lib/db";
 import { appUrl } from "@/lib/env";
 import { PRICE_PAGES, PRICE_PAGES_UPDATED } from "@/lib/content/price-pages";
+import { COMPARISONS, COMPARISONS_UPDATED } from "@/lib/content/comparisons";
+import { publishedCaseStudies } from "@/lib/queries/trust";
 import { UAE_ORIGIN, isIndiaOnlyPath, isIndiaPost, isIndiaToolPath } from "@/lib/region";
 import { getRegion } from "@/lib/region-server";
 import { isHardwareProduct } from "@/lib/catalogue/uae-hardware";
@@ -211,6 +213,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The "price in India" pages are route files, so they are named here.
   for (const route of Object.keys(PRICE_PAGES)) {
     add({ url: canonical(`/${route}`), lastModified: new Date(PRICE_PAGES_UPDATED), changeFrequency: "weekly", priority: 0.8 });
+  }
+
+  // Proof and comparison pages, Indian site only. /case-studies is listed only while a study is published.
+  if (region !== "AE") {
+    add({ url: canonical("/genuine-licences"), changeFrequency: "yearly", priority: 0.5 });
+    for (const slug of Object.keys(COMPARISONS)) {
+      add({ url: canonical(`/compare/${slug}`), lastModified: new Date(COMPARISONS_UPDATED), changeFrequency: "weekly", priority: 0.7 });
+    }
+    if ((await publishedCaseStudies()).length > 0) add({ url: canonical("/case-studies"), changeFrequency: "monthly", priority: 0.6 });
   }
 
   // Policy pages that exist only on the UAE site.

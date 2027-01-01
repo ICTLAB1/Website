@@ -52,13 +52,14 @@ type StoredSettings = {
   secondaryEntityTaxNo: string | null;
   tagline: string | null;
   usdRatePaise: number | null;
+  googleRatingTenths: number | null;
+  googleReviewCount: number | null;
+  foundedYear: number | null;
   aedRatePaise: number | null;
   profileUrls: string | null;
   grievanceName: string | null;
   grievanceEmail: string | null;
   grievancePhone: string | null;
-  directorName: string | null;
-  directorTitle: string | null;
 } | null;
 
 export function SettingsForm({
@@ -170,16 +171,6 @@ export function SettingsForm({
       </Fieldset>
 
       <Fieldset
-        legend="Who runs the business"
-        description="Named on the about page. Acquiring banks match this against the merchant account's KYC before enabling net banking, so it must be the person on the account rather than whoever handles the enquiry. Both fields or neither: the designation is the label the name is printed under, and it is not something this site will guess."
-      >
-        {text("directorName", "Name", effective.director?.name ?? null)}
-        {text("directorTitle", "Designation", effective.director?.title ?? null, {
-          placeholder: "Managing Director",
-        })}
-      </Fieldset>
-
-      <Fieldset
         legend="Prices in other currencies"
         description="Visitors can read the catalogue in US dollars or UAE dirhams. A currency is offered only once you set its rate here — nothing is guessed, and no live feed is used, so the figure a customer sees is one you chose. Revisit it when the market moves. Orders, quotations and invoices stay in rupees whatever a visitor is reading in."
       >
@@ -287,6 +278,28 @@ export function SettingsForm({
             defaultValue={stored?.tagline ?? ""}
           />
         </Field>
+      </Fieldset>
+
+      <Fieldset
+        legend="Google rating and years in business"
+        description="Each of these stays hidden on the public site until it is entered. The rating and count are read off your Google Business Profile; the site never invents them, and they are never put into structured data."
+      >
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Field label="Google rating" name="googleRatingTenths" hint="For example 4.6">
+            <Input
+              name="googleRatingTenths"
+              inputMode="decimal"
+              maxLength={3}
+              defaultValue={stored?.googleRatingTenths != null ? (stored.googleRatingTenths / 10).toFixed(1) : ""}
+            />
+          </Field>
+          <Field label="Number of Google reviews" name="googleReviewCount" hint="For example 24">
+            <Input name="googleReviewCount" inputMode="numeric" maxLength={7} defaultValue={stored?.googleReviewCount ?? ""} />
+          </Field>
+          <Field label="In business since (year)" name="foundedYear" hint="For example 2021. Shows as “Since 2021”.">
+            <Input name="foundedYear" inputMode="numeric" maxLength={4} defaultValue={stored?.foundedYear ?? ""} />
+          </Field>
+        </div>
       </Fieldset>
 
       <Fieldset

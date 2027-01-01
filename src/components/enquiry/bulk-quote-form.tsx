@@ -1,7 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { IndiaOnly, UaeCountryField, useIsUaeSite } from "@/components/enquiry/uae-site";
+import Link from "next/link";
+import {
+  IndiaOnly,
+  UaeCountryField,
+  useIsUaeSite,
+} from "@/components/enquiry/uae-site";
 import { useActionState, useEffect, useId, useState } from "react";
 import { useFormStatus } from "react-dom";
 
@@ -9,7 +14,15 @@ import { submitRequirement } from "@/app/requirement/actions";
 import { AttributionFields } from "@/components/analytics/attribution-fields";
 import { useRequirementConversion } from "@/components/enquiry/use-requirement-conversion";
 import { Button } from "@/components/ui/button";
-import { Field, FormError, FormStateProvider, Honeypot, Input, Select, Textarea } from "@/components/ui/form";
+import {
+  Field,
+  FormError,
+  FormStateProvider,
+  Honeypot,
+  Input,
+  Select,
+  Textarea,
+} from "@/components/ui/form";
 import type { RequirementState } from "@/lib/rfq";
 import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 
@@ -32,7 +45,13 @@ import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
 function Submit() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" size="lg" disabled={pending} progress={pending} className="w-full sm:w-auto">
+    <Button
+      type="submit"
+      size="lg"
+      disabled={pending}
+      progress={pending}
+      className="w-full sm:w-auto"
+    >
       {pending ? "Sending…" : "Get my bulk quote"}
     </Button>
   );
@@ -56,7 +75,10 @@ export function BulkQuoteForm({
   const onUae = useIsUaeSite();
   const pathname = usePathname();
   const listId = useId();
-  const [state, formAction] = useActionState<RequirementState, FormData>(submitRequirement, { status: "idle" });
+  const [state, formAction] = useActionState<RequirementState, FormData>(
+    submitRequirement,
+    { status: "idle" },
+  );
   useRequirementConversion(state, source);
 
   // Controlled: React clears an uncontrolled form after every action, refusals included.
@@ -80,9 +102,14 @@ export function BulkQuoteForm({
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const response = await fetch(`/api/search/suggest?q=${encodeURIComponent(query)}`, { signal: controller.signal });
+        const response = await fetch(
+          `/api/search/suggest?q=${encodeURIComponent(query)}`,
+          { signal: controller.signal },
+        );
         if (!response.ok) return;
-        const payload = (await response.json()) as { data?: { results?: { title: string; href: string }[] } };
+        const payload = (await response.json()) as {
+          data?: { results?: { title: string; href: string }[] };
+        };
         const titles = (payload.data?.results ?? [])
           .filter((result) => result.href.startsWith("/products/"))
           .map((result) => result.title);
@@ -113,7 +140,9 @@ export function BulkQuoteForm({
       <AttributionFields />
       <Honeypot />
 
-      {state.status === "error" && state.message ? <FormError>{state.message}</FormError> : null}
+      {state.status === "error" && state.message ? (
+        <FormError>{state.message}</FormError>
+      ) : null}
 
       <datalist id={listId}>
         {options.map((option) => (
@@ -123,11 +152,30 @@ export function BulkQuoteForm({
 
       <FormStateProvider fieldErrors={state.fieldErrors ?? {}}>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Product" name="lines.0.description" required hint="Start typing to search our catalogue.">
-            <Input {...bind("lines.0.description")} required maxLength={200} list={listId} autoComplete="off" />
+          <Field
+            label="Product"
+            name="lines.0.description"
+            required
+            hint="Start typing to search our catalogue."
+          >
+            <Input
+              {...bind("lines.0.description")}
+              required
+              maxLength={200}
+              list={listId}
+              autoComplete="off"
+            />
           </Field>
           <Field label="Number of seats" name="lines.0.quantity" required>
-            <Input {...bind("lines.0.quantity")} type="number" required min={minSeats} max={100000} inputMode="numeric" autoComplete="off" />
+            <Input
+              {...bind("lines.0.quantity")}
+              type="number"
+              required
+              min={minSeats}
+              max={100000}
+              inputMode="numeric"
+              autoComplete="off"
+            />
           </Field>
           <Field label="Licence term" name="term">
             <Select {...bind("term")}>
@@ -137,7 +185,11 @@ export function BulkQuoteForm({
             </Select>
           </Field>
           <Field label="Company name" name="companyName">
-            <Input {...bind("companyName")} maxLength={160} autoComplete="organization" />
+            <Input
+              {...bind("companyName")}
+              maxLength={160}
+              autoComplete="organization"
+            />
           </Field>
           <IndiaOnly>
             <Field label="GSTIN" name="gstin" hint="For the GST invoice.">
@@ -146,13 +198,39 @@ export function BulkQuoteForm({
           </IndiaOnly>
           <UaeCountryField />
           <Field label="Your name" name="contactName" required>
-            <Input {...bind("contactName")} required maxLength={120} autoComplete="name" />
+            <Input
+              {...bind("contactName")}
+              required
+              maxLength={120}
+              autoComplete="name"
+            />
           </Field>
           <Field label="Work email" name="contactEmail" required>
-            <Input {...bind("contactEmail")} type="email" required autoComplete="email" inputMode="email" />
+            <Input
+              {...bind("contactEmail")}
+              type="email"
+              required
+              autoComplete="email"
+              inputMode="email"
+            />
           </Field>
-          <Field label="Phone number" name="contactPhone" required hint={onUae ? "With or without +971, e.g. 50 123 4567." : "With or without +91, e.g. 97114 92098."}>
-            <Input {...bind("contactPhone")} type="tel" required autoComplete="tel" inputMode="tel" />
+          <Field
+            label="Phone number"
+            name="contactPhone"
+            required
+            hint={
+              onUae
+                ? "With or without +971, e.g. 50 123 4567."
+                : "With or without +91, e.g. 97114 92098."
+            }
+          >
+            <Input
+              {...bind("contactPhone")}
+              type="tel"
+              required
+              autoComplete="tel"
+              inputMode="tel"
+            />
           </Field>
         </div>
         <Field label="Anything else we should know?" name="message">
@@ -163,8 +241,18 @@ export function BulkQuoteForm({
       <div className="border-t border-line pt-5">
         <Submit />
         <p className="mt-3 text-label text-ink-500">
-          Our licensing team replies within one working day. Sending this places no order and commits you to nothing.
+          Our licensing team replies within one working day. Sending this places
+          no order and commits you to nothing.
         </p>
+        <IndiaOnly>
+          <p className="mt-2 text-label text-ink-500">
+            Not sure a licence is genuine?{" "}
+            <Link href="/genuine-licences" className="underline">
+              See how to check it yourself
+            </Link>
+            .
+          </p>
+        </IndiaOnly>
         <FormPrivacyNotice />
       </div>
     </form>

@@ -4,6 +4,7 @@ import { formatMoney } from "@/lib/money";
 import type { BankingDetails } from "@/lib/banking-config";
 import { emailCredentials, renderEmailHtml, renderEmailText, type EmailContent } from "@/lib/emails/shell";
 import { getSiteConfig } from "@/lib/site-config";
+import { googleReviewHref } from "@/lib/office-map";
 
 /**
  * The three messages a buyer gets about an order, on the one shared layout.
@@ -128,5 +129,7 @@ export async function sendPaymentReceivedEmail(input: {
         : "Your order is confirmed. We are provisioning it now and will send the licence details and your GST invoice shortly.",
     ],
     details: [["Amount received", amount]],
+    // Once the order is confirmed, an invitation to say how it went, on our Google listing. Rupee orders only.
+    ...(overseas ? {} : { action: { label: "Review us on Google", url: googleReviewHref() } }),
   });
 }
