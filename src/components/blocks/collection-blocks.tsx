@@ -18,7 +18,7 @@ import { EmptyState } from "@/components/ui/states";
 import { BlockHeading, BlockSection } from "@/components/blocks/primitives";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
-import { certificationLogo, certificationSealAlt } from "@/lib/certification-logo";
+import { certificationLogo, certificationSealAlt, registrationMark } from "@/lib/certification-logo";
 import { effectivePriceMinor, formatTerm } from "@/lib/money";
 import { showPrice, statesTaxSeparately } from "@/lib/price-display";
 import { getDisplayCurrency } from "@/lib/display-currency";
@@ -292,6 +292,7 @@ type CertificationRow = {
  */
 function CertificationCard({ certification }: { certification: CertificationRow }) {
   const seal = certificationLogo(certification.standard);
+  const mark = seal ? null : registrationMark(certification.standard);
 
   return (
     <div className="flex h-full flex-col rounded-(--radius-lg) border border-line bg-white p-5">
@@ -321,6 +322,17 @@ function CertificationCard({ certification }: { certification: CertificationRow 
           sizes="88px"
           width={420}
           height={420}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : mark ? (
+        <Image
+          src={mark.src}
+          alt={mark.alt}
+          className="mb-3 h-11 w-auto object-contain object-left"
+          sizes="160px"
+          width={mark.width}
+          height={mark.height}
           loading="lazy"
           decoding="async"
         />

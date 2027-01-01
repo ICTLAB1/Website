@@ -5,10 +5,11 @@ import "server-only";
 
 import Link from "next/link";
 
-import { certificationLogo, certificationSealAlt } from "@/lib/certification-logo";
+import { certificationLogo, certificationSealAlt, registrationMark } from "@/lib/certification-logo";
 import { currentCertifications } from "@/lib/queries/certifications";
 import { currentPartnerBadges } from "@/components/layout/accreditation-strip";
 import { getSiteConfig } from "@/lib/site-config";
+import { CountryFlag } from "@/components/marketing/country-flag";
 import { certificationBadgeLabel } from "@/lib/certification-label";
 import { glyph } from "@/lib/glyphs";
 import { regionForRender } from "@/lib/region-server";
@@ -184,6 +185,7 @@ export async function TrustBar({
           <ul className="flex shrink-0 flex-nowrap items-center justify-center gap-x-4 sm:flex-wrap sm:gap-x-6 sm:gap-y-3">
             {certifications.map((certification) => {
               const seal = certificationLogo(certification.standard);
+              const mark = seal ? null : registrationMark(certification.standard);
               return (
                 <li key={certification.id} className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
                   {seal ? (
@@ -223,9 +225,21 @@ export async function TrustBar({
                       loading="lazy"
                       decoding="async"
                     />
+                  ) : mark ? (
+                    // The official government marks, supplied by the business; not square, so sized by height.
+                    <Image
+                      src={mark.src}
+                      alt={mark.alt}
+                      className="h-6 w-auto object-contain sm:h-10"
+                      width={mark.width}
+                      height={mark.height}
+                      sizes="160px"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   ) : (
                     /*
-                      Udyam Registration and Startup India are government
+                      Any other registration has no artwork on file. Udyam Registration and Startup India are government
                       registrations, not certification-body artwork — nobody
                       supplied a seal for these because there isn't one to
                       supply. Left with nothing at all, their text sat flush
@@ -287,7 +301,13 @@ export async function TrustBar({
             className="flex min-h-6 shrink-0 items-center gap-2 whitespace-nowrap text-label text-ink-500 transition-colors hover:text-graphite-900"
           >
             <span>Offices</span>
-            <span className="font-semibold text-graphite-900">{offices.join(" · ")}</span>
+            {offices.map((office, index) => (
+              <span key={office} className="flex items-center gap-1.5 font-semibold text-graphite-900">
+                {index > 0 ? <span aria-hidden="true" className="font-normal text-ink-400">·</span> : null}
+                <CountryFlag country={office === "UAE" ? "UAE" : "India"} />
+                {office}
+              </span>
+            ))}
           </Link>
         ) : null}
       </div>

@@ -1100,7 +1100,9 @@ export async function CompanyInfoBlock({
   const config = await getSiteConfig();
 
   const identity: Array<[string, string | null | undefined]> = [
-    ["Trading name", config.tradingName],
+    // The owner asked for the trading name and the registered name to read the same here, so both rows
+    // print the registered legal name. Page titles and the logo keep the short brand name.
+    ["Trading name", config.legalName ?? config.tradingName],
     ["Registered legal name", config.legalName],
     // No individual is named here: the panel never prints the director's name.
     ["Registered address", config.formattedAddress],
