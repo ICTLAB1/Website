@@ -119,6 +119,12 @@ services:
       META_CAPI_TOKEN: ${META_CAPI_TOKEN:-}
       # Server-only. Live Google reviews (Places API). Empty = the site uses the rating entered in Settings.
       GOOGLE_PLACES_API_KEY: ${GOOGLE_PLACES_API_KEY:-}
+      # Server-only. Clear IRP direct-API credentials for the GST registry lookup; empty = lookup not connected.
+      CLEARIRP_USERNAME: ${CLEARIRP_USERNAME:-}
+      CLEARIRP_PASSWORD: ${CLEARIRP_PASSWORD:-}
+      CLEARIRP_CLIENT_ID: ${CLEARIRP_CLIENT_ID:-}
+      CLEARIRP_CLIENT_SECRET: ${CLEARIRP_CLIENT_SECRET:-}
+      CLEARIRP_GSTIN: ${CLEARIRP_GSTIN:-}
       META_TEST_EVENT_CODE: ${META_TEST_EVENT_CODE:-}
 
       # Server-only. Reaches the order confirmation email and nothing else.
