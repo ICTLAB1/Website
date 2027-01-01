@@ -101,6 +101,10 @@ jobs:
       CLEARIRP_CLIENT_ID: ${{ secrets.CLEARIRP_CLIENT_ID }}
       CLEARIRP_CLIENT_SECRET: ${{ secrets.CLEARIRP_CLIENT_SECRET }}
       CLEARIRP_GSTIN: ${{ secrets.CLEARIRP_GSTIN }}
+      # The service address and the e-invoice public key, as given in Clear IRP's documentation. Not secret, but
+      # kept here beside the rest so one route carries all seven. The key is a single line: the Base64 body only.
+      CLEARIRP_BASE_URL: ${{ secrets.CLEARIRP_BASE_URL }}
+      CLEARIRP_PUBLIC_KEY: ${{ secrets.CLEARIRP_PUBLIC_KEY }}
     steps:
       - name: Configure SSH
         run: |
@@ -142,8 +146,9 @@ jobs:
           # missing one in the container is a failure or just not configured yet.
           expect_meta=0
           if [ -n "$META_CAPI_TOKEN" ]; then expect_meta=1; fi
-          printf '%s\n%s\n%s\n%s\n%s\n%s\n%s\n' "$META_CAPI_TOKEN" "$GOOGLE_PLACES_API_KEY" \
-            "$CLEARIRP_USERNAME" "$CLEARIRP_PASSWORD" "$CLEARIRP_CLIENT_ID" "$CLEARIRP_CLIENT_SECRET" "$CLEARIRP_GSTIN" | ssh -T -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+          printf '%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n' "$META_CAPI_TOKEN" "$GOOGLE_PLACES_API_KEY" \
+            "$CLEARIRP_USERNAME" "$CLEARIRP_PASSWORD" "$CLEARIRP_CLIENT_ID" "$CLEARIRP_CLIENT_SECRET" "$CLEARIRP_GSTIN" \
+            "$CLEARIRP_BASE_URL" "$CLEARIRP_PUBLIC_KEY" | ssh -T -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
             "$DEPLOY_USER@$DEPLOY_HOST" \
             "expect_meta=$expect_meta; "'set -eu
              # The repo (owned by azureuser) lives at /home/azureuser/app.
@@ -158,8 +163,8 @@ jobs:
              sudo bash /home/azureuser/app/deploy/set-env.sh META_CAPI_TOKEN
              # Second line on stdin: the Google Places key. Empty leaves .env as it is.
              sudo bash /home/azureuser/app/deploy/set-env.sh GOOGLE_PLACES_API_KEY
-             # Then the five Clear IRP values, one per line, in this order. Each empty one leaves .env as it is.
-             for key in CLEARIRP_USERNAME CLEARIRP_PASSWORD CLEARIRP_CLIENT_ID CLEARIRP_CLIENT_SECRET CLEARIRP_GSTIN; do
+             # Then the seven Clear IRP values, one per line, in this order. Each empty one leaves .env as it is.
+             for key in CLEARIRP_USERNAME CLEARIRP_PASSWORD CLEARIRP_CLIENT_ID CLEARIRP_CLIENT_SECRET CLEARIRP_GSTIN CLEARIRP_BASE_URL CLEARIRP_PUBLIC_KEY; do
                sudo bash /home/azureuser/app/deploy/set-env.sh "$key"
              done
              # The CRM outbox retries itself: makes sure there is a delivery token

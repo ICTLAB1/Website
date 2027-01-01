@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { decryptSecret, secretHint } from "@/lib/secret-box";
 import { isValidGstin, normaliseGstin } from "@/lib/gstin";
 import { logger } from "@/lib/logger";
+import { clearIrpConfigured, clearIrpLookup } from "@/lib/clearirp";
 
 /**
  * Asking the GST system about a GSTIN.
@@ -122,12 +123,14 @@ export const getGstinLookupConfig = cache(async (): Promise<LookupConfig | null>
 
 /** Whether this deployment can look a GSTIN up at all. */
 export async function gstinLookupConfigured(): Promise<boolean> {
+  if (clearIrpConfigured()) return true;
   const config = await getGstinLookupConfig();
   return config !== null && Boolean(config.searchPath || config.statusPath);
 }
 
 /** Whether it can fill in a name and an address, rather than only verify. */
 export async function gstinLookupReturnsDetails(): Promise<boolean> {
+  if (clearIrpConfigured()) return true;
   const config = await getGstinLookupConfig();
   return Boolean(config?.searchPath);
 }
@@ -219,8 +222,19 @@ export async function lookupGstin(entered: string): Promise<GstinLookup> {
   const gstin = normaliseGstin(entered);
   if (!gstin || !isValidGstin(gstin)) return { ok: false, reason: "malformed" };
 
+  /*
+   * Clear IRP first, when its credentials are present. A "not found" from it is an answer; an
+   * outage or a refusal is not, so those fall through to the provider set up in Settings, if any.
+   */
+  let irpFailure: GstinLookup | null = null;
+  if (clearIrpConfigured()) {
+    const answer = await clearIrpLookup(gstin);
+    if (answer.ok || answer.reason === "not_found") return answer;
+    irpFailure = answer;
+  }
+
   const config = await getGstinLookupConfig();
-  if (!config) return { ok: false, reason: "not_configured" };
+  if (!config) return irpFailure ?? { ok: false, reason: "not_configured" };
 
   const query = `?gstin=${encodeURIComponent(gstin)}&action=TP`;
 
