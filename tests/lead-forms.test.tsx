@@ -40,10 +40,10 @@ describe("which pages open with the form", () => {
 describe("the form", () => {
   const html = renderToStaticMarkup(<LandingEnquiryForm products={LEAD_PAGES["adobe-licensing"]!.products} source="landing_adobe_licensing" />);
 
-  it("asks the seven things, in the order they were listed (designation is optional)", () => {
+  it("asks the seven things, in the order they were listed (company and designation are optional)", () => {
     const labels = [...html.matchAll(/<label[^>]*>(.*?)<\/label>/gs)].map((m) => m[1]!.replace(/<[^>]+>/g, "").replace(/\*/g, "").replace(/&#x27;/g, "'").trim());
     expect(labels).toEqual([
-      "Company name",
+      "Company name(optional)",
       "Contact person's name",
       "Designation(optional)",
       "Corporate email",
@@ -60,7 +60,8 @@ describe("the form", () => {
   });
 
   it("requires all but the designation in the browser, and uses the right kind of input for each", () => {
-    expect(html.match(/ required=""/g)?.length).toBeGreaterThanOrEqual(6);
+    expect(html.match(/ required=""/g)?.length).toBeGreaterThanOrEqual(5);
+    expect(html).not.toMatch(/<input[^>]*name="companyName"[^>]*required/);
     expect(html).not.toMatch(/<input[^>]*name="contactDesignation"[^>]*required/);
     expect(html).toMatch(/<input[^>]*name="contactEmail"[^>]*type="email"|<input[^>]*type="email"[^>]*name="contactEmail"/);
     expect(html).toMatch(/type="tel"/);
@@ -174,7 +175,6 @@ describe("the action behind the form", () => {
     ["a zero quantity", { "lines.0.quantity": "0" }, "lines.0.quantity"],
     ["a negative quantity", { "lines.0.quantity": "-3" }, "lines.0.quantity"],
     ["a quantity that is not a number", { "lines.0.quantity": "lots" }, "lines.0.quantity"],
-    ["no company", { companyName: "" }, "companyName"],
     ["no name", { contactName: "" }, "contactName"],
     ["a malformed email", { contactEmail: "not-an-email" }, "contactEmail"],
     ["no product", { "lines.0.description": "" }, "lines.0.description"],
@@ -183,6 +183,12 @@ describe("the action behind the form", () => {
     expect(result.status).toBe("error");
     expect(Object.keys(result.fieldErrors ?? {})).toContain(field);
     expect(created).toHaveLength(0);
+  });
+
+  it("takes a submission with no company, and stores it as \"Not given\"", async () => {
+    const result = await submit({ status: "idle" }, form({ companyName: "" }));
+    expect(result.status).toBe("success");
+    expect((created[0] as { contact: { companyName: string } }).contact.companyName).toBe("Not given");
   });
 
   it("takes a submission with no designation, and Indian phone numbers in any common form", async () => {

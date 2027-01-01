@@ -29,8 +29,10 @@ import type { Prisma } from "@prisma/client";
 
 export type RequirementContact = {
   contactName: string;
+  /** Empty for a call-back request, which asks for a name and a mobile number and nothing else. */
   contactEmail: string;
   contactPhone: string;
+  /** "Not given" where the visitor was not asked; the column cannot be empty. */
   companyName: string;
   gstin?: string | null;
   city?: string | null;
@@ -169,7 +171,7 @@ async function notify(
   const review = requirement.lines.filter((line) => line.needsReview).length;
 
   await notifyInternal({
-    replyTo: contact.contactEmail,
+    replyTo: contact.contactEmail || undefined,
     subject: `New requirement ${reference} — ${contact.companyName}`,
     text: [
       `Requirement reference: ${reference}`,
@@ -179,7 +181,7 @@ async function notify(
       `Company:   ${contact.companyName}`,
       `Contact:   ${contact.contactName}`,
       requirement.contactDesignation ? `Role:      ${requirement.contactDesignation}` : null,
-      `Email:     ${contact.contactEmail}`,
+      `Email:     ${contact.contactEmail || "not given"}`,
       `Phone:     ${contact.contactPhone}`,
       contact.gstin ? `GSTIN:     ${contact.gstin}` : null,
       "",
@@ -200,6 +202,9 @@ async function notify(
       .filter((line) => line !== null)
       .join("\n"),
   });
+
+  // A call-back request has no email address, so there is nobody to send an acknowledgement to.
+  if (!contact.contactEmail) return;
 
   await sendAcknowledgement({
     kind: "requirement",

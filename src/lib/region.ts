@@ -13,6 +13,9 @@ import { UAE_HARDWARE_BRAND_SLUGS } from "@/lib/catalogue/uae-hardware";
 
 export const INDIA_ORIGIN = "https://techzoidtechnologies.com";
 
+/** The Indian sales WhatsApp number (+91 97114 92098), digits only with the country code, as wa.me wants it. */
+export const INDIA_WHATSAPP_DIGITS = "919711492098";
+
 /** The UAE site's canonical origin. Always https, always the bare domain (www redirects to it). */
 export const UAE_ORIGIN = "https://techzoid.ae";
 
