@@ -101,7 +101,7 @@ export function QuickCallbackForm({ className = "", layout = "stacked", product 
             <Input {...bind("contactName")} required maxLength={120} autoComplete="name" />
           </Field>
           <Field label="Mobile number" name="contactPhone" required>
-            <Input {...bind("contactPhone")} type="tel" required autoComplete="tel" inputMode="tel" placeholder="97114 92098" />
+            <Input {...bind("contactPhone")} type="tel" required autoComplete="tel" inputMode="tel" placeholder="98765 43210" />
           </Field>
           <Field label="Product" name="product" required>
             <Input {...bind("product")} required maxLength={200} autoComplete="off" />

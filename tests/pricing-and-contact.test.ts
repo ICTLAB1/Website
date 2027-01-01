@@ -54,6 +54,9 @@ describe("product pages", () => {
   });
   it("names the product from the address", () => {
     expect(productNameFor("/autocad")).toBe("AutoCAD");
+    for (const page of ["/enquiry", "/cart", "/about", "/contact", "/account/orders", "/track-order"]) {
+      expect(productNameFor(page)).toBe("your products");
+    }
     expect(productNameFor("/windows-server")).toBe("Windows Server");
     expect(productNameFor("/microsoft-365")).toBe("Microsoft 365");
     expect(productNameFor("/products/microsoft-365-business-basic")).toBe("Microsoft 365 Business Basic");

@@ -36,7 +36,7 @@ export const emailSchema = trimmed(254)
   .transform((value) => value.toLowerCase());
 
 /** Loose on purpose: international numbers vary, we only reject obvious junk. */
-export const PHONE_HELP = "Enter a phone number like 97114 92098 or +91 97114 92098.";
+export const PHONE_HELP = "Enter a phone number like 98765 43210 or +91 98765 43210.";
 export const phoneSchema = trimmed(32)
   .min(6, PHONE_HELP)
   .regex(/^[+()\-.\s0-9]+$/, PHONE_HELP);

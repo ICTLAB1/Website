@@ -67,6 +67,15 @@ export function humaniseSlug(slug: string): string {
     .join(" ");
 }
 
+/** Pages about something other than a product: a form, the cart, the account. Their address is not a product's name. */
+const NOT_PRODUCT_PAGES = new Set([
+  "enquiry", "requirement", "get-a-quote", "cart", "checkout", "buy", "about", "contact", "careers", "clients", "account",
+  "login", "register", "forgot-password", "reset-password", "verify-email", "track-order", "search", "blog", "resources",
+  "support", "thank-you", "partner", "review", "documents", "uploads", "compare", "case-studies", "genuine-licences",
+  "privacy", "terms", "refund-policy", "delivery-policy", "support-policy", "legal-notice", "price-list",
+  "accessibility", "cookie-policy", "acceptable-use-policy", "website-disclaimer", "service-level-agreement",
+]);
+
 /** A name for the page's product, from its address alone. A product page may do better. */
 export function productNameFor(pathname: string | null | undefined): string {
   const path = (pathname ?? "").replace(/\/+$/, "");
@@ -74,6 +83,7 @@ export function productNameFor(pathname: string | null | undefined): string {
   if (segments[0] === "products" && segments[1]) return humaniseSlug(segments[1]);
   const first = segments[0] ?? "";
   if (segments.length === 2 && first === "microsoft-365") return `Microsoft 365 ${humaniseSlug(segments[1]!)}`;
+  if (NOT_PRODUCT_PAGES.has(first)) return "your products";
   return KNOWN_NAMES[first] ?? (first ? humaniseSlug(first) : "your products");
 }
 

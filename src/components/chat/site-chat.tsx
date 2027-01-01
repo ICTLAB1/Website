@@ -166,7 +166,7 @@ export function SiteChat() {
                     required
                     autoComplete="tel"
                     inputMode="tel"
-                    placeholder="97114 92098"
+                    placeholder="98765 43210"
                   />
                 </Field>
                 <Field label="Your question" name="question" required>

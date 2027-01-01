@@ -138,7 +138,7 @@ export function LandingEnquiryForm({
           <Field label="Corporate email" name="contactEmail" required>
             <Input {...bind("contactEmail")} type="email" required autoComplete="email" inputMode="email" />
           </Field>
-          <Field label="Phone number" name="contactPhone" required hint={onUae ? "With or without +971, e.g. 50 123 4567." : "With or without +91, e.g. 97114 92098."}>
+          <Field label="Phone number" name="contactPhone" required hint={onUae ? "With or without +971, e.g. 50 123 4567." : "With or without +91, e.g. 98765 43210."}>
             <Input {...bind("contactPhone")} type="tel" required autoComplete="tel" inputMode="tel" />
           </Field>
           <Field label="Product interested in" name="lines.0.description" required>

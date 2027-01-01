@@ -25,7 +25,7 @@ const chatSchema = z.object({
     .string()
     .trim()
     .max(32)
-    .regex(/^[+()\-.\s0-9]+$/, "Enter a mobile number, for example 97114 92098.")
+    .regex(/^[+()\-.\s0-9]+$/, "Enter a mobile number, for example 98765 43210.")
     .refine((value) => {
       const digits = value.replace(/\D/g, "");
       return digits.length >= 10 && digits.length <= 15;

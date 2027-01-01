@@ -203,7 +203,7 @@ describe("the action behind the form", () => {
   it("tells a visitor what a phone number should look like, rather than just refusing", async () => {
     const result = await submit({ status: "idle" }, form({ contactPhone: "call me" }));
     expect(result.status).toBe("error");
-    expect(result.fieldErrors?.contactPhone?.[0]).toBe("Enter a phone number like 97114 92098 or +91 97114 92098.");
+    expect(result.fieldErrors?.contactPhone?.[0]).toBe("Enter a phone number like 98765 43210 or +91 98765 43210.");
   });
 
   it("does not change what the other forms accept: no designation needed, a blank quantity is still 1", async () => {
