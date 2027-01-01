@@ -271,7 +271,7 @@ export function RequirementForm({
                 autoComplete="tel"
               />
             </Field>
-            <Field label="Organisation" name="companyName" hint="Optional.">
+            <Field label="Organisation" name="companyName">
               <Input
                 name="companyName"
                 maxLength={160}
@@ -282,7 +282,7 @@ export function RequirementForm({
             {compact ? null : (
               <>
             <IndiaOnly>
-            <Field label="GSTIN" name="gstin" hint="Optional. It goes on the quotation if you give one.">
+            <Field label="GSTIN" name="gstin" hint="It goes on the quotation if you give one.">
               <Input
                 name="gstin"
                 maxLength={15}

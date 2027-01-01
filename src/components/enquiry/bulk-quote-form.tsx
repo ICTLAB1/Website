@@ -136,11 +136,11 @@ export function BulkQuoteForm({
               <option value="3yr">3 years</option>
             </Select>
           </Field>
-          <Field label="Company name" name="companyName" hint="Optional.">
+          <Field label="Company name" name="companyName">
             <Input {...bind("companyName")} maxLength={160} autoComplete="organization" />
           </Field>
           <IndiaOnly>
-            <Field label="GSTIN" name="gstin" hint="Optional. For the GST invoice.">
+            <Field label="GSTIN" name="gstin" hint="For the GST invoice.">
               <Input {...bind("gstin")} maxLength={15} autoComplete="off" />
             </Field>
           </IndiaOnly>

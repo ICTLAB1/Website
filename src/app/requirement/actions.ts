@@ -222,11 +222,6 @@ export async function submitRequirement(
   const landing = formKind === "landing" || formKind === "quick" || bulk;
   const designation = String(formData.get("contactDesignation") ?? "").trim();
   const landingErrors: Record<string, string[]> = {};
-  // The seven-field landing form still asks for a company (its own list of what sales needs); the quote
-  // forms that carry a GSTIN do not.
-  if (formKind === "landing" && contact.data.companyName === NO_COMPANY) {
-    landingErrors.companyName = ["Enter your organisation."];
-  }
   if (landing) {
     // Optional: only a value that is there has to make sense.
     if (designation.length > 120) landingErrors.contactDesignation = ["Keep your designation under 120 characters."];

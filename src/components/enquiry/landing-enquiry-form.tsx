@@ -34,8 +34,9 @@ import { FormPrivacyNotice } from "@/components/ui/form-privacy-notice";
  *
  * ## Which fields are required
  *
- * Name, phone, work email, company, product and how many — what sales needs to
- * reply sensibly. Designation is optional: it was a reason to leave and sales
+ * Name, phone, work email, product and how many — what sales needs to
+ * reply sensibly. Company and designation are optional: company was a reason to leave, and
+ * a blank is stored as "Not given". Designation was too: it was a reason to leave and sales
  * can ask on the call. The server checks the same things the browser does; the
  * `form` field below is what tells it this is the strict form.
  */
@@ -124,8 +125,8 @@ export function LandingEnquiryForm({
 
       <FormStateProvider fieldErrors={state.fieldErrors ?? {}}>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Company name" name="companyName" required>
-            <Input {...bind("companyName")} required maxLength={160} autoComplete="organization" />
+          <Field label="Company name" name="companyName">
+            <Input {...bind("companyName")} maxLength={160} autoComplete="organization" />
           </Field>
           <UaeCountryField />
           <Field label="Contact person's name" name="contactName" required>

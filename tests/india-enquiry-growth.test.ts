@@ -75,9 +75,10 @@ describe("the price pages", () => {
 });
 
 describe("the quote forms", () => {
-  it("no longer require a company name on the quote forms that carry a GSTIN", () => {
+  it("no longer require a company name on any quote form", () => {
     for (const file of [
       "src/components/enquiry/bulk-quote-form.tsx",
+      "src/components/enquiry/landing-enquiry-form.tsx",
       "src/components/enquiry/requirement-form.tsx",
     ]) {
       const source = readFileSync(file, "utf8");
