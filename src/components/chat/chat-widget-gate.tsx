@@ -24,10 +24,7 @@ import { ChatWidgetLazy } from "@/components/chat/chat-widget-lazy";
  * the whole point of a fallback.
  */
 export async function ChatWidgetGate() {
-  const [config, site] = await Promise.all([
-    getAssistantConfig(),
-    getSiteConfig(),
-  ]);
+  const [config, site] = await Promise.all([getAssistantConfig(), getSiteConfig()]);
   if (!config) return null;
 
   return (
