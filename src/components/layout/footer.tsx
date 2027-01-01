@@ -14,6 +14,8 @@ import { socialLinks } from "@/lib/social";
 import { CertificationStrip } from "@/components/layout/certification-strip";
 import { isInternationalPath } from "@/lib/international-path";
 import { QuickCallbackForm } from "@/components/enquiry/quick-callback-form";
+import { GoogleRatingBadge } from "@/components/trust/google-rating-badge";
+import { googleReviewHref } from "@/lib/office-map";
 
 export async function Footer() {
   const config = await getSiteConfig();
@@ -41,7 +43,7 @@ export async function Footer() {
       <div className="bg-shop-blue-600">
         <div className="container-page flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-label font-semibold uppercase tracking-[0.14em] text-white/80">Buy software online, or get in touch</p>
+            <p className="text-label font-semibold uppercase tracking-[0.14em] text-white/80">Genuine software, quoted in minutes</p>
             <p className="mt-1 text-[1.4rem] font-bold leading-snug text-white sm:text-[1.75rem]">Empowering companies to digitally transform.</p>
           </div>
           <Link href="/contact" className="inline-flex h-12 shrink-0 items-center justify-center rounded-(--radius-md) bg-white px-8 text-[16.5px] font-semibold text-shop-blue-700 hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
@@ -153,6 +155,23 @@ export async function Footer() {
                 </div>
               ) : null}
             </dl>
+
+            {/* Our Google rating (hidden until entered in Settings) and the link to leave a review. India site only. */}
+            {uaeSite || international ? null : (
+              <div className="mt-6 space-y-1">
+                <GoogleRatingBadge onDark />
+                <p>
+                  <a href={googleReviewHref()} target="_blank" rel="noopener noreferrer" className="text-meta text-white/90 underline underline-offset-2 hover:text-white">
+                    Review us on Google
+                  </a>
+                </p>
+                <p>
+                  <Link href="/genuine-licences" className="text-meta text-white/90 underline underline-offset-2 hover:text-white">
+                    How to confirm your licence is genuine
+                  </Link>
+                </p>
+              </div>
+            )}
 
             {/*
               The profiles, finally visible.

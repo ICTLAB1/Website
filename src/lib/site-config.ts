@@ -198,6 +198,12 @@ const getIndiaSiteConfig = cache(async () => {
      * quotation letterhead included.
      */
     tagline: stored(row?.tagline) ?? identity.tagline,
+    /** Entered in the admin panel; null hides whatever shows them. */
+    google: {
+      rating: row?.googleRatingTenths != null ? row.googleRatingTenths / 10 : null,
+      reviewCount: row?.googleReviewCount ?? null,
+    },
+    foundedYear: row?.foundedYear ?? null,
     email: {
       sales: stored(row?.emailSales) ?? optionalEnv("COMPANY_EMAIL_SALES") ?? null,
       support: stored(row?.emailSupport) ?? optionalEnv("COMPANY_EMAIL_SUPPORT") ?? null,
@@ -390,6 +396,9 @@ function uaeOverlay(config: IndiaConfig): IndiaConfig {
   const address = config.secondaryEntity?.address ?? AJMAN_ADDRESS_FALLBACK;
   return {
     ...config,
+    // The India site's Google listing and its start year are not the UAE site's.
+    google: { rating: null, reviewCount: null },
+    foundedYear: null,
     email: { sales: UAE_CONTACT.email, support: UAE_CONTACT.email, enterprise: UAE_CONTACT.email },
     phone: { sales: UAE_CONTACT.phoneDisplay, support: UAE_CONTACT.phoneDisplay },
     grievance: { name: null, email: null, phone: null },

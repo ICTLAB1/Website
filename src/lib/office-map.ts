@@ -1,6 +1,12 @@
 /** The business's own Google Business Profile listing. */
 export const GOOGLE_BUSINESS_PROFILE_URL = "https://www.google.com/maps?cid=2609714992727643814";
 
+/** Our place on Google Maps; the live reviews are read for this place. */
+export const GOOGLE_PLACE_ID = "ChIJPz614eADDTkRptaKgvWRNyQ";
+
+/** Opens our Google Business Profile, where the rating and every review can be checked. */
+export const GOOGLE_PLACE_URL = `https://www.google.com/maps/place/?q=place_id:${GOOGLE_PLACE_ID}`;
+
 /**
  * The link that opens Google's "write a review" box straight away, supplied by the owner from the
  * Google Business Profile ("Ask for reviews" short link). The /review page's button points here.
@@ -27,8 +33,8 @@ export function googleReviewHref(): string {
 export function officeMapLinks(input: { name: string; address: string }) {
   return {
     embed: `https://www.google.com/maps?q=${encodeURIComponent(`${input.name}, ${input.address}`)}&output=embed`,
-    directions: GOOGLE_BUSINESS_PROFILE_URL,
-    profile: GOOGLE_BUSINESS_PROFILE_URL,
+    directions: GOOGLE_PLACE_URL,
+    profile: GOOGLE_PLACE_URL,
   };
 }
 

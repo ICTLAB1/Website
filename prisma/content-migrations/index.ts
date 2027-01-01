@@ -1,3 +1,4 @@
+import { trustSettings } from "./2027-01-trust-settings";
 import { buyingSoftwareLicencesDraft } from "./2026-12-buying-software-licences-draft";
 import { ltscHubDescription } from "./2026-12-ltsc-hub-description";
 import { ltscHubCopy } from "./2026-12-ltsc-hub-copy";
@@ -413,6 +414,7 @@ export const contentMigrations: ContentMigration[] = [
   consentIndiaAndMetaCookies,
   /* After the home block (ranking links) and the AutoCAD price article exist. */
   searchRecovery,
+  trustSettings,
 ];
 
 export type { ContentMigration };

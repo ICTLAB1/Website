@@ -52,6 +52,9 @@ type StoredSettings = {
   secondaryEntityTaxNo: string | null;
   tagline: string | null;
   usdRatePaise: number | null;
+  googleRatingTenths: number | null;
+  googleReviewCount: number | null;
+  foundedYear: number | null;
   aedRatePaise: number | null;
   profileUrls: string | null;
   grievanceName: string | null;
@@ -287,6 +290,28 @@ export function SettingsForm({
             defaultValue={stored?.tagline ?? ""}
           />
         </Field>
+      </Fieldset>
+
+      <Fieldset
+        legend="Google rating and years in business"
+        description="Each of these stays hidden on the public site until it is entered. The rating and count are read off your Google Business Profile; the site never invents them, and they are never put into structured data."
+      >
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Field label="Google rating" name="googleRatingTenths" hint="For example 4.6">
+            <Input
+              name="googleRatingTenths"
+              inputMode="decimal"
+              maxLength={3}
+              defaultValue={stored?.googleRatingTenths != null ? (stored.googleRatingTenths / 10).toFixed(1) : ""}
+            />
+          </Field>
+          <Field label="Number of Google reviews" name="googleReviewCount" hint="For example 24">
+            <Input name="googleReviewCount" inputMode="numeric" maxLength={7} defaultValue={stored?.googleReviewCount ?? ""} />
+          </Field>
+          <Field label="In business since (year)" name="foundedYear" hint="For example 2021. Shows as “Since 2021”.">
+            <Input name="foundedYear" inputMode="numeric" maxLength={4} defaultValue={stored?.foundedYear ?? ""} />
+          </Field>
+        </div>
       </Fieldset>
 
       <Fieldset

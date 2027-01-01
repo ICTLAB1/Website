@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { TESTIMONIALS, type Testimonial } from "@/data/testimonials";
 import { BUY_BUTTON_LABEL, ONLINE_CHECKOUT_ENABLED, buyHref, quoteHrefForBuyParams } from "@/lib/checkout";
 import { testimonialsFor } from "@/lib/testimonials";
-import { GOOGLE_RATING, googleRatingLabel } from "@/lib/trust";
+import { googleRatingLabel } from "@/lib/trust";
 
 function sourceFiles(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -96,9 +96,11 @@ describe("What customers say", () => {
 
 describe("Google rating line", () => {
   it("reads its numbers from the single setting and links to the Google reviews", () => {
-    expect(googleRatingLabel()).toContain(String(GOOGLE_RATING.rating));
-    expect(googleRatingLabel()).toContain(String(GOOGLE_RATING.reviews));
-    expect(GOOGLE_RATING.url).toMatch(/^https:\/\//);
+    expect(googleRatingLabel(4.6, 24)).toContain("4.6");
+    expect(googleRatingLabel(4.6, 24)).toContain("24");
+    const badge = readFileSync("src/components/trust/google-rating-badge.tsx", "utf8");
+    expect(badge).toContain("config.google.rating");
+    expect(badge).toContain("GOOGLE_PROFILE_URL");
   });
 });
 
@@ -119,10 +121,11 @@ describe("Customer reviews block", () => {
 });
 
 describe("Company details", () => {
-  it("states the founding year the owner gave", async () => {
-    const { FOUNDED_YEAR } = await import("@/lib/trust");
-    expect(FOUNDED_YEAR).toBe(2021);
-    expect(readFileSync("src/components/marketing/why-us-band.tsx", "utf8")).toContain("FOUNDED_YEAR");
+  it("reads the founding year from the one setting", async () => {
+    const { sinceLabel } = await import("@/lib/trust");
+    expect(sinceLabel(2021)).toBe("Since 2021");
+    expect(sinceLabel(null)).toBeNull();
+    expect(readFileSync("src/components/marketing/why-us-band.tsx", "utf8")).toContain("config.foundedYear");
   });
 });
 

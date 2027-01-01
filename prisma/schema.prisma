@@ -1924,6 +1924,10 @@ model ClientLogo {
   /// When permission was confirmed. Null means it has not been, whatever the
   /// other columns say.
   permissionConfirmedAt DateTime?
+
+  /// "Permission received": the customer has agreed in writing to their logo being shown. A logo is shown only when this and
+  /// `published` are both on. Off by default, so adding a row never shows it.
+  permissionReceived Boolean @default(false)
   /// Whether to show it. Off by default, including for a row whose permission
   /// is recorded — recording a permission and deciding to use it are two
   /// decisions.
@@ -2208,6 +2212,18 @@ model DocumentSeries {
 
 model SiteSettings {
   id String @id @default("singleton")
+
+  /// Our Google Business Profile rating, in tenths (4.6 is stored as 46), and the number of reviews behind it.
+  ///
+  /// Entered by an administrator and never guessed: a rating block with nothing entered does not render. The live
+  /// reviews section reads the same two figures from the Google Places API when a key is set; until then these are
+  /// what the badge shows. Never written into structured data (see `lib/google-reviews`).
+  googleRatingTenths Int?
+  googleReviewCount  Int?
+
+  /// The year the company started trading. The "Since ____" line in the hero and on the About page reads this one
+  /// value, and is hidden until it is set.
+  foundedYear Int?
 
   emailSales      String?
   emailSupport    String?
@@ -3983,4 +3999,46 @@ model UaeQuoteItem {
   vatPercent   Int      @default(5)
 
   @@index([quoteId])
+}
+
+
+/// A member of the team shown on the About page. A first name, a role and the certifications they hold are enough; no
+/// surname is asked for. Nothing shows until a row is published, and the Managing Director is not listed.
+model TeamMember {
+  id             String   @id @default(cuid())
+  firstName      String
+  role           String
+  /// One per entry: "Microsoft Certified: Azure Administrator". Only what the person actually holds.
+  certifications String[]
+  /// A file under `/uploads/`, stored by `storeUpload`. Optional.
+  photoUrl       String?
+  published      Boolean  @default(false)
+  displayOrder   Int      @default(0)
+  deletedAt      DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([published, displayOrder])
+}
+
+/// A customer case study. Hidden, with its /case-studies page, until at least one published row exists.
+model CaseStudy {
+  id         String    @id @default(cuid())
+  slug       String    @unique
+  title      String
+  industry   String
+  /// What the customer needed, what we supplied and what came of it, each in the customer's own terms.
+  problem    String
+  supplied   String
+  result     String
+  /// Permission from the customer to publish, in words a person can check. A row without it cannot be published.
+  consentOn  DateTime?
+  consentNote String?
+  published  Boolean   @default(false)
+  displayOrder Int     @default(0)
+  deletedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([published, displayOrder])
 }

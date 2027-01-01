@@ -1,12 +1,23 @@
 "use client";
 
 import { useActionState } from "react";
-import { IndiaOnly, UaeCountryField, useIsUaeSite } from "@/components/enquiry/uae-site";
+import {
+  IndiaOnly,
+  UaeCountryField,
+  useIsUaeSite,
+} from "@/components/enquiry/uae-site";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
-import { Field, Fieldset, FormError, FormStateProvider, Input, Textarea } from "@/components/ui/form";
+import {
+  Field,
+  Fieldset,
+  FormError,
+  FormStateProvider,
+  Input,
+  Textarea,
+} from "@/components/ui/form";
 import { submitRequirement } from "@/app/requirement/actions";
 import type { RequirementState } from "@/lib/rfq";
 import { AttributionFields } from "@/components/analytics/attribution-fields";
@@ -57,7 +68,13 @@ function LineSlot({
           label="Description"
           name={name("description")}
           required={required}
-          hint={index === 0 ? (onUae ? "In your own words — “Microsoft 365 for the sales team”, “Adobe Acrobat”." : "In your own words — “laptops for the design team”, “Adobe Acrobat”.") : undefined}
+          hint={
+            index === 0
+              ? onUae
+                ? "In your own words — “Microsoft 365 for the sales team”, “Adobe Acrobat”."
+                : "In your own words — “laptops for the design team”, “Adobe Acrobat”."
+              : undefined
+          }
         >
           <Input
             name={name("description")}
@@ -67,7 +84,11 @@ function LineSlot({
             defaultValue={defaultDescription}
           />
         </Field>
-        <Field label={compact ? "Users" : "Quantity"} name={name("quantity")} required={compact && index === 0}>
+        <Field
+          label={compact ? "Users" : "Quantity"}
+          name={name("quantity")}
+          required={compact && index === 0}
+        >
           <Input
             name={name("quantity")}
             required={compact && index === 0}
@@ -82,38 +103,50 @@ function LineSlot({
 
       {compact ? null : (
         <>
-      <Field
-        label="Preferred brands"
-        name={name("brands")}
-        hint="Comma separated, if you have a preference. Leave blank and we will recommend."
-      >
-        <Input name={name("brands")} maxLength={200} autoComplete="off" />
-      </Field>
+          <Field
+            label="Preferred brands"
+            name={name("brands")}
+            hint="Comma separated, if you have a preference. Leave blank and we will recommend."
+          >
+            <Input name={name("brands")} maxLength={200} autoComplete="off" />
+          </Field>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Processor" name={name("processor")}>
-          <Input name={name("processor")} maxLength={120} autoComplete="off" />
-        </Field>
-        <Field label="Memory" name={name("memory")}>
-          <Input name={name("memory")} maxLength={60} autoComplete="off" />
-        </Field>
-        <Field label="Storage" name={name("storage")}>
-          <Input name={name("storage")} maxLength={60} autoComplete="off" />
-        </Field>
-        <Field label="Display" name={name("display")}>
-          <Input name={name("display")} maxLength={60} autoComplete="off" />
-        </Field>
-        <Field label="Graphics" name={name("graphics")}>
-          <Input name={name("graphics")} maxLength={120} autoComplete="off" />
-        </Field>
-        <Field label="Operating system" name={name("operatingSystem")}>
-          <Input name={name("operatingSystem")} maxLength={80} autoComplete="off" />
-        </Field>
-      </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Processor" name={name("processor")}>
+              <Input
+                name={name("processor")}
+                maxLength={120}
+                autoComplete="off"
+              />
+            </Field>
+            <Field label="Memory" name={name("memory")}>
+              <Input name={name("memory")} maxLength={60} autoComplete="off" />
+            </Field>
+            <Field label="Storage" name={name("storage")}>
+              <Input name={name("storage")} maxLength={60} autoComplete="off" />
+            </Field>
+            <Field label="Display" name={name("display")}>
+              <Input name={name("display")} maxLength={60} autoComplete="off" />
+            </Field>
+            <Field label="Graphics" name={name("graphics")}>
+              <Input
+                name={name("graphics")}
+                maxLength={120}
+                autoComplete="off"
+              />
+            </Field>
+            <Field label="Operating system" name={name("operatingSystem")}>
+              <Input
+                name={name("operatingSystem")}
+                maxLength={80}
+                autoComplete="off"
+              />
+            </Field>
+          </div>
 
-      <Field label="Anything else about this line" name={name("note")}>
-        <Textarea name={name("note")} rows={2} maxLength={600} />
-      </Field>
+          <Field label="Anything else about this line" name={name("note")}>
+            <Textarea name={name("note")} rows={2} maxLength={600} />
+          </Field>
         </>
       )}
     </Fieldset>
@@ -153,9 +186,12 @@ export function RequirementForm({
   /** The sales number, for the thank-you line. */
   phone?: string | null;
 }) {
-  const [state, formAction] = useActionState<RequirementState, FormData>(submitRequirement, {
-    status: "idle",
-  });
+  const [state, formAction] = useActionState<RequirementState, FormData>(
+    submitRequirement,
+    {
+      status: "idle",
+    },
+  );
 
   useRequirementConversion(state, source);
 
@@ -163,11 +199,15 @@ export function RequirementForm({
     return (
       <div className="rounded-(--radius-lg) border border-line bg-white p-8">
         <h2 className="text-[1.25rem]">Requirement received</h2>
-        <p className="mt-3 text-body leading-relaxed text-ink-600">{state.message}</p>
+        <p className="mt-3 text-body leading-relaxed text-ink-600">
+          {state.message}
+        </p>
         {compact ? <QuoteThanks phone={phone} /> : null}
         <p className="mt-4 text-meta leading-relaxed text-ink-600">
-          {compact ? "" : "We will come back to you with options and a written quotation. "}Nothing is ordered and
-          nothing is charged at this stage.
+          {compact
+            ? ""
+            : "We will come back to you with options and a written quotation. "}
+          Nothing is ordered and nothing is charged at this stage.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
@@ -192,7 +232,9 @@ export function RequirementForm({
       {/* The compact form asks for a number of users and says so to the server. */}
       {compact ? <input type="hidden" name="form" value="quick" /> : null}
       <AttributionFields />
-      {state.status === "error" && state.message ? <FormError>{state.message}</FormError> : null}
+      {state.status === "error" && state.message ? (
+        <FormError>{state.message}</FormError>
+      ) : null}
 
       <FormStateProvider fieldErrors={state.fieldErrors ?? {}}>
         <div className="space-y-8">
@@ -216,30 +258,38 @@ export function RequirementForm({
             <Textarea name="context" rows={3} maxLength={2000} />
           </Field>
         ) : (
-        <Fieldset legend="When and where">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Required by" name="requiredBy" hint="A date, or “end of Q3”.">
-              <Input name="requiredBy" maxLength={80} autoComplete="off" />
+          <Fieldset legend="When and where">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field
+                label="Required by"
+                name="requiredBy"
+                hint="A date, or “end of Q3”."
+              >
+                <Input name="requiredBy" maxLength={80} autoComplete="off" />
+              </Field>
+              <Field label="Delivery location" name="deliveryLocation">
+                <Input
+                  name="deliveryLocation"
+                  maxLength={200}
+                  autoComplete="off"
+                />
+              </Field>
+            </div>
+            <Field
+              label="Indicative budget"
+              name="budgetNote"
+              hint="Optional, and in whatever form you have it. It helps us recommend sensibly rather than guess."
+            >
+              <Input name="budgetNote" maxLength={120} autoComplete="off" />
             </Field>
-            <Field label="Delivery location" name="deliveryLocation">
-              <Input name="deliveryLocation" maxLength={200} autoComplete="off" />
+            <Field
+              label="Anything else we should know"
+              name="context"
+              hint="Standards to meet, a tender to answer, what you are replacing."
+            >
+              <Textarea name="context" rows={4} maxLength={2000} />
             </Field>
-          </div>
-          <Field
-            label="Indicative budget"
-            name="budgetNote"
-            hint="Optional, and in whatever form you have it. It helps us recommend sensibly rather than guess."
-          >
-            <Input name="budgetNote" maxLength={120} autoComplete="off" />
-          </Field>
-          <Field
-            label="Anything else we should know"
-            name="context"
-            hint="Standards to meet, a tender to answer, what you are replacing."
-          >
-            <Textarea name="context" rows={4} maxLength={2000} />
-          </Field>
-        </Fieldset>
+          </Fieldset>
         )}
 
         <Fieldset legend="Who to come back to">
@@ -281,21 +331,29 @@ export function RequirementForm({
             </Field>
             {compact ? null : (
               <>
-            <IndiaOnly>
-            <Field label="GSTIN" name="gstin" hint="It goes on the quotation if you give one.">
-              <Input
-                name="gstin"
-                maxLength={15}
-                className="uppercase"
-                defaultValue={defaults.gstin}
-                autoComplete="off"
-              />
-            </Field>
-            </IndiaOnly>
-            <UaeCountryField />
-            <Field label="City" name="city">
-              <Input name="city" maxLength={80} autoComplete="address-level2" />
-            </Field>
+                <IndiaOnly>
+                  <Field
+                    label="GSTIN"
+                    name="gstin"
+                    hint="It goes on the quotation if you give one."
+                  >
+                    <Input
+                      name="gstin"
+                      maxLength={15}
+                      className="uppercase"
+                      defaultValue={defaults.gstin}
+                      autoComplete="off"
+                    />
+                  </Field>
+                </IndiaOnly>
+                <UaeCountryField />
+                <Field label="City" name="city">
+                  <Input
+                    name="city"
+                    maxLength={80}
+                    autoComplete="address-level2"
+                  />
+                </Field>
               </>
             )}
           </div>
@@ -304,6 +362,15 @@ export function RequirementForm({
 
       <div className="border-t border-line pt-6">
         <SubmitButton label={compact ? "Get my quotation" : undefined} />
+        <IndiaOnly>
+          <p className="mt-2 text-label text-ink-500">
+            Not sure a licence is genuine?{" "}
+            <Link href="/genuine-licences" className="underline">
+              See how to check it yourself
+            </Link>
+            .
+          </p>
+        </IndiaOnly>
         <p className="mt-3 text-label text-ink-500">
           Sending this places no order and commits you to nothing.
         </p>

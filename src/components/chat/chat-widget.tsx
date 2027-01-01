@@ -57,7 +57,12 @@ const REVEAL_AFTER_SCROLL_PX = 480;
  * nothing looked broken, and the one page where a visitor is furthest down the
  * funnel was the page that never got offered help.
  */
-const INTENT_PATHS = [/^\/products\/[^/]+$/, /^\/hardware/, /^\/enquiry$/, /^\/microsoft-365$/];
+const INTENT_PATHS = [
+  /^\/products\/[^/]+$/,
+  /^\/hardware/,
+  /^\/enquiry$/,
+  /^\/microsoft-365$/,
+];
 
 /**
  * How long a visitor reads before being offered help.
@@ -153,7 +158,8 @@ export function ChatWidget({
    */
   useEffect(() => {
     if (open || messages.length > 0) return;
-    if (!pathname || !INTENT_PATHS.some((pattern) => pattern.test(pathname))) return;
+    if (!pathname || !INTENT_PATHS.some((pattern) => pattern.test(pathname)))
+      return;
     if (alreadyGreeted()) return;
 
     const timer = window.setTimeout(() => {
@@ -167,7 +173,8 @@ export function ChatWidget({
     return () => window.clearTimeout(timer);
   }, [pathname, open, messages.length]);
 
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/account")) return null;
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/account"))
+    return null;
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
@@ -200,7 +207,8 @@ export function ChatWidget({
     }
 
     setMessages([...next, { role: "assistant", content: result.data.reply }]);
-    if (result.data.conversationId) setConversationId(result.data.conversationId);
+    if (result.data.conversationId)
+      setConversationId(result.data.conversationId);
     if (result.data.leadCaptured) {
       setLeadCaptured(true);
       // The server confirmed a lead from this conversation. Once per conversation.
@@ -214,8 +222,12 @@ export function ChatWidget({
         <div className="flex h-[32rem] max-h-[calc(100dvh-6rem)] w-[22rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-(--radius-lg) border border-line bg-white shadow-[0_16px_40px_-16px_rgb(0_0_0/0.35)]">
           <div className="flex items-center justify-between border-b border-line bg-graphite-900 px-4 py-3">
             <div>
-              <p className="text-body font-semibold text-white">{assistantName}</p>
-              <p className="text-label text-white/70">Usually replies in a moment</p>
+              <p className="text-body font-semibold text-white">
+                {assistantName}
+              </p>
+              <p className="text-label text-white/70">
+                Usually replies in a moment
+              </p>
             </div>
             <button
               type="button"
@@ -227,16 +239,27 @@ export function ChatWidget({
             </button>
           </div>
 
-          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          <div
+            ref={listRef}
+            className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+          >
             {messages.length === 0 ? (
               <p className="text-meta leading-relaxed text-ink-600">
-                Hi, I&rsquo;m {assistantName}. Ask me about our software licensing{onUae ? "" : " or hardware"}, and
-                I can point you in the right direction — or take your details for a call back.
+                Hi, I&rsquo;m {assistantName}. Ask me about our software
+                licensing{onUae ? "" : " or hardware"}, and I can point you in
+                the right direction — or take your details for a call back.
               </p>
             ) : null}
 
             {messages.map((message, index) => (
-              <div key={index} className={message.role === "user" ? "flex justify-end" : "flex justify-start"}>
+              <div
+                key={index}
+                className={
+                  message.role === "user"
+                    ? "flex justify-end"
+                    : "flex justify-start"
+                }
+              >
                 <p
                   className={`max-w-[85%] whitespace-pre-wrap rounded-(--radius-md) px-3 py-2 text-meta leading-relaxed ${
                     message.role === "user"
@@ -281,7 +304,10 @@ export function ChatWidget({
                 </p>
                 <ul className="space-y-1 text-label leading-relaxed">
                   <li>
-                    <Link href="/enquiry" className="font-semibold text-accent-700 underline hover:text-accent-800">
+                    <Link
+                      href="/enquiry"
+                      className="font-semibold text-accent-700 underline hover:text-accent-800"
+                    >
                       Request a quotation
                     </Link>
                   </li>
@@ -316,7 +342,10 @@ export function ChatWidget({
             ) : null}
           </div>
 
-          <form onSubmit={send} className="flex items-center gap-2 border-t border-line p-3">
+          <form
+            onSubmit={send}
+            className="flex items-center gap-2 border-t border-line p-3"
+          >
             <input
               type="text"
               value={input}
@@ -362,8 +391,8 @@ export function ChatWidget({
             >
               <div className="flex items-start justify-between gap-3">
                 <p className="text-meta leading-relaxed text-ink-700">
-                  Hi — I&rsquo;m {assistantName}. Want me to check pricing or availability on
-                  anything here?
+                  Hi — I&rsquo;m {assistantName}. Want me to check pricing or
+                  availability on anything here?
                 </p>
                 <button
                   type="button"
@@ -412,7 +441,13 @@ export function ChatWidget({
 
 function ChatIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
       <path
         d="M4 12a8 8 0 1 1 3.2 6.4L4 20l1.2-3.6A7.96 7.96 0 0 1 4 12Z"
         stroke="currentColor"
@@ -426,16 +461,39 @@ function ChatIcon() {
 
 function CloseIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M4 4l10 10M14 4 4 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 4l10 10M14 4 4 14"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
 function SendIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M2 9h13M9 3l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M2 9h13M9 3l6 6-6 6"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

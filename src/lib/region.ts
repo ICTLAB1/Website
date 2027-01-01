@@ -91,6 +91,9 @@ export type UaeEnquiryCountry = (typeof UAE_ENQUIRY_COUNTRIES)[number];
  * and are left out of the sitemap.
  */
 const INDIA_ONLY_EXACT = new Set<string>([
+  // Proof and reassurance pages written for Indian buyers (GST, Indian publishers' admin consoles).
+  "/case-studies",
+  "/genuine-licences",
   // The rupee price lists.
   "/price-list",
   "/microsoft-365-price-list",
@@ -117,6 +120,7 @@ const INDIA_ONLY_EXACT = new Set<string>([
 
 const INDIA_ONLY_PREFIXES = [
   "/hardware/",
+  "/compare/",
   // The parts of the account area the UAE panel does not have (see `isUaePanelPath`).
   "/account/orders",
   "/account/licences",

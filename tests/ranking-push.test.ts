@@ -68,7 +68,7 @@ describe("map and hub links", () => {
     const links = officeMapLinks({ name: "TechZoid Technologies Private Limited", address: "407, Pearl Business Park, New Delhi 110034" });
     expect(links.embed).toMatch(/^https:\/\/www\.google\.com\/maps\?q=.+&output=embed$/);
     // The profile's own cid link, not a search that could land on another listing.
-    expect(links.profile).toBe("https://www.google.com/maps?cid=2609714992727643814");
+    expect(links.profile).toBe("https://www.google.com/maps/place/?q=place_id:ChIJPz614eADDTkRptaKgvWRNyQ");
     expect(links.directions).toBe(links.profile);
   });
 

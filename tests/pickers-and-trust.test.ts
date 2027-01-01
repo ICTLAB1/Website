@@ -25,7 +25,8 @@ describe("plan pickers", () => {
 });
 
 describe("trust", () => {
-  it("states the Google rating from one config value", () => {
-    expect(googleRatingLabel()).toBe("4.6★ on Google, 21 reviews");
+  it("words the Google rating the same everywhere", () => {
+    expect(googleRatingLabel(4.6, 24)).toBe("★ 4.6 on Google · 24 reviews");
+    expect(googleRatingLabel(5, 1)).toBe("★ 5.0 on Google · 1 review");
   });
 });

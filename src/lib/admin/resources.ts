@@ -24,6 +24,8 @@ export type ResourceKey =
   | "certifications"
   | "testimonials"
   | "clients"
+  | "team"
+  | "caseStudies"
   | "industries"
   | "jobs";
 
@@ -50,6 +52,8 @@ export type ResourceConfig = {
     | "certification"
     | "testimonial"
     | "clientLogo"
+    | "teamMember"
+    | "caseStudy"
     | "industry"
     | "jobPosting";
   label: { singular: string; plural: string };
@@ -420,7 +424,7 @@ export const RESOURCES: Record<ResourceKey, ResourceConfig> = {
       { header: "Customer", path: "name", primary: true },
       { header: "Sector", path: "sector" },
       { header: "Permission from", path: "permissionHolder" },
-      { header: "Confirmed", path: "permissionConfirmedAt", format: "date" },
+      { header: "Permission", path: "permissionReceived", format: "boolean" },
       { header: "Published", path: "published", format: "boolean" },
       { header: "Order", path: "displayOrder", format: "number" },
     ],
@@ -454,11 +458,77 @@ export const RESOURCES: Record<ResourceKey, ResourceConfig> = {
       },
       {
         kind: "checkbox",
+        name: "permissionReceived",
+        label: "Permission received",
+        hint: "Tick only when the customer has agreed to their logo being shown. The logo is not shown without it.",
+        group: PERMISSION_GROUP,
+      },
+      {
+        kind: "checkbox",
         name: "published",
         label: "Show this logo on the site",
         hint: "Off by default: adding a logo and deciding to show it are two decisions.",
         group: PUBLICATION_GROUP,
       },
+      { kind: "number", name: "displayOrder", label: "Display order", min: 0, max: 10_000, group: PUBLICATION_GROUP },
+    ],
+  },
+
+  team: {
+    key: "team",
+    model: "teamMember",
+    label: { singular: "Team member", plural: "Team" },
+    description:
+      "People shown in the team section on the About page: a first name, a role and the certifications they hold. Nothing shows until a person is Published, and the section is hidden while nobody is. Do not add the Managing Director: the site never names them.",
+    guard: "admin",
+    softDelete: true,
+    orderBy: [{ displayOrder: "asc" }, { firstName: "asc" }],
+    searchFields: ["firstName", "role", "certifications"],
+    tagsFor: () => [tags.team, tags.pages],
+    listColumns: [
+      { header: "First name", path: "firstName", primary: true },
+      { header: "Role", path: "role" },
+      { header: "Published", path: "published", format: "boolean" },
+      { header: "Order", path: "displayOrder", format: "number" },
+    ],
+    fields: [
+      { kind: "text", name: "firstName", label: "First name", required: true, maxLength: 60, hint: "A first name is enough. No surname is needed.", group: "Identity" },
+      { kind: "text", name: "role", label: "Role", required: true, maxLength: 120, placeholder: "Licensing consultant", group: "Identity" },
+      { kind: "lines", name: "certifications", label: "Certifications", maxItems: 8, hint: "One per line, only ones this person actually holds — e.g. Microsoft Certified: Azure Fundamentals.", group: "Identity" },
+      { kind: "text", name: "photoUrl", label: "Photo address (optional)", maxLength: 300, hint: "A path on this site, such as /uploads/name.jpg. Leave blank to show initials.", group: "Identity" },
+      { kind: "checkbox", name: "published", label: "Show on the About page", hint: "Off by default. Only tick it once the person has agreed.", group: PUBLICATION_GROUP },
+      { kind: "number", name: "displayOrder", label: "Display order", min: 0, max: 10_000, group: PUBLICATION_GROUP },
+    ],
+  },
+
+  caseStudies: {
+    key: "caseStudies",
+    model: "caseStudy",
+    label: { singular: "Case study", plural: "Case studies" },
+    description:
+      "Customer stories for the /case-studies page: the problem, what we supplied and the result. The page stays hidden until one is Published. A case study needs the customer's permission, recorded below, before it can be published.",
+    guard: "admin",
+    slugField: "slug",
+    softDelete: true,
+    orderBy: [{ displayOrder: "asc" }, { createdAt: "desc" }],
+    searchFields: ["title", "industry", "problem"],
+    tagsFor: () => [tags.caseStudies, tags.pages],
+    listColumns: [
+      { header: "Title", path: "title", primary: true },
+      { header: "Industry", path: "industry" },
+      { header: "Permission", path: "consentOn", format: "date" },
+      { header: "Published", path: "published", format: "boolean" },
+    ],
+    fields: [
+      { kind: "text", name: "title", label: "Title", required: true, maxLength: 160, group: "Story" },
+      { kind: "slug", name: "slug", label: "URL slug", from: "title", group: "Story" },
+      { kind: "text", name: "industry", label: "Industry", required: true, maxLength: 80, placeholder: "Manufacturing", group: "Story" },
+      { kind: "textarea", name: "problem", label: "The problem", required: true, rows: 4, maxLength: 1500, group: "Story" },
+      { kind: "textarea", name: "supplied", label: "What we supplied", required: true, rows: 4, maxLength: 1500, group: "Story" },
+      { kind: "textarea", name: "result", label: "The result", required: true, rows: 4, maxLength: 1500, hint: "Only what the customer has confirmed. No figures we cannot back up.", group: "Story" },
+      { kind: "date", name: "consentOn", label: "Permission received on", hint: "Required before this can be published.", group: PERMISSION_GROUP },
+      { kind: "textarea", name: "consentNote", label: "How permission was given", rows: 3, maxLength: 600, group: PERMISSION_GROUP },
+      { kind: "checkbox", name: "published", label: "Show on the site", group: PUBLICATION_GROUP },
       { kind: "number", name: "displayOrder", label: "Display order", min: 0, max: 10_000, group: PUBLICATION_GROUP },
     ],
   },
