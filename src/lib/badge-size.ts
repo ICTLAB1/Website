@@ -4,10 +4,10 @@
  * this list simply carries no size, as before.
  */
 const BADGE_SIZES: Record<string, { width: number; height: number }> = {
-  "/badges/microsoft-solutions-partner.png": { width: 576, height: 160 },
+  "/badges/microsoft-solutions-partner.png": { width: 520, height: 160 },
   "/badges/adobe-certified-reseller.png": { width: 370, height: 160 },
-  "/badges/hp-business-partner.png": { width: 358, height: 160 },
-  "/badges/microsoft-solutions-partner-sm.webp": { width: 288, height: 80 },
+  "/badges/hp-business-partner.png": { width: 343, height: 160 },
+  "/badges/microsoft-solutions-partner-sm.webp": { width: 260, height: 80 },
   "/badges/adobe-certified-reseller-sm.webp": { width: 185, height: 80 },
 };
 
