@@ -1,3 +1,4 @@
+import { CustomerTaxId } from "@/components/partner/customer-tax-id";
 import { AdminForm } from "@/components/admin/admin-form";
 import { Field, Input, Select, Textarea, Checkbox } from "@/components/ui/form";
 import { COUNTRIES, countryName, taxIdLabel } from "@/lib/reseller/countries";
@@ -77,7 +78,7 @@ export default async function PartnerCustomers() {
             <Field label="Business name" name="name" required><Input name="name" required maxLength={160} /></Field>
             <Field label="Microsoft tenant domain" name="tenantDomain" hint="For example contoso.onmicrosoft.com or contoso.in" required><Input name="tenantDomain" required maxLength={253} /></Field>
             <Field label="Country" name="country" required><Select name="country" defaultValue={home}>{COUNTRIES.filter((c) => c.code !== "OTHER").map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</Select></Field>
-            <Field label="Tax ID (GSTIN in India, VAT or tax number elsewhere)" name="gstin"><Input name="gstin" maxLength={40} /></Field>
+            <CustomerTaxId defaultCountry={home} />
             <Field label="Contact name" name="contactName"><Input name="contactName" maxLength={120} /></Field>
             <Field label="Contact email" name="contactEmail"><Input name="contactEmail" type="email" maxLength={200} /></Field>
             <Field label="Notes" name="notes"><Textarea name="notes" rows={2} maxLength={1000} /></Field>

@@ -54,6 +54,9 @@ export function GstinField({
   defaultValue = "",
   required = false,
   onChange,
+  nameField = "companyName",
+  cityField = "city",
+  showDetails: showDetailBoxes = true,
 }: {
   label?: string;
   hint?: string;
@@ -61,6 +64,12 @@ export function GstinField({
   required?: boolean;
   /** For a form that keeps its own copy of every value. */
   onChange?: (value: string) => void;
+  /** The form box that takes the registered legal name (when empty). */
+  nameField?: string;
+  /** The form box that takes the city, or null for a form without one. */
+  cityField?: string | null;
+  /** False for a form that has nowhere to keep the registered details. */
+  showDetails?: boolean;
 }) {
   const [value, setValue] = useState(defaultValue.toUpperCase());
   const [check, setCheck] = useState<GstinCheck>({ kind: "idle" });
@@ -103,9 +112,10 @@ export function GstinField({
       const form = wrapper.current?.closest("form");
       if (!form) return;
       for (const [name, suggestion] of [
-        ["companyName", answer.fields.legalName],
-        ["city", answer.fields.city],
+        [nameField, answer.fields.legalName],
+        [cityField, answer.fields.city],
       ] as const) {
+        if (!name) continue;
         if (!suggestion) continue;
         const control = form.elements.namedItem(name);
         if (!(control instanceof HTMLInputElement)) continue;
@@ -127,7 +137,8 @@ export function GstinField({
           ? check.message
           : null;
 
-  const showDetails = offline.status === "ok" && check.kind === "found";
+  const showDetails =
+    showDetailBoxes && offline.status === "ok" && check.kind === "found";
   const cancelled =
     check.kind === "found" && check.gstStatus !== "active" && check.message;
 
