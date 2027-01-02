@@ -170,7 +170,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#0b2147",
-  colorScheme: "light",
+  colorScheme: "only light",
 };
 
 export default async function RootLayout({

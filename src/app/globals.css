@@ -279,6 +279,9 @@
   }
 
   html {
+    /* The site is designed on a light ground only. `only` asks browsers not to darken it automatically,
+       which turns the header dark and leaves the dark logo unreadable on it. */
+    color-scheme: only light;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
