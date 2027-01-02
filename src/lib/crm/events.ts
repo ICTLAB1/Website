@@ -22,6 +22,12 @@ export const CRM_EVENT_KINDS = [
   "deal.won",
   "deal.lost",
   "activity.logged",
+  /* Support tickets. The customer raises one here, in their account; the
+     sales team works it on the CRM, where the SLA clocks and the queue
+     live. Before these two kinds existed a ticket raised here reached
+     nobody there — the customer was told we had it, and we did not. */
+  "support.ticket_raised",
+  "support.ticket_replied",
 ] as const;
 
 export type CrmEventKind = (typeof CRM_EVENT_KINDS)[number];

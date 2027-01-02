@@ -10,6 +10,7 @@ import { verifySignature } from "@/lib/crm/events";
 import { decideInbound, inboundEnvelopeSchema, normaliseCrmEnvelope } from "@/lib/crm/inbound";
 import { logActivity, moveDealStage } from "@/lib/crm/deal-service";
 import { mirrorQuotation, quotationPayloadSchema } from "@/lib/crm/quotation-mirror";
+import { mirrorTicket, ticketPayloadSchema } from "@/lib/crm/ticket-mirror";
 
 /**
  * Deliveries from the customer's own CRM.
@@ -99,6 +100,13 @@ export async function POST(request: Request) {
   // road, because nothing about it changes a pipeline.
   if ((body as { kind?: unknown } | null)?.kind === "quotation.upsert") {
     return handleQuotation(body as Record<string, unknown>);
+  }
+
+  // A ticket update takes the same road as a quotation, and for the same
+  // reason: it is a mirror of something worked elsewhere, and nothing about
+  // it changes a pipeline.
+  if ((body as { kind?: unknown } | null)?.kind === "ticket.upsert") {
+    return handleTicket(body as Record<string, unknown>);
   }
 
   const parsed = inboundEnvelopeSchema.safeParse(normaliseCrmEnvelope(body));
@@ -274,5 +282,64 @@ async function handleQuotation(body: Record<string, unknown>): Promise<Response>
   }
 
   logger.info("crm_quotation_inbound", { id, status });
+  return Response.json({ ok: true, status, detail }, { headers: { "cache-control": "no-store" } });
+}
+
+/**
+ * `ticket.upsert`: what the CRM has done with a ticket raised here.
+ *
+ * Same shape as `handleQuotation` deliberately — idempotent on the sender's
+ * event id, and a refusal is a 200 with the reason, because a sender
+ * retrying a payload that will never validate achieves nothing.
+ *
+ * A ticket this side has never heard of is IGNORED, not created. One that
+ * exists only on the CRM was raised by phone or e-mail or across a desk,
+ * and putting it into an account area the caller may not even have is a
+ * surprise rather than a feature.
+ */
+async function handleTicket(body: Record<string, unknown>): Promise<Response> {
+  const id = typeof body.id === "string" ? body.id.trim().slice(0, 200) : "";
+  if (!id) return Response.json({ ok: false, detail: "Missing event id." }, { status: 400 });
+
+  const seen = await prisma.crmInboundEvent.findUnique({ where: { id }, select: { status: true, detail: true } });
+  if (seen) return Response.json({ ok: true, status: seen.status, detail: seen.detail, duplicate: true });
+
+  const parsed = ticketPayloadSchema.safeParse(body.data);
+  const occurredAt = new Date(typeof body.occurredAt === "string" ? body.occurredAt : Date.now());
+
+  let status: "APPLIED" | "IGNORED" | "REFUSED" = "REFUSED";
+  let detail = "That is not a ticket update this side recognises.";
+  let entityId = "unknown";
+
+  if (parsed.success) {
+    entityId = parsed.data.websiteRef;
+    const result = await mirrorTicket(parsed.data);
+    status = result.status === "applied" ? "APPLIED" : "IGNORED";
+    detail =
+      result.status === "applied" ? `Ticket updated${result.repliesAdded ? `, ${result.repliesAdded} reply added` : ""}.` :
+      result.status === "stale" ? "Older than the copy held here." :
+      "No ticket here with that reference.";
+  }
+
+  try {
+    await prisma.crmInboundEvent.create({
+      data: {
+        id,
+        kind: "ticket.upsert",
+        status,
+        occurredAt: Number.isNaN(occurredAt.getTime()) ? new Date() : occurredAt,
+        entityType: "SupportTicket",
+        entityId,
+        detail,
+        // Header only. The replies are already in their own table, and a
+        // copy of them here would be a second place the same words live.
+        payload: { kind: body.kind, id, occurredAt: body.occurredAt } as Prisma.InputJsonValue,
+      },
+    });
+  } catch {
+    return Response.json({ ok: true, status, detail, duplicate: true });
+  }
+
+  logger.info("crm_ticket_inbound", { id, status });
   return Response.json({ ok: true, status, detail }, { headers: { "cache-control": "no-store" } });
 }

@@ -16,6 +16,7 @@ import { lookupGstin, registrationIsActive } from "@/lib/gstin-lookup";
 import { gstStateName, isValidGstin, normaliseGstin, panFromGstin } from "@/lib/gstin";
 import { createOrderFromQuote } from "@/lib/order-service";
 import { z } from "zod";
+import { queueTicketForCrm } from "@/lib/crm/ticket-events";
 
 /**
  * Account mutations.
@@ -388,6 +389,11 @@ export async function createSupportTicket(
     customerName: user.name,
     customerEmail: user.email,
   });
+
+  /* And the CRM, which is where the team actually works the ticket. Until
+     this call existed, a ticket raised here reached this site's mailbox
+     and nothing else: no queue, no SLA clock, nobody's name against it. */
+  await queueTicketForCrm(ticket.reference);
 
   await recordAudit({
     actorId: user.id,

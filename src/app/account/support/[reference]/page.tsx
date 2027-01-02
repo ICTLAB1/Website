@@ -50,6 +50,14 @@ export default async function AccountTicketPage({ params }: PageProps) {
         <p className="mt-1.5 text-[15px] text-ink-500">
           <span className="font-mono">{ticket.reference}</span> · {humanise(ticket.category)} ·
           raised {formatDateTime(ticket.createdAt)}
+          {/* Shown only once the team's system has it, because until then
+              there is no second reference and inventing one would send a
+              customer quoting a number nobody can find. */}
+          {ticket.crmReference ? (
+            <>
+              {" "}· our ref <span className="font-mono">{ticket.crmReference}</span>
+            </>
+          ) : null}
         </p>
 
         {ticket.device ? (

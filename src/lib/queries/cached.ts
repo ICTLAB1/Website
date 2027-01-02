@@ -35,6 +35,7 @@ import { unstable_cache } from "next/cache";
  */
 export const DATE_KEYS = new Set([
   "fetchedAt",
+  "crmSyncedAt",
   "crmUpdatedAt",
   "withdrawnAt",
   "acceptedAt",
