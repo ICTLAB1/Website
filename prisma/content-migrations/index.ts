@@ -147,6 +147,7 @@ import { moreBrandFaqs } from "./2026-10-more-brand-faqs";
 import { privacyTheAssistant } from "./2026-10-privacy-the-assistant";
 import { consentIndiaAndMetaCookies } from "./2026-12-consent-india-and-meta-cookies";
 import { privacyPaymentsAndTracking } from "./2026-12-privacy-payments-and-tracking";
+import { microsoftJan27Prices } from "./2027-01-microsoft-jan27-prices";
 import { microsoftUnitSellPrices } from "./2026-12-microsoft-unit-sell-prices";
 import { pageOnePush } from "./2026-12-page-one-push";
 import { keywordsE1Email } from "./2026-12-keywords-e1-email";
@@ -415,6 +416,8 @@ export const contentMigrations: ContentMigration[] = [
   /* After the home block (ranking links) and the AutoCAD price article exist. */
   searchRecovery,
   trustSettings,
+  // After the December Microsoft price moves: this replaces their prices with the January 2027 list.
+  microsoftJan27Prices,
 ];
 
 export type { ContentMigration };
