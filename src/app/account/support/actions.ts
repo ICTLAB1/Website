@@ -14,6 +14,7 @@ import { prisma } from "@/lib/db";
 import { orgScope } from "@/lib/auth/scope";
 import { fieldErrorsOf } from "@/lib/validation";
 import type { ActionState } from "@/app/account/actions";
+import { queueTicketReplyForCrm } from "@/lib/crm/ticket-events";
 
 /**
  * The customer's half of a support conversation.
@@ -66,6 +67,16 @@ export async function replyOnTicket(
 
   const result = await addCustomerMessage(parsed.data.reference, user, parsed.data.body);
   if (!result.ok) return { status: "error", message: result.reason };
+
+  /* And the desk, where somebody is actually reading it. A reply that
+     stayed here would be the customer answering into a system nobody on
+     the team has open — and on a ticket we had already resolved, it would
+     not even reopen it. */
+  await queueTicketReplyForCrm({
+    reference: parsed.data.reference,
+    body: parsed.data.body,
+    authorName: user.name,
+  });
 
   await recordAudit({
     actorId: user.id,

@@ -30,6 +30,9 @@ const ticketSelect = {
   createdAt: true,
   firstReplyAt: true,
   resolvedAt: true,
+  /* The same ticket's reference on the team's CRM, where it is worked. Shown
+     so the customer can quote one number however they reach us. */
+  crmReference: true,
   user: { select: { name: true } },
   device: { select: { reference: true, brandName: true, model: true, serial: true } },
   messages: {

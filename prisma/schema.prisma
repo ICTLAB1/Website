@@ -1624,6 +1624,26 @@ model SupportTicket {
   firstReplyAt DateTime?
   resolvedAt   DateTime?
 
+  /// The same ticket's reference on the sales team's CRM, where it is
+  /// actually worked. Set when the CRM first tells us it has it, so the
+  /// customer can quote one reference to us however they reach us.
+  crmReference String?
+  /// The CRM's last-changed stamp for this ticket, in milliseconds.
+  ///
+  /// Named for its unit rather than `crmUpdatedAt`, because CrmQuotation
+  /// already has a `crmUpdatedAt` that is a DateTime. One name meaning two
+  /// types in one schema is how a value ends up revived as a Date on the
+  /// wrong side of a cache.
+  ///
+  /// Deliveries arrive late and out of order — that is what a retrying
+  /// sender does. An update describing a state older than the one already
+  /// here is ignored, exactly as the quotation mirror does it. Without
+  /// this, a retry of "we are looking at it" silently undoes "resolved".
+  crmStampMs   BigInt?
+  /// When we last heard from the CRM about it, for the support screen to
+  /// say how fresh it is.
+  crmSyncedAt  DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -1654,6 +1674,13 @@ model TicketMessage {
   /// that may change later.
   fromStaff Boolean       @default(false)
   createdAt DateTime      @default(now())
+
+  /// The CRM's own id for a reply that came from their desk.
+  ///
+  /// Unique, and that is the point: the CRM pushes a ticket's whole visible
+  /// thread every time anything about it changes, so without this the same
+  /// reply would be added to the conversation on every push.
+  crmEventId String? @unique
 
   @@index([ticketId])
 }
@@ -1931,7 +1958,7 @@ model ClientLogo {
   /// Whether to show it. Off by default, including for a row whose permission
   /// is recorded — recording a permission and deciding to use it are two
   /// decisions.
-  published             Boolean   @default(false)
+  published          Boolean @default(false)
 
   displayOrder Int       @default(100)
   deletedAt    DateTime?
@@ -4001,44 +4028,43 @@ model UaeQuoteItem {
   @@index([quoteId])
 }
 
-
 /// A member of the team shown on the About page. A first name, a role and the certifications they hold are enough; no
 /// surname is asked for. Nothing shows until a row is published, and the Managing Director is not listed.
 model TeamMember {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   firstName      String
   role           String
   /// One per entry: "Microsoft Certified: Azure Administrator". Only what the person actually holds.
   certifications String[]
   /// A file under `/uploads/`, stored by `storeUpload`. Optional.
   photoUrl       String?
-  published      Boolean  @default(false)
-  displayOrder   Int      @default(0)
+  published      Boolean   @default(false)
+  displayOrder   Int       @default(0)
   deletedAt      DateTime?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   @@index([published, displayOrder])
 }
 
 /// A customer case study. Hidden, with its /case-studies page, until at least one published row exists.
 model CaseStudy {
-  id         String    @id @default(cuid())
-  slug       String    @unique
-  title      String
-  industry   String
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  title        String
+  industry     String
   /// What the customer needed, what we supplied and what came of it, each in the customer's own terms.
-  problem    String
-  supplied   String
-  result     String
+  problem      String
+  supplied     String
+  result       String
   /// Permission from the customer to publish, in words a person can check. A row without it cannot be published.
-  consentOn  DateTime?
-  consentNote String?
-  published  Boolean   @default(false)
-  displayOrder Int     @default(0)
-  deletedAt  DateTime?
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
+  consentOn    DateTime?
+  consentNote  String?
+  published    Boolean   @default(false)
+  displayOrder Int       @default(0)
+  deletedAt    DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 
   @@index([published, displayOrder])
 }
